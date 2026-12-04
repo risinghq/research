@@ -1614,12 +1614,17 @@
     },
     {
      "x": "2026-09",
-     "y": 60000,
-     "preliminary": true
+     "y": 3000,
+     "preliminary": false
     },
     {
      "x": "2026-10",
-     "y": 165000,
+     "y": 144000,
+     "preliminary": true
+    },
+    {
+     "x": "2026-11",
+     "y": -6000,
      "preliminary": true
     }
    ]

@@ -1,14 +1,25 @@
 {
   "latest": {
-    "period": "2026-10",
-    "value": 165000,
+    "period": "2026-11",
+    "value": -6000,
     "preliminary": true
   },
   "preliminary": [
-    "2026-09",
-    "2026-10"
+    "2026-10",
+    "2026-11"
   ],
-  "revised_since_post": [],
+  "revised_since_post": [
+    {
+      "period": "2026-09",
+      "posted": 60000,
+      "now": 3000
+    },
+    {
+      "period": "2026-10",
+      "posted": 165000,
+      "now": 144000
+    }
+  ],
   "against_original": [
     {
       "period": "2026-01",
@@ -53,12 +64,12 @@
     {
       "period": "2026-09",
       "posted": 60000,
-      "now": 60000
+      "now": 3000
     },
     {
       "period": "2026-10",
       "posted": 165000,
-      "now": 165000
+      "now": 144000
     }
   ]
 }

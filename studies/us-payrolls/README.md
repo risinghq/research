@@ -3,7 +3,7 @@ summary: The monthly change in U.S. nonfarm payrolls, rebuilt from the BLS serie
 topic: us-economy
 status: live
 published: 2026-11-20
-data: 2026-10-31
+data: 2026-11-30
 replicates: https://www.axios.com/2026/11/06/october-2026-jobs-report-unemployment-165000
 original: U.S. labor market zooms ahead with 165,000 jobs added in October
 author: Courtenay Brown
