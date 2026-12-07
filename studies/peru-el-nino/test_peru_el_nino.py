@@ -88,5 +88,5 @@ def test_a_run_charts_the_sea_the_economy_and_farm_jobs(tmp_path: Path) -> None:
         "Processing of primary resources": {},
     }
     sea = json.loads((tmp_path / "sea.json").read_text("utf-8"))
-    assert sea["marks"][0] == {"x": "1983-06-29", "label": "1982-83, +4.5°C"}
+    assert sea["marks"] == [{"x": "1983-06-29", "label": "1982-83, +4.5°C"}]
     assert "data: 2026-12-02" in (tmp_path / "README.md").read_text("utf-8")
