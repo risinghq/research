@@ -22,8 +22,8 @@ series:
 
 [docs/bvl.md](docs/bvl.md) describes the data and the `bvl` command.
 
-Peru, on the open data of MEF, the SBS, the central bank, SUNEDU and
-OpenAlex:
+Peru, on the open data of MEF, the SBS, the central bank, SUNAT, SUNEDU,
+OpenAlex and NOAA:
 
 - [The budgets of Peru's public universities](studies/peru-universities-budget/README.md)
 - [How Peru's public universities spend their canon](studies/peru-universities-canon/README.md)
@@ -31,6 +31,7 @@ OpenAlex:
 - [The profits of Peru's microfinance firms](studies/peru-microfinance-profits/README.md)
 - [Peru's private investment](studies/peru-private-investment/README.md)
 - [How Peru's municipalities spend their investment budget](studies/peru-municipal-investment/README.md)
+- [The 2026 coastal El Niño and Peru's economy](studies/peru-el-nino/README.md)
 
 [docs/mef.md](docs/mef.md) and [docs/sbs.md](docs/sbs.md) describe the MEF and
 SBS sources.
