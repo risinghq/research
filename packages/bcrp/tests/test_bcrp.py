@@ -8,11 +8,12 @@ def test_period_day_reads_spanish_months_across_the_century() -> None:
     assert bcrp.period_day("30.Set.19") == date(2019, 9, 30)
 
 
-def test_period_name_reads_months_and_quarters_across_the_century() -> None:
+def test_period_name_reads_months_quarters_and_years_across_the_century() -> None:
     assert bcrp.period_name("Sep.2026") == "2026-09"
     assert bcrp.period_name("Ago.2026") == "2026-08"
     assert bcrp.period_name("T3.26") == "2026-Q3"
     assert bcrp.period_name("T1.80") == "1980-Q1"
+    assert bcrp.period_name("2025") == "2025"
 
 
 def test_parse_periods_skips_unpublished_periods() -> None:

@@ -52,8 +52,11 @@ def period_day(name: str) -> date:
 
 
 def period_name(name: str) -> str:
-    """A monthly `Oct.2026` as `2026-10`, a quarterly `T3.26` as `2026-Q3`.
-    Quarterly years have two digits, and series start in the 1980s."""
+    """A monthly `Oct.2026` as `2026-10`, a quarterly `T3.26` as `2026-Q3`, an
+    annual `2025` as itself. Quarterly years have two digits, and series start
+    in the 1980s."""
+    if name.isdigit():
+        return name
     if name.startswith("T") and name[1:2].isdigit():
         quarter, year = name[1:].split(".")
         century = "19" if int(year) >= 80 else "20"
@@ -110,8 +113,9 @@ class BcrpClient:
         return parse_series(response.json())
 
     def periods(self, code: str, start: str, end: str) -> list[tuple[str, float]]:
-        """A monthly or quarterly series. BCRP takes `start` and `end` as
-        `YYYY-M` for a month and `YYYY-Q` for a quarter."""
+        """A monthly, quarterly or annual series. BCRP takes `start` and `end`
+        as `YYYY-M` for a month, `YYYY-Q` for a quarter and `YYYY` for a
+        year."""
         response = self._http.get(f"{code}/json/{start}/{end}")
         response.raise_for_status()
         return parse_periods(response.json())

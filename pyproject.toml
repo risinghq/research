@@ -79,6 +79,7 @@ mypy_path = [
     "studies/peru-microfinance-profits",
     "studies/peru-municipal-investment",
     "studies/peru-private-investment",
+    "studies/peru-public-finances",
     "studies/peru-universities-canon",
     "studies/peru-universities-budget",
     "studies/peru-universities-rankings",
