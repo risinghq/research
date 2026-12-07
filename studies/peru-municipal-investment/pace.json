@@ -1,0 +1,172 @@
+{
+ "kind": "line",
+ "title": "How fast municipalities spend their investment budget",
+ "subtitle": "Spending accrued on projects since January as a share of the year's budget after changes (PIM), all local governments",
+ "source": "MEF, Datos Abiertos and Consulta Amigable",
+ "unit": "%",
+ "decimals": 1,
+ "x": {
+  "kind": "category"
+ },
+ "series": [
+  {
+   "label": "2024",
+   "points": [
+    {
+     "x": "Jan",
+     "y": 1.4
+    },
+    {
+     "x": "Feb",
+     "y": 5.3
+    },
+    {
+     "x": "Mar",
+     "y": 10.0
+    },
+    {
+     "x": "Apr",
+     "y": 15.0
+    },
+    {
+     "x": "May",
+     "y": 22.1
+    },
+    {
+     "x": "Jun",
+     "y": 26.7
+    },
+    {
+     "x": "Jul",
+     "y": 32.1
+    },
+    {
+     "x": "Aug",
+     "y": 37.8
+    },
+    {
+     "x": "Sep",
+     "y": 43.2
+    },
+    {
+     "x": "Oct",
+     "y": 48.8
+    },
+    {
+     "x": "Nov",
+     "y": 54.6
+    },
+    {
+     "x": "Dec",
+     "y": 66.4
+    }
+   ]
+  },
+  {
+   "label": "2025",
+   "points": [
+    {
+     "x": "Jan",
+     "y": 2.8
+    },
+    {
+     "x": "Feb",
+     "y": 7.1
+    },
+    {
+     "x": "Mar",
+     "y": 11.7
+    },
+    {
+     "x": "Apr",
+     "y": 15.9
+    },
+    {
+     "x": "May",
+     "y": 20.8
+    },
+    {
+     "x": "Jun",
+     "y": 25.9
+    },
+    {
+     "x": "Jul",
+     "y": 33.5
+    },
+    {
+     "x": "Aug",
+     "y": 39.2
+    },
+    {
+     "x": "Sep",
+     "y": 45.6
+    },
+    {
+     "x": "Oct",
+     "y": 52.4
+    },
+    {
+     "x": "Nov",
+     "y": 59.4
+    },
+    {
+     "x": "Dec",
+     "y": 73.0
+    }
+   ]
+  },
+  {
+   "label": "2026",
+   "points": [
+    {
+     "x": "Jan",
+     "y": 2.1
+    },
+    {
+     "x": "Feb",
+     "y": 5.6
+    },
+    {
+     "x": "Mar",
+     "y": 10.3
+    },
+    {
+     "x": "Apr",
+     "y": 14.7
+    },
+    {
+     "x": "May",
+     "y": 19.4
+    },
+    {
+     "x": "Jun",
+     "y": 24.5
+    },
+    {
+     "x": "Jul",
+     "y": 30.7
+    },
+    {
+     "x": "Aug",
+     "y": 37.6
+    },
+    {
+     "x": "Sep",
+     "y": 44.3
+    },
+    {
+     "x": "Oct",
+     "y": 51.5
+    },
+    {
+     "x": "Nov",
+     "y": 59.5
+    },
+    {
+     "x": "Dec",
+     "y": null
+    }
+   ]
+  }
+ ]
+}

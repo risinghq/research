@@ -30,6 +30,7 @@ OpenAlex:
 - [The research record of Peru's universities](studies/peru-universities-rankings/README.md)
 - [The profits of Peru's microfinance firms](studies/peru-microfinance-profits/README.md)
 - [Peru's private investment](studies/peru-private-investment/README.md)
+- [How Peru's municipalities spend their investment budget](studies/peru-municipal-investment/README.md)
 
 [docs/mef.md](docs/mef.md) and [docs/sbs.md](docs/sbs.md) describe the MEF and
 SBS sources.

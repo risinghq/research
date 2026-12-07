@@ -1,0 +1,103 @@
+{
+ "kind": "columns",
+ "title": "Municipalities by the share of their investment budget spent",
+ "subtitle": "Municipalities by spending accrued on projects through Nov as a share of the year's budget after changes (PIM)",
+ "source": "MEF, Datos Abiertos and Consulta Amigable",
+ "unit": "municipalities",
+ "decimals": 0,
+ "x": {
+  "kind": "category"
+ },
+ "series": [
+  {
+   "label": "2025",
+   "points": [
+    {
+     "x": "0-10%",
+     "y": 30
+    },
+    {
+     "x": "10-20%",
+     "y": 74
+    },
+    {
+     "x": "20-30%",
+     "y": 142
+    },
+    {
+     "x": "30-40%",
+     "y": 220
+    },
+    {
+     "x": "40-50%",
+     "y": 304
+    },
+    {
+     "x": "50-60%",
+     "y": 346
+    },
+    {
+     "x": "60-70%",
+     "y": 304
+    },
+    {
+     "x": "70-80%",
+     "y": 255
+    },
+    {
+     "x": "80-90%",
+     "y": 155
+    },
+    {
+     "x": "90-100%",
+     "y": 61
+    }
+   ]
+  },
+  {
+   "label": "2026",
+   "points": [
+    {
+     "x": "0-10%",
+     "y": 26
+    },
+    {
+     "x": "10-20%",
+     "y": 46
+    },
+    {
+     "x": "20-30%",
+     "y": 106
+    },
+    {
+     "x": "30-40%",
+     "y": 190
+    },
+    {
+     "x": "40-50%",
+     "y": 257
+    },
+    {
+     "x": "50-60%",
+     "y": 362
+    },
+    {
+     "x": "60-70%",
+     "y": 348
+    },
+    {
+     "x": "70-80%",
+     "y": 274
+    },
+    {
+     "x": "80-90%",
+     "y": 199
+    },
+    {
+     "x": "90-100%",
+     "y": 84
+    }
+   ]
+  }
+ ]
+}
