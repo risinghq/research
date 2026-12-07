@@ -2,9 +2,10 @@
 
 [`mef`](../packages/mef/mef.py) streams the open budget data of Peru's
 Ministerio de Economía y Finanzas (MEF) from `datosabiertos.mef.gob.pe`. The
-[`peru-universities-canon`](../studies/peru-universities-canon) and
-[`peru-universities-budget`](../studies/peru-universities-budget) articles use
-it. The module docstring describes the files and their quirks.
+[`peru-universities-canon`](../studies/peru-universities-canon),
+[`peru-universities-budget`](../studies/peru-universities-budget) and
+[`peru-municipal-investment`](../studies/peru-municipal-investment) articles
+use it. The module docstring describes the files and their quirks.
 
 ## Revenue before 2025
 
@@ -56,3 +57,22 @@ later evals until it is set.
 - The balance carried over (genérica 9) is booked as collected in the year it
   enters. One year's balance plus its income less its spending gives the next
   year's balance within 0.2%.
+
+## Spending before 2025
+
+The daily spending file starts in 2025. Earlier years are in the spending
+[Consulta Amigable](https://apps5.mineco.gob.pe/transparencia/Navegador/default.aspx).
+Its page `Navegar_7.aspx?y=YEAR&ap=Proyecto` shows projects only, and it
+drills down by ASP.NET postbacks, not URL keys. `peru-municipal-investment`
+pulled its `history.csv` this way, once:
+
+1. Open the page in `cap browser` and click
+   `input[name="ctl00$CPH1$BtnTipoGobierno"]`.
+2. Each level of government is a `tr[id^=tr]` row. Its `grp1` radio holds
+   the code and the amounts, `M/PIA/PIM/certified/committed/accrued/paid/X`
+   for local governments (`M`).
+3. Click the `M` row, then `ctl00$CPH1$BtnMes`. Each month's row holds five
+   amounts, and the fourth is the accrued spending (devengado).
+
+Consulta Amigable's 2025 accrued spending on local governments' projects
+matches the daily file's within S/ 1.

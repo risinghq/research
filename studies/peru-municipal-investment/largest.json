@@ -1,0 +1,98 @@
+{
+ "kind": "bars",
+ "title": "The 20 largest municipal investment budgets of 2026",
+ "subtitle": "Spending accrued on projects through Nov as a share of the year's budget after changes (PIM)",
+ "source": "MEF, Datos Abiertos and Consulta Amigable",
+ "unit": "%",
+ "decimals": 1,
+ "x": {
+  "kind": "category"
+ },
+ "series": [
+  {
+   "label": "Share spent",
+   "points": [
+    {
+     "x": "Ilabaya, Tacna",
+     "y": 97.1
+    },
+    {
+     "x": "Coronel Gregorio Albarracin Lanchipa, Tacna",
+     "y": 86.1
+    },
+    {
+     "x": "Pichari, Cusco",
+     "y": 76.5
+    },
+    {
+     "x": "Megantoni, Cusco",
+     "y": 73.8
+    },
+    {
+     "x": "Espinar province, Cusco",
+     "y": 73.8
+    },
+    {
+     "x": "San Roman - Juliaca province, Puno",
+     "y": 70.6
+    },
+    {
+     "x": "Nuevo Chimbote, Ancash",
+     "y": 68.4
+    },
+    {
+     "x": "Chavin de Huantar, Ancash",
+     "y": 67.8
+    },
+    {
+     "x": "Lima Metropolitana",
+     "y": 66.6
+    },
+    {
+     "x": "Requena province, Loreto",
+     "y": 65.3
+    },
+    {
+     "x": "Marcona, Ica",
+     "y": 59.9
+    },
+    {
+     "x": "San Antonio, Moquegua",
+     "y": 57.5
+    },
+    {
+     "x": "Cajamarca province, Cajamarca",
+     "y": 57.4
+    },
+    {
+     "x": "Mariscal Nieto - Moquegua province, Moquegua",
+     "y": 56.8
+    },
+    {
+     "x": "Santa - Chimbote province, Ancash",
+     "y": 56.7
+    },
+    {
+     "x": "Challhuahuacho, Apurimac",
+     "y": 56.0
+    },
+    {
+     "x": "Ilo province, Moquegua",
+     "y": 54.8
+    },
+    {
+     "x": "Torata, Moquegua",
+     "y": 53.2
+    },
+    {
+     "x": "San Marcos, Ancash",
+     "y": 43.9
+    },
+    {
+     "x": "Cerro Colorado, Arequipa",
+     "y": 39.8
+    }
+   ]
+  }
+ ]
+}

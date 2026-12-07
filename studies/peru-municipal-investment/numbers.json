@@ -1,0 +1,406 @@
+{
+  "data_date": "2026-12-07",
+  "through_month": "2026-11",
+  "local_governments": {
+    "2012": {
+      "pim": 18853670511,
+      "spent_through": 9318667225,
+      "share_through": 49.4,
+      "spent_year": 11831783842,
+      "share_year": 62.8,
+      "december_share": 21.2
+    },
+    "2013": {
+      "pim": 20905038048,
+      "spent_through": 10806897554,
+      "share_through": 51.7,
+      "spent_year": 13776302378,
+      "share_year": 65.9,
+      "december_share": 21.6
+    },
+    "2014": {
+      "pim": 18964671270,
+      "spent_through": 11049647646,
+      "share_through": 58.3,
+      "spent_year": 13527463569,
+      "share_year": 71.3,
+      "december_share": 18.3
+    },
+    "2015": {
+      "pim": 15877986847,
+      "spent_through": 7769842896,
+      "share_through": 48.9,
+      "spent_year": 10282178942,
+      "share_year": 64.8,
+      "december_share": 24.4
+    },
+    "2016": {
+      "pim": 17531558748,
+      "spent_through": 8707999248,
+      "share_through": 49.7,
+      "spent_year": 11260939294,
+      "share_year": 64.2,
+      "december_share": 22.7
+    },
+    "2017": {
+      "pim": 20085710275,
+      "spent_through": 9773135353,
+      "share_through": 48.7,
+      "spent_year": 12060495748,
+      "share_year": 60.0,
+      "december_share": 19.0
+    },
+    "2018": {
+      "pim": 22902190701,
+      "spent_through": 12115467448,
+      "share_through": 52.9,
+      "spent_year": 14554856728,
+      "share_year": 63.6,
+      "december_share": 16.8
+    },
+    "2019": {
+      "pim": 20207332254,
+      "spent_through": 9766107789,
+      "share_through": 48.3,
+      "spent_year": 11991934129,
+      "share_year": 59.3,
+      "december_share": 18.6
+    },
+    "2020": {
+      "pim": 21190082298,
+      "spent_through": 7681039210,
+      "share_through": 36.2,
+      "spent_year": 10931604612,
+      "share_year": 51.6,
+      "december_share": 29.7
+    },
+    "2021": {
+      "pim": 25069736922,
+      "spent_through": 12363929062,
+      "share_through": 49.3,
+      "spent_year": 15485960262,
+      "share_year": 61.8,
+      "december_share": 20.2
+    },
+    "2022": {
+      "pim": 32677008724,
+      "spent_through": 16089783394,
+      "share_through": 49.2,
+      "spent_year": 20215550355,
+      "share_year": 61.9,
+      "december_share": 20.4
+    },
+    "2023": {
+      "pim": 28633099232,
+      "spent_through": 13931481147,
+      "share_through": 48.7,
+      "spent_year": 17831932478,
+      "share_year": 62.3,
+      "december_share": 21.9
+    },
+    "2024": {
+      "pim": 28977323322,
+      "spent_through": 15824462062,
+      "share_through": 54.6,
+      "spent_year": 19235466683,
+      "share_year": 66.4,
+      "december_share": 17.7
+    },
+    "2025": {
+      "pim": 30196433579,
+      "spent_through": 17940742913,
+      "share_through": 59.4,
+      "spent_year": 22055367409,
+      "share_year": 73.0,
+      "december_share": 18.7
+    },
+    "2026": {
+      "pim": 35208249524,
+      "spent_through": 20936940968,
+      "share_through": 59.5,
+      "spent_year": 21565501333,
+      "share_year": 61.3,
+      "december_share": 2.9
+    }
+  },
+  "municipalities": {
+    "2025": {
+      "count": 1891,
+      "below_half": 770
+    },
+    "2026": {
+      "count": 1892,
+      "below_half": 625
+    }
+  },
+  "bands": {
+    "2025": [
+      30,
+      74,
+      142,
+      220,
+      304,
+      346,
+      304,
+      255,
+      155,
+      61
+    ],
+    "2026": [
+      26,
+      46,
+      106,
+      190,
+      257,
+      362,
+      348,
+      274,
+      199,
+      84
+    ]
+  },
+  "named": {
+    "San Marcos (Áncash)": {
+      "2025": {
+        "pim": 963871510,
+        "share_through": 51.2,
+        "share_year": 63.9
+      },
+      "2026": {
+        "pim": 1132471527,
+        "share_through": 43.9,
+        "share_year": 44.8
+      }
+    },
+    "Lima Metropolitana": {
+      "2025": {
+        "pim": 1893719681,
+        "share_through": 84.1,
+        "share_year": 74.3
+      },
+      "2026": {
+        "pim": 1564385152,
+        "share_through": 66.6,
+        "share_year": 66.8
+      }
+    }
+  },
+  "lowest": [
+    {
+      "unit": "301904",
+      "name": "Santa Rosa de Loreto, Loreto",
+      "pim": 264020,
+      "share_through": 0.0
+    },
+    {
+      "unit": "300147",
+      "name": "La Pampa, Ancash",
+      "pim": 14071549,
+      "share_through": 0.2
+    },
+    {
+      "unit": "300613",
+      "name": "San Juan de Cutervo, Cajamarca",
+      "pim": 2484260,
+      "share_through": 2.7
+    },
+    {
+      "unit": "300545",
+      "name": "Huambalpa, Ayacucho",
+      "pim": 6225257,
+      "share_through": 2.9
+    },
+    {
+      "unit": "300216",
+      "name": "Cotaparaco, Ancash",
+      "pim": 3747819,
+      "share_through": 3.4
+    },
+    {
+      "unit": "300072",
+      "name": "Mariscal Benavides, Amazonas",
+      "pim": 14531969,
+      "share_through": 4.1
+    },
+    {
+      "unit": "300091",
+      "name": "La Libertad, Ancash",
+      "pim": 1517199,
+      "share_through": 4.5
+    },
+    {
+      "unit": "301888",
+      "name": "Putis, Ayacucho",
+      "pim": 1054078,
+      "share_through": 4.8
+    },
+    {
+      "unit": "300170",
+      "name": "Malvas, Ancash",
+      "pim": 10137033,
+      "share_through": 5.2
+    },
+    {
+      "unit": "301412",
+      "name": "Quinches, Lima",
+      "pim": 2767750,
+      "share_through": 5.4
+    },
+    {
+      "unit": "300195",
+      "name": "Llipa, Ancash",
+      "pim": 7532669,
+      "share_through": 5.5
+    },
+    {
+      "unit": "300124",
+      "name": "Ticllos, Ancash",
+      "pim": 8049676,
+      "share_through": 5.6
+    },
+    {
+      "unit": "300512",
+      "name": "Marcabamba, Ayacucho",
+      "pim": 2173585,
+      "share_through": 5.8
+    },
+    {
+      "unit": "301742",
+      "name": "Caspisapa, San Martin",
+      "pim": 3186123,
+      "share_through": 6.1
+    },
+    {
+      "unit": "301105",
+      "name": "San Pedro de Cajas, Junin",
+      "pim": 1437399,
+      "share_through": 6.4
+    }
+  ],
+  "largest": [
+    {
+      "unit": "301250",
+      "name": "Lima Metropolitana",
+      "pim": 1564385152,
+      "share_through": 66.6
+    },
+    {
+      "unit": "300163",
+      "name": "San Marcos, Ancash",
+      "pim": 1132471527,
+      "share_through": 43.9
+    },
+    {
+      "unit": "300988",
+      "name": "Marcona, Ica",
+      "pim": 720261132,
+      "share_through": 59.9
+    },
+    {
+      "unit": "300308",
+      "name": "Challhuahuacho, Apurimac",
+      "pim": 340126477,
+      "share_through": 56.0
+    },
+    {
+      "unit": "300334",
+      "name": "Cerro Colorado, Arequipa",
+      "pim": 339396974,
+      "share_through": 39.8
+    },
+    {
+      "unit": "301884",
+      "name": "Megantoni, Cusco",
+      "pim": 305030379,
+      "share_through": 73.8
+    },
+    {
+      "unit": "300232",
+      "name": "Nuevo Chimbote, Ancash",
+      "pim": 290041108,
+      "share_through": 68.4
+    },
+    {
+      "unit": "300549",
+      "name": "Cajamarca province, Cajamarca",
+      "pim": 259794626,
+      "share_through": 57.4
+    },
+    {
+      "unit": "301794",
+      "name": "Ilabaya, Tacna",
+      "pim": 252680865,
+      "share_through": 97.1
+    },
+    {
+      "unit": "301486",
+      "name": "Torata, Moquegua",
+      "pim": 251740160,
+      "share_through": 53.2
+    },
+    {
+      "unit": "301838",
+      "name": "Coronel Gregorio Albarracin Lanchipa, Tacna",
+      "pim": 247277391,
+      "share_through": 86.1
+    },
+    {
+      "unit": "301901",
+      "name": "San Antonio, Moquegua",
+      "pim": 243827916,
+      "share_through": 57.5
+    },
+    {
+      "unit": "301454",
+      "name": "Requena province, Loreto",
+      "pim": 237564444,
+      "share_through": 65.3
+    },
+    {
+      "unit": "300224",
+      "name": "Santa - Chimbote province, Ancash",
+      "pim": 216063741,
+      "share_through": 56.7
+    },
+    {
+      "unit": "301481",
+      "name": "Mariscal Nieto - Moquegua province, Moquegua",
+      "pim": 209039272,
+      "share_through": 56.8
+    },
+    {
+      "unit": "300757",
+      "name": "Pichari, Cusco",
+      "pim": 188457505,
+      "share_through": 76.5
+    },
+    {
+      "unit": "301681",
+      "name": "San Roman - Juliaca province, Puno",
+      "pim": 183288874,
+      "share_through": 70.6
+    },
+    {
+      "unit": "300740",
+      "name": "Espinar province, Cusco",
+      "pim": 174588774,
+      "share_through": 73.8
+    },
+    {
+      "unit": "301498",
+      "name": "Ilo province, Moquegua",
+      "pim": 165232467,
+      "share_through": 54.8
+    },
+    {
+      "unit": "300153",
+      "name": "Chavin de Huantar, Ancash",
+      "pim": 157593273,
+      "share_through": 67.8
+    }
+  ],
+  "navigator_against_daily": {
+    "navigator": 22055367408,
+    "daily": 22055367409
+  }
+}
