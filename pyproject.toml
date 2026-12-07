@@ -73,6 +73,7 @@ mypy_path = [
     "studies/bvl-ownership",
     "studies/bvl-politics",
     "studies/peru-el-nino",
+    "studies/peru-jobs-wages",
     "studies/peru-microfinance-profits",
     "studies/peru-municipal-investment",
     "studies/peru-private-investment",
