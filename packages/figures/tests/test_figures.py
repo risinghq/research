@@ -56,3 +56,17 @@ def test_a_line_chart_writes_gaps_as_null_and_snaps_marks_to_the_axis(
     assert chart["span"] == {"from": "2015-06", "to": "2015-09", "label": "review"}
     with pytest.raises(ValueError, match="after the last x"):
         figures.snap("2016-01-01", ["2015-06", "2015-09"], "month")
+
+
+def test_a_daily_chart_opens_on_the_first_trading_day_of_its_view() -> None:
+    points = [{"x": "2025-12-31", "y": 1.0}, {"x": "2026-01-02", "y": 2.0}]
+
+    chart = figures.chart(
+        "line",
+        figures.Style("Title", "Subtitle", "Source."),
+        figures.Axis("day"),
+        [{"label": "Daily", "points": points}],
+        view="2026-01-01",
+    )
+
+    assert chart["view"] == "2026-01-02"

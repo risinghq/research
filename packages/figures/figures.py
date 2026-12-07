@@ -106,7 +106,12 @@ def chart(
     marks: Sequence[Mapping[str, object]] = (),
     span: Mapping[str, object] | None = None,
 ) -> dict[str, object]:
-    """The chart file from parts already in its format."""
+    """The chart file from parts already in its format. On a period axis,
+    `view` moves to the first x at or after it: the site opens a chart only
+    on an x of its series, and a daily series skips market holidays."""
+    if view is not None and axis.kind in _PERIODS:
+        points: Sequence[Mapping[str, object]] = series[0]["points"]  # type: ignore[assignment]
+        view = str(snap(view, [p["x"] for p in points], axis.kind))
     result: dict[str, object] = {
         "kind": kind,
         "title": style.title,
