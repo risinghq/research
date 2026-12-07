@@ -81,7 +81,7 @@ fewer jobs.
 INEI surveys households in Metropolitan Lima every month. The rate is the
 share of people looking for work who have none, averaged over three months.
 It was 6.84% in the three months to March 2026 and 4.36% in the three months
-to October. Before the pandemic it ran near 6%. In mid-2020 it reached 16.4%.
+to October. Before the pandemic it ran near 6%. It peaked at 16.5% in the three months to September 2020.
 
 ## Limits
 
