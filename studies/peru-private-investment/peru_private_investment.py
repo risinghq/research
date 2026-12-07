@@ -26,13 +26,27 @@ PRIVATE = "PN02522AQ"
 PUBLIC = "PN02523AQ"
 # Gross fixed private investment, percent of nominal GDP, quarterly.
 PRIVATE_SHARE = "PN02556AQ"
-# The survey's three-month investment index by sector; BCRPData has no total.
+# The survey's investment index by sector, for the next three and the next
+# twelve months; BCRPData has no total.
 SECTORS = {
     "PD41404AM": "Mining and hydrocarbons",
     "PD41412AM": "Manufacturing",
     "PD41420AM": "Construction",
     "PD41428AM": "Commerce",
     "PD41436AM": "Services",
+}
+SECTORS_12M = {
+    "PD41405AM": "Mining and hydrocarbons",
+    "PD41413AM": "Manufacturing",
+    "PD41421AM": "Construction",
+    "PD41429AM": "Commerce",
+    "PD41437AM": "Services",
+}
+# The survey's total index of what firms expect of the economy. The
+# twelve-month series starts in June 2008.
+CONFIDENCE = {
+    "PD38045AM": "Next three months",
+    "PD37981AM": "Next twelve months",
 }
 FIRST = "2000-1"
 
@@ -103,6 +117,58 @@ def expectations_chart(
     )
 
 
+def shared(
+    series: Mapping[str, Sequence[tuple[str, float]]],
+) -> dict[str, list[tuple[str, float]]]:
+    """Each series cut to the periods every series has: a line chart's series
+    share one x."""
+    common = set.intersection(*({x for x, _ in v} for v in series.values()))
+    return {k: [(x, y) for x, y in v if x in common] for k, v in series.items()}
+
+
+def confidence_chart(
+    confidence: Mapping[str, Sequence[tuple[str, float]]],
+) -> dict[str, object]:
+    return figures.chart(
+        "line",
+        figures.Style(
+            "What Peru's firms expect of the economy",
+            "Index of BCRP's monthly business survey; above 50, more firms "
+            "expect the economy to improve than to worsen",
+            SOURCE,
+        ),
+        figures.Axis("month"),
+        [
+            {"label": CONFIDENCE[code], "points": points(values)}
+            for code, values in confidence.items()
+        ],
+        view="2019-10",
+    )
+
+
+def last_as_high(values: Sequence[tuple[str, float]], month: str) -> str | None:
+    """The last month before `month` whose value was at least `month`'s."""
+    level = dict(values)[month]
+    earlier = [x for x, y in values if x < month and y >= level]
+    return earlier[-1] if earlier else None
+
+
+def confidence_numbers(values: Sequence[tuple[str, float]]) -> dict[str, object]:
+    """The last twelve months, and the peak among them with the last earlier
+    month that was as high."""
+    last_year, last_month = map(int, values[-1][0].split("-"))
+    start = (
+        f"{last_year - 1}-{last_month + 1:02}" if last_month < 12 else f"{last_year}-01"
+    )
+    year = [(x, y) for x, y in values if x >= start]
+    peak = max(year, key=lambda t: t[1])[0]
+    return {
+        "months": {x: round(y, 1) for x, y in year},
+        "peak": peak,
+        "peak_last_as_high": last_as_high(values, peak),
+    }
+
+
 def highest_since(values: Sequence[tuple[str, float]], quarter: str) -> list[str]:
     """The quarters from 2010 on whose growth beat `quarter`'s."""
     level = dict(values)[quarter]
@@ -125,14 +191,22 @@ def run(client: bcrp.BcrpClient, out: Path) -> dict[str, object]:
     public = client.periods(PUBLIC, FIRST, last)
     share = client.periods(PRIVATE_SHARE, "1990-1", last)
     sectors = {code: client.periods(code, "2013-7", "2030-12") for code in SECTORS}
+    sectors_12m = {
+        code: client.periods(code, "2013-7", "2030-12") for code in SECTORS_12M
+    }
+    confidence = {
+        code: client.periods(code, "2002-1", "2030-12") for code in CONFIDENCE
+    }
     charts = {
         "growth": growth_chart(private),
         "share": share_chart(share),
         "expectations": expectations_chart(sectors),
+        "confidence": confidence_chart(shared(confidence)),
     }
     for name, value in charts.items():
         figures.write(out, name, value)
-    date_readme(out, max(values[-1][0] for values in sectors.values()))
+    monthly = [*sectors.values(), *sectors_12m.values(), *confidence.values()]
+    date_readme(out, max(values[-1][0] for values in monthly))
     latest = private[-1][0]
     streak = 0
     for _, y in reversed(private):
@@ -154,6 +228,14 @@ def run(client: bcrp.BcrpClient, out: Path) -> dict[str, object]:
         "expectations_latest": {
             SECTORS[code]: [values[-1][0], round(values[-1][1], 1)]
             for code, values in sectors.items()
+        },
+        "expectations_12m_latest": {
+            SECTORS_12M[code]: [values[-1][0], round(values[-1][1], 1)]
+            for code, values in sectors_12m.items()
+        },
+        "confidence": {
+            CONFIDENCE[code]: confidence_numbers(values)
+            for code, values in confidence.items()
         },
     }
     text = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
