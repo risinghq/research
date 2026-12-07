@@ -5,6 +5,8 @@ Each period is named `DD.Mon.YY` with a Spanish month abbreviation (`Set` is
 September), and a day without a value reads `n.d.`.
 """
 
+import math
+
 from datetime import date
 from typing import TYPE_CHECKING, Any
 
@@ -60,24 +62,34 @@ def period_name(name: str) -> str:
     return f"{year}-{_MONTHS[month]:02}"
 
 
+def number(value: str) -> float | None:
+    """A published value, or None for `n.d.` and for a corrupt cell: the
+    policy rate's 14.Set.17 reads `3.7512301,2011-04-07,3.75` (2026-12-07)."""
+    try:
+        result = float(value)
+    except ValueError:
+        return None
+    return result if math.isfinite(result) else None
+
+
 def parse_periods(body: Mapping[str, Any]) -> list[tuple[str, float]]:
     """The named values of a one-series monthly or quarterly answer, without
-    the periods marked `n.d.`."""
+    the periods that have no number."""
     return [
-        (period_name(p["name"]), float(p["values"][0]))
+        (period_name(p["name"]), y)
         for p in body["periods"]
-        if p["values"][0] != "n.d."
+        if (y := number(p["values"][0])) is not None
     ]
 
 
 def parse_series(body: Mapping[str, Any]) -> list[tuple[date, float]]:
-    """The dated values of a one-series answer, without the `n.d.` days."""
-    values = []
-    for period in body["periods"]:
-        value = period["values"][0]
-        if value != "n.d.":
-            values.append((period_day(period["name"]), float(value)))
-    return values
+    """The dated values of a one-series answer, without the days that have no
+    number."""
+    return [
+        (period_day(p["name"]), y)
+        for p in body["periods"]
+        if (y := number(p["values"][0])) is not None
+    ]
 
 
 class BcrpClient:

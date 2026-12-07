@@ -23,3 +23,14 @@ def test_parse_periods_skips_unpublished_periods() -> None:
         ]
     }
     assert bcrp.parse_periods(body) == [("2026-Q2", 17.76)]
+
+
+def test_parse_series_skips_unpublished_and_corrupt_days() -> None:
+    body = {
+        "periods": [
+            {"name": "13.Set.17", "values": ["3.75"]},
+            {"name": "14.Set.17", "values": ["3.7512301,2011-04-07,3.75"]},
+            {"name": "15.Set.17", "values": ["n.d."]},
+        ]
+    }
+    assert bcrp.parse_series(body) == [(date(2017, 9, 13), 3.75)]
