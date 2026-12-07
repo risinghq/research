@@ -91,15 +91,17 @@ def moves(daily: Daily) -> dict[str, object]:
 
 
 def imf(http: httpx2.Client, indicator: str, last: int) -> dict[str, Values]:
-    """Each country's annual values from 2000 to `last`. The IMF's later years
-    are its projections."""
+    """Each country's annual values up to `last`, in the years every country
+    has: a line chart's series share one x. The IMF's later years are its
+    projections."""
     response = http.get(f"{IMF}/{indicator}/{'/'.join(COUNTRIES)}")
     response.raise_for_status()
     values = response.json()["values"][indicator]
+    years = set.intersection(*(set(values[code]) for code in COUNTRIES))
     return {
         name: [
-            (year, float(y))
-            for year, y in sorted(values[code].items())
+            (year, float(values[code][year]))
+            for year in sorted(years)
             if int(year) <= last
         ]
         for code, name in COUNTRIES.items()

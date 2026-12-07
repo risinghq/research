@@ -36,6 +36,7 @@ def imf_answer(request: httpx2.Request) -> httpx2.Response:
     indicator = request.url.path.split("/")[-6]
     years = {"2019": -1.5, "2025": -2.5, "2026": -9.0}
     values = dict.fromkeys([*study.COUNTRIES, "ARG"], years)
+    values["COL"] = {"1990": -4.0, **years}
     return httpx2.Response(200, json={"values": {indicator: values}})
 
 
@@ -62,3 +63,5 @@ def test_a_run_charts_the_fiscal_result_debt_and_bond_holders(tmp_path: Path) ->
     chart = json.loads((tmp_path / "regional-debt.json").read_text("utf-8"))
     labels = [s["label"] for s in chart["series"]]
     assert labels == ["Peru", "Chile", "Mexico", "Colombia", "Brazil"]
+    years = {tuple(p["x"] for p in s["points"]) for s in chart["series"]}
+    assert years == {("2019", "2025")}
