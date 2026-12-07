@@ -40,6 +40,10 @@ OpenAlex and NOAA:
 [docs/mef.md](docs/mef.md) and [docs/sbs.md](docs/sbs.md) describe the MEF and
 SBS sources.
 
+The world around Peru, on the open data of FRED, the ECB and Eurostat:
+
+- [The world economy Peru faces at the end of 2026](studies/world-economy/README.md)
+
 Replications rebuild a published chart from its public data and rerun it as
 the data updates; [docs/replications.md](docs/replications.md) describes them.
 All six rebuild Axios charts, five from BLS series and one from NAHB's
