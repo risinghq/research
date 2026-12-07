@@ -34,6 +34,7 @@ OpenAlex and NOAA:
 - [The 2026 coastal El Niño and Peru's economy](studies/peru-el-nino/README.md)
 - [Peru's formal jobs and pay in 2026](studies/peru-jobs-wages/README.md)
 - [Peru's inflation, the sol and the policy rate in 2026](studies/peru-inflation/README.md)
+- [Peru's external accounts and metal prices in 2026](studies/peru-external/README.md)
 
 [docs/mef.md](docs/mef.md) and [docs/sbs.md](docs/sbs.md) describe the MEF and
 SBS sources.
