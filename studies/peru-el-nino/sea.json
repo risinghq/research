@@ -1,7 +1,7 @@
 {
  "kind": "line",
  "title": "Sea surface temperature anomaly in the Pacific",
- "subtitle": "Weekly, degrees Celsius above or below the 1991-2020 mean for the week; marks at each coastal El Niño's highest week",
+ "subtitle": "Weekly, degrees Celsius above or below the 1991-2020 mean for the week; marks at each earlier coastal El Niño's highest week",
  "source": "NOAA Climate Prediction Center, weekly OISST v2.1",
  "unit": "°C",
  "decimals": 1,
@@ -18932,10 +18932,6 @@
   {
    "x": "2023-07-19",
    "label": "2023, +3.5°C"
-  },
-  {
-   "x": "2026-12-02",
-   "label": "2026, +6.4°C"
   }
  ]
 }

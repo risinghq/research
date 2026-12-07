@@ -166,15 +166,19 @@ def sea_chart(
         figures.Style(
             "Sea surface temperature anomaly in the Pacific",
             "Weekly, degrees Celsius above or below the 1991-2020 mean for "
-            "the week; marks at each coastal El Niño's highest week",
+            "the week; marks at each earlier coastal El Niño's highest week",
             NOAA,
             "°C",
             1,
         ),
         figures.Axis("day"),
         [{"label": label, "points": points(v)} for label, v in weekly.items()],
+        # The current episode's peak is the line's last weeks; a mark there
+        # runs its label past the plot's right edge.
         marks=[
-            {"x": x, "label": f"{name}, {y:+.1f}°C"} for name, (x, y) in top.items()
+            {"x": x, "label": f"{name}, {y:+.1f}°C"}
+            for name, (x, y) in top.items()
+            if name != "2026"
         ],
     )
 
