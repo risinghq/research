@@ -27,7 +27,7 @@ reads the same in both places. The repository holds no images.
 | `decimals` | The decimals a value is shown with                                       |
 | `x`        | The x axis, below                                                        |
 | `series`   | `{label, points}`, one or more; a line chart draws one line per series   |
-| `view`     | Optional. The first x the chart opens on                                 |
+| `view`     | Optional. The first x the chart opens on, an x of the series             |
 | `compare`  | Optional. `{label, points}` of `{x, y}`: another set of values drawn beside the first series, such as the values a replicated post published |
 | `marks`    | Optional. `{x, label}`: a labelled vertical rule at an x of the series   |
 | `span`     | Optional. `{from, to, label}`: a shaded band between two x of the series |
