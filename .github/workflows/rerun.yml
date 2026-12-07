@@ -36,6 +36,7 @@ jobs:
       - run: uv run studies/peru-private-investment/peru_private_investment.py
       - run: uv run studies/peru-el-nino/peru_el_nino.py
       - run: uv run studies/peru-jobs-wages/peru_jobs_wages.py
+      - run: uv run studies/peru-inflation/peru_inflation.py
       # A MEF study streams 1 to 5 GB from MEF's server, so the refresh runs
       # on Mondays and on a manual run only.
       - run: |
