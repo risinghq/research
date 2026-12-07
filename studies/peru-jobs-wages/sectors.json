@@ -1,0 +1,46 @@
+{
+ "kind": "bars",
+ "title": "Payroll jobs in Peru by sector",
+ "subtitle": "Change from a year before to August 2026, thousands",
+ "source": "SUNAT, Planilla Electrónica, cuadro C7",
+ "unit": "thousand",
+ "decimals": 1,
+ "x": {
+  "kind": "category"
+ },
+ "series": [
+  {
+   "label": "Change on a year before",
+   "points": [
+    {
+     "x": "Farming",
+     "y": 87.662
+    },
+    {
+     "x": "Fishing",
+     "y": -1.176
+    },
+    {
+     "x": "Mining and hydrocarbons",
+     "y": 15.773
+    },
+    {
+     "x": "Manufacturing",
+     "y": 12.803
+    },
+    {
+     "x": "Construction",
+     "y": 19.791
+    },
+    {
+     "x": "Trade",
+     "y": 51.284
+    },
+    {
+     "x": "Services, public jobs included",
+     "y": 116.469
+    }
+   ]
+  }
+ ]
+}

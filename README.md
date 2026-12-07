@@ -32,6 +32,7 @@ OpenAlex and NOAA:
 - [Peru's private investment](studies/peru-private-investment/README.md)
 - [How Peru's municipalities spend their investment budget](studies/peru-municipal-investment/README.md)
 - [The 2026 coastal El Niño and Peru's economy](studies/peru-el-nino/README.md)
+- [Peru's formal jobs and pay in 2026](studies/peru-jobs-wages/README.md)
 
 [docs/mef.md](docs/mef.md) and [docs/sbs.md](docs/sbs.md) describe the MEF and
 SBS sources.
