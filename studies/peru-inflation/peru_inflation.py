@@ -64,9 +64,14 @@ def month_end(daily: Sequence[tuple[date, float]]) -> Values:
 
 def real_rate(rate: Values, expected: Values) -> Values:
     """The policy rate less the inflation firms expect over the next twelve
-    months, for the months both series cover."""
+    months. A month the survey has not yet published uses the latest survey."""
     level = dict(expected)
-    return [(x, y - level[x]) for x, y in rate if x in level]
+    first, (last, latest) = expected[0][0], expected[-1]
+    return [
+        (x, y - level.get(x, latest))
+        for x, y in rate
+        if x >= first and (x in level or x > last)
+    ]
 
 
 def shared(series: Mapping[str, Values]) -> dict[str, Values]:
@@ -145,7 +150,8 @@ def run(client: bcrp.BcrpClient, out: Path, today: date) -> dict[str, object]:
     sol_monthly = monthly(SOL_MONTHLY)
     rate_daily = client.series(RATE, date(2015, 1, 1), today)
     sol_daily = client.series(bcrp.SOL, date(2025, 1, 1), today)
-    rate = month_end(rate_daily)
+    latest = cpi[-1][0]
+    rate = [(x, y) for x, y in month_end(rate_daily) if x <= latest]
     rates = shared(
         {
             "Policy rate": rate,
@@ -158,7 +164,6 @@ def run(client: bcrp.BcrpClient, out: Path, today: date) -> dict[str, object]:
         "Expected inflation": since(expected, "2015-01"),
         "Top of the target range": flat(since(expected, "2015-01"), TARGET_TOP),
     }
-    latest = cpi[-1][0]
     changed, rate_before, rate_now = last_change(rate_daily)
     charts = {
         "inflation": line_chart(

@@ -28,7 +28,9 @@ NAMES = [
 ]
 # Thirteen months of 1% monthly changes, so two of them close a twelve-month run.
 MONTHLY = [(f"{m}.2025", "1.0") for m in NAMES] + [("Ene.2026", "1.0")]
-DAILY = {
+ANSWERS = {
+    # The survey ends a month before prices, as BCRP publishes it later.
+    study.EXPECTED: MONTHLY[:-1],
     study.RATE: [("31.Dic.25", "4.25"), ("02.Ene.26", "4.50"), ("05.Ene.26", "4.50")],
     bcrp.SOL: [("02.Ene.26", "3.40"), ("05.Ene.26", "3.35"), ("06.Ene.26", "3.45")],
 }
@@ -36,7 +38,7 @@ DAILY = {
 
 def bcrp_answer(request: httpx2.Request) -> httpx2.Response:
     code = request.url.path.split("/")[-4]
-    rows = DAILY.get(code, MONTHLY)
+    rows = ANSWERS.get(code, MONTHLY)
     periods = [{"name": name, "values": [value]} for name, value in rows]
     return httpx2.Response(200, json={"periods": periods})
 
