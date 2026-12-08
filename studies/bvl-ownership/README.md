@@ -3,7 +3,7 @@ summary: Most BVL share classes have less than 10% of their shares outside the l
 topic: bvl
 status: finished
 published: 2026-11-18
-data: 2026-11-19
+data: 2026-12-08
 ---
 
 # Who holds BVL issuers, and does a concentrated register trade less?
@@ -15,10 +15,10 @@ The SMV publishes a register of the large holders of each issuer it supervises:
 the holder, their nationality, their stake and the share class. Its
 [open data API](https://mvnet.smv.gob.pe/SMV.OData.Api/api/registro/AccionistaSMVEmisor)
 serves only the current register, so the article reads one snapshot, fetched on
-2026-11-19. It holds 426 holdings in 186 Peruvian issuers and 193 share
+2026-12-08. It holds 424 holdings in 186 Peruvian issuers and 193 share
 classes.
 
-- 128 of the 193 classes have less than 10% of their shares outside the listed
+- 129 of the 193 classes have less than 10% of their shares outside the listed
   holders. The median class has 2.86%.
 - In 71.5% of classes one holder owns more than half. The largest holder is a
   company in 164 classes, the state in 18 and a person in 10.
@@ -31,12 +31,12 @@ classes.
 Free float is 100 less the class's listed stakes: what holders under the
 register's cut-off own. 23 classes have none.
 
-![128 of 193 share classes have less than 10% of their shares outside the listed holders](https://research.rising.sh/bvl-ownership/free-float.svg)
+![129 of 193 share classes have less than 10% of their shares outside the listed holders](https://research.rising.sh/bvl-ownership/free-float.svg)
 
 Companies hold the largest stake in most classes. The state is the largest
 holder in 18, and a pension fund in one, Ferreycorp. In 34.2% of all classes
-the majority holder is foreign. Of the 160 foreign holdings, the most common
-nationalities are Panama (36), Chile (19) and the United States (19).
+the majority holder is foreign. Of the 159 foreign holdings, the most common
+nationalities are Panama (36), Chile (19) and the United States (18).
 
 ![The largest holder is a company in 164 of the 193 share classes](https://research.rising.sh/bvl-ownership/largest-holder.svg)
 
@@ -44,16 +44,16 @@ nationalities are Panama (36), Chile (19) and the United States (19).
 
 57 classes have a ticker that traded in the 12 months to 2026-11-13 and an
 issuer with total assets on file. On its own, free float has a rank correlation
-of 0.11 with the share of days a class trades, and its interval includes zero.
+of 0.08 with the share of days a class trades, and its interval includes zero.
 Size has 0.57.
 
-![Size tracks how often a class trades (rank correlation 0.57) more than free float does (0.11)](https://research.rising.sh/bvl-ownership/float-trading.svg)
+![Size tracks how often a class trades (rank correlation 0.57) more than free float does (0.08)](https://research.rising.sh/bvl-ownership/float-trading.svg)
 
 Size hides the effect of float. Larger issuers trade more and have more
 concentrated registers: banks, utilities and mines held by a parent. Size and
-free float correlate at −0.34. Given size, more free float goes with trading on
-more days (0.39 [0.16, 0.58]) and, in the 36 classes that trade often enough,
-with a lower Amihud measure (−0.56 [−0.77, −0.25]).
+free float correlate at −0.35. Given size, more free float goes with trading on
+more days (0.37 [0.12, 0.56]) and, in the 36 classes that trade often enough,
+with a lower Amihud measure (−0.50 [−0.75, −0.16]).
 
 Classes with more than half their shares outside the register mostly trade on
 under half of market days. They belong to small issuers, such as sugar
