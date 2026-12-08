@@ -16,6 +16,7 @@ members = [
     "bls",
     "bvl",
     "figures",
+    "fred",
     "mef",
     "nahb",
     "replication",
@@ -190,6 +191,17 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [{ name = "pandas" }]
+
+[[package]]
+name = "fred"
+version = "0.1.0"
+source = { editable = "packages/fred" }
+dependencies = [
+    { name = "httpx2" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "httpx2" }]
 
 [[package]]
 name = "h11"
