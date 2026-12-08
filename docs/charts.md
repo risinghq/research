@@ -26,11 +26,13 @@ reads the same in both places. The repository holds no images.
 | `unit`     | `%` follows a value, `$` precedes it, a word such as `jobs` follows it; empty for a bare number such as an index |
 | `decimals` | The decimals a value is shown with                                       |
 | `x`        | The x axis, below                                                        |
-| `series`   | `{label, points}`, one or more; a line chart draws one line per series   |
+| `series`   | `{label, points, context?}`, one or more; a line chart draws one line per series. A series with `context: true` is drawn grey behind the others, for comparison; at least one series is not context |
 | `view`     | Optional. The first x the chart opens on, an x of the series             |
 | `compare`  | Optional. `{label, points}` of `{x, y}`: another set of values drawn beside the first series, such as the values a replicated post published |
 | `marks`    | Optional. `{x, label}`: a labelled vertical rule at an x of the series   |
 | `span`     | Optional. `{from, to, label}`: a shaded band between two x of the series |
+| `references` | Optional. `{y, label}`: a labelled dashed rule at a value, such as an average or a target. It is vertical on a `bars` chart |
+| `zones`    | Optional. `{from, to, label}`: a labelled shaded band between two values, such as a target range. A `bars` chart takes none |
 
 The x axis is one of:
 
@@ -46,7 +48,7 @@ A point is `{x, y}`, oldest or first first, with these optional keys:
 | Key           | Meaning                                                           |
 | ------------- | ----------------------------------------------------------------- |
 | `preliminary` | The source marks the value preliminary; the chart marks it too    |
-| `low`, `high` | A whisker, such as a 95% interval, on a `bars` chart              |
+| `low`, `high` | An interval, such as a 95% interval: a whisker on a `bars` chart, a shaded band around a line. A point has both or neither; a band breaks at a point without them |
 | `size`        | A scatter point's area, relative to the other points              |
 | `name`        | A scatter point's label in the readout                            |
 
