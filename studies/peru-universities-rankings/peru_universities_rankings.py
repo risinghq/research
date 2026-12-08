@@ -25,7 +25,7 @@ import figures
 
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Mapping, Sequence
+    from collections.abc import Mapping, Sequence
 
 OUT = Path(__file__).parent
 JOURNALS_SLUG = "peru-universities-journals"
@@ -56,6 +56,33 @@ GROUPS = {
 }
 FOLLOWED = ("UCV", "UNMSM", "PUCP", "UPCH", "Científica")
 SHOWN = 20
+# The journals article is read outside Peru, where the register's acronyms
+# mean nothing; its charts name each university as Peruvians say it.
+NAMES = {
+    "Científica": "Científica del Sur",
+    "Continental": "Continental",
+    "PUCP": "PUCP",
+    "UCV": "César Vallejo",
+    "ULima": "Universidad de Lima",
+    "UNA Puno": "Altiplano (Puno)",
+    "UNALM": "La Molina",
+    "UNFV": "Federico Villarreal",
+    "UNMSM": "San Marcos",
+    "UNSA": "San Agustín (Arequipa)",
+    "UNSM": "Nacional de San Martín",
+    "UNT": "Nacional de Trujillo",
+    "UPC": "UPC",
+    "UPCH": "Cayetano Heredia",
+    "UPN": "Privada del Norte",
+    "UPeU": "Peruana Unión",
+    "URP": "Ricardo Palma",
+    "USIL": "San Ignacio de Loyola",
+    "USMP": "San Martín de Porres",
+    "UTP": "Tecnológica del Perú",
+}
+TOP = frozenset({"Q1", "Q2"})
+GRADES = ("Q1 or Q2", "Q3, Q4 or no quartile", "Not in SJR")
+NORWAY = frozenset({"norway-1", "norway-2"})
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -238,21 +265,26 @@ def growth_chart(rows: Sequence[Mapping[str, str]]) -> dict[str, object]:
 
 
 def journals_chart(
-    journals: Sequence[Mapping[str, str]], years: Sequence[Mapping[str, str]]
+    journals: Sequence[Mapping[str, str]],
+    rows: Sequence[Mapping[str, str]],
+    grades: Grades,
 ) -> dict[str, object]:
     names = {row["source"]: row["journal"] for row in journals}
-    shown = dict.fromkeys(row["source"] for row in years)
-    charted = [row for row in journals if row["source"] in shown]
-    if any(row["country"] == "PE" or row["core"] == "True" for row in charted):
-        message = "the title calls the charted journals foreign and not core"
+    shown = dict.fromkeys(row["source"] for row in rows)
+    if any(grades.graded(source) for source in shown):
+        message = "the title says neither SJR nor the Norwegian register grades them"
         raise ValueError(message)
-    peru = sum(int(row["peru"]) for row in charted)
+    total: Counter[str] = Counter()
+    for row in rows:
+        total[row["year"]] += int(row["peru"])
+    before = sum(n for y, n in total.items() if y < "2020")
+    peak = max(total, key=total.__getitem__)
     series = [
         {
             "label": JOURNALS.get(names[source], names[source]),
             "points": [
                 {"x": row["year"], "y": int(row["peru"])}
-                for row in years
+                for row in rows
                 if row["source"] == source
             ],
         }
@@ -261,10 +293,10 @@ def journals_chart(
     return figures.chart(
         "line",
         figures.Style(
-            f"Three foreign journals outside the core set published {peru:,} "
-            f"Peruvian articles from {WINDOW}",
+            f"Three journals outside SJR and the Norwegian register published "
+            f"{before:,} Peruvian articles before 2020 and {total[peak]:,} in {peak}",
             f"Articles a year with a Peruvian author, in the three journals with most "
-            f"of them in {WINDOW}; none is core",
+            f"of them in {WINDOW}",
             OPENALEX,
             "articles",
         ),
@@ -300,7 +332,7 @@ def citing_chart(shares: Mapping[str, Mapping[str, object]]) -> dict[str, object
     order = sorted(core, key=lambda n: -core[n]["pct"])  # type: ignore[index]
     points = [
         {
-            "x": name,
+            "x": NAMES[name],
             "y": core[name]["pct"],  # type: ignore[index]
             "low": core[name]["low"],  # type: ignore[index]
             "high": core[name]["high"],  # type: ignore[index]
@@ -338,14 +370,16 @@ def top10_chart(
             for name in leiden
         }
     )
-    core = [{"x": name, "y": float(row["pp_top10"])} for name, row in leiden.items()]
+    core = [
+        {"x": NAMES[name], "y": float(row["pp_top10"])} for name, row in leiden.items()
+    ]
     lead = next(iter(every))
     return figures.chart(
         "bars",
         figures.Style(
-            f"{lead} has the most articles among the world's 10% most cited on "
-            f"OpenAlex's count, {every[lead]}%, and {leiden[lead]['pp_top10']}% on "
-            "Leiden's",
+            f"{NAMES[lead]} has the most articles among the world's 10% most cited "
+            f"on OpenAlex's count, {every[lead]}%, and {leiden[lead]['pp_top10']}% "
+            "on Leiden's",
             f"{WINDOW}; OpenAlex counts every article and citing work, Leiden "
             "core articles, core citations and fractional authorship",
             LEIDEN,
@@ -356,7 +390,7 @@ def top10_chart(
         [
             {
                 "label": "OpenAlex, every article",
-                "points": [{"x": k, "y": v} for k, v in every.items()],
+                "points": [{"x": NAMES[k], "y": v} for k, v in every.items()],
             }
         ],
         compare={"label": "Leiden Ranking", "points": core},
@@ -399,6 +433,7 @@ def followed_chart(
 @dataclass(frozen=True)
 class Article:
     year: str
+    source: str
     universities: tuple[str, ...]
     sjr: str
     lists: frozenset[str]
@@ -409,7 +444,7 @@ class Grades:
     in the article's year and the national lists OpenAlex records for it."""
 
     def __init__(self, folder: Path) -> None:
-        quartile = {
+        self.quartile = {
             (row["source"], row["year"]): row["quartile"]
             for row in read_csv(folder / "sjr.csv")
         }
@@ -420,15 +455,18 @@ class Grades:
         self.articles = [
             Article(
                 row["year"],
+                row["source"],
                 tuple(row["universities"].split()),
-                # SJR prints "-" for a journal it lists without a quartile.
-                quartile.get((row["source"], row["year"]), UNLISTED).replace(
-                    "-", "no quartile"
-                ),
+                self.sjr(row["source"], row["year"]),
                 lists.get(row["source"], frozenset()),
             )
             for row in read_csv(folder / "articles.csv")
         ]
+
+    def sjr(self, source: str, year: str) -> str:
+        """The journal's SJR quartile in that year."""
+        # SJR prints "-" for a journal it lists without a quartile.
+        return self.quartile.get((source, year), UNLISTED).replace("-", "no quartile")
 
     def of(self, code: str) -> list[Article]:
         return [a for a in self.articles if code in a.universities]
@@ -437,13 +475,64 @@ class Grades:
         counts = Counter(c for a in self.articles for c in a.universities)
         return [code for code, _ in counts.most_common(n)]
 
+    def graded(self, source: str) -> bool:
+        """Whether SJR lists the journal in any year or Norway grades it."""
+        return any((source, y) in self.quartile for y in years(self)) or any(
+            a.lists & NORWAY for a in self.articles if a.source == source
+        )
+
 
 def top_quartiles(articles: Sequence[Article]) -> float:
-    return share(sum(a.sjr in {"Q1", "Q2"} for a in articles), len(articles))
+    return share(sum(a.sjr in TOP for a in articles), len(articles))
 
 
 def unlisted(articles: Sequence[Article]) -> float:
     return share(sum(a.sjr == UNLISTED for a in articles), len(articles))
+
+
+def grade_of(quartile: str) -> str:
+    if quartile in TOP:
+        return GRADES[0]
+    return GRADES[2] if quartile == UNLISTED else GRADES[1]
+
+
+def years(grades: Grades) -> list[str]:
+    return sorted({a.year for a in grades.articles})
+
+
+def grade_counts(grades: Grades) -> dict[str, dict[str, int]]:
+    """Articles a year by the grade of their journal in that year."""
+    counts = Counter((a.year, grade_of(a.sjr)) for a in grades.articles)
+    return {g: {y: counts[y, g] for y in years(grades)} for g in GRADES}
+
+
+def fixed_list(grades: Grades, base: str) -> dict[str, dict[str, float]]:
+    """Each year's shares when every journal keeps its grade of `base`: the
+    part of the change that comes from authors choosing other journals, not
+    from SJR grading the same journals differently."""
+    result: dict[str, dict[str, float]] = {"q1_q2_pct": {}, "in_sjr_pct": {}}
+    for year in years(grades):
+        held = [grades.sjr(a.source, base) for a in grades.articles if a.year == year]
+        result["q1_q2_pct"][year] = share(sum(q in TOP for q in held), len(held))
+        result["in_sjr_pct"][year] = share(sum(q != UNLISTED for q in held), len(held))
+    return result
+
+
+def moved(record: Record, grades: Grades) -> dict[str, dict[str, dict[str, float]]]:
+    """For the largest universities, the first and last year's shares outside
+    SJR and in Q1 or Q2."""
+    first, last = years(grades)[0], years(grades)[-1]
+    result: dict[str, dict[str, dict[str, float]]] = {}
+    for code in grades.largest(SHOWN):
+        mine = grades.of(code)
+        result[record.short(code)] = {
+            measure: {y: fn([a for a in mine if a.year == y]) for y in (first, last)}
+            for measure, fn in (
+                ("not_in_sjr_pct", unlisted),
+                ("q1_q2_pct", top_quartiles),
+            )
+        }
+    return result
 
 
 def grade_mix(articles: Sequence[Article]) -> dict[str, object]:
@@ -476,47 +565,79 @@ def grades_summary(record: Record, grades: Grades) -> dict[str, object]:
         },
         "not_in_sjr_pct_by_year": {
             year: unlisted([a for a in grades.articles if a.year == year])
-            for year in sorted({a.year for a in grades.articles})
+            for year in years(grades)
         },
+        "q1_q2_pct_by_year": {
+            year: top_quartiles([a for a in grades.articles if a.year == year])
+            for year in years(grades)
+        },
+        "articles_by_grade": grade_counts(grades),
+        "fixed_list": {
+            base: fixed_list(grades, base)
+            for base in (years(grades)[0], years(grades)[-1])
+        },
+        "moved": moved(record, grades),
     }
 
 
-def grade_chart(
-    record: Record,
-    grades: Grades,
-    measure: Callable[[Sequence[Article]], float],
-    style: Callable[[str, float, str, float], figures.Style],
-    series: str,
-) -> dict[str, object]:
-    """Bars of `measure` for the largest universities; `style` titles the
-    chart from the highest and the lowest."""
-    values = descending(
-        {record.short(c): measure(grades.of(c)) for c in grades.largest(SHOWN)}
+def by_grade_chart(grades: Grades) -> dict[str, object]:
+    counts = grade_counts(grades)
+    first, last = years(grades)[0], years(grades)[-1]
+
+    def change(grade: str) -> int:
+        return round(100 * (counts[grade][last] / counts[grade][first] - 1))
+
+    top, out = change(GRADES[0]), change(GRADES[2])
+    if top <= 0 or out >= 0:
+        message = "the title says top journals rose and journals outside SJR fell"
+        raise ValueError(message)
+    return figures.chart(
+        "line",
+        figures.Style(
+            f"From {first} to {last}, Peruvian articles in Q1 or Q2 journals rose "
+            f"{top}% and those in journals outside SJR fell {-out}%",
+            "Journal articles a year with a Peruvian author, by the SJR quartile of "
+            "the journal in that year",
+            SJR,
+            "articles",
+        ),
+        figures.Axis("year"),
+        [
+            {"label": g, "points": [{"x": y, "y": n} for y, n in counts[g].items()]}
+            for g in GRADES
+        ],
     )
-    high, low = ends(values)
-    return bars(style(high, values[high], low, values[low]), values, series)
 
 
-def top_quartiles_style(
-    high: str, top: float, low: str, bottom: float
-) -> figures.Style:
-    return figures.Style(
-        f"Of the {SHOWN} universities with most articles, {high} placed {top:.0f}% "
-        f"in Q1 or Q2 journals and {low} {bottom:.0f}%",
-        f"Share in journals SJR ranks Q1 or Q2 in the article's year, {WINDOW}",
-        SJR,
-        "%",
-    )
-
-
-def unlisted_style(high: str, top: float, low: str, bottom: float) -> figures.Style:
-    return figures.Style(
-        f"{high} published {top:.0f}% of its articles in journals SJR does not "
-        f"list, {low} {bottom:.0f}%",
-        f"Share in journals outside SJR in the article's year, {WINDOW}; "
-        f"the {SHOWN} universities with most articles",
-        SJR,
-        "%",
+def moved_chart(record: Record, grades: Grades) -> dict[str, object]:
+    shares = moved(record, grades)
+    first, last = years(grades)[0], years(grades)[-1]
+    out = {n: s["not_in_sjr_pct"] for n, s in shares.items()}
+    order = sorted(out, key=lambda n: -out[n][last])
+    fewer = sum(out[n][last] < out[n][first] for n in order)
+    national = unlisted([a for a in grades.articles if a.year == last])
+    return figures.chart(
+        "bars",
+        figures.Style(
+            f"{fewer} of the {SHOWN} universities with most articles published a "
+            f"smaller share outside SJR in {last} than in {first}",
+            f"Share of each university's journal articles in journals SJR does not "
+            f"list that year; the {SHOWN} with most articles, {WINDOW}",
+            SJR,
+            "%",
+        ),
+        figures.Axis("category"),
+        [
+            {
+                "label": last,
+                "points": [{"x": NAMES[n], "y": out[n][last]} for n in order],
+            }
+        ],
+        compare={
+            "label": first,
+            "points": [{"x": NAMES[n], "y": out[n][first]} for n in order],
+        },
+        references={f"Peru, {last}": national},
     )
 
 
@@ -546,6 +667,8 @@ def graded_years_chart(rows: Sequence[Mapping[str, str]]) -> dict[str, object]:
                     {"x": row["year"], "y": share(int(row[key]), int(row["articles"]))}
                     for row in rows
                 ],
+                # Level 2 carries the finding; level 1 or 2 is its backdrop.
+                **({"context": True} if key == "norway_1_or_2" else {}),
             }
             for key, label in columns.items()
         ],
@@ -612,13 +735,11 @@ def run(out: Path) -> dict[str, object]:
         "per-staff": staff_chart(staff),
     }
     where = {
-        "journals": journals_chart(journals, read_csv(OUT / "journal-years.csv")),
-        "top-quartiles": grade_chart(
-            record, grades, top_quartiles, top_quartiles_style, "Share in Q1 or Q2"
+        "journals": journals_chart(
+            journals, read_csv(OUT / "journal-years.csv"), grades
         ),
-        "not-in-sjr": grade_chart(
-            record, grades, unlisted, unlisted_style, "Share not in SJR"
-        ),
+        "by-grade": by_grade_chart(grades),
+        "moved": moved_chart(record, grades),
         "graded-years": graded_years_chart(by_year),
         "top10": top10_chart(record, leiden),
         "citing": citing_chart(citing),
