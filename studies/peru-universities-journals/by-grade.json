@@ -2,7 +2,7 @@
  "kind": "line",
  "title": "Articles in journals outside SJR peaked at 8,032 in 2021; those in Q1 or Q2 journals rose from 685 in 2015 to 3,711 in 2024",
  "subtitle": "Journal articles a year by a Peruvian university, by the SJR quartile of the journal in that year",
- "source": "OpenAlex, fetched 2026-11-21 (CC0); SCImago Journal Rank",
+ "source": "OpenAlex, fetched 2026-12-08 (CC0); SCImago Journal Rank",
  "unit": "articles",
  "decimals": 0,
  "x": {

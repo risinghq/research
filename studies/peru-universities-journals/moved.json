@@ -2,7 +2,7 @@
  "kind": "bars",
  "title": "18 of the 20 universities with most articles published a smaller share outside SJR in 2024 than in 2021",
  "subtitle": "Share of each university's journal articles in journals SJR does not list that year; the 20 with most articles, 2021 to 2024",
- "source": "OpenAlex, fetched 2026-11-21 (CC0); SCImago Journal Rank",
+ "source": "OpenAlex, fetched 2026-12-08 (CC0); SCImago Journal Rank",
  "unit": "%",
  "decimals": 0,
  "x": {
