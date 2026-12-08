@@ -166,7 +166,7 @@ def run(db: Path, out: Path) -> dict[str, object]:
     }
     shares = gap_shares(gap, year)
 
-    _figures(grid, sample, placebos, by_topic, shares, out)
+    _figures(grid, sample, placebos, overall, by_topic, shares, out)
     numbers: dict[str, object] = {
         "filings": len(filings),
         "filings_in_events": int(sample["filings"].sum()),
@@ -257,10 +257,43 @@ def gap_shares(gap: pd.Series, year: pd.Series) -> pd.DataFrame:
     return table.reindex(columns=list(GAPS), fill_value=0.0)
 
 
+def excludes_zero(result: dict[str, float]) -> bool:
+    return result["low"] > 0 or result["high"] < 0
+
+
+def amount_title(overall: dict[str, Any]) -> str:
+    before, during = overall["log_volume_pre5"], overall["log_volume_event"]
+    if during["low"] > 0 and not excludes_zero(before):
+        return "Traded amounts rise on the filing, not in the week before it"
+    return "Traded amount around a filing, against the stock's own baseline"
+
+
+def run_up_title(signed: dict[str, dict[str, float]]) -> str:
+    early = [topic for topic, result in signed.items() if result["low"] > 0]
+    if not early:
+        return "No topic's price moved toward the news before the filing"
+    return f"Prices moved toward the news before {', '.join(early)} filings"
+
+
+def gap_title(same_day: pd.Series) -> str:
+    """The year from which every year files at least 90% on the decision day."""
+    below = same_day.index[same_day < 0.9]
+    later = (
+        same_day.index[same_day.index > below.max()] if len(below) else same_day.index
+    )
+    if not len(later):
+        return "Share of filings made on the day of the decision, by year"
+    return (
+        f"Since {later[0]} at least {same_day[later].min():.0%} of filings are made"
+        " on the day of the decision"
+    )
+
+
 def _figures(
     grid: eventstudy.Grid,
     sample: pd.DataFrame,
     placebos: pd.DataFrame,
+    overall: dict[str, Any],
     by_topic: dict[str, dict[str, Any]],
     shares: pd.DataFrame,
     out: Path,
@@ -274,19 +307,16 @@ def _figures(
         grid, placebos["column"].to_numpy(), placebos["day0"].to_numpy(), PROFILE_SPAN
     )
     offsets = pd.Index(range(PROFILE_SPAN[0], PROFILE_SPAN[1] + 1), name="day")
+    moves = pd.Series(np.nanmean(np.abs(event_returns), axis=0) * 100, offsets)
+    still = pd.Series(np.nanmean(np.abs(placebo_returns), axis=0) * 100, offsets)
+    peak = int(offsets[int(np.argmax(moves.to_numpy()))])
     figures.lines(
         out,
         "abs-return-profile",
-        {
-            "Filing": pd.Series(
-                np.nanmean(np.abs(event_returns), axis=0) * 100, offsets
-            ),
-            "Placebo day": pd.Series(
-                np.nanmean(np.abs(placebo_returns), axis=0) * 100, offsets
-            ),
-        },
+        {"Filing": moves, "Placebo day": still},
         figures.Style(
-            "Size of the daily abnormal move around a material-event filing",
+            f"A filing's abnormal move peaks on day {peak}, at {moves[peak]:.2f}%"
+            f" against {still[peak]:.2f}% on placebo days",
             "Mean absolute abnormal return. Day 0 is the first market day on or"
             " after the filing date.",
             source,
@@ -295,15 +325,16 @@ def _figures(
         ),
         day,
     )
+    traded = pd.Series(np.nanmean(event_traded, axis=0) * 100, offsets)
+    idle = pd.Series(np.nanmean(placebo_traded, axis=0) * 100, offsets)
     figures.lines(
         out,
         "traded-profile",
-        {
-            "Filing": pd.Series(np.nanmean(event_traded, axis=0) * 100, offsets),
-            "Placebo day": pd.Series(np.nanmean(placebo_traded, axis=0) * 100, offsets),
-        },
+        {"Filing": traded, "Placebo day": idle},
         figures.Style(
-            "Share of stocks that trade on each day around a filing",
+            f"Already on day {offsets[0]}, {traded[offsets[0]]:.0f}% of stocks"
+            f" with a filing trade, against {idle[offsets[0]]:.0f}% on placebo"
+            " days",
             "Percent of events with a trade",
             source,
             unit="%",
@@ -321,7 +352,7 @@ def _figures(
             ),
         },
         figures.Style(
-            "Traded amount around a filing, against the stock's own baseline",
+            amount_title(overall),
             "Mean log(1 + amount / baseline). The baseline is the mean daily"
             " amount over days -250 to -30.",
             source,
@@ -340,7 +371,7 @@ def _figures(
         "pre-run-up-by-topic",
         excess,
         figures.Style(
-            "Pre-filing move in the direction of the reaction, over placebo",
+            run_up_title(signed),
             "Excess signed return over days -5 to -1, with the 95% bootstrap"
             " interval clustered by day 0",
             source,
@@ -355,7 +386,7 @@ def _figures(
         "filing-gap",
         {name.capitalize(): shares[name] * 100 for name in ("same day", "next day")},
         figures.Style(
-            "When the decision behind a filing was taken",
+            gap_title(shares["same day"]),
             "Percent of events by the gap from the agreement date to the filing date",
             source,
             unit="%",

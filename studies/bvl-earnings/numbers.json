@@ -1,25 +1,25 @@
 {
-  "statements": 35936,
-  "filers": 581,
+  "statements": 35939,
+  "filers": 582,
   "first_quarter": "2002Q1",
   "last_quarter": "2026Q2",
-  "issuer_statements": 19693,
+  "issuer_statements": 19694,
   "issuers": 384,
   "rule_from": "2014-07-01",
   "since_rule": {
-    "statements": 9671,
+    "statements": 9672,
     "median_lag": 30.0,
     "on_due_day": 0.3134,
-    "late": 0.0667,
-    "late_over_30_days": 0.0266
+    "late": 0.0668,
+    "late_over_30_days": 0.0267
   },
   "since_rule_by_traded": {
     "traded share": {
-      "statements": 5297,
+      "statements": 5298,
       "median_lag": 30.0,
-      "on_due_day": 0.357,
-      "late": 0.0729,
-      "late_over_30_days": 0.0304
+      "on_due_day": 0.3569,
+      "late": 0.073,
+      "late_over_30_days": 0.0306
     },
     "no traded share": {
       "statements": 4374,
@@ -711,10 +711,10 @@
     },
     {
       "quarter": "2026Q2",
-      "statements": 173,
+      "statements": 174,
       "median_lag": 30.0,
-      "on_due_day": 0.318,
-      "late": 0.104
+      "on_due_day": 0.316,
+      "late": 0.109
     }
   ],
   "filed_vs_due_day": {

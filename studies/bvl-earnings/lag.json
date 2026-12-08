@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "How long issuers take to file a quarterly statement",
+ "title": "Since mid-2014 the median issuer has filed 30 days after a quarter ends and 45 after the fourth",
  "subtitle": "Median days from the end of the fiscal quarter to the filing, individual statements",
  "source": "SMV open data API, quarterly statements.",
  "unit": "days",

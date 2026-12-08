@@ -1,8 +1,8 @@
 {
  "kind": "scatter",
- "title": "Free float and the share of market days a class traded",
+ "title": "Size tracks how often a class trades (rank correlation 0.57) more than free float does (0.08)",
  "subtitle": "Percent of market days in the last 12 months; point area is total assets",
- "source": "SMV open data API, register of holders, and BVL quotes; register of 2026-11-19.",
+ "source": "SMV open data API, register of holders, and BVL quotes; register of 2026-12-08.",
  "unit": "%",
  "decimals": 0,
  "x": {
@@ -13,7 +13,7 @@
  },
  "series": [
   {
-   "label": "Free float and the share of market days a class traded",
+   "label": "Size tracks how often a class trades (rank correlation 0.57) more than free float does (0.08)",
    "points": [
     {
      "x": 0.7,
@@ -322,7 +322,7 @@
      "size": 1800630.0
     },
     {
-     "x": 29.6,
+     "x": 5.17,
      "y": 94.8498,
      "name": "CPACASC1",
      "size": 3252820.0

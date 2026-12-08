@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Price impact of trading (Amihud), net of each stock's own level",
+ "title": "Trading moved BVL prices most in 2002 and least in 2007",
  "subtitle": "Log illiquidity against the mean month. Higher means the same amount traded moves the price more.",
  "source": "SMV open data API (mvnet.smv.gob.pe), BVL daily quotes.",
  "unit": "",

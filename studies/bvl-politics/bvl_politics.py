@@ -158,6 +158,19 @@ def event_table(
     return pd.DataFrame(rows)
 
 
+def largest(table: pd.DataFrame, column: str, n: int = 1) -> pd.DataFrame:
+    """The `n` events with the largest absolute `column`, largest first."""
+    return table.loc[table[column].abs().sort_values(ascending=False).index[:n]]
+
+
+def move(change: float, up: str, down: str) -> str:
+    return f"{up if change > 0 else down} {abs(change):.1%}"
+
+
+def listed(words: list[str]) -> str:
+    return ", ".join(words[:-1]) + f" and {words[-1]}" if len(words) > 1 else words[0]
+
+
 def run(db: Path, out: Path) -> dict[str, object]:
     index = peru_general(db)
     daily = index.join(bcrp_returns(db, pd.DatetimeIndex(index.index)))
@@ -166,12 +179,15 @@ def run(db: Path, out: Path) -> dict[str, object]:
     level = daily.loc[LEVEL_FROM:, "level"]
     # A week's last close: at a page's width a daily line draws the same.
     weekly = level.resample("W-FRI").last().dropna()
+    week = largest(table, "car").iloc[0]
+    sol = largest(table, "sol").iloc[0]
     figures.lines(
         out,
         "index-events",
         {"Peru General": weekly / level.iloc[0] * 100},
         figures.Style(
-            "Peru General index and the political events studied",
+            f"The Peru General index through {len(EVENTS)} elections, removals "
+            f"and resignations since {EVENTS[0].day0[:4]}",
             f"Weekly close, index {level.index[0].date()} = 100. Each mark is"
             " the week of an event, by its number in the table.",
             BCRP_SOURCE,
@@ -188,7 +204,8 @@ def run(db: Path, out: Path) -> dict[str, object]:
         "day0-abnormal",
         abnormal,
         figures.Style(
-            "Day-0 index return net of copper",
+            f"The largest day-0 moves net of copper followed the "
+            f"{listed(list(largest(table, 'abnormal', 3)['event']))}",
             "Abnormal log return on the first session after the news, with"
             " whiskers at ±1.96 residual sd",
             BCRP_SOURCE,
@@ -205,7 +222,8 @@ def run(db: Path, out: Path) -> dict[str, object]:
         "car",
         car,
         figures.Style(
-            "Index return net of copper over days 0 to +5",
+            f"Over days 0 to +5 the index {move(week.car, 'rose', 'fell')} net of "
+            f"copper after the {week.event}, the largest move of the week",
             "Cumulative abnormal log return from the first session after the"
             " news, with whiskers at ±1.96 sd of a 6-day sum",
             BCRP_SOURCE,
@@ -220,7 +238,8 @@ def run(db: Path, out: Path) -> dict[str, object]:
         "sol-day0",
         pd.Series(table["sol"].to_numpy() * 100, numbered),
         figures.Style(
-            "Change in soles per dollar on day 0",
+            f"The sol's largest day-0 move followed the {sol.event}: it "
+            f"{move(sol.sol, 'weakened', 'strengthened')} against the dollar",
             "Log change on the first session after the news; positive is a weaker sol",
             BCRP_SOURCE,
             unit="%",

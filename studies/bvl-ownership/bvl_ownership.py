@@ -260,49 +260,6 @@ def run(db: Path, out: Path) -> dict[str, object]:
     rng = np.random.default_rng(SEED)
     source = SOURCE.removesuffix(".") + f"; register of {snapshot}."
 
-    edges = range(0, 101, 10)
-    counts = pd.cut(frame["free_float"], list(edges), right=False, include_lowest=True)
-    figures.columns(
-        out,
-        "free-float",
-        counts.value_counts(sort=False).set_axis(
-            [f"{a}-{a + 10}%" for a in edges[:-1]]
-        ),
-        figures.Style(
-            "Share classes by free float, 100 less the listed stakes",
-            "Share classes in each band of free float",
-            source,
-            unit="classes",
-        ),
-        figures.Axis("category"),
-    )
-    kinds = frame.groupby("largest_kind").size().reindex(KINDS, fill_value=0)
-    figures.bars(
-        out,
-        "largest-holder",
-        kinds.rename(index=str.capitalize),
-        figures.Style(
-            "Kind of the largest holder of each share class",
-            "Share classes",
-            source,
-            unit="classes",
-        ),
-    )
-    figures.scatter(
-        out,
-        "float-trading",
-        sample.set_index("ticker")["free_float"],
-        sample.set_index("ticker")["coverage"] * 100,
-        figures.Style(
-            "Free float and the share of market days a class traded",
-            "Percent of market days in the last 12 months; point area is total assets",
-            source,
-            unit="%",
-        ),
-        figures.Axis("number", label="Free float", unit="%"),
-        size=sample["assets"],
-    )
-
     amihud = sample.dropna(subset=["amihud"])
     tests = {
         "free_float_coverage": correlation(sample, "free_float", "coverage", rng),
@@ -316,6 +273,54 @@ def run(db: Path, out: Path) -> dict[str, object]:
             amihud, "free_float", "amihud", rng, control="assets"
         ),
     }
+    thin = int((frame["free_float"] < 10).sum())
+    kinds = frame.groupby("largest_kind").size().reindex(KINDS, fill_value=0)
+
+    edges = range(0, 101, 10)
+    counts = pd.cut(frame["free_float"], list(edges), right=False, include_lowest=True)
+    figures.columns(
+        out,
+        "free-float",
+        counts.value_counts(sort=False).set_axis(
+            [f"{a}-{a + 10}%" for a in edges[:-1]]
+        ),
+        figures.Style(
+            f"{thin} of {len(frame)} share classes have less than 10% of their"
+            " shares outside the listed holders",
+            "Share classes in each band of free float, 100 less the listed stakes",
+            source,
+            unit="classes",
+        ),
+        figures.Axis("category"),
+    )
+    figures.bars(
+        out,
+        "largest-holder",
+        kinds.rename(index=str.capitalize),
+        figures.Style(
+            f"The largest holder is a {kinds.idxmax()} in {kinds.max()} of the"
+            f" {kinds.sum()} share classes",
+            "Share classes",
+            source,
+            unit="classes",
+        ),
+    )
+    figures.scatter(
+        out,
+        "float-trading",
+        sample.set_index("ticker")["free_float"],
+        sample.set_index("ticker")["coverage"] * 100,
+        figures.Style(
+            "Size tracks how often a class trades (rank correlation"
+            f" {tests['assets_coverage']['rho']:.2f}) more than free float does"
+            f" ({tests['free_float_coverage']['rho']:.2f})",
+            "Percent of market days in the last 12 months; point area is total assets",
+            source,
+            unit="%",
+        ),
+        figures.Axis("number", label="Free float", unit="%"),
+        size=sample["assets"],
+    )
     numbers: dict[str, object] = {
         "snapshot": snapshot,
         "last_market_day": last_day.date().isoformat(),

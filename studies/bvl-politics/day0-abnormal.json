@@ -1,6 +1,6 @@
 {
  "kind": "bars",
- "title": "Day-0 index return net of copper",
+ "title": "The largest day-0 moves net of copper followed the 2011 runoff, 2016 first round and 2021 runoff",
  "subtitle": "Abnormal log return on the first session after the news, with whiskers at ±1.96 residual sd",
  "source": "SMV API (BVL index levels), BCRP API (sol per dollar, copper).",
  "unit": "%",
@@ -10,7 +10,7 @@
  },
  "series": [
   {
-   "label": "Day-0 index return net of copper",
+   "label": "The largest day-0 moves net of copper followed the 2011 runoff, 2016 first round and 2021 runoff",
    "points": [
     {
      "x": "1. 2011 first round",

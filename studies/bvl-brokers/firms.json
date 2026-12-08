@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Brokerage firms with any amount traded in the year",
+ "title": "The firms trading on the BVL went from 26 in 2016 to 19 in 2026",
  "subtitle": "Firms per year",
  "source": "SMV open data API (mvnet.smv.gob.pe), amounts traded by each SAB.",
  "unit": "",

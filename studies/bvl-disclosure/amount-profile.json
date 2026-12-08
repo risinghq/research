@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Traded amount around a filing, against the stock's own baseline",
+ "title": "Traded amounts rise on the filing, not in the week before it",
  "subtitle": "Mean log(1 + amount / baseline). The baseline is the mean daily amount over days -250 to -30.",
  "source": "SMV open data API (mvnet.smv.gob.pe), BVL daily quotes, SMV material-event filings from 2010.",
  "unit": "",

@@ -1,6 +1,6 @@
 {
  "kind": "bars",
- "title": "Index return net of copper over days 0 to +5",
+ "title": "Over days 0 to +5 the index fell 13.0% net of copper after the 2021 runoff, the largest move of the week",
  "subtitle": "Cumulative abnormal log return from the first session after the news, with whiskers at ±1.96 sd of a 6-day sum",
  "source": "SMV API (BVL index levels), BCRP API (sol per dollar, copper).",
  "unit": "%",
@@ -10,7 +10,7 @@
  },
  "series": [
   {
-   "label": "Index return net of copper over days 0 to +5",
+   "label": "Over days 0 to +5 the index fell 13.0% net of copper after the 2021 runoff, the largest move of the week",
    "points": [
     {
      "x": "1. 2011 first round",
