@@ -202,14 +202,16 @@ def example_event(
     days = grid.days[sample["day0"].to_numpy()]
     row = sample.index[(sample["ticker"] == ticker) & (days == pd.Timestamp(day0))][0]
     quote = quotes[(quotes["ticker"] == ticker) & (quotes["date"] == day0)].iloc[0]
+    filed_at: pd.Timestamp = sample["filed_at"].loc[row]
+    car = measures.loc[row, ["car_pre5", "car_event"]].astype(float).round(5)
     return {
         "ticker": ticker,
         "day0": day0,
-        "filed_at": sample.at[row, "filed_at"].isoformat(),
+        "filed_at": filed_at.isoformat(),
         "prev_close": float(quote["prev_close"]),
         "close": float(quote["close"]),
-        "car_pre5": round(float(measures.at[row, "car_pre5"]), 5),
-        "car_event": round(float(measures.at[row, "car_event"]), 5),
+        "car_pre5": float(car["car_pre5"]),
+        "car_event": float(car["car_event"]),
     }
 
 
