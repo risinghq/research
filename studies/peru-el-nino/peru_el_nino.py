@@ -7,7 +7,6 @@ publishes the payroll table a few months behind and revises recent months.
 """
 
 import argparse
-import io
 import json
 import re
 import sys
@@ -19,8 +18,8 @@ from typing import TYPE_CHECKING
 import bcrp
 import figures
 import httpx2
-import openpyxl
 import replication
+import sunat
 
 
 if TYPE_CHECKING:
@@ -28,12 +27,14 @@ if TYPE_CHECKING:
 
 OUT = Path(__file__).parent
 NOAA_WEEKLY = "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for"
-SUNAT_JOBS = (
-    "https://www.sunat.gob.pe/estadisticasestudios/nota_tributaria/cdro_C7.xlsx"
-)
 NOAA = "NOAA Climate Prediction Center, weekly OISST v2.1"
 BCRP = "BCRP, BCRPData"
-SUNAT = "SUNAT, Planilla Electrónica, cuadro C7"
+# SUNAT's payroll rows: the whole economy, farming and fishing.
+JOBS = {
+    "cantidad de puestos": "Total",
+    "agropecuario": "Farming",
+    "pesca": "Fishing",
+}
 GDP = {
     "PN01728AM": "GDP",
     "PN01729AM": "Primary sectors",
@@ -60,21 +61,6 @@ EPISODES = {
 }
 _WEEK = re.compile(r"^\s*(\d{2}[A-Z]{3}\d{4})")
 _NUMBER = re.compile(r"-?\d+\.\d")
-_MONTHS = {
-    "ene": 1,
-    "feb": 2,
-    "mar": 3,
-    "abr": 4,
-    "may": 5,
-    "jun": 6,
-    "jul": 7,
-    "ago": 8,
-    "set": 9,
-    "sep": 9,
-    "oct": 10,
-    "nov": 11,
-    "dic": 12,
-}
 
 type Values = list[tuple[str, float]]
 
@@ -94,37 +80,6 @@ def parse_weekly(text: str) -> dict[str, Values]:
         coast.append((day, values[1]))
         central.append((day, values[5]))
     return {"Niño 1+2, off Peru's coast": coast, "Niño 3.4, central Pacific": central}
-
-
-def parse_jobs(content: bytes) -> dict[str, Values]:
-    """Payroll jobs by month for the whole economy, farming and fishing, from
-    the CIIU revision 3 sheet: years along row 4, months along row 5."""
-    sheet = openpyxl.load_workbook(io.BytesIO(content), data_only=True)["cdro_C7"]
-    rows = list(sheet.iter_rows(values_only=True))
-    columns: list[tuple[int, str]] = []
-    year = None
-    for i, (top, month) in enumerate(zip(rows[3], rows[4], strict=True)):
-        if isinstance(top, int):
-            year = top
-        key = str(month or "").strip().rstrip(".").lower()
-        if year is not None and key in _MONTHS:
-            columns.append((i, f"{year}-{_MONTHS[key]:02}"))
-    wanted = {
-        "cantidad de puestos": "Total",
-        "agropecuario": "Farming",
-        "pesca": "Fishing",
-    }
-    result: dict[str, Values] = {}
-    for row in rows:
-        label = str(row[1] or "").strip().lower()
-        for prefix, name in wanted.items():
-            if label.startswith(prefix) and name not in result:
-                result[name] = [
-                    (x, float(cell))
-                    for i, x in columns
-                    if isinstance(cell := row[i], int | float)
-                ]
-    return result
 
 
 def year_change(values: Sequence[tuple[str, float]]) -> Values:
@@ -271,7 +226,7 @@ def jobs_chart(change: Values) -> dict[str, object]:
             jobs_title(change),
             "Farm jobs in Peru declared by employers, change on the same month a "
             "year before, thousands",
-            SUNAT,
+            sunat.PAYROLL_SOURCE,
             "thousand",
             1,
         ),
@@ -296,9 +251,7 @@ def run(client: bcrp.BcrpClient, http: httpx2.Client, out: Path) -> dict[str, ob
     weekly_answer = http.get(NOAA_WEEKLY)
     weekly_answer.raise_for_status()
     weekly = parse_weekly(weekly_answer.text)
-    jobs_answer = http.get(SUNAT_JOBS)
-    jobs_answer.raise_for_status()
-    jobs = parse_jobs(jobs_answer.content)
+    jobs = sunat.payroll_jobs(sunat.fetch_payroll_jobs(http), JOBS)
 
     def monthly(codes: Mapping[str, str]) -> dict[str, Values]:
         return {

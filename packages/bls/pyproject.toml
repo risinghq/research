@@ -1,6 +1,6 @@
 [project]
 name = "bls"
-version = "0.1.0"
+version = "0.0.0"
 description = "Client for the BLS Public Data API: U.S. labor and price series."
 requires-python = ">=3.14"
 dependencies = ["httpx2"]

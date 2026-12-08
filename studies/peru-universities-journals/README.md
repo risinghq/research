@@ -189,13 +189,29 @@ place in the global rankings, is the subject of
 
 ## Reproduce
 
-[`peru_universities_rankings.py`](../peru-universities-rankings/peru_universities_rankings.py)
-writes this article's charts from the OpenAlex, SJR and Leiden files in
-[its folder](../peru-universities-rankings/README.md), where the Reproduce
-section lists each file and its source. [`numbers.json`](../peru-universities-rankings/numbers.json)
-holds every figure quoted here.
+| File | Source |
+| ---- | ------ |
+| `journals.csv`, `journal-years.csv`, `citing.csv` | OpenAlex, CC0, fetched 2026-11-21 by `fetch_journals.py openalex` |
+| `articles.csv`, `sources.csv`, `grades-by-year.csv` | OpenAlex, CC0, fetched 2026-11-21 by `fetch_journals.py articles`: every 2021 to 2024 article with its journal, and each journal's ISSNs and lists |
+| [`sjr.csv`](sjr.csv) | [SCImago Journal Rank](https://www.scimagojr.com), from Scopus data: the best quartile, 2021 to 2024, of the journals in `sources.csv`, written by `fetch_journals.py sjr` |
+
+The university register, `output.csv` and the Leiden file come from
+[the rankings article's folder](../peru-universities-rankings/README.md),
+whose Reproduce section lists their sources.
+[`peru_universities_journals.py`](peru_universities_journals.py) reads the
+files and writes this article's charts and [`numbers.json`](numbers.json),
+which holds every figure quoted here. It reads no network.
+
+`fetch_journals.py articles` makes about 300 requests; a free OpenAlex API key
+in `OPENALEX_API_KEY` keeps the fetches inside one day's budget. SCImago's
+yearly lists sit behind a browser check: save each from
+`https://www.scimagojr.com/journalrank.php?out=xls&year=YEAR` as
+`sjr-YEAR.csv` in one folder and pass the folder to `fetch_journals.py sjr`.
 
 ```bash
 mise run install
-uv run studies/peru-universities-rankings/peru_universities_rankings.py
+uv run studies/peru-universities-journals/fetch_journals.py openalex
+uv run studies/peru-universities-journals/fetch_journals.py articles
+uv run studies/peru-universities-journals/fetch_journals.py sjr FOLDER
+uv run studies/peru-universities-journals/peru_universities_journals.py
 ```

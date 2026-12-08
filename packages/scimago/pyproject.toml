@@ -1,0 +1,10 @@
+[project]
+name = "scimago"
+version = "0.0.0"
+description = "Reads SCImago Journal Rank's yearly lists and matches journals by ISSN."
+requires-python = ">=3.14"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

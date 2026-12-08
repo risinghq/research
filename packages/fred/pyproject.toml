@@ -1,6 +1,6 @@
 [project]
 name = "fred"
-version = "0.1.0"
+version = "0.0.0"
 description = "Reads series from FRED, the Federal Reserve Bank of St. Louis's database."
 requires-python = ">=3.14"
 dependencies = ["httpx2"]

@@ -1,0 +1,10 @@
+[project]
+name = "sunat"
+version = "0.0.0"
+description = "Reads SUNAT's tax statistics workbooks, such as payroll jobs by sector."
+requires-python = ">=3.14"
+dependencies = ["httpx2", "openpyxl"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

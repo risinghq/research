@@ -1,6 +1,6 @@
 [project]
 name = "sbs"
-version = "0.1.0"
+version = "0.0.0"
 description = "Reader for the SBS's monthly workbooks: Peru's financial firms by entity."
 requires-python = ">=3.14"
 dependencies = [

@@ -1,0 +1,10 @@
+[project]
+name = "openalex"
+version = "0.0.0"
+description = "Reads OpenAlex works: counts, groups, samples and every matching work."
+requires-python = ">=3.14"
+dependencies = ["httpx2"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

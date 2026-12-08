@@ -1,6 +1,6 @@
 [project]
 name = "bvl"
-version = "0.1.0"
+version = "0.0.0"
 description = "Lima Stock Exchange (BVL) panel from the SMV and BCRP APIs, and the tools its studies share."
 requires-python = ">=3.14"
 dependencies = [
