@@ -6,18 +6,29 @@ published: 2026-12-07
 data: 2026-12-07
 ---
 
-# How Peru's municipalities spend their investment budget
+# Peru's municipalities have spent 60% of their 2026 investment budget, with December still to come
 
-This article asks how much of their investment budget Peru's municipalities
-spend, how much of it waits for December, and which fall behind.
+San Marcos is a district of Huari, in Áncash, home to the Antamina mine. For
+2026 it has S/ 1,132.5 million to spend on public works, more than any
+municipality in Peru but Lima. By the end of November it had spent 43.9% of
+it. In 2025 it had spent 51.2% by the same point and 63.9% by the end of the
+year.
 
-Peru's municipalities build most of the country's local public works:
-roads, water and sewage, schools, markets and parks. The
-[Ley Orgánica de Municipalidades](https://leyes.congreso.gob.pe/Documentos/Leyes/27972.pdf)
-gives them that role. Part of the money is the canon, their share of the
-taxes on mining, oil and gas, which
+Most of Peru's local public works, its roads, water and sewage, schools,
+markets and parks, are built by its municipalities. Together they had spent
+59.5% of their 2026 investment budget by the end of November, level with 2025
+and more than at that point of any year since at least 2012. Still, 625 of
+1,892 municipalities had spent less than half. And one month remains, which
+in a usual year carries about a fifth of the year's spending.
+
+## Each project gets a budget for one year
+
+The [Ley Orgánica de Municipalidades](https://leyes.congreso.gob.pe/Documentos/Leyes/27972.pdf)
+gives municipalities the job of local works. Part of their money is the
+canon, their share of the taxes on mining, oil and gas, which
 [Law 27506](https://leyes.congreso.gob.pe/Documentos/Leyes/27506.pdf)
-reserves for investment. Each work is a project under
+reserves for investment. That is why a mining district like San Marcos has
+so much. Each work is a project under
 [Invierte.pe](https://leyes.congreso.gob.pe/Documentos/DecretosLegislativos/01252.pdf),
 the investment system, and each project has a budget for the year.
 
@@ -28,71 +39,64 @@ Money committed to a project and not yet accrued can move to the next
 year's budget, if the next year's budget law allows it (article 51). Unspent
 money from sources other than the Treasury's ordinary resources, such as
 the canon, stays with the municipality as a balance for the next year
-(article 50).
+(article 50). Unspent canon is not lost; it carries over to the next year.
 
-- Local governments had spent S/ 20,937 million on projects by the end of
-  November 2026, 59.5% of their S/ 35,208 million budget after changes. The
-  share was 59.4% at the same point of 2025 and 48.7% in 2023.
-- 625 of the 1,892 municipalities with a project budget had spent less than
-  half. In 2025, 770 of 1,891 had.
-- From 2012 to 2025, December took between 16.8% and 29.7% of the year's
-  investment spending. In 2025 it took 18.7%.
-- In 2025 local governments spent 73.0% of their investment budget, the
-  highest share since 2012. In 2020 they spent 51.6%.
-- San Marcos, in Huari, Áncash, has the largest budget after Lima's,
-  S/ 1,132.5 million, and had spent 43.9% of it.
-
-The figures come from the budget records of the Ministerio de Economía y
-Finanzas (MEF), for projects only. Salaries, upkeep and other running costs
+The figures here come from the budget records of the Ministerio de Economía
+y Finanzas (MEF), for projects only. Salaries, upkeep and other running costs
 are activities, not projects, and are left out.
 
-## The year's pace
+## Spending speeds up through the year
+
+Local governments had spent a quarter of their budget, 24.5%, by the end of
+June 2026. 2026 ran a little behind 2025 from July to October and caught up
+in November. Both ran ahead of 2024 all year.
 
 ![Local governments' share of the investment budget spent since January, by month, in 2024, 2025 and 2026](https://research.rising.sh/peru-municipal-investment/pace.svg)
 
-Spending on projects starts slowly and speeds up through the year. By the
-end of June 2026 local governments had spent a quarter of their budget,
-24.5%. 2026 ran a little behind 2025 from July to October and caught up in
-November. Both ran ahead of 2024 all year.
+By the end of November 2026 they had spent S/ 20,937 million of a budget of
+S/ 35,208 million. That budget, the budget after changes (PIM), is the largest
+since at least 2012, when it was S/ 18,854 million.
 
-![Local governments' share of the investment budget spent by the end of November and in the whole year, 2012 to 2026](https://research.rising.sh/peru-municipal-investment/execution.svg)
+## 2024 to 2026 broke a long pattern
 
 From 2012 to 2023, local governments had spent about half of their
 investment budget by the end of November, between 48.3% and 52.9% in all
-years save 2014 (58.3%) and 2020 (36.2%), the year of the pandemic. 2024
-reached 54.6%, 2025 59.4% and 2026 59.5%. Over the whole year they spent
-between 59.3% and 71.3% from 2012 to 2024, and 73.0% in 2025.
+years save 2014 (58.3%) and 2020 (36.2%), the year of the pandemic. Then
+2024 reached 54.6%, 2025 59.4% and 2026 59.5%.
 
-The budget after changes (PIM) grew from S/ 18,854 million in 2012 to
-S/ 35,208 million in 2026. The 2026 PIM is the largest since at least 2012.
+![Local governments' share of the investment budget spent by the end of November and in the whole year, 2012 to 2026](https://research.rising.sh/peru-municipal-investment/execution.svg)
 
-## December
+The whole year moved too. Local governments spent between 59.3% and 71.3%
+of their budget each year from 2012 to 2024, and 73.0% in 2025, the highest
+share in the series.
+
+## December carries the most spending
+
+December carried more spending than any other month in every year from 2012
+to 2025. In 2025 local governments spent S/ 4,115 million on projects in
+December, 18.7% of the year. The share was highest in 2020, 29.7%, and lowest
+in 2018, 16.8%.
 
 ![December's share of local governments' investment spending each year, 2012 to 2025](https://research.rising.sh/peru-municipal-investment/december.svg)
 
-December carried more spending than any other month in every year from 2012 to 2025. In 2025 local
-governments spent S/ 4,115 million on projects in December, 18.7% of the
-year. The share was highest in 2020, 29.7%, and lowest in 2018, 16.8%.
-
-## Municipalities
-
-![Municipalities by the share of their investment budget spent by the end of November, 2025 and 2026, in bands of ten points](https://research.rising.sh/peru-municipal-investment/bands.svg)
+## A third of municipalities have spent less than half
 
 Most municipalities had spent between 40% and 80% of their budget by the end
 of November 2026. 178 had spent less than 30%, against 246 at the same point
-of 2025, and 84 had spent 90% or more, against 61.
+of 2025, and 84 had spent 90% or more, against 61. The 625 under half compare
+with 770 of 1,891 in 2025.
+
+![Municipalities by the share of their investment budget spent by the end of November, 2025 and 2026, in bands of ten points](https://research.rising.sh/peru-municipal-investment/bands.svg)
+
+Among the twenty largest budgets, Lima Metropolitana's is the largest,
+S/ 1,564.4 million, and it had spent 66.6%. Ilabaya, in Tacna, had spent the
+most, 97.1%, and Cerro Colorado, in Arequipa, the least, 39.8%. San Marcos,
+at 43.9%, is second from the bottom.
 
 ![Share spent by the end of November 2026 by the 20 municipalities with the largest investment budgets](https://research.rising.sh/peru-municipal-investment/largest.svg)
 
-Lima Metropolitana has the largest budget, S/ 1,564.4 million, and had spent
-66.6% of it. San Marcos follows with S/ 1,132.5 million and 43.9%. It is
-the district of the Antamina mine. In 2025 it had
-spent 51.2% by the end of November and 63.9% in the whole year. Of the
-twenty largest budgets, Ilabaya, in Tacna, had spent the largest share,
-97.1%, and Cerro Colorado, in Arequipa, the smallest, 39.8%.
-
 The fifteen municipalities that had spent the smallest share by the end of
-November 2026:
+November 2026 all have budgets under S/ 15 million:
 
 | Municipality | Department | Budget after changes (S/ million) | Spent |
 | --- | --- | ---: | ---: |
@@ -114,6 +118,11 @@ November 2026:
 
 [`numbers.json`](numbers.json) lists them with MEF's codes, and
 [`local.csv`](local.csv) holds every municipality by month.
+
+So the municipalities spend more of their budget than they once did, but
+the second-largest budget, a mining district's, is among the slowest.
+December will decide how much of the
+2026 budget is spent: in 2025 it lifted the year from 59.4% to 73.0%.
 
 ## Limits
 

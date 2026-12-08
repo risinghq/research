@@ -6,19 +6,18 @@ published: 2026-12-07
 data: 2026-11-01
 ---
 
-# Long rates and the dollar in 2026
+# Inflation came back in 2026, and US long rates and the dollar rose
 
-Peru's government and companies borrow in US and European markets, and much of
-Peru's trade is priced in dollars. This article tracks inflation in the United
-States and the euro area, the long rates that moved with it, and the dollar.
+On 4 December 2026 the US government paid 5.37% a year to borrow for thirty
+years. At the end of 2025 it paid 4.84%. In October it paid 5.67%.
 
-- US inflation peaked at 4.2% in May 2026. Euro area inflation peaked at 4.0%
-  in October and was 3.7% in November.
-- The US 30-year Treasury yield was 5.37% on 4 December, up from 4.84% at the
-  end of 2025. It peaked at 5.67% on 7 October.
-- The Fed's broad dollar index rose 4.0% in 2026, to 124.59 on 4 December.
+That rate matters far from Washington. Peru's government and companies borrow
+in US and European markets, and much of Peru's trade is priced in dollars. In
+2026 prices rose faster in both the United States and the euro area, the
+rates they pay to borrow for long rose, and the dollar gained against the
+currencies of the countries the United States trades with.
 
-## Inflation
+## Prices rose faster on both sides of the Atlantic
 
 ![Inflation in the United States and the euro area](https://research.rising.sh/world-economy/inflation.svg)
 
@@ -29,12 +28,19 @@ States and the euro area, the long rates that moved with it, and the dollar.
 
 Consumer prices, percent change on the same month a year before.
 
-US inflation stayed above the 2% target all year. Euro area inflation crossed
-it in March. Core inflation, which leaves out food and energy, moved far less:
-between 2.4% and 2.9% in the United States and between 2.2% and 2.6% in the
-euro area.
+Both central banks aim for inflation of 2% a year. US inflation stayed above
+it all year and peaked at 4.2% in May. Euro area inflation crossed it in
+March, peaked at 4.0% in October and was 3.7% in November.
 
-## Long rates
+Core inflation, which leaves out food and energy, moved far less: between
+2.4% and 2.9% in the United States and between 2.2% and 2.6% in the euro
+area. Most of the rise was in food and energy.
+
+## The US pays more to borrow for thirty years
+
+A government bond's yield is what a buyer earns a year by holding it, so it
+is what the government pays to borrow. The euro area figure is the yield on
+its AAA-rated governments' bonds.
 
 ![Thirty-year government bond yields](https://research.rising.sh/world-economy/yields.svg)
 
@@ -45,15 +51,21 @@ euro area.
 
 Percent.
 
-The US yield rose 0.53 points in the year and the euro area yield 0.10.
+The US yield rose 0.53 points in the year and the euro area yield 0.10. Both
+peaked in the autumn and eased by December.
 
-## The dollar
+## The dollar gained 4%
+
+The Fed's broad dollar index weighs 26 currencies by their trade with the
+United States. When it rises, a dollar buys more of them.
 
 ![The dollar against 26 currencies](https://research.rising.sh/world-economy/dollar.svg)
 
-The broad dollar index rose from 119.75 at the end of 2025 to 124.59 on 4
-December, near its 2026 high of 124.62 a day before. The index weighs 26
-currencies by their trade with the United States.
+The index rose from 119.75 at the end of 2025 to 124.59 on 4 December, 4.0%
+higher and near its 2026 high of 124.62 a day before.
+
+So a borrower in dollars faced dearer money in 2026 on two counts: higher
+long rates, and a dollar that costs more in other currencies.
 
 ## Limits
 
