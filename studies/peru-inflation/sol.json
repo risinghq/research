@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "The sol against the US dollar",
+ "title": "The sol moved between 3.342 and 3.530 per dollar in 2026",
  "subtitle": "Interbank exchange rate, soles per dollar, daily",
  "source": "BCRP, BCRPData",
  "unit": "",
@@ -1926,5 +1926,6 @@
     }
    ]
   }
- ]
+ ],
+ "view": "2026-01-05"
 }

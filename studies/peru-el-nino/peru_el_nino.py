@@ -1,7 +1,5 @@
 """The 2026 coastal El Niño and Peru's economy: NOAA's sea temperatures, BCRP's
-monthly GDP and prices, and SUNAT's payroll jobs by sector. The charts
-reproduce the data charts of BBVA Research's "Situación Perú" of December 2026
-from public sources; BBVA's forecasts are not reproduced.
+monthly GDP and prices, and SUNAT's payroll jobs by sector.
 
 NOAA rewrites the weekly file each Monday. BCRP publishes a month's GDP about
 six weeks after it ends and its CPI on the first day of the next month. SUNAT
@@ -158,15 +156,86 @@ def since(values: Sequence[tuple[str, float]], first: str) -> Values:
     return [(x, y) for x, y in values if x >= first]
 
 
+def moved(change: float, up: str = "rose", down: str = "fell", n: int = 1) -> str:
+    return f"{up if change >= 0 else down} {abs(change):.{n}f}%"
+
+
+def sea_title(coast: Values) -> str:
+    day, value = coast[-1]
+    record = max(
+        ((x, y) for x, y in coast if x < day[:4]), key=lambda t: t[1], default=None
+    )
+    warmer = "warmer" if value >= 0 else "cooler"
+    head = (
+        f"The sea off Peru's coast was {abs(value):.1f}°C {warmer} than usual in "
+        f"the week of {figures.day_label(day)}"
+    )
+    if record is None:
+        return head
+    side = "above" if value > record[1] else "below"
+    return (
+        f"{head}, {side} the {record[1]:.1f}°C peak of "
+        f"{figures.month_label(record[0][:7])}"
+    )
+
+
+def gdp_title(gdp: Mapping[str, Values]) -> str:
+    month, primary = gdp["Primary sectors"][-1]
+    rest = dict(gdp["Non-primary sectors"])[month]
+    return (
+        f"Peru's primary sectors {moved(primary, 'grew', 'shrank')} in the year "
+        f"to {figures.month_label(month)}, and the rest of the economy "
+        f"{moved(rest, 'grew', 'shrank')}"
+    )
+
+
+def fishing_title(fishing: Values) -> str:
+    month, value = fishing[-1]
+    worst_month, worst = min(since(fishing, f"{month[:4]}-01"), key=lambda t: t[1])
+    head = (
+        f"Fishing output {moved(worst)} in the year to "
+        f"{figures.month_label(worst_month)}"
+    )
+    if worst_month == month:
+        return head
+    return f"{head}, and {moved(value)} in the year to {figures.month_label(month)}"
+
+
+def prices_title(prices: Mapping[str, Values]) -> str:
+    month, food = prices["Food and drink"][-1]
+    everything = dict(prices["All items"])[month]
+    return (
+        f"Food and drink prices in Lima {moved(food, n=2)} in the year to "
+        f"{figures.month_label(month)}, against {everything:.2f}% for all items"
+    )
+
+
+def jobs_title(change: Values) -> str:
+    month, value = change[-1]
+    low_month, low = min(change, key=lambda t: t[1])
+    more = "more" if value >= 0 else "fewer"
+    head = (
+        f"Farms declared {abs(round(value, -2)):,.0f} {more} jobs in "
+        f"{figures.month_label(month)} than a year before"
+    )
+    if low >= 0 or low_month == month:
+        return head
+    return (
+        f"{head}, after {abs(round(low, -2)):,.0f} fewer in "
+        f"{figures.month_label(low_month)}"
+    )
+
+
 def sea_chart(
-    weekly: Mapping[str, Values], top: Mapping[str, tuple[str, float]]
+    weekly: Mapping[str, Values], top: Mapping[str, tuple[str, float]], title: str
 ) -> dict[str, object]:
     return figures.chart(
         "line",
         figures.Style(
-            "Sea surface temperature anomaly in the Pacific",
-            "Weekly, degrees Celsius above or below the 1991-2020 mean for "
-            "the week; marks at each earlier coastal El Niño's highest week",
+            title,
+            "Sea surface temperature anomaly, weekly, degrees Celsius above or "
+            "below the 1991-2020 mean for the week; marks at each earlier coastal "
+            "El Niño's highest week",
             NOAA,
             "°C",
             1,
@@ -199,8 +268,8 @@ def jobs_chart(change: Values) -> dict[str, object]:
     return figures.chart(
         "columns",
         figures.Style(
-            "Farm jobs in Peru against a year before",
-            "Jobs declared by employers in farming, change on the same month a "
+            jobs_title(change),
+            "Farm jobs in Peru declared by employers, change on the same month a "
             "year before, thousands",
             SUNAT,
             "thousand",
@@ -244,23 +313,25 @@ def run(client: bcrp.BcrpClient, http: httpx2.Client, out: Path) -> dict[str, ob
     top = peaks(coast)
     farm = year_change(jobs["Farming"])
     charts = {
-        "sea": sea_chart(weekly, top),
+        "sea": sea_chart(weekly, top, sea_title(coast)),
         "gdp": growth_chart(
-            "Peru's GDP by kind of sector",
-            "Real output, percent change on the same month a year before",
+            gdp_title(gdp),
+            "Peru's real GDP by kind of sector, percent change on the same month "
+            "a year before",
             {k: since(v, "2015-01") for k, v in gdp.items()},
             "2022-01",
         ),
         "primary": growth_chart(
-            "Peru's primary sectors",
-            "Real output, percent change on the same month a year before",
+            fishing_title(primary["Fishing"]),
+            "Real output of Peru's primary sectors, percent change on the same "
+            "month a year before",
             {k: since(v, "2015-01") for k, v in primary.items()},
             "2022-01",
         ),
         "farm-jobs": jobs_chart(farm),
         "prices": growth_chart(
-            "Consumer prices in Lima",
-            "Percent change on the same month a year before",
+            prices_title(prices),
+            "Consumer prices in Lima, percent change on the same month a year before",
             {k: since(v, "2015-01") for k, v in prices.items()},
             "2022-01",
         ),

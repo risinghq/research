@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "Formal jobs in Peru",
- "subtitle": "Jobs declared by employers to SUNAT, percent change on the same month a year before",
+ "title": "Formal jobs in Peru grew 3.8% in the year to September 2026, above the 2.7% average of 2016 to 2019",
+ "subtitle": "Formal jobs declared by employers to SUNAT, percent change on the same month a year before",
  "source": "BCRP, BCRPData, from SUNAT's Planilla Electrónica",
  "unit": "%",
  "decimals": 1,

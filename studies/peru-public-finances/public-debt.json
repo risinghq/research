@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Peru's public debt",
+ "title": "Peru's gross public debt fell to 28.1% of GDP in September 2026, from 35.3% in December 2021",
  "subtitle": "Non-financial public sector, stock at the end of each quarter, percent of GDP",
  "source": "BCRP, BCRPData",
  "unit": "%",
@@ -906,6 +906,12 @@
      "y": 20.6412
     }
    ]
+  }
+ ],
+ "references": [
+  {
+   "y": 38.0,
+   "label": "Debt ceiling until 2035"
   }
  ]
 }

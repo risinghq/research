@@ -1,8 +1,6 @@
 """Peru's formal jobs and pay in 2026: BCRP's monthly series on the jobs and
 pay employers declare to SUNAT, Lima's consumer prices and unemployment, and
-SUNAT's payroll jobs by sector. The charts reproduce the labour charts of BBVA
-Research's "Situación Perú" of December 2026 from public sources; BBVA's
-forecasts are not reproduced.
+SUNAT's payroll jobs by sector.
 
 BCRP publishes a month's formal jobs and pay about two months after it ends.
 SUNAT publishes the jobs by sector a few months behind and revises recent
@@ -151,13 +149,62 @@ def line_chart(
     )
 
 
-def sector_chart(month: str, change: Mapping[str, float]) -> dict[str, object]:
-    stamp = date.fromisoformat(f"{month}-01").strftime("%B %Y")
+def moved(change: float) -> str:
+    return f"{'rose' if change >= 0 else 'fell'} {abs(change):.1f}%"
+
+
+def jobs_title(growth: Values, mean_2016_2019: float) -> str:
+    month, value = growth[-1]
+    side = "above" if value >= mean_2016_2019 else "below"
+    return (
+        f"Formal jobs in Peru grew {value:.1f}% in the year to "
+        f"{figures.month_label(month)}, {side} the {mean_2016_2019:.1f}% "
+        "average of 2016 to 2019"
+    )
+
+
+def pay_title(pay: Mapping[str, Values]) -> str:
+    month, nominal = pay["Average pay"][-1]
+    prices = pay["Consumer prices"][-1][1]
+    real = pay["Average pay after prices"][-1][1]
+    return (
+        f"Formal pay {moved(nominal)} in the year to "
+        f"{figures.month_label(month)} and Lima's prices {moved(prices)}, so "
+        f"pay after prices {moved(real)}"
+    )
+
+
+def sectors_title(month: str, growth: Mapping[str, float]) -> str:
+    fastest = max(growth, key=lambda k: growth[k])
+    return (
+        f"{fastest} had {growth[fastest]:.1f}% more payroll jobs in "
+        f"{figures.month_label(month)} than a year before, the fastest growth "
+        "of any sector"
+    )
+
+
+def unemployment_title(rates: Values) -> str:
+    month, value = rates[-1]
+    stamp = figures.month_label(month)
+    if value <= min(y for _, y in rates):
+        return (
+            f"Lima's unemployment rate fell to {value:.2f}% in the three months "
+            f"to {stamp}, the lowest since at least {rates[0][0][:4]}"
+        )
+    before = dict(rates).get(year_before(month))
+    tail = "" if before is None else f", against {before:.2f}% a year before"
+    return f"Lima's unemployment rate was {value:.2f}% in the three months to {stamp}{tail}"
+
+
+def sector_chart(
+    month: str, change: Mapping[str, float], title: str
+) -> dict[str, object]:
+    stamp = figures.month_label(month)
     return figures.chart(
         "bars",
         figures.Style(
-            "Payroll jobs in Peru by sector",
-            f"Change from a year before to {stamp}, thousands",
+            title,
+            f"Payroll jobs by sector, change from a year before to {stamp}, thousands",
             SUNAT,
             "thousand",
             1,
@@ -222,12 +269,18 @@ def run(client: bcrp.BcrpClient, http: httpx2.Client, out: Path) -> dict[str, ob
         for k, v in sector_level.items()
     }
     sector_total = sum(v[sector_month] for v in sector_level.values())
+    sector_growth = {
+        k: (v[sector_month] / v[year_before(sector_month)] - 1) * 100
+        for k, v in sector_level.items()
+    }
+    jobs_mean = {k: mean(v, "2016-01", "2019-12") for k, v in jobs.items()}
+    all_jobs = "All formal jobs"
     charts = {
         "formal-jobs": line_chart(
             figures.Style(
-                "Formal jobs in Peru",
-                "Jobs declared by employers to SUNAT, percent change on the "
-                "same month a year before",
+                jobs_title(jobs[all_jobs], jobs_mean[all_jobs]),
+                "Formal jobs declared by employers to SUNAT, percent change on "
+                "the same month a year before",
                 BCRP,
                 "%",
                 1,
@@ -237,9 +290,9 @@ def run(client: bcrp.BcrpClient, http: httpx2.Client, out: Path) -> dict[str, ob
         ),
         "pay": line_chart(
             figures.Style(
-                "Formal pay and prices in Peru",
-                "Average monthly pay declared by employers and Lima's consumer "
-                "prices, percent change on the same month a year before",
+                pay_title(pay),
+                "Average monthly formal pay and Lima's consumer prices, percent "
+                "change on the same month a year before",
                 f"{BCRP}; Lima consumer prices",
                 "%",
                 1,
@@ -247,11 +300,14 @@ def run(client: bcrp.BcrpClient, http: httpx2.Client, out: Path) -> dict[str, ob
             {k: since(v, "2016-01") for k, v in pay.items()},
             "2022-01",
         ),
-        "sectors": sector_chart(sector_month, sector_change),
+        "sectors": sector_chart(
+            sector_month, sector_change, sectors_title(sector_month, sector_growth)
+        ),
         "lima-unemployment": line_chart(
             figures.Style(
-                "Unemployment in Metropolitan Lima",
-                "Percent of the labour force, three-month moving average",
+                unemployment_title(since(unemployment, "2015-01")),
+                "Unemployment in Metropolitan Lima, percent of the labour force, "
+                "three-month moving average",
                 "BCRP, BCRPData, from INEI's Lima employment survey",
                 "%",
                 1,
@@ -274,7 +330,7 @@ def run(client: bcrp.BcrpClient, http: httpx2.Client, out: Path) -> dict[str, ob
             k: rounded(since(v, "2026-01")) for k, v in jobs.items()
         },
         "jobs_growth_pct_mean_2016_2019": {
-            k: round(mean(v, "2016-01", "2019-12"), 1) for k, v in jobs.items()
+            k: round(v, 1) for k, v in jobs_mean.items()
         },
         "average_pay_soles": rounded(since(income_level, "2026-01"), 0),
         "pay_growth_pct_2026": {
@@ -287,10 +343,7 @@ def run(client: bcrp.BcrpClient, http: httpx2.Client, out: Path) -> dict[str, ob
         "sector_jobs_change_thousands": {
             k: round(v / 1000, 1) for k, v in sector_change.items()
         },
-        "sector_jobs_change_pct": {
-            k: round((v[sector_month] / v[year_before(sector_month)] - 1) * 100, 1)
-            for k, v in sector_level.items()
-        },
+        "sector_jobs_change_pct": {k: round(v, 1) for k, v in sector_growth.items()},
         "sector_share_pct": {
             k: round(v[sector_month] / sector_total * 100, 1)
             for k, v in sector_level.items()

@@ -1,5 +1,5 @@
 """Peru's private investment from the BCRP's national accounts and business
-expectations survey, opening with Gestión's report of 2026-11-21.
+expectations survey.
 
 BCRP publishes the quarterly growth rate a few weeks after each quarter ends
 and revises earlier quarters with each release.
@@ -55,11 +55,50 @@ def points(values: Sequence[tuple[str, float]]) -> list[dict[str, object]]:
     return [{"x": x, "y": figures.y_value(y)} for x, y in values]
 
 
+def running(values: Sequence[tuple[str, float]], floor: float) -> int:
+    """How many periods in a row, up to the last, were at `floor` or more."""
+    count = 0
+    for _, y in reversed(values):
+        if y < floor:
+            break
+        count += 1
+    return count
+
+
+def growth_title(private: Sequence[tuple[str, float]]) -> str:
+    quarter, value = private[-1]
+    head = (
+        f"Peru's private investment grew {value:.1f}% on a year before in the "
+        f"{ordinal(int(quarter[-1]))} quarter of {quarter[:4]}"
+    )
+    streak = running(private, 10)
+    if streak < 2:
+        return head
+    return f"{head}, its {ordinal(streak)} quarter in a row at 10% or more"
+
+
+def ordinal(n: int) -> str:
+    words = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"]
+    return words[n - 1] if n <= len(words) else f"{n}th"
+
+
+def share_title(mean: Sequence[tuple[str, float]]) -> str:
+    quarter, value = mean[-1]
+    peak_quarter, peak = max(mean, key=lambda t: t[1])
+    head = (
+        f"Private investment was {value:.1f}% of Peru's GDP in the four quarters "
+        f"to {figures.quarter_label(quarter)}"
+    )
+    if peak_quarter == quarter:
+        return f"{head}, the highest since at least {mean[0][0][:4]}"
+    return f"{head}, below its {peak:.1f}% peak in {peak_quarter[:4]}"
+
+
 def growth_chart(private: Sequence[tuple[str, float]]) -> dict[str, object]:
     return figures.chart(
         "columns",
         figures.Style(
-            "Private investment growth in Peru",
+            growth_title(private),
             "Gross fixed private investment, real, percent change on the same "
             "quarter a year before",
             SOURCE,
@@ -82,10 +121,11 @@ def trailing_mean(
 
 
 def share_chart(share: Sequence[tuple[str, float]]) -> dict[str, object]:
+    mean = trailing_mean(share, 4)
     return figures.chart(
         "line",
         figures.Style(
-            "Private investment as a share of GDP",
+            share_title(mean),
             "Gross fixed private investment over nominal GDP, mean of the last "
             "four quarters",
             SOURCE,
@@ -93,7 +133,20 @@ def share_chart(share: Sequence[tuple[str, float]]) -> dict[str, object]:
             1,
         ),
         figures.Axis("quarter"),
-        [{"label": "Share of GDP", "points": points(trailing_mean(share, 4))}],
+        [{"label": "Share of GDP", "points": points(mean)}],
+    )
+
+
+def expectations_title(sectors: Mapping[str, Sequence[tuple[str, float]]]) -> str:
+    code, (month, value) = min(
+        ((code, values[-1]) for code, values in sectors.items()),
+        key=lambda t: t[1][1],
+    )
+    side = "below" if value < 50 else "above"
+    return (
+        f"{SECTORS[code]} firms had the weakest plans to invest in "
+        f"{figures.month_label(month)}, at {value:.1f}, {side} the 50 that "
+        "splits more from less"
     )
 
 
@@ -103,9 +156,10 @@ def expectations_chart(
     return figures.chart(
         "line",
         figures.Style(
-            "Firms' investment plans for the next three months",
-            "Index of BCRP's monthly business survey by sector; above 50, more "
-            "firms expect to invest more than less",
+            expectations_title(sectors),
+            "Firms' investment plans for the next three months, index of BCRP's "
+            "monthly business survey by sector; above 50, more firms expect to "
+            "invest more than less",
             SOURCE,
         ),
         figures.Axis("month"),
@@ -126,15 +180,34 @@ def shared(
     return {k: [(x, y) for x, y in v if x in common] for k, v in series.items()}
 
 
+def confidence_title(values: Sequence[tuple[str, float]]) -> str:
+    """The three-month index: its peak of the last twelve months, against the
+    last month as high, and where it stands now."""
+    numbers = confidence_numbers(values)
+    peak = str(numbers["peak"])
+    before = numbers["peak_last_as_high"]
+    since = (
+        f"the highest since {figures.month_label(str(before))}"
+        if before
+        else "the highest on record"
+    )
+    month, value = values[-1]
+    head = f"Firms' outlook for Peru's economy peaked in {figures.month_label(peak)}"
+    if peak == month:
+        return f"{head}, {since}"
+    return f"{head}, {since}, and fell to {value:.1f} by {figures.month_label(month)}"
+
+
 def confidence_chart(
-    confidence: Mapping[str, Sequence[tuple[str, float]]],
+    confidence: Mapping[str, Sequence[tuple[str, float]]], title: str
 ) -> dict[str, object]:
     return figures.chart(
         "line",
         figures.Style(
-            "What Peru's firms expect of the economy",
-            "Index of BCRP's monthly business survey; above 50, more firms "
-            "expect the economy to improve than to worsen",
+            title,
+            "What Peru's firms expect of the economy, index of BCRP's monthly "
+            "business survey; above 50, more firms expect it to improve than to "
+            "worsen",
             SOURCE,
         ),
         figures.Axis("month"),
@@ -201,23 +274,19 @@ def run(client: bcrp.BcrpClient, out: Path) -> dict[str, object]:
         "growth": growth_chart(private),
         "share": share_chart(share),
         "expectations": expectations_chart(sectors),
-        "confidence": confidence_chart(shared(confidence)),
+        "confidence": confidence_chart(
+            shared(confidence), confidence_title(confidence["PD38045AM"])
+        ),
     }
     for name, value in charts.items():
         figures.write(out, name, value)
     monthly = [*sectors.values(), *sectors_12m.values(), *confidence.values()]
     date_readme(out, max(values[-1][0] for values in monthly))
-    latest = private[-1][0]
-    streak = 0
-    for _, y in reversed(private):
-        if y < 10:
-            break
-        streak += 1
     result = {
-        "latest_quarter": latest,
+        "latest_quarter": private[-1][0],
         "private_growth_pct": {x: round(y, 2) for x, y in private[-8:]},
         "public_growth_pct": {x: round(y, 2) for x, y in public[-8:]},
-        "quarters_at_10_pct_or_more_running": streak,
+        "quarters_at_10_pct_or_more_running": running(private, 10),
         "beat_2026_q2_since_2010": highest_since(private, "2026-Q2"),
         "share_of_gdp_pct_4q_mean": {
             x: round(y, 2) for x, y in trailing_mean(share, 4)[-1:]

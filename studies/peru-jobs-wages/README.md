@@ -8,16 +8,11 @@ data: 2026-09-01
 
 # Peru's formal jobs and pay in 2026
 
-Every month, employers in Peru report each worker on their payroll and the
-pay of each to SUNAT, the tax agency. Those reports, the Planilla
-Electrónica, count the country's formal jobs. The BCRP, Peru's central bank,
-publishes the totals as monthly series.
-
-BBVA Research's
-[Situación Perú of December 2026](https://www.bbvaresearch.com/wp-content/uploads/2026/12/Situacion_Peru_Diciembre_2026.pdf)
-charts jobs and pay in 2026. This article draws the same measures from the
-public series behind them. It leaves out BBVA's forecasts, which come from
-BBVA's own models.
+This article asks whether Peru's job market grew in 2026 and whether pay kept
+up with prices. Every month, employers in Peru report each worker on their
+payroll and the pay of each to SUNAT, the tax agency. Those reports, the
+Planilla Electrónica, count the country's formal jobs. The BCRP, Peru's
+central bank, publishes the totals as monthly series.
 
 - Peru had 6.56 million formal jobs in September 2026, 242,000 more than in
   September 2025. In the third quarter the gain averaged 273,000.
@@ -85,22 +80,17 @@ to October. Before the pandemic it ran near 6%. It peaked at 16.5% in the three 
 
 ## Limits
 
-- **Forecasts.** BBVA's forecasts of jobs and pay are not reproduced.
-- **National survey.** BBVA also charts INEI's national employment survey:
-  all jobs, formal and informal, and underemployment. INEI publishes those
-  figures as PDF reports only, so they are left out. Lima's survey, which
+- **Informal jobs.** No payroll counts informal jobs. INEI's national
+  employment survey measures them, but INEI
+  publishes it as PDF reports only, so it is left out. Lima's survey, which
   BCRPData carries, is the only household measure here.
-- **Jobs added.** BBVA reports 265,000 more formal jobs. BCRP's series gives
-  242,000 for September and 273,000 on average for the third quarter.
-- **Sectors to August.** SUNAT's sector table ends in August 2026. BBVA's
-  sector chart reaches September.
+- **Sectors to August.** SUNAT's sector table ends in August 2026, a month
+  behind BCRP's totals.
 - **Public jobs.** SUNAT's services row holds nearly all public sector jobs.
-  BBVA's sector chart counts private jobs only, so its services share is
-  smaller.
-- **Farming.** BBVA's agro sector includes the processing of fruit and
-  vegetables. SUNAT's farming row leaves processing out.
-- **Pay by sector.** BBVA charts pay by sector. No public series gives it
-  monthly, so it is left out.
+- **Farming.** SUNAT's farming row leaves out the processing of fruit and
+  vegetables.
+- **Pay by sector.** No public series gives pay by sector monthly, so it is
+  left out.
 - **Bonuses.** Average pay jumps in the months of the legal bonuses and profit
   shares, such as March and July. Changes on a year before compare the same
   months, so the jumps mostly cancel out.

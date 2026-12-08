@@ -64,4 +64,19 @@ def test_a_run_charts_confidence_on_the_months_both_series_have(
         },
     }
     assert numbers["expectations_12m_latest"]["Services"] == ["2026-10", 50.0]
+    titles = {
+        name: json.loads((tmp_path / f"{name}.json").read_text("utf-8"))["title"]
+        for name in ("growth", "share", "expectations", "confidence")
+    }
+    assert titles == {
+        "growth": "Peru's private investment grew 13.6% on a year before in the "
+        "third quarter of 2026, its fourth quarter in a row at 10% or more",
+        "share": "Private investment was 13.6% of Peru's GDP in the four "
+        "quarters to September 2026, the highest since at least 2026",
+        "expectations": "Mining and hydrocarbons firms had the weakest plans to "
+        "invest in October 2026, at 50.0, above the 50 that splits more from "
+        "less",
+        "confidence": "Firms' outlook for Peru's economy peaked in July 2026, "
+        "the highest since November 2017, and fell to 49.5 by October 2026",
+    }
     assert "data: 2026-10-31" in (tmp_path / "README.md").read_text("utf-8")

@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "Peru's GDP by kind of sector",
- "subtitle": "Real output, percent change on the same month a year before",
+ "title": "Peru's primary sectors shrank 4.3% in the year to September 2026, and the rest of the economy grew 4.2%",
+ "subtitle": "Peru's real GDP by kind of sector, percent change on the same month a year before",
  "source": "BCRP, BCRPData",
  "unit": "%",
  "decimals": 1,

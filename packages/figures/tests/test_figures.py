@@ -1,5 +1,6 @@
 import json
 
+from datetime import date
 from typing import TYPE_CHECKING
 
 import figures
@@ -27,6 +28,13 @@ def test_an_x_value_takes_the_chart_file_format_of_its_axis(
     value: object, kind: figures.XKind, expected: object
 ) -> None:
     assert figures.x_value(value, kind) == expected
+
+
+def test_a_period_reads_as_words_in_a_title() -> None:
+    assert figures.month_label("2026-02") == "February 2026"
+    assert figures.quarter_label("2026-Q3") == "September 2026"
+    assert figures.day_label(date(2026, 12, 4)) == "4 December 2026"
+    assert figures.day_label("2026-01-05", year=False) == "5 January"
 
 
 def test_a_line_chart_writes_gaps_as_null_and_snaps_marks_to_the_axis(

@@ -1,38 +1,32 @@
 ---
-summary: Copper fell 15% in the month to 4 December 2026, to $5.49 a pound, as speculators cut their net long futures from 92,000 contracts in September to 8,000. Gold is 30% below its January peak. High export prices kept Peru's trade surplus at $47 billion over twelve months and its current account at a 3.95% of GDP surplus.
+summary: Copper fell to $5.49 a pound on 4 December 2026, 18.5% below its August peak, as speculators cut their net long futures from 92,000 contracts to 8,000. Peru's terms of trade are 10% below their February peak, and its current account surplus shrank to 3.95% of GDP. BCRP's reserves stand near their high, at $98.3 billion.
 topic: peru-economy
 status: live
 published: 2026-12-07
 data: 2026-11-01
 ---
 
-# Peru's external accounts and metal prices in 2026
+# Peru's external accounts and the price of copper in 2026
 
-Copper and gold are Peru's main exports. Their prices drive the terms of trade:
-what Peru's exports buy in imports. The terms of trade in turn drive the trade
-balance, the current account and the central bank's reserves.
+Copper is Peru's largest export. Its price moves the terms of trade, the
+amount of imports a unit of Peru's exports buys. The terms of trade move the
+current account, and the current account feeds the central bank's reserves.
+This article tracks each link in 2026, starting with copper's fall since
+August.
 
-BBVA Research's
-[Situación Perú of December 2026](https://www.bbvaresearch.com/wp-content/uploads/2026/12/Situacion_Peru_Diciembre_2026.pdf)
-charts these measures. This article draws them from BCRP's public series and
-the CFTC's futures reports. It leaves out BBVA's forecasts, which come from
-BBVA's own models.
-
-- Copper traded at $5.49 a pound on 4 December 2026. That is 14.7% less than a
-  month before, 3.2% less than at the end of 2025 and 5.5% more than a year
-  before. It peaked at $6.74 on 17 August.
+- Copper traded at $5.49 a pound on 4 December 2026. That is 18.5% below its
+  peak of $6.74 on 17 August and 14.7% below a month before. It is still 5.5%
+  above a year before.
 - Speculators held a net 8,199 long copper futures on 1 December, down from
   92,476 on 8 September.
-- Gold traded at $3,795 an ounce on 4 December, 29.9% below its peak of $5,417
-  on 28 January.
 - Peru's terms of trade peaked at 206.0 (2007 = 100) in February 2026, the
   highest since at least 2006. In September they stood at 185.4.
-- Peru's goods exports exceeded imports by $47.0 billion in the twelve months
-  to September. The current account showed a surplus of 3.95% of GDP over the
-  four quarters to September, down from 4.30% in June.
-- BCRP's net international reserves were $98.3 billion at the end of
-  November, 23.7% of GDP in September. Peru's external liabilities exceed its
-  assets by 23.1% of GDP, down from 35.0% at the end of 2019.
+- The current account showed a surplus of 3.95% of GDP over the four quarters
+  to September, down from 4.32% in March.
+- BCRP's net international reserves were $98.3 billion at the end of November,
+  after a high of $98.4 billion in May.
+- Peru's external liabilities exceed its assets by 23.1% of GDP, down from
+  35.0% at the end of 2019.
 
 ## Copper
 
@@ -45,14 +39,8 @@ $5.31 on 25 November and stood at $5.49 on 4 December.
 
 The CFTC counts the COMEX copper futures that non-commercial traders, mostly
 funds, hold each week. Their net long position peaked at 92,476 contracts on 8
-September. It fell to 48,317 on 27 October and 8,199 on 1 December.
-
-## Gold
-
-![The price of gold](https://research.rising.sh/peru-external/gold.svg)
-
-Gold rose from $2,063 an ounce at the start of 2024 to $5,417 on 28 January
-2026. It fell to $3,538 on 20 November and stood at $3,795 on 4 December.
+September. It fell to 48,317 on 27 October and 8,199 on 1 December. The price
+fell with it.
 
 ## Terms of trade
 
@@ -65,14 +53,10 @@ Gold rose from $2,063 an ounce at the start of 2024 to $5,417 on 28 January
 Mean of each year's months, 2007 = 100; 2026 covers January to September.
 
 The index rose 42% from January 2025 to February 2026. It fell to 179.0 in June
-and rose to 185.4 in September.
+and rose to 185.4 in September. The September figure predates copper's fall in
+the autumn.
 
-## Trade balance and current account
-
-![Peru's trade balance](https://research.rising.sh/peru-external/trade-balance.svg)
-
-The twelve-month trade surplus rose from $24.8 billion in January 2025 to
-$47.5 billion in August 2026 and $47.0 billion in September.
+## Current account
 
 ![Peru's current account](https://research.rising.sh/peru-external/current-account.svg)
 
@@ -85,6 +69,12 @@ GDP in September 2022 to a surplus of 4.32% in March 2026. The surplus was
 
 ![BCRP's net international reserves](https://research.rising.sh/peru-external/reserves.svg)
 
+Reserves rose from $81.6 billion in January 2025 to $98.4 billion in May 2026.
+They fell to $92.2 billion in September and rose back to $98.3 billion in
+November.
+
+![Peru's external assets and liabilities](https://research.rising.sh/peru-external/external-position.svg)
+
 | | Q4 2019 | Q4 2024 | Q4 2025 | Q1 2026 | Q2 2026 | Q3 2026 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Reserves | 28.9 | 26.8 | 26.4 | 26.3 | 25.5 | 23.7 |
@@ -94,39 +84,29 @@ GDP in September 2022 to a surplus of 4.32% in March 2026. The surplus was
 
 Percent of GDP over the last four quarters. Reserves are part of assets.
 
-Reserves reached $98.4 billion in May 2026 and $98.3 billion in November. As a
-share of GDP they fell because GDP in dollars grew faster.
-
-![Peru's external assets and liabilities](https://research.rising.sh/peru-external/external-position.svg)
+The net position improved because liabilities shrank as a share of GDP, from
+93.0% to 80.1%. Assets held near 58%. Reserves fell as a share of GDP while
+they grew in dollars, because GDP in dollars grew faster.
 
 ## Limits
 
-- **Forecasts.** BBVA's forecasts of the terms of trade and GDP are not
-  reproduced.
-- **Dates.** BBVA measures copper and gold on 2 December; this article uses
-  the latest BCRP day. BBVA gives copper's change on the month as 15.5% and on
-  the year as 9.3%; to 4 December they are 14.7% and 5.5%.
 - **Current account.** BCRPData gives each quarter's balance as a share of
   that quarter's GDP. The four-quarter share here divides the sum of four
   quarters' balances by the sum of four quarters' GDP. GDP in dollars is goods
   exports divided by their share of GDP.
-- **Revisions.** BBVA's table gives a net position of −24% of GDP for the
-  second quarter; BCRP's current series gives −23.1%.
-- **Gold demand.** BBVA cites gold ETF holdings and central bank purchases
-  from the World Gold Council. They are not public series and are left out.
-- **Short-term debt.** BBVA's ratio of reserves to short-term external debt is
-  left out.
+- **Lags.** Copper and futures are daily and weekly. The terms of trade end in
+  September and the quarterly accounts in the third quarter, so they do not
+  yet show copper's fall.
 
 ## Data
 
 - [BCRPData](https://estadisticas.bcrp.gob.pe/estadisticas/series/): copper
-  (`PD04701XD`, US cents per pound) and gold (`PD04704XD`, US dollars per troy
-  ounce), daily; terms of trade (`PN38923BM`, 2007 = 100) and the trade balance
-  (`PN38723BM`, US dollar millions), monthly; net international reserves
-  (`PN01051MM`); the current account (`PN38975BQ`) and goods exports
-  (`PN38977BQ`, `PN39004BQ` as a share of GDP), quarterly; reserves
-  (`PN39331BQ`), external assets (`PN39330BQ`), liabilities (`PN39334BQ`) and
-  the net position (`PN39350BQ`) as a percent of GDP.
+  (`PD04701XD`, US cents per pound), daily; terms of trade (`PN38923BM`,
+  2007 = 100) and net international reserves (`PN01051MM`), monthly; the
+  current account (`PN38975BQ`) and goods exports (`PN38977BQ`, `PN39004BQ` as
+  a share of GDP), quarterly; reserves (`PN39331BQ`), external assets
+  (`PN39330BQ`), liabilities (`PN39334BQ`) and the net position (`PN39350BQ`)
+  as a percent of GDP.
 - [CFTC Commitments of Traders](https://publicreporting.cftc.gov/Commitment-of-Traders/Legacy-Futures-Only/6dca-aqww):
   legacy futures-only report, COMEX copper (market `085692`), non-commercial
   long and short positions.

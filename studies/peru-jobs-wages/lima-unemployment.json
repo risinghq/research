@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "Unemployment in Metropolitan Lima",
- "subtitle": "Percent of the labour force, three-month moving average",
+ "title": "Lima's unemployment rate fell to 4.36% in the three months to October 2026, the lowest since at least 2015",
+ "subtitle": "Unemployment in Metropolitan Lima, percent of the labour force, three-month moving average",
  "source": "BCRP, BCRPData, from INEI's Lima employment survey",
  "unit": "%",
  "decimals": 1,

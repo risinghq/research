@@ -1,5 +1,5 @@
 ---
-summary: Lima's consumer prices rose 6.27% in the year to November 2026, up from 1.51% in December 2025 and the most since June 2023. Fuels rose 28% and transport fares 18.5%. Firms expect 3.05% inflation, above BCRP's 3% ceiling since July, and BCRP raised its rate to 4.5% on 13 November, its first rise since 2023.
+summary: Lima's consumer prices rose 6.27% in the year to November 2026, up from 1.51% in December 2025 and the most since June 2023. Fuels rose 28% and transport fares 18.5%, after Brent crude peaked at $138 a barrel in April. Firms expect inflation above BCRP's 3% ceiling, and BCRP raised its rate to 4.5% on 13 November, its first rise since 2023.
 topic: peru-economy
 status: live
 published: 2026-12-07
@@ -11,13 +11,8 @@ data: 2026-11-01
 The BCRP, Peru's central bank, aims to keep inflation between 1% and 3% a
 year. It measures inflation with INEI's consumer price index for Metropolitan
 Lima, and it steers it with its policy rate, the rate at which banks lend to
-each other overnight.
-
-BBVA Research's
-[Situación Perú of December 2026](https://www.bbvaresearch.com/wp-content/uploads/2026/12/Situacion_Peru_Diciembre_2026.pdf)
-charts prices, expectations, the policy rate and the sol in 2026. This article
-draws the same measures from BCRP's public series. It leaves out BBVA's
-forecasts, which come from BBVA's own models.
+each other overnight. This article tracks how far prices rose in 2026, what
+drove them, and how BCRP answered.
 
 - Lima's prices rose 6.27% in the year to November 2026. They rose 1.51% in
   the year to December 2025 and 4.55% in the year to September 2026. Inflation was
@@ -25,6 +20,8 @@ forecasts, which come from BBVA's own models.
 - Prices excluding food and energy rose 4.87%, above the target since March.
 - Fuels cost 28.0% more than a year before and transport fares 18.5% more.
   Food and beverages rose 7.4%, up from 4.0% in September.
+- Brent crude rose from $61 a barrel at the end of 2025 to $138 on 7 April.
+  It was $98 on 1 December.
 - Firms expected 3.05% inflation over the next twelve months in October. They
   have expected more than 3% every month since July. In January they expected
   2.02%.
@@ -61,6 +58,22 @@ before until February and 11.8% dearer in March. Fares rose from 4.0% to 14.4%
 in the same month and have stayed near 18% since April. Food rose most in the
 last two months: 5.3% in October and 7.4% in November.
 
+## Oil
+
+![Brent crude and diesel](https://research.rising.sh/peru-inflation/oil.svg)
+
+| | End of 2025 | 2026 peak | 1 December 2026 |
+| --- | ---: | ---: | ---: |
+| Brent crude | 61 | 138 (7 April) | 98 |
+| New York Harbor diesel | 90 | 225 (16 September) | 161 |
+
+US dollars a barrel.
+
+Brent more than doubled between January and April, when Lima's fuel prices
+turned from a fall to a rise. Diesel rose further than crude. It peaked in
+September, as Lima's fuel inflation climbed from 10.1% in July to 20.4% in
+September.
+
 ## Expected inflation
 
 ![Inflation expected by Peru's firms](https://research.rising.sh/peru-inflation/expectations.svg)
@@ -88,27 +101,13 @@ The sol began 2026 near 3.36 per dollar and reached its low of 3.342 on 28
 January. It weakened to its high of 3.530 on 29 April, then strengthened to
 3.37 in August. It traded at 3.477 on 4 December.
 
-![The sol against the US dollar since 2015](https://research.rising.sh/peru-inflation/sol-monthly.svg)
-
-On a monthly average, the sol peaked at 4.039 per dollar in December 2021. It
-averaged 3.442 in November 2026.
-
 ## Limits
 
-- **Forecasts.** BBVA's forecasts of inflation, the policy rate and the sol
-  are not reproduced, and neither are its estimates of the neutral rate and
-  the sol's equilibrium value.
-- **Contributions.** BBVA splits inflation into the points each group adds.
-  That needs INEI's group weights, which BCRPData does not carry. This article
-  charts each group's own change instead.
 - **Transport.** BCRP publishes fuels and transport fares as monthly changes;
-  this article compounds twelve of them. BBVA's transport figures differ from
-  these by up to one point, for example 17.1% against 18.0% in September. BBVA
-  likely uses INEI's wider transport division.
-- **Business survey.** BBVA charts firms' answers on prices and costs from a
-  survey published as PDF only. They are left out.
-- **Items above target.** BBVA charts the share of price items rising more than
-  3%. No public series gives it, so it is left out.
+  this article compounds twelve of them.
+- **Oil prices.** Brent and New York diesel are world benchmarks in dollars.
+  Lima's pump prices also carry the exchange rate, taxes and Peru's fuel price
+  stabilisation fund, so they need not move with the benchmarks.
 - **Real rate.** The rate less expected inflation uses the latest survey,
   October's, for the rate set in November.
 - **Lima.** The index covers Metropolitan Lima only. INEI's national index is
@@ -122,13 +121,17 @@ averaged 3.442 in November 2026.
   monthly changes of fuels (`PN01309PM`) and transport fares (`PN01310PM`);
   firms' expected inflation over twelve months (`PD12912AM`); the policy rate
   (`PD12301MD`, daily); and the interbank exchange rate, soles per dollar
-  (`PD04638PD` daily, `PN01206PM` monthly average).
+  (`PD04638PD`, daily).
+- [FRED](https://fred.stlouisfed.org/): Brent crude (`DCOILBRENTEU`) and New
+  York Harbor ultra-low-sulfur diesel (`DDFUELNYH`, dollars a gallon, charted
+  at 42 gallons a barrel), daily, from the US Energy Information
+  Administration.
 
 ## Reproduce
 
-[`peru_inflation.py`](peru_inflation.py) fetches the BCRP series and writes the
-charts and [`numbers.json`](numbers.json). The rerun workflow runs it each
-weekday.
+[`peru_inflation.py`](peru_inflation.py) fetches the BCRP and FRED series and
+writes the charts and [`numbers.json`](numbers.json). The rerun workflow runs it
+each weekday.
 
 ```bash
 mise run install

@@ -15,11 +15,8 @@ in the central Pacific is the global El Niño that changes weather around the
 world. The two can come together, as in 1982-83 and 1997-98, or apart, as
 in 2017.
 
-BBVA Research's
-[Situación Perú of December 2026](https://www.bbvaresearch.com/wp-content/uploads/2026/12/Situacion_Peru_Diciembre_2026.pdf)
-charts this year's warming and its effect on output, prices and jobs. This
-article draws the same measures from the public series behind them. It
-leaves out BBVA's forecasts, which come from BBVA's own models.
+This article measures how far the sea warmed in 2026 and what output, prices
+and farm jobs did in the same months.
 
 - The Niño 1+2 region, off Peru's coast, was 6.4°C above its 1991-2020 mean
   for the week of 2 December 2026. The highest weekly gap before 2026 was
@@ -98,14 +95,10 @@ all sectors.
 
 ## Limits
 
-- **Forecasts.** BBVA's forecasts of GDP, prices and the sea are not
-  reproduced.
 - **Farm jobs to August.** SUNAT's table ends in August 2026, before the
   sea's strongest weeks, and its recent months are preliminary.
-- **BBVA's farm jobs.** BBVA reports a fall of about 110,000 jobs in agro in
-  the last quarter of 2023, with agro including the processing of fruit and
-  vegetables. SUNAT's farming row, used here, leaves processing out and
-  shows a fall of 61,500 on average in that quarter.
+- **Farming.** SUNAT's farming row leaves out the processing of fruit and
+  vegetables, so packing plants' jobs are not in the farm jobs chart.
 - **Base period.** NOAA measures the anomaly against 1991-2020. A warmer base
   makes the old episodes' gaps smaller than when they were first reported.
 - **Weekly and monthly.** A week's gap runs higher than a month's mean. The
@@ -114,8 +107,6 @@ all sectors.
 - **Causes.** The charts show the sea, output, prices and jobs side by side.
   They do not measure how much of each change the sea caused. Mining's fall
   in the primary sectors has other causes.
-- **Transport.** BBVA notes that transport prices rose fast in 2026. This
-  article charts food and the whole basket only.
 
 ## Data
 

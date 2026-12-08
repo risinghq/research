@@ -5,10 +5,13 @@ The site draws each chart on the study page and as a static SVG, so a study
 writes data and labels here, never pixels.
 """
 
+import calendar
 import json
 import math
+import re
 
 from dataclasses import dataclass
+from datetime import date
 from typing import TYPE_CHECKING, Literal
 
 import pandas as pd
@@ -21,6 +24,8 @@ if TYPE_CHECKING:
 XKind = Literal["year", "quarter", "month", "day", "number", "category"]
 Kind = Literal["line", "columns", "bars", "scatter"]
 _PERIODS = ("year", "quarter", "month", "day")
+# pandas 4 drops parsing "2026-Q3" as a timestamp, so quarter labels pass through.
+_QUARTER = re.compile(r"\d{4}-Q[1-4]")
 
 
 @dataclass(frozen=True)
@@ -57,6 +62,23 @@ class Axis:
         }
 
 
+def month_label(period: str) -> str:
+    """ "2026-10" as "October 2026"."""
+    return f"{calendar.month_name[int(period[5:7])]} {period[:4]}"
+
+
+def quarter_label(period: str) -> str:
+    """ "2026-Q3" as its last month, "September 2026"."""
+    return f"{calendar.month_name[int(period[-1]) * 3]} {period[:4]}"
+
+
+def day_label(day: date | str, *, year: bool = True) -> str:
+    """A date or "2026-12-04" as "4 December 2026", or "4 December"."""
+    when = date.fromisoformat(str(day)[:10])
+    text = f"{when.day} {calendar.month_name[when.month]}"
+    return f"{text} {when.year}" if year else text
+
+
 def x_value(value: object, kind: XKind) -> str | float:
     """`value` as the chart file's x: `YYYY`, `YYYY-Qn`, `YYYY-MM` or
     `YYYY-MM-DD` for a period, a number, or a category's name."""
@@ -67,6 +89,8 @@ def x_value(value: object, kind: XKind) -> str | float:
         return str(value)
     if kind == "year" and isinstance(value, int | str) and str(value).isdigit():
         return str(value)
+    if kind == "quarter" and isinstance(value, str) and _QUARTER.fullmatch(value):
+        return value
     stamp = value.start_time if isinstance(value, pd.Period) else pd.Timestamp(value)  # type: ignore[arg-type]
     if kind == "year":
         return str(stamp.year)

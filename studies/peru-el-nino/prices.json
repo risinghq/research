@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "Consumer prices in Lima",
- "subtitle": "Percent change on the same month a year before",
+ "title": "Food and drink prices in Lima rose 7.37% in the year to November 2026, against 6.27% for all items",
+ "subtitle": "Consumer prices in Lima, percent change on the same month a year before",
  "source": "BCRP, BCRPData",
  "unit": "%",
  "decimals": 1,

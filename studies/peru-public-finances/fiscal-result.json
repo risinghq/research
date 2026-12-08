@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Peru's fiscal result",
+ "title": "Peru's deficit was 0.7% of GDP in the twelve months to October 2026, the smallest since April 2015",
  "subtitle": "Non-financial public sector, balance over the last twelve months, percent of GDP",
  "source": "BCRP, BCRPData",
  "unit": "%",
@@ -967,5 +967,11 @@
    ]
   }
  ],
- "view": "2015-01"
+ "view": "2015-01",
+ "references": [
+  {
+   "y": -1.8,
+   "label": "2026 deficit ceiling"
+  }
+ ]
 }
