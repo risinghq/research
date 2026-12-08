@@ -70,3 +70,49 @@ def test_a_daily_chart_opens_on_the_first_trading_day_of_its_view() -> None:
     )
 
     assert chart["view"] == "2026-01-02"
+
+
+def test_a_line_chart_carries_context_series_intervals_and_guides(
+    tmp_path: Path,
+) -> None:
+    years = [2023, 2024, 2025]
+    focus = pd.Series([2.0, 3.0, 4.0], years)
+
+    path = figures.lines(
+        tmp_path,
+        "peers",
+        {"Peru": focus, "Chile": pd.Series([1.0, 1.5, 2.0], years)},
+        figures.Style("Title", "Subtitle", "Source.", unit="%"),
+        figures.Axis("year"),
+        context=["Chile"],
+        intervals={
+            "Peru": (
+                pd.Series([1.5, float("nan"), 3.0], years),
+                pd.Series([2.5, 3.5, 5.0], years),
+            )
+        },
+        references={"Average": 2.5},
+        zones={"Target range": (1.0, 3.0)},
+    )
+
+    chart = json.loads(path.read_text("utf-8"))
+    peru, chile = chart["series"]
+    assert "context" not in peru
+    assert chile["context"] is True
+    # A point with a missing bound gets no interval, so the band breaks there.
+    assert peru["points"] == [
+        {"x": "2023", "y": 2.0, "low": 1.5, "high": 2.5},
+        {"x": "2024", "y": 3.0},
+        {"x": "2025", "y": 4.0, "low": 3.0, "high": 5.0},
+    ]
+    assert chart["references"] == [{"y": 2.5, "label": "Average"}]
+    assert chart["zones"] == [{"from": 1.0, "to": 3.0, "label": "Target range"}]
+    with pytest.raises(ValueError, match="context names no series"):
+        figures.lines(
+            tmp_path,
+            "bad",
+            {"Peru": focus},
+            figures.Style("Title", "Subtitle", "Source."),
+            figures.Axis("year"),
+            context=["Bolivia"],
+        )

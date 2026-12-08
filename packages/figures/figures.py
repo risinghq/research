@@ -105,10 +105,14 @@ def chart(
     compare: Mapping[str, object] | None = None,
     marks: Sequence[Mapping[str, object]] = (),
     span: Mapping[str, object] | None = None,
+    references: Mapping[str, float] | None = None,
+    zones: Mapping[str, tuple[float, float]] | None = None,
 ) -> dict[str, object]:
     """The chart file from parts already in its format. On a period axis,
     `view` moves to the first x at or after it: the site opens a chart only
-    on an x of its series, and a daily series skips market holidays."""
+    on an x of its series, and a daily series skips market holidays.
+    `references` maps a label to a value on the y scale; `zones` maps a label
+    to a (from, to) range of it."""
     if view is not None and axis.kind in _PERIODS:
         points: Sequence[Mapping[str, object]] = series[0]["points"]  # type: ignore[assignment]
         view = str(snap(view, [p["x"] for p in points], axis.kind))
@@ -130,6 +134,15 @@ def chart(
         result["marks"] = list(marks)
     if span is not None:
         result["span"] = span
+    if references:
+        result["references"] = [
+            {"y": y_value(y), "label": label} for label, y in references.items()
+        ]
+    if zones:
+        result["zones"] = [
+            {"from": y_value(a), "to": y_value(b), "label": label}
+            for label, (a, b) in zones.items()
+        ]
     return result
 
 
@@ -158,17 +171,39 @@ def lines(
     *,
     marks: Mapping[str, str] | None = None,
     span: tuple[str, str, str] | None = None,
+    context: Sequence[str] = (),
+    intervals: Mapping[str, tuple[pd.Series, pd.Series]] | None = None,
+    references: Mapping[str, float] | None = None,
+    zones: Mapping[str, tuple[float, float]] | None = None,
 ) -> Path:
     """One line per series over a shared x axis. `marks` maps a date to a label
     drawn as a vertical line; `span` is a (start, end, label) shaded band. Both
-    snap to the first x on or after their date. Every series shares one x."""
+    snap to the first x on or after their date. Every series shares one x.
+    The series named in `context` are drawn grey behind the others.
+    `intervals` maps a series to its (low, high) values, shaded around its
+    line; a missing bound leaves that point without one."""
     points = {label: _points(values, axis.kind) for label, values in series.items()}
     xs = [point["x"] for point in next(iter(points.values()))]
     for label, each in points.items():
         if [point["x"] for point in each] != xs:
             message = f"{label} does not share the x of the first series"
             raise ValueError(message)
-    drawn = [{"label": label, "points": each} for label, each in points.items()]
+    for label, (low, high) in (intervals or {}).items():
+        for point, a, b in zip(
+            points[label], low.to_numpy(), high.to_numpy(), strict=True
+        ):
+            a, b = y_value(a), y_value(b)
+            if a is not None and b is not None:
+                point["low"], point["high"] = a, b
+    unknown = set(context) - set(points)
+    if unknown:
+        message = f"context names no series: {sorted(unknown)}"
+        raise ValueError(message)
+    drawn = [
+        {"label": label, "points": each}
+        | ({"context": True} if label in context else {})
+        for label, each in points.items()
+    ]
     return write(
         out,
         name,
@@ -188,6 +223,8 @@ def lines(
                 "to": snap(span[1], xs, axis.kind),
                 "label": span[2],
             },
+            references=references,
+            zones=zones,
         ),
     )
 
@@ -206,15 +243,18 @@ def bars(
     *,
     low: pd.Series | None = None,
     high: pd.Series | None = None,
+    references: Mapping[str, float] | None = None,
 ) -> Path:
     """Horizontal bars, one per category in `values`' order, with optional
-    whiskers from `low` to `high`."""
+    whiskers from `low` to `high` and vertical `references` lines."""
     points = _points(values, "category")
     if low is not None and high is not None:
         for point, a, b in zip(points, low.to_numpy(), high.to_numpy(), strict=True):
             point["low"], point["high"] = y_value(a), y_value(b)
     drawn = [{"label": style.title, "points": points}]
-    return write(out, name, chart("bars", style, Axis("category"), drawn))
+    return write(
+        out, name, chart("bars", style, Axis("category"), drawn, references=references)
+    )
 
 
 def scatter(
