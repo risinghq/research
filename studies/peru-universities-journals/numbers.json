@@ -275,380 +275,473 @@
   },
   "grades": {
     "Peru": {
-      "articles": 57931,
+      "articles": 94493,
       "sjr_pct": {
-        "Q1": 15.3,
-        "Q2": 8.8,
-        "Q3": 8.8,
-        "Q4": 6.9,
-        "no quartile": 5.0,
-        "not in SJR": 55.3
+        "Q1": 12.6,
+        "Q2": 7.4,
+        "Q3": 8.3,
+        "Q4": 5.8,
+        "no quartile": 4.2,
+        "not in SJR": 61.7
       },
-      "neither_sjr_nor_norway_pct": 54.1,
+      "neither_sjr_nor_norway_pct": 59.8,
+      "not_in_sjr_in_scielo_pct": 15.0
+    },
+    "Peru_since_turn": {
+      "articles": 54000,
+      "sjr_pct": {
+        "Q1": 13.8,
+        "Q2": 8.6,
+        "Q3": 8.8,
+        "Q4": 7.0,
+        "no quartile": 4.8,
+        "not in SJR": 57.0
+      },
+      "neither_sjr_nor_norway_pct": 55.8,
       "not_in_sjr_in_scielo_pct": 13.0
     },
     "groups": {
       "Public": {
-        "articles": 27701,
+        "articles": 27533,
         "sjr_pct": {
-          "Q1": 11.6,
+          "Q1": 11.4,
           "Q2": 8.1,
           "Q3": 9.8,
-          "Q4": 6.6,
+          "Q4": 6.7,
           "no quartile": 4.8,
-          "not in SJR": 59.1
+          "not in SJR": 59.2
         },
-        "neither_sjr_nor_norway_pct": 57.8,
-        "not_in_sjr_in_scielo_pct": 12.6
+        "neither_sjr_nor_norway_pct": 57.9,
+        "not_in_sjr_in_scielo_pct": 12.7
       },
       "Private, licensed": {
-        "articles": 32389,
+        "articles": 32093,
         "sjr_pct": {
-          "Q1": 16.9,
-          "Q2": 10.1,
-          "Q3": 9.5,
-          "Q4": 7.8,
+          "Q1": 16.3,
+          "Q2": 9.9,
+          "Q3": 9.4,
+          "Q4": 7.9,
           "no quartile": 5.2,
-          "not in SJR": 50.5
+          "not in SJR": 51.2
         },
-        "neither_sjr_nor_norway_pct": 49.5,
-        "not_in_sjr_in_scielo_pct": 15.0
+        "neither_sjr_nor_norway_pct": 50.2,
+        "not_in_sjr_in_scielo_pct": 14.7
       },
       "Licence denied": {
-        "articles": 1310,
+        "articles": 1389,
         "sjr_pct": {
           "Q1": 5.0,
           "Q2": 4.2,
-          "Q3": 7.2,
-          "Q4": 3.7,
-          "no quartile": 3.0,
-          "not in SJR": 76.9
+          "Q3": 6.9,
+          "Q4": 4.0,
+          "no quartile": 3.2,
+          "not in SJR": 76.7
         },
-        "neither_sjr_nor_norway_pct": 76.0,
-        "not_in_sjr_in_scielo_pct": 5.7
+        "neither_sjr_nor_norway_pct": 75.9,
+        "not_in_sjr_in_scielo_pct": 5.5
       }
     },
     "universities": {
       "UNMSM": {
-        "articles": 7742,
+        "articles": 7726,
         "sjr_pct": {
-          "Q1": 12.0,
-          "Q2": 9.3,
-          "Q3": 10.4,
-          "Q4": 7.1,
+          "Q1": 11.7,
+          "Q2": 9.2,
+          "Q3": 10.3,
+          "Q4": 7.3,
           "no quartile": 5.8,
-          "not in SJR": 55.5
+          "not in SJR": 55.8
         },
-        "neither_sjr_nor_norway_pct": 53.5,
-        "not_in_sjr_in_scielo_pct": 12.8
+        "neither_sjr_nor_norway_pct": 53.8,
+        "not_in_sjr_in_scielo_pct": 12.9
       },
       "UCV": {
-        "articles": 7474,
+        "articles": 7481,
         "sjr_pct": {
-          "Q1": 3.9,
+          "Q1": 3.7,
           "Q2": 3.3,
-          "Q3": 6.1,
+          "Q3": 5.9,
           "Q4": 3.5,
           "no quartile": 5.3,
-          "not in SJR": 77.9
+          "not in SJR": 78.2
         },
-        "neither_sjr_nor_norway_pct": 77.0,
-        "not_in_sjr_in_scielo_pct": 16.1
+        "neither_sjr_nor_norway_pct": 77.3,
+        "not_in_sjr_in_scielo_pct": 16.2
       },
       "PUCP": {
-        "articles": 3878,
+        "articles": 3915,
         "sjr_pct": {
-          "Q1": 28.3,
-          "Q2": 14.6,
-          "Q3": 7.8,
-          "Q4": 4.3,
+          "Q1": 27.8,
+          "Q2": 14.4,
+          "Q3": 7.9,
+          "Q4": 4.4,
           "no quartile": 3.7,
-          "not in SJR": 41.3
+          "not in SJR": 41.8
         },
-        "neither_sjr_nor_norway_pct": 39.1,
-        "not_in_sjr_in_scielo_pct": 13.0
+        "neither_sjr_nor_norway_pct": 39.7,
+        "not_in_sjr_in_scielo_pct": 12.9
       },
       "UPCH": {
-        "articles": 3100,
+        "articles": 3034,
         "sjr_pct": {
-          "Q1": 38.0,
-          "Q2": 13.2,
-          "Q3": 9.2,
-          "Q4": 7.0,
-          "no quartile": 8.1,
-          "not in SJR": 24.5
+          "Q1": 36.8,
+          "Q2": 13.3,
+          "Q3": 9.3,
+          "Q4": 7.2,
+          "no quartile": 8.2,
+          "not in SJR": 25.1
         },
-        "neither_sjr_nor_norway_pct": 24.0,
-        "not_in_sjr_in_scielo_pct": 21.7
+        "neither_sjr_nor_norway_pct": 24.6,
+        "not_in_sjr_in_scielo_pct": 21.8
       },
       "Científica": {
-        "articles": 2522,
+        "articles": 2449,
         "sjr_pct": {
-          "Q1": 28.1,
-          "Q2": 18.9,
-          "Q3": 15.4,
-          "Q4": 13.1,
-          "no quartile": 7.2,
-          "not in SJR": 17.3
+          "Q1": 26.9,
+          "Q2": 18.4,
+          "Q3": 15.6,
+          "Q4": 13.3,
+          "no quartile": 7.1,
+          "not in SJR": 18.7
         },
-        "neither_sjr_nor_norway_pct": 16.5,
-        "not_in_sjr_in_scielo_pct": 28.1
-      },
-      "USIL": {
-        "articles": 1805,
-        "sjr_pct": {
-          "Q1": 28.8,
-          "Q2": 16.5,
-          "Q3": 13.7,
-          "Q4": 9.3,
-          "no quartile": 2.9,
-          "not in SJR": 28.7
-        },
-        "neither_sjr_nor_norway_pct": 28.4,
-        "not_in_sjr_in_scielo_pct": 39.8
+        "neither_sjr_nor_norway_pct": 17.8,
+        "not_in_sjr_in_scielo_pct": 27.3
       },
       "UNFV": {
         "articles": 1794,
         "sjr_pct": {
           "Q1": 7.7,
-          "Q2": 6.9,
-          "Q3": 13.0,
-          "Q4": 7.2,
-          "no quartile": 4.0,
+          "Q2": 6.7,
+          "Q3": 13.3,
+          "Q4": 7.3,
+          "no quartile": 3.8,
           "not in SJR": 61.2
         },
         "neither_sjr_nor_norway_pct": 60.2,
-        "not_in_sjr_in_scielo_pct": 9.2
+        "not_in_sjr_in_scielo_pct": 9.1
       },
       "UNT": {
-        "articles": 1717,
+        "articles": 1713,
         "sjr_pct": {
           "Q1": 8.6,
-          "Q2": 7.2,
-          "Q3": 10.0,
-          "Q4": 6.1,
-          "no quartile": 4.2,
-          "not in SJR": 64.0
+          "Q2": 7.1,
+          "Q3": 9.7,
+          "Q4": 6.2,
+          "no quartile": 4.1,
+          "not in SJR": 64.1
         },
-        "neither_sjr_nor_norway_pct": 63.2,
+        "neither_sjr_nor_norway_pct": 63.3,
         "not_in_sjr_in_scielo_pct": 8.7
       },
-      "UNSA": {
-        "articles": 1655,
+      "USIL": {
+        "articles": 1709,
         "sjr_pct": {
-          "Q1": 23.0,
-          "Q2": 13.5,
-          "Q3": 15.7,
-          "Q4": 9.1,
-          "no quartile": 6.4,
-          "not in SJR": 32.3
+          "Q1": 29.3,
+          "Q2": 17.1,
+          "Q3": 14.2,
+          "Q4": 9.8,
+          "no quartile": 3.1,
+          "not in SJR": 26.6
         },
-        "neither_sjr_nor_norway_pct": 31.5,
-        "not_in_sjr_in_scielo_pct": 16.4
+        "neither_sjr_nor_norway_pct": 26.2,
+        "not_in_sjr_in_scielo_pct": 30.6
+      },
+      "UNSA": {
+        "articles": 1660,
+        "sjr_pct": {
+          "Q1": 22.0,
+          "Q2": 13.7,
+          "Q3": 15.7,
+          "Q4": 9.2,
+          "no quartile": 6.6,
+          "not in SJR": 32.9
+        },
+        "neither_sjr_nor_norway_pct": 31.9,
+        "not_in_sjr_in_scielo_pct": 16.1
       },
       "UNA Puno": {
-        "articles": 1624,
+        "articles": 1632,
         "sjr_pct": {
           "Q1": 7.9,
           "Q2": 5.8,
           "Q3": 10.8,
-          "Q4": 7.3,
-          "no quartile": 6.2,
-          "not in SJR": 62.0
+          "Q4": 7.2,
+          "no quartile": 6.1,
+          "not in SJR": 62.3
         },
-        "neither_sjr_nor_norway_pct": 59.7,
-        "not_in_sjr_in_scielo_pct": 25.7
+        "neither_sjr_nor_norway_pct": 60.0,
+        "not_in_sjr_in_scielo_pct": 25.5
       },
       "UNALM": {
-        "articles": 1597,
+        "articles": 1544,
         "sjr_pct": {
-          "Q1": 24.6,
-          "Q2": 12.3,
-          "Q3": 12.5,
-          "Q4": 7.9,
-          "no quartile": 4.0,
-          "not in SJR": 38.7
+          "Q1": 25.1,
+          "Q2": 12.6,
+          "Q3": 12.9,
+          "Q4": 8.5,
+          "no quartile": 4.1,
+          "not in SJR": 36.8
         },
-        "neither_sjr_nor_norway_pct": 37.1,
-        "not_in_sjr_in_scielo_pct": 17.2
+        "neither_sjr_nor_norway_pct": 35.0,
+        "not_in_sjr_in_scielo_pct": 18.8
       },
       "UPC": {
-        "articles": 1484,
+        "articles": 1482,
         "sjr_pct": {
-          "Q1": 22.1,
-          "Q2": 15.4,
-          "Q3": 15.0,
-          "Q4": 10.4,
-          "no quartile": 4.9,
-          "not in SJR": 32.1
+          "Q1": 20.6,
+          "Q2": 15.6,
+          "Q3": 15.3,
+          "Q4": 10.7,
+          "no quartile": 4.8,
+          "not in SJR": 33.0
         },
-        "neither_sjr_nor_norway_pct": 30.5,
-        "not_in_sjr_in_scielo_pct": 13.8
+        "neither_sjr_nor_norway_pct": 31.3,
+        "not_in_sjr_in_scielo_pct": 13.7
       },
       "UTP": {
-        "articles": 1475,
+        "articles": 1454,
         "sjr_pct": {
-          "Q1": 16.5,
-          "Q2": 12.7,
-          "Q3": 17.2,
-          "Q4": 12.5,
-          "no quartile": 9.9,
-          "not in SJR": 31.1
+          "Q1": 16.0,
+          "Q2": 13.0,
+          "Q3": 16.2,
+          "Q4": 12.2,
+          "no quartile": 10.2,
+          "not in SJR": 32.4
         },
-        "neither_sjr_nor_norway_pct": 30.6,
-        "not_in_sjr_in_scielo_pct": 20.0
+        "neither_sjr_nor_norway_pct": 31.9,
+        "not_in_sjr_in_scielo_pct": 20.4
       },
       "USMP": {
         "articles": 1424,
         "sjr_pct": {
-          "Q1": 11.2,
-          "Q2": 9.5,
-          "Q3": 10.0,
-          "Q4": 11.3,
+          "Q1": 10.8,
+          "Q2": 9.6,
+          "Q3": 9.9,
+          "Q4": 11.0,
           "no quartile": 5.3,
-          "not in SJR": 52.7
+          "not in SJR": 53.4
         },
-        "neither_sjr_nor_norway_pct": 51.8,
-        "not_in_sjr_in_scielo_pct": 17.2
+        "neither_sjr_nor_norway_pct": 52.4,
+        "not_in_sjr_in_scielo_pct": 17.5
       },
       "UPeU": {
-        "articles": 1358,
+        "articles": 1346,
         "sjr_pct": {
-          "Q1": 13.3,
-          "Q2": 11.6,
-          "Q3": 9.8,
-          "Q4": 5.9,
+          "Q1": 12.9,
+          "Q2": 11.7,
+          "Q3": 9.4,
+          "Q4": 6.2,
           "no quartile": 5.7,
-          "not in SJR": 53.6
+          "not in SJR": 54.1
         },
-        "neither_sjr_nor_norway_pct": 53.0,
+        "neither_sjr_nor_norway_pct": 53.5,
         "not_in_sjr_in_scielo_pct": 16.6
       },
-      "UPN": {
-        "articles": 1278,
-        "sjr_pct": {
-          "Q1": 16.6,
-          "Q2": 13.8,
-          "Q3": 19.5,
-          "Q4": 15.8,
-          "no quartile": 4.8,
-          "not in SJR": 29.6
-        },
-        "neither_sjr_nor_norway_pct": 29.1,
-        "not_in_sjr_in_scielo_pct": 19.3
-      },
       "URP": {
-        "articles": 1258,
+        "articles": 1241,
         "sjr_pct": {
-          "Q1": 10.8,
-          "Q2": 7.0,
+          "Q1": 10.6,
+          "Q2": 6.8,
           "Q3": 7.9,
-          "Q4": 11.9,
-          "no quartile": 12.6,
-          "not in SJR": 49.8
+          "Q4": 12.4,
+          "no quartile": 12.2,
+          "not in SJR": 50.1
         },
-        "neither_sjr_nor_norway_pct": 49.1,
-        "not_in_sjr_in_scielo_pct": 8.6
+        "neither_sjr_nor_norway_pct": 49.5,
+        "not_in_sjr_in_scielo_pct": 8.8
+      },
+      "UPN": {
+        "articles": 1234,
+        "sjr_pct": {
+          "Q1": 17.2,
+          "Q2": 14.3,
+          "Q3": 17.9,
+          "Q4": 15.2,
+          "no quartile": 4.9,
+          "not in SJR": 30.4
+        },
+        "neither_sjr_nor_norway_pct": 29.9,
+        "not_in_sjr_in_scielo_pct": 20.5
       },
       "Continental": {
-        "articles": 1222,
+        "articles": 1212,
         "sjr_pct": {
-          "Q1": 19.0,
-          "Q2": 16.4,
-          "Q3": 17.2,
-          "Q4": 16.4,
-          "no quartile": 4.3,
-          "not in SJR": 26.7
+          "Q1": 18.6,
+          "Q2": 16.3,
+          "Q3": 17.7,
+          "Q4": 16.9,
+          "no quartile": 4.5,
+          "not in SJR": 26.2
         },
-        "neither_sjr_nor_norway_pct": 25.9,
-        "not_in_sjr_in_scielo_pct": 19.0
-      },
-      "UNSM": {
-        "articles": 1221,
-        "sjr_pct": {
-          "Q1": 7.9,
-          "Q2": 7.0,
-          "Q3": 7.8,
-          "Q4": 2.7,
-          "no quartile": 4.9,
-          "not in SJR": 69.8
-        },
-        "neither_sjr_nor_norway_pct": 66.7,
-        "not_in_sjr_in_scielo_pct": 16.5
+        "neither_sjr_nor_norway_pct": 25.3,
+        "not_in_sjr_in_scielo_pct": 19.2
       },
       "ULima": {
-        "articles": 1206,
+        "articles": 1208,
         "sjr_pct": {
-          "Q1": 20.1,
-          "Q2": 10.9,
-          "Q3": 8.0,
+          "Q1": 19.6,
+          "Q2": 10.8,
+          "Q3": 8.1,
           "Q4": 5.1,
-          "no quartile": 1.5,
-          "not in SJR": 54.4
+          "no quartile": 1.7,
+          "not in SJR": 54.6
         },
-        "neither_sjr_nor_norway_pct": 53.3,
-        "not_in_sjr_in_scielo_pct": 11.3
+        "neither_sjr_nor_norway_pct": 53.6,
+        "not_in_sjr_in_scielo_pct": 11.4
+      },
+      "Wiener": {
+        "articles": 1084,
+        "sjr_pct": {
+          "Q1": 18.5,
+          "Q2": 15.1,
+          "Q3": 17.3,
+          "Q4": 11.8,
+          "no quartile": 4.2,
+          "not in SJR": 32.9
+        },
+        "neither_sjr_nor_norway_pct": 32.1,
+        "not_in_sjr_in_scielo_pct": 12.0
       }
     },
     "not_in_sjr_pct_by_year": {
-      "2021": 60.3,
-      "2022": 57.1,
-      "2023": 54.1,
-      "2024": 50.0
+      "2015": 74.9,
+      "2016": 74.3,
+      "2017": 70.7,
+      "2018": 69.2,
+      "2019": 67.4,
+      "2020": 59.8,
+      "2021": 62.6,
+      "2022": 59.3,
+      "2023": 55.5,
+      "2024": 51.4
     },
     "q1_q2_pct_by_year": {
-      "2021": 20.3,
-      "2022": 22.6,
-      "2023": 25.2,
-      "2024": 28.0
+      "2015": 15.0,
+      "2016": 15.3,
+      "2017": 16.1,
+      "2018": 18.0,
+      "2019": 16.6,
+      "2020": 18.2,
+      "2021": 18.3,
+      "2022": 20.8,
+      "2023": 23.9,
+      "2024": 26.1
     },
     "articles_by_grade": {
       "Q1 or Q2": {
-        "2021": 2830,
-        "2022": 3193,
-        "2023": 3715,
-        "2024": 4239
+        "2015": 685,
+        "2016": 808,
+        "2017": 903,
+        "2018": 1166,
+        "2019": 1417,
+        "2020": 1829,
+        "2021": 2348,
+        "2022": 2742,
+        "2023": 3299,
+        "2024": 3711
       },
       "Q3, Q4 or no quartile": {
-        "2021": 2701,
-        "2022": 2865,
-        "2023": 3054,
-        "2024": 3327
+        "2015": 464,
+        "2016": 547,
+        "2017": 739,
+        "2018": 828,
+        "2019": 1355,
+        "2020": 2218,
+        "2021": 2447,
+        "2022": 2618,
+        "2023": 2849,
+        "2024": 3194
       },
       "Not in SJR": {
-        "2021": 8405,
-        "2022": 8076,
-        "2023": 7964,
-        "2024": 7562
+        "2015": 3421,
+        "2016": 3912,
+        "2017": 3969,
+        "2018": 4480,
+        "2019": 5741,
+        "2020": 6011,
+        "2021": 8032,
+        "2022": 7797,
+        "2023": 7664,
+        "2024": 7299
       }
     },
     "fixed_list": {
+      "2015": {
+        "q1_q2_pct": {
+          "2015": 15.0,
+          "2016": 14.9,
+          "2017": 16.4,
+          "2018": 17.5,
+          "2019": 15.4,
+          "2020": 16.4,
+          "2021": 15.5,
+          "2022": 15.8,
+          "2023": 16.3,
+          "2024": 16.2
+        },
+        "not_in_sjr_pct": {
+          "2015": 74.9,
+          "2016": 74.7,
+          "2017": 71.5,
+          "2018": 71.3,
+          "2019": 74.2,
+          "2020": 69.8,
+          "2021": 71.3,
+          "2022": 70.5,
+          "2023": 70.4,
+          "2024": 69.5
+        }
+      },
       "2021": {
         "q1_q2_pct": {
-          "2021": 20.3,
-          "2022": 21.6,
-          "2023": 23.2,
-          "2024": 24.8
+          "2015": 15.6,
+          "2016": 16.1,
+          "2017": 17.1,
+          "2018": 18.1,
+          "2019": 16.6,
+          "2020": 18.6,
+          "2021": 18.3,
+          "2022": 20.0,
+          "2023": 21.9,
+          "2024": 23.1
         },
-        "in_sjr_pct": {
-          "2021": 39.7,
-          "2022": 42.9,
-          "2023": 45.2,
-          "2024": 48.3
+        "not_in_sjr_pct": {
+          "2015": 59.7,
+          "2016": 65.0,
+          "2017": 63.8,
+          "2018": 62.9,
+          "2019": 65.8,
+          "2020": 59.6,
+          "2021": 62.6,
+          "2022": 59.2,
+          "2023": 56.2,
+          "2024": 53.1
         }
       },
       "2024": {
         "q1_q2_pct": {
-          "2021": 22.1,
-          "2022": 24.2,
-          "2023": 25.7,
-          "2024": 28.0
+          "2015": 17.7,
+          "2016": 16.9,
+          "2017": 18.5,
+          "2018": 20.0,
+          "2019": 18.1,
+          "2020": 20.7,
+          "2021": 20.0,
+          "2022": 22.5,
+          "2023": 24.3,
+          "2024": 26.1
         },
-        "in_sjr_pct": {
-          "2021": 39.5,
-          "2022": 42.2,
-          "2023": 44.1,
-          "2024": 50.0
+        "not_in_sjr_pct": {
+          "2015": 59.0,
+          "2016": 64.6,
+          "2017": 63.2,
+          "2018": 62.5,
+          "2019": 65.7,
+          "2020": 59.5,
+          "2021": 62.8,
+          "2022": 60.0,
+          "2023": 57.5,
+          "2024": 51.4
         }
       }
     },
@@ -656,271 +749,203 @@
       "UNMSM": {
         "not_in_sjr_pct": {
           "2021": 60.3,
-          "2024": 49.0
+          "2024": 49.1
         },
         "q1_q2_pct": {
-          "2021": 15.8,
-          "2024": 27.7
+          "2021": 15.7,
+          "2024": 26.9
         }
       },
       "UCV": {
         "not_in_sjr_pct": {
-          "2021": 88.2,
-          "2024": 65.7
+          "2021": 88.9,
+          "2024": 66.1
         },
         "q1_q2_pct": {
-          "2021": 2.2,
-          "2024": 11.2
+          "2021": 2.0,
+          "2024": 10.7
         }
       },
       "PUCP": {
         "not_in_sjr_pct": {
-          "2021": 45.9,
-          "2024": 38.7
+          "2021": 47.0,
+          "2024": 38.9
         },
         "q1_q2_pct": {
-          "2021": 38.5,
-          "2024": 47.4
+          "2021": 37.2,
+          "2024": 46.7
         }
       },
       "UPCH": {
         "not_in_sjr_pct": {
-          "2021": 21.2,
-          "2024": 22.5
+          "2021": 22.3,
+          "2024": 23.1
         },
         "q1_q2_pct": {
-          "2021": 51.4,
-          "2024": 55.5
+          "2021": 50.2,
+          "2024": 54.2
         }
       },
       "Científica": {
         "not_in_sjr_pct": {
-          "2021": 22.4,
-          "2024": 14.2
+          "2021": 23.8,
+          "2024": 15.5
         },
         "q1_q2_pct": {
-          "2021": 38.1,
-          "2024": 54.4
-        }
-      },
-      "USIL": {
-        "not_in_sjr_pct": {
-          "2021": 49.9,
-          "2024": 15.0
-        },
-        "q1_q2_pct": {
-          "2021": 25.7,
-          "2024": 54.7
+          "2021": 36.5,
+          "2024": 51.8
         }
       },
       "UNFV": {
         "not_in_sjr_pct": {
-          "2021": 62.8,
-          "2024": 56.6
+          "2021": 63.1,
+          "2024": 56.1
         },
         "q1_q2_pct": {
-          "2021": 9.4,
-          "2024": 20.7
+          "2021": 9.2,
+          "2024": 21.0
         }
       },
       "UNT": {
         "not_in_sjr_pct": {
-          "2021": 72.6,
-          "2024": 61.2
+          "2021": 72.9,
+          "2024": 61.0
         },
         "q1_q2_pct": {
-          "2021": 9.5,
-          "2024": 17.3
+          "2021": 9.9,
+          "2024": 17.2
+        }
+      },
+      "USIL": {
+        "not_in_sjr_pct": {
+          "2021": 41.1,
+          "2024": 15.6
+        },
+        "q1_q2_pct": {
+          "2021": 29.9,
+          "2024": 54.2
         }
       },
       "UNSA": {
         "not_in_sjr_pct": {
-          "2021": 35.9,
-          "2024": 26.6
+          "2021": 37.8,
+          "2024": 26.2
         },
         "q1_q2_pct": {
-          "2021": 34.3,
-          "2024": 38.8
+          "2021": 32.6,
+          "2024": 39.1
         }
       },
       "UNA Puno": {
         "not_in_sjr_pct": {
-          "2021": 80.8,
-          "2024": 44.4
+          "2021": 81.0,
+          "2024": 44.6
         },
         "q1_q2_pct": {
           "2021": 6.0,
-          "2024": 17.2
+          "2024": 17.0
         }
       },
       "UNALM": {
         "not_in_sjr_pct": {
-          "2021": 43.6,
-          "2024": 34.1
+          "2021": 43.1,
+          "2024": 31.4
         },
         "q1_q2_pct": {
-          "2021": 30.4,
-          "2024": 45.5
+          "2021": 30.8,
+          "2024": 46.2
         }
       },
       "UPC": {
         "not_in_sjr_pct": {
-          "2021": 38.6,
-          "2024": 26.8
+          "2021": 39.6,
+          "2024": 27.5
         },
         "q1_q2_pct": {
-          "2021": 31.8,
-          "2024": 40.3
+          "2021": 31.5,
+          "2024": 38.7
         }
       },
       "UTP": {
         "not_in_sjr_pct": {
-          "2021": 58.2,
-          "2024": 22.6
+          "2021": 57.6,
+          "2024": 23.8
         },
         "q1_q2_pct": {
-          "2021": 15.3,
-          "2024": 36.7
+          "2021": 15.2,
+          "2024": 37.0
         }
       },
       "USMP": {
         "not_in_sjr_pct": {
-          "2021": 54.0,
-          "2024": 44.4
+          "2021": 54.6,
+          "2024": 46.2
         },
         "q1_q2_pct": {
-          "2021": 14.9,
-          "2024": 25.4
+          "2021": 14.8,
+          "2024": 24.8
         }
       },
       "UPeU": {
         "not_in_sjr_pct": {
-          "2021": 60.7,
-          "2024": 44.0
+          "2021": 61.6,
+          "2024": 43.7
         },
         "q1_q2_pct": {
-          "2021": 17.2,
-          "2024": 31.5
-        }
-      },
-      "UPN": {
-        "not_in_sjr_pct": {
-          "2021": 34.0,
-          "2024": 29.2
-        },
-        "q1_q2_pct": {
-          "2021": 20.0,
-          "2024": 38.0
+          "2021": 17.1,
+          "2024": 31.3
         }
       },
       "URP": {
         "not_in_sjr_pct": {
-          "2021": 57.2,
-          "2024": 32.9
+          "2021": 58.0,
+          "2024": 33.7
         },
         "q1_q2_pct": {
-          "2021": 7.5,
-          "2024": 33.6
+          "2021": 7.6,
+          "2024": 31.9
+        }
+      },
+      "UPN": {
+        "not_in_sjr_pct": {
+          "2021": 38.1,
+          "2024": 29.2
+        },
+        "q1_q2_pct": {
+          "2021": 22.6,
+          "2024": 36.9
         }
       },
       "Continental": {
         "not_in_sjr_pct": {
-          "2021": 43.3,
+          "2021": 43.0,
           "2024": 19.4
         },
         "q1_q2_pct": {
-          "2021": 16.7,
-          "2024": 44.8
-        }
-      },
-      "UNSM": {
-        "not_in_sjr_pct": {
-          "2021": 72.3,
-          "2024": 63.4
-        },
-        "q1_q2_pct": {
-          "2021": 10.3,
-          "2024": 18.3
+          "2021": 16.5,
+          "2024": 44.3
         }
       },
       "ULima": {
         "not_in_sjr_pct": {
-          "2021": 51.5,
-          "2024": 55.0
+          "2021": 52.0,
+          "2024": 54.6
         },
         "q1_q2_pct": {
-          "2021": 35.9,
-          "2024": 28.2
+          "2021": 34.9,
+          "2024": 27.8
+        }
+      },
+      "Wiener": {
+        "not_in_sjr_pct": {
+          "2021": 41.7,
+          "2024": 30.4
+        },
+        "q1_q2_pct": {
+          "2021": 20.0,
+          "2024": 34.2
         }
       }
-    },
-    "norway_by_year": [
-      {
-        "year": "2015",
-        "articles": "5417",
-        "norway_1_or_2": "1499",
-        "norway_2": "299"
-      },
-      {
-        "year": "2016",
-        "articles": "6012",
-        "norway_1_or_2": "1738",
-        "norway_2": "290"
-      },
-      {
-        "year": "2017",
-        "articles": "6434",
-        "norway_1_or_2": "1906",
-        "norway_2": "312"
-      },
-      {
-        "year": "2018",
-        "articles": "7254",
-        "norway_1_or_2": "2170",
-        "norway_2": "345"
-      },
-      {
-        "year": "2019",
-        "articles": "9393",
-        "norway_1_or_2": "2459",
-        "norway_2": "376"
-      },
-      {
-        "year": "2020",
-        "articles": "11087",
-        "norway_1_or_2": "3207",
-        "norway_2": "429"
-      },
-      {
-        "year": "2021",
-        "articles": "13936",
-        "norway_1_or_2": "3675",
-        "norway_2": "478"
-      },
-      {
-        "year": "2022",
-        "articles": "14134",
-        "norway_1_or_2": "3943",
-        "norway_2": "430"
-      },
-      {
-        "year": "2023",
-        "articles": "14733",
-        "norway_1_or_2": "4275",
-        "norway_2": "483"
-      },
-      {
-        "year": "2024",
-        "articles": "15128",
-        "norway_1_or_2": "4937",
-        "norway_2": "468"
-      },
-      {
-        "year": "2025",
-        "articles": "16335",
-        "norway_1_or_2": "5393",
-        "norway_2": "601"
-      }
-    ]
+    }
   }
 }
