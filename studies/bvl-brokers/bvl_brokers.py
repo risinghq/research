@@ -111,13 +111,19 @@ def run(db: Path, out: Path) -> dict[str, object]:
     source = study.SOURCE.replace("BVL daily quotes", "amounts traded by each SAB")
     last_year = int(shares.index.max())
     year = figures.Axis("year")
+    leader = shown["leader"].iloc[-1]
+    leader_name = names[leader].title().replace("Sab", "SAB")
+    led = int((shown["leader"] == leader).sum())
+    firms_peak = int(shown.index[int(np.argmax(shown["firms"].to_numpy()))])
 
     figures.lines(
         out,
         "hhi",
         {"Yearly shares": shown["hhi"], "Median day": shown["daily_hhi"]},
         figures.Style(
-            "Concentration of BVL brokerage",
+            f"BVL brokerage concentration has no trend: the yearly HHI has moved "
+            f"between {shown['hhi'].min():,.0f} and {shown['hhi'].max():,.0f} "
+            f"since {first}",
             f"Herfindahl-Hirschman index, 0 to 10,000. {last_year} is partial.",
             source,
         ),
@@ -128,7 +134,9 @@ def run(db: Path, out: Path) -> dict[str, object]:
         "top-shares",
         {"Largest firm": shown["top1"] * 100, "Three largest": shown["top3"] * 100},
         figures.Style(
-            "Share of the amount traded through the largest firms",
+            f"The three largest firms have handled between "
+            f"{shown['top3'].min():.1%} and {shown['top3'].max():.1%} of each "
+            f"year's amount since {first}",
             "Percent of bought plus sold, by each year's ranking",
             source,
             unit="%",
@@ -141,7 +149,8 @@ def run(db: Path, out: Path) -> dict[str, object]:
         "firms",
         {"Firms": shown["firms"]},
         figures.Style(
-            "Brokerage firms with any amount traded in the year",
+            f"The firms trading on the BVL went from {shown['firms'][firms_peak]} "
+            f"in {firms_peak} to {shown['firms'].iloc[-1]} in {last_year}",
             "Firms per year",
             source,
         ),
@@ -153,7 +162,8 @@ def run(db: Path, out: Path) -> dict[str, object]:
         "leaders",
         {f"{names[code]} ({code})": shares[code] * 100 for code in leaders.index},
         figures.Style(
-            f"Yearly share of the three largest firms in {last_year}",
+            f"{leader_name} led BVL brokerage in {led} of the {len(shown)} years "
+            f"since {first}",
             "Percent of bought plus sold",
             source,
             unit="%",

@@ -93,20 +93,6 @@
       "devengado": 582216702
     }
   },
-  "unmsm_against_communique": {
-    "total": {
-      "communique": 17296489,
-      "mef_pia": -6485102
-    },
-    "goods_and_services": {
-      "communique": 13484620,
-      "mef_pia": 13484620
-    },
-    "capital": {
-      "communique": 3811869,
-      "mef_pia": 3811869
-    }
-  },
   "ordinary_pia_all": {
     "2012": 1731859405,
     "2013": 1987688536,
@@ -123,10 +109,6 @@
     "2024": 5096451569,
     "2025": 4997072184,
     "2026": 4699167815
-  },
-  "ordinary_pia_cut_vs_rectors": {
-    "rectors": 288000000,
-    "mef_pia": 297904369
   },
   "all_execution_pct": {
     "2012": 70.1,

@@ -1,5 +1,5 @@
 ---
-summary: How many BVL stocks trade, how often, and whether liquidity fell during MSCI's 2015-16 review.
+summary: Fewer BVL stocks trade than in 1996, most trade on few days, and the same amount moved prices about 2.2 times as much during MSCI's 2015-16 review of Peru.
 topic: bvl
 status: finished
 published: 2026-11-14
@@ -8,12 +8,48 @@ data: 2026-11-13
 
 # BVL liquidity since 1996
 
-How easy has it been to trade a Peruvian stock on the Lima Stock Exchange
-(BVL), and did liquidity fall during MSCI's 2015-16 review of Peru's Emerging
-Markets status?
+This article measures how easy it has been to trade a Peruvian stock on the
+Lima Stock Exchange (BVL) since 1996, and whether liquidity fell while MSCI
+reviewed Peru's Emerging Markets status in 2015 and 2016.
 
-The data are the BVL daily quotes the SMV publishes, 1996-01-02 to 2026-11-13:
-619 local share tickers and 19,029 stock months with an illiquidity ratio.
+MSCI opened a consultation on moving Peru to Frontier Markets on 3 August 2015
+and kept Peru as an Emerging Market in June 2016. The data are the BVL daily
+quotes the SMV publishes, 1996-01-02 to 2026-11-13: 619 local share tickers
+and 19,029 stock months with an illiquidity ratio.
+
+- 239 local stocks traded in 1996, 147 in 2010 and 100 in 2025.
+- In every year since 2000 the median active stock traded on less than a third
+  of market days. Only 6% to 27% traded on 80% or more of them.
+- Trading moved prices most in 2001-03 and again in 2015-16, and least in 2007.
+- During MSCI's review the same traded amount moved prices about 2.2 times as
+  much as in the year before. The rise began in March 2015, five months before
+  the consultation opened.
+
+## How many stocks trade, and how often
+
+The number of local stocks with at least one trade fell by more than half.
+
+![The local stocks that traded fell from 239 in 1996 to 100 in 2025](https://research.rising.sh/bvl-liquidity/active-stocks.svg)
+
+Most of the stocks that do trade, trade rarely. In 2020 the median active stock
+traded on 5% of market days.
+
+![Each year only 6% to 27% of active stocks traded on 80% or more of market days](https://research.rising.sh/bvl-liquidity/coverage.svg)
+
+## How much trading moves prices
+
+Illiquidity measures how far the same traded amount moves a price. The yearly
+effects run from −0.86 in 2007, the most liquid year, to +1.03 in 2002. From
+2010 to 2014 they sat between −0.46 and −0.72.
+
+![Trading moved BVL prices most in 2002 and least in 2007](https://research.rising.sh/bvl-liquidity/illiquidity.svg)
+
+Mean monthly log illiquidity was −0.27 from August 2014 to July 2015, +0.50
+during the review (August 2015 to June 2016) and −0.22 in the year after Peru
+kept its status. The rise of 0.77 log points began in March 2015, and the fall
+began in March 2016, three months before the decision.
+
+![During MSCI's 2015-16 review the same amount traded moved prices 2.2 times as much as in the year before](https://research.rising.sh/bvl-liquidity/illiquidity-msci.svg)
 
 ## Method
 
@@ -34,34 +70,7 @@ A local share is a ticker of the BVL form (`ALICORC1`: letters, a class letter,
 a series digit) whose name does not say fund or ETF. Foreign listings such as
 `BAP` or `AMD` are left out.
 
-## Findings
-
-**Fewer stocks trade, and most trade rarely.** 239 local stocks traded in 1996,
-147 in 2010 and 100 in 2025. In every year since 2000 the median active stock
-traded on less than a third of market days; in 2020 it traded on 5%. The share
-that traded on 80% or more of days has stayed between 6% and 27%.
-
-![Active stocks](https://research.rising.sh/bvl-liquidity/active-stocks.svg)
-
-![Coverage](https://research.rising.sh/bvl-liquidity/coverage.svg)
-
-**Illiquidity peaked in 2001-03 and again in 2015-16.** The yearly effects run
-from −0.86 (2007, the most liquid year) to +1.03 (2002). After the 2007 boom,
-2010-14 sat between −0.46 and −0.72.
-
-![Illiquidity](https://research.rising.sh/bvl-liquidity/illiquidity.svg)
-
-**The 2015-16 rise started before MSCI's consultation.** Mean monthly log
-illiquidity was −0.27 from August 2014 to July 2015, +0.50 during the review
-(August 2015 to June 2016) and −0.22 in the year after Peru kept its status.
-The difference of 0.77 log points means the same traded amount moved prices
-about 2.2 times as much during the review. The rise began in March 2015, five
-months before MSCI opened the consultation, and fell back from March 2016, three
-months before the decision.
-
-![Around the MSCI review](https://research.rising.sh/bvl-liquidity/illiquidity-msci.svg)
-
-## What this does not show
+## Limits
 
 - **It does not isolate MSCI.** 2015 also had the end of the commodity boom, a
   falling sol and outflows from emerging markets. The timing fits a market that

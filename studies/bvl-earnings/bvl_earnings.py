@@ -306,12 +306,21 @@ def _figures(
 ) -> None:
     rule = {RULE_FROM.date().isoformat(): "SMV 013-2014 in force"}
     quarter = figures.Axis("quarter")
+    ends = pd.DatetimeIndex(by_quarter.index)
+    ruled = by_quarter.loc[ends + pd.offsets.MonthEnd(1) >= RULE_FROM]
+    fourth = pd.DatetimeIndex(ruled.index).month == 12
+    lag = ruled["median_lag"]
+    worst = int(np.argmax(by_quarter["late"].to_numpy()))
+    busiest = int(shares.index[int(np.argmax(shares.to_numpy()))])
+    busiest_day = "the due day" if busiest == 0 else f"day {busiest}"
     figures.lines(
         out,
         "lag",
         {"Median days after quarter end": by_quarter["median_lag"]},
         figures.Style(
-            "How long issuers take to file a quarterly statement",
+            f"Since mid-2014 the median issuer has filed {lag[~fourth].mode()[0]:.0f}"
+            f" days after a quarter ends and {lag[fourth].mode()[0]:.0f} after the"
+            " fourth",
             "Median days from the end of the fiscal quarter to the filing,"
             " individual statements",
             STATEMENTS_SOURCE,
@@ -328,7 +337,8 @@ def _figures(
             "Filed after it": by_quarter["late"] * 100,
         },
         figures.Style(
-            "Share of statements filed on the due day and after it",
+            f"{by_quarter['late'].iloc[worst]:.1%} of {ends[worst].to_period('Q')}"
+            " statements came after the ordinary limit, the most of any quarter",
             "Percent of individual statements. The due day is the SMV limit,"
             " moved past closed days.",
             STATEMENTS_SOURCE,
@@ -343,8 +353,9 @@ def _figures(
         "filing-day",
         shares * 100,
         figures.Style(
-            "Filing day against the due day, since July 2014",
-            "Percent of individual statements by market day; 0 is the due day",
+            f"Since July 2014 the most common filing day is {busiest_day}, with"
+            f" {shares.max():.1%} of statements",
+            "Percent of individual statements by calendar day; 0 is the due day",
             STATEMENTS_SOURCE,
             unit="%",
             decimals=1,
@@ -355,21 +366,24 @@ def _figures(
         grid, sample["column"].to_numpy(), sample["day0"].to_numpy(), SPAN
     )
     offsets = pd.Index(range(SPAN[0], SPAN[1] + 1), name="day")
+    paths = {
+        name: pd.Series(
+            np.nancumsum(
+                np.nanmean(returns[(sample["tercile"] == name).to_numpy()], axis=0)
+            )
+            * 100,
+            offsets,
+        )
+        for name in ("good", "middle", "bad")
+    }
+    gap = paths["good"].iloc[-1] - paths["bad"].iloc[-1]
     figures.lines(
         out,
         "drift",
-        {
-            f"{name.capitalize()} news": pd.Series(
-                np.nancumsum(
-                    np.nanmean(returns[(sample["tercile"] == name).to_numpy()], axis=0)
-                )
-                * 100,
-                offsets,
-            )
-            for name in ("good", "middle", "bad")
-        },
+        {f"{name.capitalize()} news": path for name, path in paths.items()},
         figures.Style(
-            "Mean cumulative abnormal return around a quarterly filing",
+            f"By day {offsets[-1]} stocks with good earnings news end {gap:.1f}"
+            " points above those with bad news",
             "Cumulative from the close of day -6, by tercile of the change in"
             " net income from a year before, over assets",
             EVENTS_SOURCE,

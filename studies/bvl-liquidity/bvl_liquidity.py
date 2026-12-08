@@ -103,6 +103,12 @@ def run(db: Path, out: Path) -> dict[str, object]:
     monthly = time_effects(np.log(amihud["amihud"]), amihud["ticker"], amihud["month"])
     monthly.index = pd.PeriodIndex(monthly.index).to_timestamp()
     complete = coverage.loc[coverage.index < pd.Timestamp.today().year]
+    stocks = complete["stocks"]
+    often = complete["daily_share"]
+    shift = msci_shift(monthly)
+    review = np.exp(
+        shift["review_2015_08_to_2016_06"] - shift["before_2014_08_to_2015_07"]
+    )
 
     year, month = figures.Axis("year"), figures.Axis("month")
     figures.lines(
@@ -110,7 +116,8 @@ def run(db: Path, out: Path) -> dict[str, object]:
         "active-stocks",
         {"Local stocks that traded": complete["stocks"]},
         figures.Style(
-            "Local stocks with at least one trade, per year",
+            f"The local stocks that traded fell from {stocks.iloc[0]} in "
+            f"{stocks.index[0]} to {stocks.iloc[-1]} in {stocks.index[-1]}",
             "Stocks",
             SOURCE,
             unit="stocks",
@@ -125,7 +132,8 @@ def run(db: Path, out: Path) -> dict[str, object]:
             "Traded on under 20% of days": complete["rare_share"] * 100,
         },
         figures.Style(
-            "How often a listed local stock trades",
+            f"Each year only {often.min():.0%} to {often.max():.0%} of active "
+            f"stocks traded on 80% or more of market days",
             "Percent of active stocks. Coverage counts the days between a stock's"
             " first and last trade.",
             SOURCE,
@@ -146,7 +154,8 @@ def run(db: Path, out: Path) -> dict[str, object]:
             "12-month mean": monthly.rolling(12, min_periods=6).mean(),
         },
         figures.Style(
-            "Price impact of trading (Amihud), net of each stock's own level",
+            f"Trading moved BVL prices most in {yearly.idxmax()} and least in "
+            f"{yearly.idxmin()}",
             illiquidity,
             SOURCE,
             decimals=2,
@@ -161,7 +170,8 @@ def run(db: Path, out: Path) -> dict[str, object]:
         "illiquidity-msci",
         {"Monthly": window},
         figures.Style(
-            "Illiquidity around MSCI's 2015-16 review of Peru",
+            f"During MSCI's 2015-16 review the same amount traded moved prices "
+            f"{review:.1f} times as much as in the year before",
             illiquidity,
             SOURCE,
             decimals=2,
@@ -177,7 +187,7 @@ def run(db: Path, out: Path) -> dict[str, object]:
         "stock_months": len(amihud),
         "coverage_by_year": study.records(complete.round(3)),
         "illiquidity_by_year": study.records(yearly.round(3).rename("effect")),
-        "msci": msci_shift(monthly),
+        "msci": shift,
     }
     study.write_numbers(out, numbers)
     return numbers
