@@ -9,8 +9,11 @@ import csv
 import io
 import time
 
-import httpx2
+from typing import TYPE_CHECKING
 
+
+if TYPE_CHECKING:
+    import httpx2
 
 CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv"
 SOURCE = "FRED, Federal Reserve Bank of St. Louis"
