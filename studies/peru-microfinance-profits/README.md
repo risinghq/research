@@ -8,13 +8,14 @@ data: 2026-09-30
 
 # The profits of Peru's microfinance firms
 
+This article asks how much Peru's microfinance firms earned in 2026, against
+earlier years, and which firms earned more on their equity.
+
 The Superintendencia de Banca, Seguros y AFP (SBS) supervises four systems of
 microfinance firms: the cajas municipales, savings banks owned by
 municipalities; the cajas rurales; the empresas financieras; and the empresas
 de crédito. Each month it publishes every firm's balance sheet, income
-statement and indicators. On 2026-11-20
-[Gestión](https://gestion.pe/economia/empresas/cajas-municipales-y-rurales-ganan-el-doble-que-hace-un-ano-cuales-son-las-5-mas-rentables-noticia/)
-reported that the cajas earned twice as much as a year before.
+statement and indicators.
 
 - The cajas municipales earned S/ 1,124.5 million from January to September
   2026, up 93.1% on 2025. Their best January to September before 2025 was
@@ -34,7 +35,8 @@ reported that the cajas earned twice as much as a year before.
 ![Microfinance profits, January to September](https://research.rising.sh/peru-microfinance-profits/profits.svg)
 
 Net profit is the year to date, so each point is January to September of its
-year, in current soles. The pandemic shows as the drop of 2020 and 2021: the
+year, in current soles. The cajas municipales' S/ 1,124.5 million of 2026 is
+93.1% more than 2025's. The pandemic shows as the drop of 2020 and 2021: the
 cajas municipales lost S/ 14.6 million in 2021, and the financieras lost money
 in both years.
 
@@ -43,7 +45,8 @@ in both years.
 ![Return on equity by firm](https://research.rising.sh/peru-microfinance-profits/roe.svg)
 
 Return on equity is the SBS's net profit over average equity, annualised. The
-red tick marks September 2025.
+red tick marks September 2025. 22 of the 26 firms that reported in both
+Septembers had a higher return than a year before.
 
 The five cajas municipales with the highest return are CMCP Lima (30.6%),
 Piura (30.1%), Huancayo (29.2%), Cusco (25.8%) and Arequipa (23.1%). CMCP Lima
@@ -62,9 +65,9 @@ positive return.
 ![Loans in arrears by firm](https://research.rising.sh/peru-microfinance-profits/arrears.svg)
 
 Arrears are loans past due or in court collection over direct loans, the
-SBS's "morosidad". They rose at three cajas municipales, Del Santa, Maynas and
-Paita, and fell at the other eight and at every caja rural, financiera and
-empresa de crédito.
+SBS's "morosidad". They fell at 23 of the 26 firms: eight cajas municipales
+and every caja rural, financiera and empresa de crédito. They rose at three
+cajas municipales, Del Santa, Maynas and Paita.
 
 ## Limits
 

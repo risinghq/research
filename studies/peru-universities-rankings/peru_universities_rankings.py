@@ -5,6 +5,10 @@ OpenAlex, and set the global rankings' first places in Peru beside it.
 `ranks.csv`, `leiden.csv` and `staff.csv` were read by hand from each source's
 own pages. `openalex.py` fetches the OpenAlex files; this script reads no
 network.
+
+The data feed two articles: how much the universities publish, in this
+folder, and where they publish, in `peru-universities-journals`. The site
+reads each chart beside its article's README, so this script writes both.
 """
 
 import argparse
@@ -24,6 +28,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Mapping, Sequence
 
 OUT = Path(__file__).parent
+JOURNALS_SLUG = "peru-universities-journals"
 OPENALEX = "OpenAlex, fetched 2026-11-21 (CC0)"
 REGISTER = f"{OPENALEX}; SUNEDU register (ODC-BY)"
 SJR = f"{OPENALEX}; SCImago Journal Rank"
@@ -41,6 +46,9 @@ JOURNALS = {
 LEIDEN = "OpenAlex, fetched 2026-11-21; CWTS Leiden Ranking Open Edition 2026"
 STAFF = "OpenAlex, fetched 2026-11-21; THE World University Rankings 2027 data, with permission"
 WINDOW = "2021 to 2024"
+# The series start in 2015; OpenAlex is still adding 2025 articles.
+FIRST = "2015"
+LAST = "2024"
 GROUPS = {
     "public": "Public",
     "private": "Private, licensed",
@@ -83,6 +91,12 @@ def descending(values: Mapping[str, float]) -> dict[str, float]:
     return dict(sorted(values.items(), key=lambda kv: -kv[1]))
 
 
+def ends(values: Mapping[str, float]) -> tuple[str, str]:
+    """The names with the highest and the lowest value."""
+    order = list(descending(values))
+    return order[0], order[-1]
+
+
 class Record:
     """The OpenAlex counts of every university with an OpenAlex record."""
 
@@ -104,10 +118,14 @@ class Record:
 
 def concentration_chart(record: Record) -> dict[str, object]:
     top = record.largest(15, "core")
+    total = sum(row["core"] for row in record.output.values())
+    ten = sum(record.output[c]["core"] for c in top[:10])
     return bars(
         figures.Style(
-            "Articles in core journals",
-            f"Journal articles {WINDOW}; the 15 universities with most",
+            f"Ten universities hold {share(ten, total)}% of the core-journal "
+            f"articles of Peru's universities, {WINDOW}",
+            f"Journal articles in core journals, {WINDOW}; the 15 universities "
+            "with most",
             REGISTER,
             "",
         ),
@@ -118,40 +136,39 @@ def concentration_chart(record: Record) -> dict[str, object]:
 
 def core_share_chart(record: Record) -> dict[str, object]:
     top = record.largest(SHOWN)
-    values = {
-        record.short(c): share(record.output[c]["core"], record.output[c]["articles"])
-        for c in top
-    }
+    values = descending(
+        {
+            record.short(c): share(
+                record.output[c]["core"], record.output[c]["articles"]
+            )
+            for c in top
+        }
+    )
+    high, low = ends(values)
     return bars(
         figures.Style(
-            "Share of articles in core journals",
-            f"The {SHOWN} universities with most journal articles, {WINDOW}",
+            f"Of the {SHOWN} universities with most articles, {high} placed "
+            f"{values[high]}% in core journals and {low} {values[low]}%",
+            f"Share of journal articles in core journals, {WINDOW}",
             OPENALEX,
             "%",
         ),
-        descending(values),
+        values,
         "Share in core journals",
     )
 
 
-def venues_chart(
+def venues_shares(
     record: Record, venues: Sequence[Mapping[str, str]]
-) -> dict[str, object]:
-    values = {
-        record.short(row["code"]): share(
-            int(row["top5"]), record.output[row["code"]]["articles"]
-        )
-        for row in venues
-    }
-    return bars(
-        figures.Style(
-            "Articles in the university's five most-used journals",
-            f"Share of journal articles, {WINDOW}; the {SHOWN} universities with most",
-            OPENALEX,
-            "%",
-        ),
-        descending(values),
-        "Share in five journals",
+) -> dict[str, float]:
+    """Each university's share of articles in its five most-used journals."""
+    return descending(
+        {
+            record.short(row["code"]): share(
+                int(row["top5"]), record.output[row["code"]]["articles"]
+            )
+            for row in venues
+        }
     )
 
 
@@ -174,9 +191,12 @@ def per_staff(record: Record, staff: Sequence[Mapping[str, str]]) -> dict[str, f
 
 
 def staff_chart(values: Mapping[str, float]) -> dict[str, object]:
+    high, low = ends(values)
     return bars(
         figures.Style(
-            "Core articles per academic staff member",
+            f"{high} published {values[high]:.1f} core articles per academic staff "
+            f"member, {values[high] / values[low]:.0f} times {low}'s "
+            f"{values[low]:.2f}",
             f"Core-journal articles {WINDOW} over staff in THE's 2027 data",
             STAFF,
             "",
@@ -187,14 +207,14 @@ def staff_chart(values: Mapping[str, float]) -> dict[str, object]:
     )
 
 
-def group_lines(
-    rows: Sequence[Mapping[str, str]], column: str, title: str
-) -> dict[str, object]:
+def growth_chart(rows: Sequence[Mapping[str, str]]) -> dict[str, object]:
+    core = {(row["group"], row["year"]): int(row["core"]) for row in rows}
+    times = {key: core[key, LAST] / core[key, FIRST] for key in ("public", "private")}
     series = [
         {
             "label": name,
             "points": [
-                {"x": row["year"], "y": int(row[column])}
+                {"x": row["year"], "y": int(row["core"])}
                 for row in rows
                 if row["group"] == key
             ],
@@ -204,8 +224,11 @@ def group_lines(
     return figures.chart(
         "line",
         figures.Style(
-            title,
-            "Articles with an author at a university of the group; 2025 still filling",
+            f"Public universities published {times['public']:.1f} times as many "
+            f"core-journal articles in {LAST} as in {FIRST}, licensed private ones "
+            f"{times['private']:.1f} times",
+            "Core-journal articles with an author at a university of the group; "
+            "2025 still filling",
             REGISTER,
             "articles",
         ),
@@ -218,6 +241,12 @@ def journals_chart(
     journals: Sequence[Mapping[str, str]], years: Sequence[Mapping[str, str]]
 ) -> dict[str, object]:
     names = {row["source"]: row["journal"] for row in journals}
+    shown = dict.fromkeys(row["source"] for row in years)
+    charted = [row for row in journals if row["source"] in shown]
+    if any(row["country"] == "PE" or row["core"] == "True" for row in charted):
+        message = "the title calls the charted journals foreign and not core"
+        raise ValueError(message)
+    peru = sum(int(row["peru"]) for row in charted)
     series = [
         {
             "label": JOURNALS.get(names[source], names[source]),
@@ -227,12 +256,13 @@ def journals_chart(
                 if row["source"] == source
             ],
         }
-        for source in dict.fromkeys(row["source"] for row in years)
+        for source in shown
     ]
     return figures.chart(
         "line",
         figures.Style(
-            "Peruvian articles in three foreign journals",
+            f"Three foreign journals outside the core set published {peru:,} "
+            f"Peruvian articles from {WINDOW}",
             f"Articles a year with a Peruvian author, in the three journals with most "
             f"of them in {WINDOW}; none is core",
             OPENALEX,
@@ -277,10 +307,12 @@ def citing_chart(shares: Mapping[str, Mapping[str, object]]) -> dict[str, object
         }
         for name in order
     ]
+    high, low = points[0], points[-1]
     return figures.chart(
         "bars",
         figures.Style(
-            "Citations that come from core journals",
+            f"{high['y']:.0f}% of the works citing {high['x']}'s articles are in "
+            f"core journals, {low['y']:.0f}% of those citing {low['x']}'s",
             "Works citing three random samples of 100 articles each, 2021 to 2024; "
             "whiskers span the samples",
             OPENALEX,
@@ -307,10 +339,13 @@ def top10_chart(
         }
     )
     core = [{"x": name, "y": float(row["pp_top10"])} for name, row in leiden.items()]
+    lead = next(iter(every))
     return figures.chart(
         "bars",
         figures.Style(
-            "Articles among the world's 10% most cited",
+            f"{lead} has the most articles among the world's 10% most cited on "
+            f"OpenAlex's count, {every[lead]}%, and {leiden[lead]['pp_top10']}% on "
+            "Leiden's",
             f"{WINDOW}; OpenAlex counts every article and citing work, Leiden "
             "core articles, core citations and fractional authorship",
             LEIDEN,
@@ -332,6 +367,9 @@ def followed_chart(
     record: Record, rows: Sequence[Mapping[str, str]]
 ) -> dict[str, object]:
     code = {record.short(c): c for c in {row["code"] for row in rows}}
+    count = {(row["code"], row["year"]): int(row["articles"]) for row in rows}
+    fastest = max(FOLLOWED, key=lambda n: count[code[n], LAST] / count[code[n], FIRST])
+    then, now = count[code[fastest], FIRST], count[code[fastest], LAST]
     series = [
         {
             "label": name,
@@ -346,8 +384,10 @@ def followed_chart(
     return figures.chart(
         "line",
         figures.Style(
-            "Journal articles a year",
-            "The five universities with most articles; 2025 still filling",
+            f"{fastest} published {now:,} journal articles in {LAST}, "
+            f"{now / then:.0f} times its {then:,} of {FIRST}",
+            "Journal articles a year, the five universities with most; "
+            "2025 still filling",
             OPENALEX,
             "articles",
         ),
@@ -445,19 +485,54 @@ def grade_chart(
     record: Record,
     grades: Grades,
     measure: Callable[[Sequence[Article]], float],
-    style: figures.Style,
+    style: Callable[[str, float, str, float], figures.Style],
     series: str,
 ) -> dict[str, object]:
-    values = {record.short(c): measure(grades.of(c)) for c in grades.largest(SHOWN)}
-    return bars(style, descending(values), series)
+    """Bars of `measure` for the largest universities; `style` titles the
+    chart from the highest and the lowest."""
+    values = descending(
+        {record.short(c): measure(grades.of(c)) for c in grades.largest(SHOWN)}
+    )
+    high, low = ends(values)
+    return bars(style(high, values[high], low, values[low]), values, series)
+
+
+def top_quartiles_style(
+    high: str, top: float, low: str, bottom: float
+) -> figures.Style:
+    return figures.Style(
+        f"Of the {SHOWN} universities with most articles, {high} placed {top:.0f}% "
+        f"in Q1 or Q2 journals and {low} {bottom:.0f}%",
+        f"Share in journals SJR ranks Q1 or Q2 in the article's year, {WINDOW}",
+        SJR,
+        "%",
+    )
+
+
+def unlisted_style(high: str, top: float, low: str, bottom: float) -> figures.Style:
+    return figures.Style(
+        f"{high} published {top:.0f}% of its articles in journals SJR does not "
+        f"list, {low} {bottom:.0f}%",
+        f"Share in journals outside SJR in the article's year, {WINDOW}; "
+        f"the {SHOWN} universities with most articles",
+        SJR,
+        "%",
+    )
 
 
 def graded_years_chart(rows: Sequence[Mapping[str, str]]) -> dict[str, object]:
     columns = {"norway_1_or_2": "Level 1 or 2", "norway_2": "Level 2"}
+    year = {row["year"]: row for row in rows}
+    level2 = {
+        y: share(int(year[y]["norway_2"]), int(year[y]["articles"]))
+        for y in (FIRST, LAST)
+    }
     return figures.chart(
         "line",
         figures.Style(
-            "Peruvian articles in graded journals",
+            "The share of Peruvian articles in leading journals "
+            f"{'fell' if level2[LAST] < level2[FIRST] else 'rose'} from "
+            f"{level2[FIRST]}% in {FIRST} to {level2[LAST]}% in {LAST}",
             "Share of journal articles with a Peruvian author, by the journal's "
             "level in the Norwegian register as OpenAlex lists it today",
             f"{OPENALEX}; Norwegian Register for Scientific Journals",
@@ -519,56 +594,41 @@ def summary(record: Record, groups: Sequence[Mapping[str, str]]) -> dict[str, ob
 
 
 def run(out: Path) -> dict[str, object]:
+    """Write this article's charts and numbers to `out` and the journals
+    article's charts to `out`'s sibling folder of that name."""
     record = Record(OUT)
     groups = read_csv(OUT / "groups.csv")
     journals = read_csv(OUT / "journals.csv")
-    venues = read_csv(OUT / "venues.csv")
     leiden = {row.pop("university"): row for row in read_csv(OUT / "leiden.csv")}
     staff = per_staff(record, read_csv(OUT / "staff.csv"))
     citing = citing_shares(record, read_csv(OUT / "citing.csv"))
     grades = Grades(OUT)
     by_year = read_csv(OUT / "grades-by-year.csv")
-    charts = {
+    how_much = {
+        "growth": growth_chart(groups),
+        "articles": followed_chart(record, read_csv(OUT / "articles-by-year.csv")),
+        "concentration": concentration_chart(record),
+        "core-share": core_share_chart(record),
+        "per-staff": staff_chart(staff),
+    }
+    where = {
+        "journals": journals_chart(journals, read_csv(OUT / "journal-years.csv")),
         "top-quartiles": grade_chart(
-            record,
-            grades,
-            top_quartiles,
-            figures.Style(
-                "Articles in top-quartile journals",
-                f"Share in journals SJR ranks Q1 or Q2 in the article's year, "
-                f"{WINDOW}; the {SHOWN} universities with most",
-                SJR,
-                "%",
-            ),
-            "Share in Q1 or Q2",
+            record, grades, top_quartiles, top_quartiles_style, "Share in Q1 or Q2"
         ),
         "not-in-sjr": grade_chart(
-            record,
-            grades,
-            unlisted,
-            figures.Style(
-                "Articles in journals SJR does not list",
-                f"Share in journals outside SJR in the article's year, {WINDOW}; "
-                f"the {SHOWN} universities with most",
-                SJR,
-                "%",
-            ),
-            "Share not in SJR",
+            record, grades, unlisted, unlisted_style, "Share not in SJR"
         ),
         "graded-years": graded_years_chart(by_year),
-        "concentration": concentration_chart(record),
-        "growth": group_lines(groups, "core", "Articles a year in core journals"),
-        "growth-all": group_lines(groups, "articles", "Journal articles a year"),
-        "core-share": core_share_chart(record),
-        "venues": venues_chart(record, venues),
-        "journals": journals_chart(journals, read_csv(OUT / "journal-years.csv")),
-        "per-staff": staff_chart(staff),
         "top10": top10_chart(record, leiden),
         "citing": citing_chart(citing),
-        "articles": followed_chart(record, read_csv(OUT / "articles-by-year.csv")),
     }
-    for name, value in charts.items():
+    for name, value in how_much.items():
         figures.write(out, name, value)
+    sibling = out.parent / JOURNALS_SLUG
+    sibling.mkdir(exist_ok=True)
+    for name, value in where.items():
+        figures.write(sibling, name, value)
     result = summary(record, groups) | {
         "universities": {
             record.short(c): {
@@ -579,7 +639,7 @@ def run(out: Path) -> dict[str, object]:
             }
             for c in record.largest(SHOWN)
         },
-        "venues_top5_pct": charts["venues"]["series"][0]["points"],  # type: ignore[index]
+        "venues_top5_pct": venues_shares(record, read_csv(OUT / "venues.csv")),
         "journals": journals,
         "core_per_staff": staff,
         "citing": citing,

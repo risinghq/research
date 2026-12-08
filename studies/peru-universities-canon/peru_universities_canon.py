@@ -1,13 +1,12 @@
 """The mining, gas and oil canon Peru's public universities receive: how much
 arrives, how much they spend and what they spend it on, from MEF's budget
-data, tested against the figures the press has reported since 2013.
+data.
 
 `--fetch` rebuilds `canon.csv`, `items.csv`, `projects.csv` and
 `universities.csv` from MEF, and the open years of `revenue.csv`. It streams
 about 5 GB of zips and takes ten minutes, so a plain run charts the committed
 tables. Revenue before 2025 is in Consulta Amigable de Ingresos only, which
-needs a browser, so its closed years and `revenue_2022_monthly.csv` are
-committed and not fetched.
+needs a browser, so its closed years are committed and not fetched.
 """
 
 import argparse
@@ -35,9 +34,6 @@ UNIT = "million soles"
 FIRST = 2012
 # Years the daily file holds; the zip's 2026 columns repeat 2025.
 DAILY = (2025, 2026)
-UNMSM = "510"
-SAN_ANTONIO_ABAD = "511"
-DEL_SANTA = "536"
 # Pliego 540 is the Asamblea Nacional de Rectores, which SUNEDU replaced in
 # 2014; every other pliego from 510 to 583 is a public university.
 NOT_A_UNIVERSITY = {"540"}
@@ -67,36 +63,6 @@ ITEMS_SHOWN = 10
 PROJECTS_SHOWN = 10
 BALANCES_SHOWN = 15
 
-# What the press reported, in soles and percent, with the year it covers.
-# El Búho, 2014-01-02, from a Contraloría press note on 2013.
-BUHO_2013 = {"available": 828_500_000, "pct": 14.1}
-# ProActivo, 2015-11-19, crediting El Comercio, on 2014.
-COMERCIO_2014 = {"received": 771_000_000, "spent": 216_200_000, "pct": 28.5}
-COMERCIO_2014_UNIVERSITIES = {
-    DEL_SANTA: {"received_over": 18_000_000, "spent": 14_000},
-    SAN_ANTONIO_ABAD: {"received_over": 154_000_000},
-    UNMSM: {"received_under": 100_000},
-}
-# Gestión, 2022-09-28, quoting the SNMPE on mining canon and royalties.
-SNMPE_2012_2021 = {"received": 2_072_000_000, "pct": 39.0}
-SNMPE_2021 = {"received": 306_000_000}
-SNMPE_2022 = {"received": 498_000_000, "canon": 392_000_000, "royalties": 106_000_000}
-# Its ten universities that received most in 2022, in millions of soles.
-SNMPE_2022_UNIVERSITIES = {
-    "513": 68,
-    "532": 67,
-    DEL_SANTA: 67,
-    "515": 60,
-    "531": 55,
-    "545": 37,
-    SAN_ANTONIO_ABAD: 11,
-    "560": 11,
-    "556": 11,
-    "520": 10,
-}
-# The months of 2022 the SNMPE counted: Gestión published on September 28.
-SNMPE_2022_MONTHS = 9
-
 REVENUE_SOURCE = (
     "MEF, Consulta Amigable de Ingresos and Datos Abiertos: Presupuesto y "
     "Ejecución de Ingresos"
@@ -123,7 +89,6 @@ RESOURCES = {
     "5": "Oil canon",
 }
 OTHER_RESOURCES = "Other"
-MINING = ("Mining canon", "Mining royalties")
 
 Budget = dict[tuple[str, ...], dict[str, float]]
 
@@ -367,38 +332,6 @@ def years(first: int, last: int) -> list[str]:
     return [str(y) for y in range(first, last + 1)]
 
 
-def canon_chart(table: Table, last: int) -> dict[str, object]:
-    def line(label: str, money: str) -> dict[str, object]:
-        points: list[dict[str, object]] = []
-        for year in years(FIRST, last):
-            point: dict[str, object] = {
-                "x": year,
-                "y": millions(table.total(money, fund=CANON, year=year)),
-            }
-            if money == "devengado" and year == str(last):
-                point["preliminary"] = True
-            points.append(point)
-        return {"label": label, "points": points}
-
-    return figures.chart(
-        "line",
-        figures.Style(
-            "Public universities' canon budget and spending",
-            "Opening budget (PIA), budget after the year's changes (PIM) and "
-            f"spending accrued (devengado) from canon and royalties, all public "
-            f"universities, current soles; {last} to date",
-            SOURCE,
-            UNIT,
-        ),
-        figures.Axis("year"),
-        [
-            line("Opening budget", "pia"),
-            line("Budget after changes", "pim"),
-            line("Spent", "devengado"),
-        ],
-    )
-
-
 def execution_pct(table: Table, year: str, **match: str) -> float:
     return share(
         table.total("devengado", fund=CANON, year=year, **match),
@@ -407,10 +340,15 @@ def execution_pct(table: Table, year: str, **match: str) -> float:
 
 
 def execution_chart(table: Table, closed: int) -> dict[str, object]:
+    pim = table.total("pim", fund=CANON, year=str(closed))
+    spent = table.total("devengado", fund=CANON, year=str(closed))
     return figures.chart(
         "columns",
         figures.Style(
-            "How much of their canon universities spend",
+            f"Public universities spent {share(spent, pim):.1f}% of their canon "
+            f"budget in {closed}, S/ {spent / 1e6:,.0f} million of "
+            f"S/ {pim / 1e6:,.0f} million, against "
+            f"{execution_pct(table, str(FIRST)):.1f}% in {FIRST}",
             "Canon and royalty spending accrued as a share of the budget after "
             "the year's changes, all public universities",
             SOURCE,
@@ -435,10 +373,14 @@ def universities_chart(
     spent = table.by("pliego", "devengado", fund=CANON, year=year)
     shown = sorted(pim, key=lambda c: -pim[c])[:SHOWN]
     shown.sort(key=lambda c: -share(spent.get(c, 0.0), pim[c]))
+    most, least = shown[0], shown[-1]
     return figures.chart(
         "bars",
         figures.Style(
-            f"How much of their {year} canon universities spent",
+            f"Of the {len(shown)} largest university canon budgets of {year}, "
+            f"{names[most]} spent the most, "
+            f"{share(spent.get(most, 0.0), pim[most]):.1f}%, and {names[least]} "
+            f"the least, {share(spent.get(least, 0.0), pim[least]):.1f}%",
             f"Canon and royalty spending accrued in {year} as a share of the "
             f"budget after the year's changes; the {SHOWN} universities with the "
             "largest canon budgets",
@@ -464,10 +406,12 @@ def ranked(found: Mapping[str, float], n: int) -> list[str]:
 
 def uses_chart(table: Table, span: Sequence[str]) -> dict[str, object]:
     spent = table.by("grupo", "devengado", span, fund=CANON)
+    research = share(sum(spent.get(g, 0.0) for g in RESEARCH), sum(spent.values()))
     return figures.chart(
         "bars",
         figures.Style(
-            "What universities spend their canon on",
+            f"MEF classes {research:.1f}% of universities' canon spending from "
+            f"{span[0]} to {span[-1]} as research",
             f"Canon and royalty spending accrued in {span[0]}-{span[-1]} by "
             "MEF's functional group, all public universities, current soles",
             SOURCE,
@@ -480,32 +424,6 @@ def uses_chart(table: Table, span: Sequence[str]) -> dict[str, object]:
                 "points": [
                     {"x": sentence_case(g), "y": millions(spent[g])}
                     for g in ranked(spent, 8)
-                ],
-            }
-        ],
-    )
-
-
-def items_chart(
-    table: Table, items: Mapping[str, str], span: Sequence[str]
-) -> dict[str, object]:
-    spent = table.by("item", "devengado", span, fund=CANON)
-    return figures.chart(
-        "bars",
-        figures.Style(
-            "What universities buy with their canon",
-            f"Canon and royalty spending accrued in {span[0]}-{span[-1]} by "
-            "spending item, all public universities, current soles",
-            SOURCE,
-            UNIT,
-        ),
-        figures.Axis("category"),
-        [
-            {
-                "label": "Spent",
-                "points": [
-                    {"x": sentence_case(items[i]), "y": millions(spent[i])}
-                    for i in ranked(spent, ITEMS_SHOWN)
                 ],
             }
         ],
@@ -539,10 +457,15 @@ def received_chart(table: Table, revenue: Table, last: int) -> dict[str, object]
             points.append(point)
         return {"label": label, "points": points}
 
+    span = years(FIRST, last - 1)
+    got = sum(received(revenue, y) for y in span)
+    spent = sum(table.total("devengado", fund=CANON, year=y) for y in span)
     return figures.chart(
         "line",
         figures.Style(
-            "Canon received and spent by public universities",
+            f"Public universities received S/ {got / 1e6:,.0f} million of canon "
+            f"and royalties from {span[0]} to {span[-1]} and spent "
+            f"S/ {spent / 1e6:,.0f} million",
             "Canon and royalty transfers received and canon spending accrued, "
             f"all public universities, current soles; {last} to date",
             REVENUE_SOURCE,
@@ -552,29 +475,6 @@ def received_chart(table: Table, revenue: Table, last: int) -> dict[str, object]
         [
             line("Received", lambda y: received(revenue, y)),
             line("Spent", lambda y: table.total("devengado", fund=CANON, year=y)),
-        ],
-    )
-
-
-def resources_chart(revenue: Table, span: Sequence[str]) -> dict[str, object]:
-    found = by_resource(revenue, span)
-    return figures.chart(
-        "bars",
-        figures.Style(
-            "Where universities' canon comes from",
-            f"Canon and royalty transfers received in {span[0]}-{span[-1]} by "
-            "resource, all public universities, current soles",
-            REVENUE_SOURCE,
-            UNIT,
-        ),
-        figures.Axis("category"),
-        [
-            {
-                "label": "Received",
-                "points": [
-                    {"x": r, "y": millions(found[r])} for r in ranked(found, len(found))
-                ],
-            }
         ],
     )
 
@@ -592,10 +492,14 @@ def balance_chart(revenue: Table, last: int) -> dict[str, object]:
             points.append(point)
         return {"label": label, "points": points}
 
+    held = revenue.total("recaudado", year=str(last), generica=BALANCE)
+    budgeted = revenue.total("pim", year=str(last), generica=BALANCE)
     return figures.chart(
         "line",
         figures.Style(
-            "Canon universities hold unspent",
+            f"Public universities carried S/ {held / 1e6:,.0f} million of unspent "
+            f"canon into {last} and put {share(budgeted, held):.1f}% of it in "
+            "their budget",
             "Canon balance carried over from earlier years, as recorded at the "
             "start of each year, and the part of it in the budget after the "
             "year's changes, all public universities, current soles",
@@ -611,10 +515,14 @@ def balances_chart(
     revenue: Table, names: Mapping[str, str], year: str
 ) -> dict[str, object]:
     held = revenue.by("pliego", "recaudado", generica=BALANCE, year=year)
+    shown = ranked(held, BALANCES_SHOWN)
+    top = shown[0]
     return figures.chart(
         "bars",
         figures.Style(
-            f"Which universities hold the most unspent canon in {year}",
+            f"{names[top]} carried S/ {held[top] / 1e6:,.0f} million of unspent "
+            f"canon into {year}, {share(held[top], sum(held.values())):.1f}% of "
+            "all public universities' balance",
             f"Canon balance carried over into {year}; the {BALANCES_SHOWN} "
             "universities with the largest, current soles",
             REVENUE_SOURCE,
@@ -624,10 +532,7 @@ def balances_chart(
         [
             {
                 "label": "Balance carried over",
-                "points": [
-                    {"x": names[c], "y": millions(held[c])}
-                    for c in ranked(held, BALANCES_SHOWN)
-                ],
+                "points": [{"x": names[c], "y": millions(held[c])} for c in shown],
             }
         ],
     )
@@ -651,76 +556,6 @@ def balance_check(table: Table, revenue: Table, last: int) -> dict[str, int]:
         f"balance_{last}": round(
             revenue.total("recaudado", year=str(last), generica=BALANCE)
         ),
-    }
-
-
-def snmpe_2022(months: Sequence[Mapping[str, str]]) -> dict[str, object]:
-    """MEF's mining canon and royalties of January to September 2022, the
-    months the SNMPE counted."""
-    counted = [r for r in months if int(r["month"]) <= SNMPE_2022_MONTHS]
-
-    def total(**match: str) -> float:
-        return sum(
-            float(r["recaudado"])
-            for r in counted
-            if all(r[k] == v for k, v in match.items())
-        )
-
-    return {
-        "claimed": SNMPE_2022,
-        "mef": {
-            "received": round(total()),
-            "canon": round(total(tipo="H")),
-            "royalties": round(total(tipo="P")),
-        },
-        "universities_millions": {
-            code: {"claimed": claim, "mef": round(total(pliego=code) / 1e6, 1)}
-            for code, claim in SNMPE_2022_UNIVERSITIES.items()
-        },
-    }
-
-
-def against_press(
-    table: Table, revenue: Table, months: Sequence[Mapping[str, str]]
-) -> dict[str, object]:
-    def year(y: str, **match: str) -> dict[str, float]:
-        pim = table.total("pim", fund=CANON, year=y, **match)
-        spent = table.total("devengado", fund=CANON, year=y, **match)
-        return {"pim": round(pim), "devengado": round(spent), "pct": share(spent, pim)}
-
-    span = years(2012, 2021)
-    pim = sum(table.total("pim", fund=CANON, year=y) for y in span)
-    spent = sum(table.total("devengado", fund=CANON, year=y) for y in span)
-    transfers = by_resource(revenue, span)
-    return {
-        "buho_2013": {"claimed": BUHO_2013, "mef": year("2013")},
-        "comercio_2014": {"claimed": COMERCIO_2014, "mef": year("2014")},
-        "comercio_2014_universities": {
-            code: {"claimed": claim, "mef": year("2014", pliego=code)}
-            for code, claim in COMERCIO_2014_UNIVERSITIES.items()
-        },
-        # The SNMPE counts mining canon and royalties only. Its 39% matches the
-        # sum of ten years' spending over the sum of ten years' PIM, which
-        # counts every balance carried over again in each year it is carried.
-        "snmpe_2012_2021": {
-            "claimed": SNMPE_2012_2021,
-            "mef_received": {
-                "mining": round(sum(transfers[r] for r in MINING)),
-                "all_transfers": round(sum(transfers.values())),
-            },
-            "mef_summed": {
-                "pim": round(pim),
-                "devengado": round(spent),
-                "pct": share(spent, pim),
-            },
-        },
-        "snmpe_2021": {
-            "claimed": SNMPE_2021,
-            "mef_received": round(
-                sum(by_resource(revenue, ["2021"]).get(r, 0.0) for r in MINING)
-            ),
-        },
-        "snmpe_2022": snmpe_2022(months),
     }
 
 
@@ -755,18 +590,14 @@ def run(out: Path) -> dict[str, object]:
     items = {r["item"]: r["name"] for r in read_csv(OUT / "items.csv")}
     names = {r["pliego"]: r["name"] for r in read_csv(OUT / "universities.csv")}
     revenue = Table(read_csv(OUT / "revenue.csv"), REVENUE_KEY, REVENUE_MONEY)
-    months = read_csv(OUT / "revenue_2022_monthly.csv")
     last = DAILY[-1]
     closed = last - 1
     span = years(FIRST, closed)
     charts = {
-        "canon": canon_chart(table, last),
+        "received": received_chart(table, revenue, last),
         "execution": execution_chart(table, closed),
         "universities": universities_chart(table, names, str(closed)),
         "uses": uses_chart(table, span),
-        "items": items_chart(table, items, span),
-        "received": received_chart(table, revenue, last),
-        "resources": resources_chart(revenue, span),
         "balance": balance_chart(revenue, last),
         "balances": balances_chart(revenue, names, str(last)),
     }
@@ -826,7 +657,6 @@ def run(out: Path) -> dict[str, object]:
             )
             if round(v)
         },
-        "against_press": against_press(table, revenue, months),
         "spent": {
             "span": f"{span[0]}-{span[-1]}",
             "total": round(spent),

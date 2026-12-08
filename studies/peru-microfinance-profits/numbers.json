@@ -1,37 +1,6 @@
 {
   "month": "2026-09",
   "read": "2026-11-21",
-  "gestion": {
-    "cajas_municipales": {
-      "profit": 1124.5,
-      "growth_pct": 93.1,
-      "firms_up": 11
-    },
-    "cajas_rurales": {
-      "profit": 17.7,
-      "firms_up": 4
-    },
-    "financieras": {
-      "profit": 158.5,
-      "growth_pct": -16,
-      "firms_up": 5
-    },
-    "empresas_de_credito": {
-      "profit": 91,
-      "growth_pct": 52,
-      "firms_up": 4
-    },
-    "firms_up": 24,
-    "firms": 26,
-    "roe_pct": {
-      "Financiera Qapaq": 36.8,
-      "Mitsui Auto Finance": 18.8,
-      "Financiera Proempresa": 18.1,
-      "Santander Consumo": 26.7,
-      "Vívela": 13.5,
-      "TOTAL Servicios Financieros": 13.3
-    }
-  },
   "systems": {
     "cajas_municipales": {
       "profit_millions": {
@@ -176,13 +145,6 @@
   ],
   "new": [],
   "cajas_by_roe": [
-    "CMCP Lima",
-    "CMAC Piura",
-    "CMAC Huancayo",
-    "CMAC Cusco",
-    "CMAC Arequipa"
-  ],
-  "gestion_top_cajas": [
     "CMCP Lima",
     "CMAC Piura",
     "CMAC Huancayo",
