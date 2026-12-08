@@ -28,7 +28,7 @@ OpenAlex and NOAA:
 - [The budgets of Peru's public universities](studies/peru-universities-budget/README.md)
 - [How Peru's public universities spend their canon](studies/peru-universities-canon/README.md)
 - [How much Peru's universities publish](studies/peru-universities-rankings/README.md)
-- [Where Peru's universities publish](studies/peru-universities-journals/README.md)
+- [More than half of Peru's university research appears in ungraded journals](studies/peru-universities-journals/README.md)
 - [The profits of Peru's microfinance firms](studies/peru-microfinance-profits/README.md)
 - [Peru's private investment](studies/peru-private-investment/README.md)
 - [How Peru's municipalities spend their investment budget](studies/peru-municipal-investment/README.md)

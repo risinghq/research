@@ -32,7 +32,7 @@ and are cited by one another; OpenAlex marks them.
   that count totals, reputation or the web put PUCP first.
 
 Where the articles appear, and who cites them, is the subject of
-[Where Peru's universities publish](../peru-universities-journals/README.md).
+[More than half of Peru's university research appears in ungraded journals](../peru-universities-journals/README.md).
 
 ## Growth since 2015
 
@@ -207,7 +207,7 @@ Symonds.
 [`peru_universities_rankings.py`](peru_universities_rankings.py) reads the
 files and writes [`numbers.json`](numbers.json), this article's charts, and
 the charts of
-[Where Peru's universities publish](../peru-universities-journals/README.md)
+[More than half of Peru's university research appears in ungraded journals](../peru-universities-journals/README.md)
 into that article's folder. It reads no network. OpenAlex updates
 continuously, so a later fetch differs slightly. `openalex.py --articles`
 makes about 300 requests; a free OpenAlex API key in `OPENALEX_API_KEY` keeps
