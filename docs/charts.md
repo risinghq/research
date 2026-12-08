@@ -59,3 +59,25 @@ a gap there. A readout shows a sign on every value when any `y` is negative.
 `figures` rounds `y` to six significant digits and snaps a mark or a span to
 the first x of the series on or after its date, so a weekly line can carry a
 mark for any day.
+
+## Design techniques
+
+Each chart technique maps to a field:
+
+| Technique | Field |
+| --- | --- |
+| Target or average line | `references` |
+| Target range | `zones` |
+| Dated event | `marks` |
+| Episode such as a recession | `span` |
+| Peers in grey | `context: true` on a series |
+| Interval or forecast range | `low` and `high` on points |
+| Published values beside a replication | `compare` |
+| Opening window | `view` |
+
+The first series is black, so the series the finding is about goes first.
+
+Charts have no forecast line style and no labels at the end of a line; the
+legend names the series. To mark a forecast, put a `span` over its periods
+and its range in `low` and `high`. To add a technique, change `figures`, the
+site's `chartFile.ts` and `chartLayout.ts`, and this file in one change.
