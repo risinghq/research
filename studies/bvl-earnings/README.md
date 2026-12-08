@@ -6,49 +6,42 @@ published: 2026-11-18
 data: 2026-11-13
 ---
 
-# When BVL issuers file their quarterly results, and how prices take them
+# Peruvian issuers file results on the last legal day, and prices take weeks to absorb them
 
-This article measures when issuers on the Lima Stock Exchange file their
-quarterly statements against the legal limit, and how prices move with the
-earnings news in them.
+A company listed in Lima whose quarter ends on 30 June has until 31 July to
+file its quarterly statements with the market regulator, the SMV. The typical
+company files on 31 July. Since the SMV set that limit in July 2014
+([Resolución SMV 013-2014-SMV/01](https://cdn.www.gob.pe/uploads/document/file/4191726/013-2014.pdf)),
+the median issuer has filed on the last day: 30 days after a quarter, and 45
+after the fourth.
 
-The SMV publishes a summary of each statement: total assets, liabilities,
-equity, revenue and net income, with the day it registered the statement. The
-data hold 35,939 statements from 582 filers, 2002Q1 to 2026Q2. The timing
-results use the individual statements of issuers: 19,694 from 384 issuers.
-Since July 2014 an issuer has had 30 days after a quarter for its individual
-statements, and 45 days after the fourth quarter
-([Resolución SMV 013-2014-SMV/01](https://cdn.www.gob.pe/uploads/document/file/4191726/013-2014.pdf)).
+Once the results are out, prices do not settle in a day. Stocks with good
+earnings news beat those with bad news by 2.15% on the filing day and the
+next. Over the following two months the gap widens by another 3.84%.
 
-- The median issuer files on the last day: 30 days after a quarter, 45 after
-  the fourth.
-- Since July 2014, 31.3% of statements came on the due day and 6.7% after it.
-- In 2020Q1, 64.8% came after the ordinary limit, during the COVID-19
-  extensions.
-- Prices do not move with the news before the filing. On days 0 and 1 the
-  good-news third beats the bad-news third by 2.15%, and the gap grows by
-  another 3.84% over days 2 to 60.
+## Most issuers file on the due day
 
-## Issuers file on the last day
-
-The median lag has held at the limit since the 2014 rule.
+The SMV publishes a summary of each statement, with the day it registered it:
+19,694 individual statements from 384 issuers, 2002 to 2026. Their median lag
+has held at the limit since the 2014 rule.
 
 ![Since mid-2014 the median issuer has filed 30 days after a quarter ends and 45 after the fourth](https://research.rising.sh/bvl-earnings/lag.svg)
 
-31.3% file on the due day and 10.6% the calendar day before. 1.2% file the day
-after it, and each later day holds 0.1% to 0.2%. Issuers with a traded share
-file on the due day more often (35.7%) than those with only bonds or other
-securities (26.1%).
+Since July 2014, 31.3% of statements came on the due day and 10.6% on the
+calendar day before. Only 6.7% came late: 1.2% the day after, and each later
+day 0.1% to 0.2%. Issuers whose shares trade wait for the due day more often
+(35.7%) than those with only bonds or other securities (26.1%).
 
 ![Since July 2014 the most common filing day is the due day, with 31.3% of statements](https://research.rising.sh/bvl-earnings/filing-day.svg)
 
-The share on the due day swings before 2017 because issuers read the 30-day
+Before 2017 the share on the due day swings, because issuers read the 30-day
 limit differently. From 2012 to 2015, 38% to 51% of second- and third-quarter
 statements came on 30 July or 30 October, plain 30 calendar days, a day before
 the SMV's limit. From 2017 the share on the due day stays between 23% and 50%,
 apart from 2020.
 
-In 2020 the SMV extended the limits during the COVID-19 emergency. Measured
+The one large break is 2020, when the SMV extended the limits during the
+COVID-19 emergency. Measured
 against the ordinary limit, 64.8% of first-quarter and 52.8% of second-quarter
 statements came late. In the other quarters since 2017, 0.5% to 11% did, apart
 from 19% in 2022Q1.
@@ -57,10 +50,17 @@ from 19% in 2022Q1.
 
 ## Prices take the news over weeks
 
-Events are split into thirds by their earnings news. On days 0 and 1 the top
-third gains 0.90% against the market and the bottom third loses 1.25%. Before
-the filing the gap is +0.25% [−0.11, +0.66], so prices do not move with the
-news ahead of it. After day 1 the gap keeps widening.
+Most BVL issuers have no analyst forecasts to beat or miss, so the news here
+is simpler: did profit rise or fall from the same quarter a year before? The
+change is scaled by the company's assets, so a large and a small company
+compare. Then the filings are split into thirds, from the best news to the
+worst, and each stock is measured against the market.
+
+On the filing day and the next, the good-news third gains 0.90% and the
+bad-news third loses 1.25%. In the week before the filing the two barely
+differ, by +0.25%, a gap that cannot be told from zero. So the news does not
+reach prices early. But it does not finish reaching them on the day either:
+after day 1 the gap keeps widening.
 
 ![By day 60 stocks with good earnings news end 6.6 points above those with bad news](https://research.rising.sh/bvl-earnings/drift.svg)
 
@@ -78,10 +78,15 @@ The reaction on days 0 and 1 was largest before 2010 (+3.32%) and has held
 between 1.4% and 2.0% since. The drift after day 1 appears in every period at
 3% to 4.5%, though the 2015-19 interval includes zero.
 
-All three lines fall against the market over the 60 days. The equal-weighted
-index drifts up from trades alternating between bid and ask, which matters over
-60 days. The gap between the lines takes that shared drift out; the level of
-each line does not.
+All three lines fall against the market over the 60 days. The market index
+here averages stocks with equal weights, and such an index drifts up as trades
+alternate between bid and ask. The gap between the lines takes that shared
+drift out; the level of each line does not.
+
+In a deep market, traders would buy good news the moment it is public, and the
+drift would vanish. Many BVL stocks trade on few days, so news reaches a
+price only when someone trades. Part of the slow reaction may be just that:
+a market too thin to absorb its own results in a day.
 
 ## Method
 

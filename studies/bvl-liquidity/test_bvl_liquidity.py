@@ -24,3 +24,18 @@ def test_time_effects_recover_year_effects_on_an_unbalanced_panel() -> None:
     expected = pd.Series(year_effect)
     expected -= expected.mean()
     assert effects.to_numpy() == pytest.approx(expected.to_numpy(), abs=0.02)
+
+
+def test_days_traded_counts_each_stock_against_the_years_market_days() -> None:
+    quotes = pd.DataFrame(
+        {
+            "date": pd.to_datetime(
+                ["2024-12-30", "2025-01-02", "2025-01-03", "2025-01-06", "2025-01-03"]
+            ),
+            "ticker": ["AAAC1", "AAAC1", "AAAC1", "AAAC1", "BBBC1"],
+        }
+    )
+
+    days = liquidity.days_traded(quotes, 2025)
+
+    assert days == {"year": 2025, "market_days": 3, "stocks": {"AAAC1": 3, "BBBC1": 1}}

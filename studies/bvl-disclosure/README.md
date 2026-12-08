@@ -6,70 +6,79 @@ published: 2026-11-14
 data: 2026-11-13
 ---
 
-# Do BVL prices move before a material event is filed?
+# BVL prices move when news is filed, not before
 
-This article tests whether news leaks before a Peruvian issuer files a material
-event. If it did, the stock would move before the filing, in the direction it
-moves on the filing.
+On Friday 10 April 2020, with the Lima Stock Exchange closed, the electricity
+distributor Luz del Sur filed a notice with the market regulator: a
+"communication of the sale process". At the next session, on Monday, its
+shares closed at 26.50, 24% above their last close. In the week before the
+notice they had done nothing unusual: they fell 3% against the market.
 
-An issuer must file each material event (hecho de importancia) with the SMV.
-The data are the BVL daily quotes and the SMV's register of these filings:
-125,068 filings from 2010-01-04 to 2026-11-13, of which 13,906 events of 147
-issuers can be measured.
+That is what a market without leaks looks like. Peruvian issuers must report
+each material event, from results to a sale, to the regulator, the SMV, and
+the price moves when the filing is public. If insiders traded on the news
+first, the price would move in the week before, in the direction it later
+takes. Across 13,906 filings since 2010, it does not.
 
-- A filing moves its stock: the mean absolute abnormal return on days 0 to 1 is
-  2.03%, against 1.76% on placebo days of the same stocks.
-- Prices do not move toward the news before the filing. The move in the week
-  before runs slightly against the reaction, and no topic shows a run-up.
-- Traded amounts rise on the filing and not in the week before it.
-- Since 2015 at least 91% of filings are made on the day of the decision. From
-  2010 to 2013 the share was 35% to 39%.
+## A filing moves the stock
 
-## Prices and amounts
+Compare each stock with itself. On an ordinary day, which we call a placebo
+day, a stock's price moves 1.76% on average over two days, up or down, net of
+the market. On the day of a filing and the day after, it moves 2.03%. The gap
+is small on average because most filings move their stock little; a case like
+Luz del Sur is rare.
 
-The abnormal move peaks on day 1. Many filings arrive after the session, and a
-thin stock may trade a day late.
+The move peaks on the day after the filing. Many filings come after the
+session closes, and a thin stock may not trade until a day later.
 
 ![A filing's abnormal move peaks on day 1, at 1.35% against 1.13% on placebo days](https://research.rising.sh/bvl-disclosure/abs-return-profile.svg)
 
-The traded amount stays at its placebo level until day 0. Over days −5 to −1 the
-excess is −0.005 in log(1 + ratio), with an interval that includes zero. On days
-0 to 1 it is +0.051 [+0.032, +0.069].
+The traded amount tells the same story. It stays at its ordinary level until
+the filing, then rises.
 
 ![Traded amounts rise on the filing, not in the week before it](https://research.rising.sh/bvl-disclosure/amount-profile.svg)
 
-Stocks with a filing trade on more days than on placebo days, but the gap is
-already there at day −10. Weeks around a filing are busier than the quiet weeks
-the placebos come from, so the gap is not a build-up before the news.
+## No move toward the news in the week before
 
-![Already on day -10, 45% of stocks with a filing trade, against 39% on placebo days](https://research.rising.sh/bvl-disclosure/traded-profile.svg)
+A leak has a direction. If insiders knew good news was coming, they would buy
+and push the price up before the filing. So the test asks: in the week before,
+did the price move the way the filing then moved it? On average it did not.
+It moved slightly the other way, by 0.20 points more than on ordinary days.
 
-## No run-up before the news
+Why compare with ordinary days at all? A thin stock's price often keeps going
+in the direction it was going, because it trades on stale prices. That drift
+would look like a small run-up before any event, so the test counts only what
+exceeds it.
 
-The signed return is the move on days −5 to −1 times the sign of the reaction. A
-leak makes it positive. Before a filing it is 0.20 points below the placebo
-level [−0.37, −0.04]. No topic has a signed return whose interval lies above
-zero. Results (4,958 events) and dividends (1,006) move prices most on the
-filing, and both have negative signed returns.
+Split by topic, no kind of filing shows a run-up. Results and dividends move
+prices most when filed, and the week before them leans slightly the other way.
 
 ![No topic's price moved toward the news before the filing](https://research.rising.sh/bvl-disclosure/pre-run-up-by-topic.svg)
 
-The reaction grew over time: +0.20 points in 2010-14, +0.29 in 2015-19 and +0.36
-in 2020-26.
+One pattern looks like a leak and is not. Stocks trade on more days around a
+filing than on ordinary days, but the gap is already there ten days before.
+Weeks with a filing are busier weeks, not weeks in which news builds up.
 
-## Filed on the day of the decision
+![Already on day -10, 45% of stocks with a filing trade, against 39% on placebo days](https://research.rising.sh/bvl-disclosure/traded-profile.svg)
 
-Each filing records the date of the decision behind it. From 2010 to 2013, 35%
-to 39% of events were filed that day and 41% to 45% the next day. The SMV's
-material-event rules of 2014 (Resolución SMV 005-2014-SMV/01, in force from
-1 July 2014) set the day the event occurs or becomes known as the latest
-filing date. In 2014, 64% were filed the same day, and since 2015 91% to 95%.
+## Since 2014, firms file on the day of the decision
+
+A rule helps keep the window for a leak short. Each filing records the date
+of the decision behind it. From 2010 to 2013 only 35% to 39% of events were
+filed that day, and 41% to 45% the next. The SMV's material-event rules
+of 2014 (Resolución SMV 005-2014-SMV/01, in force from 1 July 2014) made the
+day the event occurs or becomes known the latest filing date. Since 2015, 91%
+or more are filed the same day.
 
 ![Since 2015 at least 91% of filings are made on the day of the decision](https://research.rising.sh/bvl-disclosure/filing-gap.svg)
 
-Same-day filings carry the whole effect: a reaction of +0.34 points over 10,782
-events. Next-day filings (1,869 events) show a reaction of +0.07 [−0.12, +0.25]
-and a signed return of +0.13 [−0.27, +0.47]; neither separates from zero.
+Same-day filings carry the whole price effect. Filings made a day late show no
+reaction that separates from zero, and no run-up either.
+
+These are daily prices, and they cannot rule out a leak inside a day: news
+traders heard at 10:00 and the issuer filed at 15:00 looks like a clean
+reaction. What they rule out is the slow leak of days before an
+announcement. On the BVL, the price waits for the filing.
 
 ## Method
 

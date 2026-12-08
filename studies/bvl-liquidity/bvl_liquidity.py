@@ -58,6 +58,17 @@ def coverage_by_year(quotes: pd.DataFrame) -> pd.DataFrame:
     )
 
 
+def days_traded(quotes: pd.DataFrame, year: int) -> dict[str, object]:
+    """The year's market days, and the days each local stock traded in it."""
+    in_year = quotes[quotes["date"].dt.year == year]
+    stocks = in_year.groupby("ticker").size().sort_values(ascending=False)
+    return {
+        "year": year,
+        "market_days": int(in_year["date"].nunique()),
+        "stocks": {ticker: int(days) for ticker, days in stocks.items()},
+    }
+
+
 def time_effects(
     values: pd.Series, units: pd.Series, periods: pd.Series, iterations: int = 200
 ) -> pd.Series:
@@ -186,6 +197,7 @@ def run(db: Path, out: Path) -> dict[str, object]:
         "local_tickers": int(quotes["ticker"].nunique()),
         "stock_months": len(amihud),
         "coverage_by_year": study.records(complete.round(3)),
+        "days_traded": days_traded(quotes, int(stocks.index[-1])),
         "illiquidity_by_year": study.records(yearly.round(3).rename("effect")),
         "msci": shift,
     }
