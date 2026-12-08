@@ -6,50 +6,73 @@ published: 2026-11-14
 data: 2026-11-13
 ---
 
-# BVL liquidity since 1996
+# Fewer than half as many Peruvian stocks trade as in 1996
 
-This article measures how easy it has been to trade a Peruvian stock on the
-Lima Stock Exchange (BVL) since 1996, and whether liquidity fell while MSCI
-reviewed Peru's Emerging Markets status in 2015 and 2016.
+In 2025 the Lima Stock Exchange (BVL) was open on 246 days. Shares of Banco
+de Crédito del Perú changed hands on 238 of them. Shares of Interbank, another
+Peruvian bank, traded on 36. On the other 210 days nobody bought or sold
+Interbank's shares on the exchange.
 
-MSCI opened a consultation on moving Peru to Frontier Markets on 3 August 2015
-and kept Peru as an Emerging Market in June 2016. The data are the BVL daily
-quotes the SMV publishes, 1996-01-02 to 2026-11-13: 619 local share tickers
-and 19,029 stock months with an illiquidity ratio.
+Interbank is the common case, not the exception. Fewer local stocks trade on
+the BVL each decade: 239 in 1996, 147 in 2010 and 100 in 2025. Most of
+those that do trade, trade on a few days a year. And in 2015 and 2016, while
+the index provider MSCI weighed demoting Peru, the same trade moved prices
+about twice as much as the year before.
 
-- 239 local stocks traded in 1996, 147 in 2010 and 100 in 2025.
-- In every year since 2000 the median active stock traded on less than a third
-  of market days. Only 6% to 27% traded on 80% or more of them.
-- Trading moved prices most in 2001-03 and again in 2015-16, and least in 2007.
-- During MSCI's review the same traded amount moved prices about 2.2 times as
-  much as in the year before. The rise began in March 2015, five months before
-  the consultation opened.
+## Fewer stocks trade at all
 
-## How many stocks trade, and how often
-
-The number of local stocks with at least one trade fell by more than half.
+A stock counts here if it traded at least once in the year. That number fell
+by more than half in thirty years. It reached its low, 93, in 2023.
 
 ![The local stocks that traded fell from 239 in 1996 to 100 in 2025](https://research.rising.sh/bvl-liquidity/active-stocks.svg)
 
-Most of the stocks that do trade, trade rarely. In 2020 the median active stock
-traded on 5% of market days.
+## Most of the rest trade on a few days
+
+Among the stocks that trade, the typical one trades on a small share of days.
+In every year since 2000 the median stock traded on fewer than a third of
+market days. In 2020 it traded on one day in twenty. The stocks that trade
+nearly every day, like Banco de Crédito, are a small group.
 
 ![Each year only 6% to 27% of active stocks traded on 80% or more of market days](https://research.rising.sh/bvl-liquidity/coverage.svg)
 
-## How much trading moves prices
+## How far a trade moves the price
 
-Illiquidity measures how far the same traded amount moves a price. The yearly
-effects run from −0.86 in 2007, the most liquid year, to +1.03 in 2002. From
-2010 to 2014 they sat between −0.46 and −0.72.
+A day without trades is the plain sign of a thin market. A subtler one is how
+far a trade moves the price when it happens. In a deep market a buyer finds
+many sellers near the last price. In a thin one the buyer has to pay up, and
+the price jumps.
+
+That jump, per sol or dollar traded, is the illiquidity measure. It is
+compared here only within each stock, so a stock's size or currency does not
+matter. The chart shows how far the same trade moved prices each year, against
+the average year. Higher means a thinner market.
+
+Trades moved prices most in 2001 to 2003 and least in 2007. A trade of a given size moved prices about six times as
+much in 2002 as in 2007.
 
 ![Trading moved BVL prices most in 2002 and least in 2007](https://research.rising.sh/bvl-liquidity/illiquidity.svg)
 
-Mean monthly log illiquidity was −0.27 from August 2014 to July 2015, +0.50
-during the review (August 2015 to June 2016) and −0.22 in the year after Peru
-kept its status. The rise of 0.77 log points began in March 2015, and the fall
-began in March 2016, three months before the decision.
+## The market thinned while MSCI weighed a demotion
+
+Many funds track MSCI's indexes. If MSCI moved Peru from Emerging to Frontier
+Markets, the funds that track the Emerging index would have to sell their
+Peruvian shares. MSCI opened a consultation on that move on 3 August 2015. It
+kept Peru as an Emerging Market in June 2016.
+
+During those ten months the same trade moved prices about 2.2 times as much as
+in the year before. In the year after the decision the measure returned to
+where it had been. The timing is not clean, though. The rise began in March
+2015, five months before the consultation opened, and the fall began in March
+2016, three months before the decision.
 
 ![During MSCI's 2015-16 review the same amount traded moved prices 2.2 times as much as in the year before](https://research.rising.sh/bvl-liquidity/illiquidity-msci.svg)
+
+An early rise fits a market that saw the demotion coming. It also fits the
+end of the commodity boom and a weaker sol, which hit Peru at the same time.
+These data cannot tell the two apart. What they show is that the BVL's
+liquidity has two layers. Fewer stocks trade, and the stocks that remain trade
+rarely. A shock, whatever its cause, then shows up as larger price moves on
+the same amounts.
 
 ## Method
 
@@ -58,6 +81,7 @@ soles or US dollars. A sum across stocks would add the two. Each measure here
 compares a stock only with itself, or counts stocks and days:
 
 - **Active stocks:** local stocks with at least one trade in the year.
+- **Days traded:** the market days in 2025 on which a stock has a quote.
 - **Coverage:** the share of market days a stock traded, counted between its
   first and last trade, so a listing or a delisting does not count as idle days.
 - **Illiquidity:** the Amihud ratio, |daily log return| / traded amount,

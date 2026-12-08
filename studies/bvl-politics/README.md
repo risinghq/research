@@ -6,30 +6,30 @@ published: 2026-11-16
 data: 2026-11-13
 ---
 
-# How the BVL and the sol take Peru's political shocks
+# Elections move Peru's stock market more than removals of presidents
 
-This article measures how the Lima Stock Exchange and the sol moved after 15
-political events since 2011, on the first session that could react and over the
-following week.
+On Monday 6 June 2011, the day after Ollanta Humala won Peru's presidential
+runoff, the main index of the Lima Stock Exchange (BVL) fell 13.3%. The
+exchange halted trading that session. No day since 1996 has moved the index
+as much. Within a week most of the fall had come back.
 
-Peru has held four presidential elections since 2011, and five presidents have
-left office early since 2018. The index is the Peru General: the IGBVL to April
-2015, the S&P/BVL Peru General to August 2025 and the MSCI NUAM Peru General
-after it. There are 7,589 market days from 1996-01-02 to 2026-11-13. The
-exchange rate and copper come from the central bank (BCRP).
+Peru has given its market many such tests: four presidential elections since
+2011, and five presidents who left office early since 2018. Across 15 of these
+events the pattern is plain. Elections moved the index far more than removals
+and resignations did. Of the removals, only Congress's removal of Martín
+Vizcarra in 2020 moved it by more than 2%.
 
-- The three largest day-0 moves net of copper followed elections: the 2011
-  runoff (−13.6%), the 2016 first round (+8.4%) and the 2021 runoff (−8.3%).
-- The 2011 runoff is the largest daily move of the index since 1996.
-- After the 2021 runoff the index kept falling: −13.0% over days 0 to +5.
-- Of the removals and resignations, only Congress's removal of Vizcarra in 2020
-  moved the index by more than 2%: −5.0% on day 0.
-- The sol's largest day-0 move followed the 2016 first round, when it
-  strengthened 3.2%.
+## Separating politics from copper
 
-## The events
+Copper is Peru's largest export, and on any day part of the index's move is
+copper's. So each event is measured net of it. Over the year before the
+event, we fit how the index moved with copper. The part of the event's move
+that copper does not explain is the abnormal return. The first session that
+could react to the news is day 0: a Sunday vote has day 0 on Monday.
 
-The index chart marks each event with its number.
+The index is the Peru General, under three names: the IGBVL to April 2015, the
+S&P/BVL Peru General to August 2025 and the MSCI NUAM Peru General after it.
+The chart marks each event with its number in the table.
 
 ![The Peru General index through 15 elections, removals and resignations since 2011](https://research.rising.sh/bvl-politics/index-events.svg)
 
@@ -55,21 +55,22 @@ Both columns are abnormal log returns, net of copper.
 
 ## Elections move the market most
 
-The three largest day-0 moves came after elections.
+The three largest day-0 moves came after elections: the 2011 runoff, the 2016
+first round and the 2021 runoff.
 
 ![The largest day-0 moves net of copper followed the 2011 runoff, 2016 first round and 2021 runoff](https://research.rising.sh/bvl-politics/day0-abnormal.svg)
 
-- **The 2011 runoff** (6 June 2011) fell 13.3%, the largest daily move since
-  1996. The exchange halted trading that session. Most of the fall came back
-  within the week: days 0 to +5 sum to −3.4%.
-- **The 2016 first round** (11 April 2016) rose 8.4% net of copper, the 12th
-  largest day of 7,589. The left's candidate, Verónika Mendoza, did not reach
-  the runoff.
-- **The 2021 runoff** (7 June 2021) fell 8.3%, the 14th largest day.
+The 2011 runoff was −13.6% net of copper, and the week from day 0 to day +5
+summed to only −3.4%. The 2016 first round went the other way: +8.4%, the 12th
+largest day of 7,589, when the left's candidate, Verónika Mendoza, did not
+reach the runoff. The 2021 runoff fell 8.3%, the 14th largest day.
 
-First rounds drifted over the week. In 2011 and 2021 day 0 moved −3.1% and
-−1.6%, and the week added up to −11.3% and −8.3%. The 2026 first round moved
-+0.2% on day 0 and −5.5% over the week. The 2026 runoff reversed it, with +8.5%
+A runoff's verdict lands on one day. A first round's seems to sink in over
+the week. In 2011 and 2021 day 0 moved −3.1% and −1.6%, and the week added up
+to −11.3% and −8.3%. The 2026 first round moved +0.2% on day 0 and −5.5% over
+the week, and the 2026 runoff gave it back, with +8.5%.
+
+The 2021 runoff did both. It fell 8.3% on the day and kept falling, to 13.0%
 over the week.
 
 ![Over days 0 to +5 the index fell 13.0% net of copper after the 2021 runoff, the largest move of the week](https://research.rising.sh/bvl-politics/car.svg)
@@ -87,10 +88,18 @@ and its failure. PPK's resignation (+0.4%) came the day after the vote-buying
 videos were released. Surviving the first vacancy vote three months earlier was
 worth +2.0%.
 
-The sol moved most after the 2016 first round, and weakened most after the 2021
-runoff (2.7%) and the 2020 removal of Vizcarra (1.2%).
+## The sol follows the same events
+
+The currency tells the same story as the index. The sol strengthened 3.2%
+against the dollar after the 2016 first round, its largest day-0 move. It
+weakened most after the 2021 runoff (2.7%) and the 2020 removal of Vizcarra
+(1.2%).
 
 ![The sol's largest day-0 move followed the 2016 first round: it strengthened 3.2% against the dollar](https://research.rising.sh/bvl-politics/sol-day0.svg)
+
+An election decides who governs for five years. A removal hands office to a
+successor that the constitution names in advance. Investors priced the first
+as news far more often than the second.
 
 ## Method
 

@@ -27,6 +27,8 @@ from bvl.study import SOURCE
 # Quotes this long before the first event give it a full baseline.
 QUOTES_FROM = "2008-01-01"
 SEED = 20261114
+# The event the article opens on: Luz del Sur's notice of its sale process.
+EXAMPLE = ("LUSURC1", "2020-04-13")
 # (measure, statistic, label) compared between events and placebo days.
 MEASURES = (
     ("abs_car_pre5", "mean", "|abnormal return|, days -5 to -1"),
@@ -182,9 +184,35 @@ def run(db: Path, out: Path) -> dict[str, object]:
         "by_period": by_period,
         "by_gap": by_gap,
         "gap_shares_by_year": study.records(shares.round(3)),
+        "example": example_event(grid, sample, actual, quotes, *EXAMPLE),
     }
     study.write_numbers(out, numbers)
     return numbers
+
+
+def example_event(
+    grid: eventstudy.Grid,
+    sample: pd.DataFrame,
+    measures: pd.DataFrame,
+    quotes: pd.DataFrame,
+    ticker: str,
+    day0: str,
+) -> dict[str, object]:
+    """One event's filing time, day-0 close against the last close, and returns."""
+    days = grid.days[sample["day0"].to_numpy()]
+    row = sample.index[(sample["ticker"] == ticker) & (days == pd.Timestamp(day0))][0]
+    quote = quotes[(quotes["ticker"] == ticker) & (quotes["date"] == day0)].iloc[0]
+    filed_at: pd.Timestamp = sample["filed_at"].loc[row]
+    car = measures.loc[row, ["car_pre5", "car_event"]].astype(float).round(5)
+    return {
+        "ticker": ticker,
+        "day0": day0,
+        "filed_at": filed_at.isoformat(),
+        "prev_close": float(quote["prev_close"]),
+        "close": float(quote["close"]),
+        "car_pre5": float(car["car_pre5"]),
+        "car_event": float(car["car_event"]),
+    }
 
 
 def event_sample(

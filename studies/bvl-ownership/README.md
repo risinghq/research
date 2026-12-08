@@ -6,59 +6,64 @@ published: 2026-11-18
 data: 2026-12-08
 ---
 
-# Who holds BVL issuers, and does a concentrated register trade less?
+# In most Peruvian listed companies one holder owns more than half
 
-This article measures how concentrated the ownership of Peruvian issuers is, and
-whether share classes with more shares outside the large holders trade more.
+Scotiabank Peru's shares are listed on the Lima Stock Exchange (BVL), but one
+company owns 99.31% of them. In the twelve months to 13 November 2026 they
+traded on 55 of 233 market days. Ferreycorp has no holder above 9.2%, and
+60.7% of its shares sit outside its large holders. It traded on all 233 days.
 
-The SMV publishes a register of the large holders of each issuer it supervises:
-the holder, their nationality, their stake and the share class. Its
-[open data API](https://mvnet.smv.gob.pe/SMV.OData.Api/api/registro/AccionistaSMVEmisor)
-serves only the current register, so the article reads one snapshot, fetched on
-2026-12-08. It holds 424 holdings in 186 Peruvian issuers and 193 share
-classes.
+Scotiabank's register is the common case. The regulator, the SMV, lists the
+large holders of each issuer it supervises. In 129 of 193 share classes, less
+than 10% of the shares sit outside those holders. And yet free float alone barely
+predicts which stocks trade. Size does: large companies trade often, though
+their registers are among the most concentrated. Only once size is held fixed
+does more float go with more trading.
 
-- 129 of the 193 classes have less than 10% of their shares outside the listed
-  holders. The median class has 2.86%.
-- In 71.5% of classes one holder owns more than half. The largest holder is a
-  company in 164 classes, the state in 18 and a person in 10.
-- Issuer size tracks how often a class trades far more than free float does.
-- Once size is held fixed, more free float goes with trading on more days and
-  with smaller price moves per amount traded.
+## A few holders own almost everything
 
-## Concentrated registers
-
-Free float is 100 less the class's listed stakes: what holders under the
-register's cut-off own. 23 classes have none.
+Free float is the part of a class that the register's large holders do not
+own: 100% less their listed stakes. The median class has 2.86%, and 23 classes
+have none.
 
 ![129 of 193 share classes have less than 10% of their shares outside the listed holders](https://research.rising.sh/bvl-ownership/free-float.svg)
 
-Companies hold the largest stake in most classes. The state is the largest
-holder in 18, and a pension fund in one, Ferreycorp. In 34.2% of all classes
+In 71.5% of classes one holder owns more than half. That holder is usually
+another company: a company is the largest holder in 164
+classes, the state in 18, a person in 10 and a pension fund in one,
+Ferreycorp. In 34.2% of all classes
 the majority holder is foreign. Of the 159 foreign holdings, the most common
 nationalities are Panama (36), Chile (19) and the United States (18).
 
 ![The largest holder is a company in 164 of the 193 share classes](https://research.rising.sh/bvl-ownership/largest-holder.svg)
 
-## Free float and trading
+## Size, not float, predicts trading
 
-57 classes have a ticker that traded in the 12 months to 2026-11-13 and an
-issuer with total assets on file. On its own, free float has a rank correlation
-of 0.08 with the share of days a class trades, and its interval includes zero.
-Size has 0.57.
+If the shares outside the large holders are the ones that trade, more float
+should mean more trading. Test it on the 57 classes that traded in the twelve
+months and whose issuer filed its total assets. Rank the classes by float and
+by the share of days they traded, and compare the two rankings. The rank
+correlation runs from −1 to 1, and 0 means no relation. For float it is 0.08,
+which cannot be told from zero. For the issuer's size, measured by its
+assets, it is 0.57.
 
 ![Size tracks how often a class trades (rank correlation 0.57) more than free float does (0.08)](https://research.rising.sh/bvl-ownership/float-trading.svg)
 
 Size hides the effect of float. Larger issuers trade more and have more
 concentrated registers: banks, utilities and mines held by a parent. Size and
-free float correlate at −0.35. Given size, more free float goes with trading on
-more days (0.37 [0.12, 0.56]) and, in the 36 classes that trade often enough,
-with a lower Amihud measure (−0.50 [−0.75, −0.16]).
+free float correlate at −0.35. Compare classes of similar size, and float
+matters: more float goes with trading on more days (0.37). In the 36 classes
+that trade often enough to measure it, more float also goes with smaller price
+moves per amount traded (−0.50).
 
-Classes with more than half their shares outside the register mostly trade on
-under half of market days. They belong to small issuers, such as sugar
-companies and regional utilities, whose shares are spread among many small
-holders.
+The high-float classes at the other end show why. Most classes with more than
+half their shares outside the register trade on under half of market days.
+They belong to small issuers, such as sugar companies and regional utilities,
+whose shares are spread among many small holders.
+
+So spreading the shares does not make a liquid stock. Banco de Crédito del Perú,
+with 2.26% float, traded on 232 of 233 days. A small company with all its
+shares in public hands may not trade for weeks.
 
 ## Method
 

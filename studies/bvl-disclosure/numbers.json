@@ -570,5 +570,14 @@
       "2 to 7 days": 0.014,
       "8+ days": 0.047
     }
-  ]
+  ],
+  "example": {
+    "ticker": "LUSURC1",
+    "day0": "2020-04-13",
+    "filed_at": "2020-04-10T16:46:00",
+    "prev_close": 21.31,
+    "close": 26.5,
+    "car_pre5": -0.02741,
+    "car_event": 0.19376
+  }
 }

@@ -12,13 +12,12 @@ them. Shared data clients live under [`packages/`](packages).
 The Lima Stock Exchange (BVL), on the SMV's open data and the central bank's
 series:
 
-- [BVL liquidity since 1996](studies/bvl-liquidity/README.md), and the MSCI
-  review of 2015-16.
-- [Do BVL prices move before a material event is filed?](studies/bvl-disclosure/README.md)
-- [How the BVL and the sol take Peru's political shocks](studies/bvl-politics/README.md)
-- [How concentrated is BVL brokerage?](studies/bvl-brokers/README.md)
-- [When BVL issuers file their quarterly results, and how prices take them](studies/bvl-earnings/README.md)
-- [Who holds BVL issuers, and does a concentrated register trade less?](studies/bvl-ownership/README.md)
+- [Fewer than half as many Peruvian stocks trade as in 1996](studies/bvl-liquidity/README.md)
+- [BVL prices move when news is filed, not before](studies/bvl-disclosure/README.md)
+- [Elections move Peru's stock market more than removals of presidents](studies/bvl-politics/README.md)
+- [Three firms handle most BVL trading, as they have since 2010](studies/bvl-brokers/README.md)
+- [Peruvian issuers file results on the last legal day, and prices take weeks to absorb them](studies/bvl-earnings/README.md)
+- [In most Peruvian listed companies one holder owns more than half](studies/bvl-ownership/README.md)
 
 [docs/bvl.md](docs/bvl.md) describes the data and the `bvl` command.
 
