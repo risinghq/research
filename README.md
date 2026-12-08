@@ -27,7 +27,7 @@ OpenAlex and NOAA:
 - [The budgets of Peru's public universities](studies/peru-universities-budget/README.md)
 - [How Peru's public universities spend their canon](studies/peru-universities-canon/README.md)
 - [How much Peru's universities publish](studies/peru-universities-rankings/README.md)
-- [More than half of Peru's university research appears in ungraded journals](studies/peru-universities-journals/README.md)
+- [Half of Peru's university research appears in journals SCImago does not rank, down from 60% in 2021](studies/peru-universities-journals/README.md)
 - [Peru's municipal savings banks nearly doubled their profits in 2026](studies/peru-microfinance-profits/README.md)
 - [Peru's private investment is growing fast, from a low base](studies/peru-private-investment/README.md)
 - [Peru's municipalities have spent 60% of their 2026 investment budget, with December still to come](studies/peru-municipal-investment/README.md)

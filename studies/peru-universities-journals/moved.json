@@ -1,0 +1,189 @@
+{
+ "kind": "bars",
+ "title": "18 of the 20 universities with most articles published a smaller share outside SJR in 2024 than in 2021",
+ "subtitle": "Share of each university's journal articles in journals SJR does not list that year; the 20 with most articles, 2021 to 2024",
+ "source": "OpenAlex, fetched 2026-11-21 (CC0); SCImago Journal Rank",
+ "unit": "%",
+ "decimals": 0,
+ "x": {
+  "kind": "category"
+ },
+ "series": [
+  {
+   "label": "2024",
+   "points": [
+    {
+     "x": "César Vallejo",
+     "y": 65.7
+    },
+    {
+     "x": "Nacional de San Martín",
+     "y": 63.4
+    },
+    {
+     "x": "Nacional de Trujillo",
+     "y": 61.2
+    },
+    {
+     "x": "Federico Villarreal",
+     "y": 56.6
+    },
+    {
+     "x": "Universidad de Lima",
+     "y": 55.0
+    },
+    {
+     "x": "San Marcos",
+     "y": 49.0
+    },
+    {
+     "x": "Altiplano (Puno)",
+     "y": 44.4
+    },
+    {
+     "x": "San Martín de Porres",
+     "y": 44.4
+    },
+    {
+     "x": "Peruana Unión",
+     "y": 44.0
+    },
+    {
+     "x": "PUCP",
+     "y": 38.7
+    },
+    {
+     "x": "La Molina",
+     "y": 34.1
+    },
+    {
+     "x": "Ricardo Palma",
+     "y": 32.9
+    },
+    {
+     "x": "Privada del Norte",
+     "y": 29.2
+    },
+    {
+     "x": "UPC",
+     "y": 26.8
+    },
+    {
+     "x": "San Agustín (Arequipa)",
+     "y": 26.6
+    },
+    {
+     "x": "Tecnológica del Perú",
+     "y": 22.6
+    },
+    {
+     "x": "Cayetano Heredia",
+     "y": 22.5
+    },
+    {
+     "x": "Continental",
+     "y": 19.4
+    },
+    {
+     "x": "San Ignacio de Loyola",
+     "y": 15.0
+    },
+    {
+     "x": "Científica del Sur",
+     "y": 14.2
+    }
+   ]
+  }
+ ],
+ "compare": {
+  "label": "2021",
+  "points": [
+   {
+    "x": "César Vallejo",
+    "y": 88.2
+   },
+   {
+    "x": "Nacional de San Martín",
+    "y": 72.3
+   },
+   {
+    "x": "Nacional de Trujillo",
+    "y": 72.6
+   },
+   {
+    "x": "Federico Villarreal",
+    "y": 62.8
+   },
+   {
+    "x": "Universidad de Lima",
+    "y": 51.5
+   },
+   {
+    "x": "San Marcos",
+    "y": 60.3
+   },
+   {
+    "x": "Altiplano (Puno)",
+    "y": 80.8
+   },
+   {
+    "x": "San Martín de Porres",
+    "y": 54.0
+   },
+   {
+    "x": "Peruana Unión",
+    "y": 60.7
+   },
+   {
+    "x": "PUCP",
+    "y": 45.9
+   },
+   {
+    "x": "La Molina",
+    "y": 43.6
+   },
+   {
+    "x": "Ricardo Palma",
+    "y": 57.2
+   },
+   {
+    "x": "Privada del Norte",
+    "y": 34.0
+   },
+   {
+    "x": "UPC",
+    "y": 38.6
+   },
+   {
+    "x": "San Agustín (Arequipa)",
+    "y": 35.9
+   },
+   {
+    "x": "Tecnológica del Perú",
+    "y": 58.2
+   },
+   {
+    "x": "Cayetano Heredia",
+    "y": 21.2
+   },
+   {
+    "x": "Continental",
+    "y": 43.3
+   },
+   {
+    "x": "San Ignacio de Loyola",
+    "y": 49.9
+   },
+   {
+    "x": "Científica del Sur",
+    "y": 22.4
+   }
+  ]
+ },
+ "references": [
+  {
+   "y": 50.0,
+   "label": "Peru, 2024"
+  }
+ ]
+}

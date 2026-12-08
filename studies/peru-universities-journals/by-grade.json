@@ -1,0 +1,76 @@
+{
+ "kind": "line",
+ "title": "From 2021 to 2024, Peruvian articles in Q1 or Q2 journals rose 50% and those in journals outside SJR fell 10%",
+ "subtitle": "Journal articles a year with a Peruvian author, by the SJR quartile of the journal in that year",
+ "source": "OpenAlex, fetched 2026-11-21 (CC0); SCImago Journal Rank",
+ "unit": "articles",
+ "decimals": 0,
+ "x": {
+  "kind": "period"
+ },
+ "series": [
+  {
+   "label": "Q1 or Q2",
+   "points": [
+    {
+     "x": "2021",
+     "y": 2830
+    },
+    {
+     "x": "2022",
+     "y": 3193
+    },
+    {
+     "x": "2023",
+     "y": 3715
+    },
+    {
+     "x": "2024",
+     "y": 4239
+    }
+   ]
+  },
+  {
+   "label": "Q3, Q4 or no quartile",
+   "points": [
+    {
+     "x": "2021",
+     "y": 2701
+    },
+    {
+     "x": "2022",
+     "y": 2865
+    },
+    {
+     "x": "2023",
+     "y": 3054
+    },
+    {
+     "x": "2024",
+     "y": 3327
+    }
+   ]
+  },
+  {
+   "label": "Not in SJR",
+   "points": [
+    {
+     "x": "2021",
+     "y": 8405
+    },
+    {
+     "x": "2022",
+     "y": 8076
+    },
+    {
+     "x": "2023",
+     "y": 7964
+    },
+    {
+     "x": "2024",
+     "y": 7562
+    }
+   ]
+  }
+ ]
+}
