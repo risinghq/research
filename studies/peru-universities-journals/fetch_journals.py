@@ -1,8 +1,8 @@
 """Fetch the files this article reads.
 
 `openalex` writes `journals.csv`, `journal-years.csv` and `citing.csv`, about
-200 requests. `articles` writes `articles.csv`, `sources.csv` and
-`grades-by-year.csv`, about 300 requests a four-year window. `sjr FOLDER`
+200 requests. `articles` writes `articles.csv` and `sources.csv`, about 560
+requests for 2015 to 2024. `sjr FOLDER`
 grades the journals in `sources.csv` from SCImago lists saved by hand into
 FOLDER, and writes `sjr.csv`.
 
@@ -31,7 +31,7 @@ REGISTER = OUT.parent / "peru-universities-rankings"
 WINDOW = "2021-2024"
 # The series start in 2015; see the rankings article on 2014.
 YEARS = range(2015, 2026)
-GRADED = range(2021, 2025)
+GRADED = range(2015, 2025)
 MONTHS = [(year, month) for year in GRADED for month in range(1, 13)]
 CORE = ",primary_location.source.is_core:true"
 PERU = "authorships.institutions.country_code:PE"
@@ -211,26 +211,6 @@ def describe(
     }
 
 
-def grades_by_year(client: OpenAlex) -> list[dict[str, object]]:
-    """Peruvian articles a year, and those in journals at level 1 or 2 and at
-    level 2 of the Norwegian register, as OpenAlex lists the journals today."""
-    span = f"{YEARS[0]}-{YEARS[-1]}"
-    base = f"{PERU},type:article,publication_year:{span}"
-    listed = ",primary_location.source.listed_in:"
-    every = client.groups(base, "publication_year")
-    level1 = client.groups(base + listed + "norway-1|norway-2", "publication_year")
-    level2 = client.groups(base + listed + "norway-2", "publication_year")
-    return [
-        {
-            "year": year,
-            "articles": every.get(str(year), 0),
-            "norway_1_or_2": level1.get(str(year), 0),
-            "norway_2": level2.get(str(year), 0),
-        }
-        for year in YEARS
-    ]
-
-
 def fetch_openalex(out: Path) -> None:
     client = OpenAlex()
     try:
@@ -248,7 +228,6 @@ def fetch_openalex(out: Path) -> None:
 def fetch_articles(out: Path) -> None:
     client = OpenAlex()
     try:
-        write(out / "grades-by-year.csv", grades_by_year(client))
         works, sources = every_article(client, read_universities())
         write(out / "articles.csv", works)
         write(out / "sources.csv", sources)
