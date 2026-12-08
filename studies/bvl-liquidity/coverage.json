@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "How often a listed local stock trades",
+ "title": "Each year only 6% to 27% of active stocks traded on 80% or more of market days",
  "subtitle": "Percent of active stocks. Coverage counts the days between a stock's first and last trade.",
  "source": "SMV open data API (mvnet.smv.gob.pe), BVL daily quotes.",
  "unit": "%",

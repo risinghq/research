@@ -1,21 +1,21 @@
 {
-  "snapshot": "2026-11-19",
+  "snapshot": "2026-12-08",
   "last_market_day": "2026-11-13",
-  "holdings": 426,
+  "holdings": 424,
   "issuers": 186,
   "smallest_stake": 4.02,
   "unclassed_holdings": 16,
   "holder_kinds": {
-    "company": 319,
-    "person": 71,
+    "company": 318,
+    "person": 70,
     "state": 22,
     "pension fund": 14
   },
-  "foreign_holdings": 160,
+  "foreign_holdings": 159,
   "nationalities": {
     "PANAMA": 36,
     "CHILE": 19,
-    "ESTADOS UNIDOS": 19,
+    "ESTADOS UNIDOS": 18,
     "VIRGENES, ISLAS (NORTEAMERICANAS)": 12,
     "COLOMBIA": 11
   },
@@ -27,7 +27,7 @@
     "company": 164
   },
   "median_free_float": 2.86,
-  "classes_free_float_under_10": 128,
+  "classes_free_float_under_10": 129,
   "classes_without_free_float": 23,
   "controlled_share": 0.715,
   "foreign_controlled_share": 0.342,
@@ -38,15 +38,15 @@
   "correlations": {
     "free_float_coverage": {
       "rows": 57,
-      "rho": 0.109,
-      "low": -0.154,
-      "high": 0.358
+      "rho": 0.082,
+      "low": -0.182,
+      "high": 0.335
     },
     "free_float_coverage_given_assets": {
       "rows": 57,
-      "rho": 0.393,
-      "low": 0.156,
-      "high": 0.584
+      "rho": 0.368,
+      "low": 0.123,
+      "high": 0.561
     },
     "assets_coverage": {
       "rows": 57,
@@ -56,29 +56,29 @@
     },
     "assets_free_float": {
       "rows": 57,
-      "rho": -0.34,
-      "low": -0.547,
-      "high": -0.089
+      "rho": -0.351,
+      "low": -0.556,
+      "high": -0.102
     },
     "free_float_amihud": {
       "rows": 36,
-      "rho": -0.369,
-      "low": -0.646,
-      "high": -0.037
+      "rho": -0.317,
+      "low": -0.605,
+      "high": 0.046
     },
     "free_float_amihud_given_assets": {
       "rows": 36,
-      "rho": -0.56,
-      "low": -0.767,
-      "high": -0.249
+      "rho": -0.499,
+      "low": -0.746,
+      "high": -0.158
     }
   },
   "bands": [
     {
       "free_float": "0-10%",
-      "classes": 30,
-      "median_coverage": 0.174,
-      "median_amihud_per_million": 0.734
+      "classes": 31,
+      "median_coverage": 0.176,
+      "median_amihud_per_million": 0.69
     },
     {
       "free_float": "10-25%",
@@ -88,9 +88,9 @@
     },
     {
       "free_float": "25-50%",
-      "classes": 9,
-      "median_coverage": 0.429,
-      "median_amihud_per_million": 0.093
+      "classes": 8,
+      "median_coverage": 0.294,
+      "median_amihud_per_million": 0.252
     },
     {
       "free_float": "50-100%",
@@ -614,8 +614,8 @@
       "ticker": "CPACASC1",
       "company": "CEMENTOS PACASMAYO S.A.A.",
       "share_class": "common",
-      "free_float": 29.6,
-      "largest": 50.01,
+      "free_float": 5.17,
+      "largest": 94.83,
       "largest_kind": "company",
       "days": 221,
       "coverage": 0.9485

@@ -1,6 +1,6 @@
 {
  "kind": "bars",
- "title": "Pre-filing move in the direction of the reaction, over placebo",
+ "title": "No topic's price moved toward the news before the filing",
  "subtitle": "Excess signed return over days -5 to -1, with the 95% bootstrap interval clustered by day 0",
  "source": "SMV open data API (mvnet.smv.gob.pe), BVL daily quotes, SMV material-event filings from 2010.",
  "unit": "%",
@@ -10,7 +10,7 @@
  },
  "series": [
   {
-   "label": "Pre-filing move in the direction of the reaction, over placebo",
+   "label": "No topic's price moved toward the news before the filing",
    "points": [
     {
      "x": "results",

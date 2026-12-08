@@ -1,8 +1,8 @@
 {
  "kind": "bars",
- "title": "Kind of the largest holder of each share class",
+ "title": "The largest holder is a company in 164 of the 193 share classes",
  "subtitle": "Share classes",
- "source": "SMV open data API, register of holders, and BVL quotes; register of 2026-11-19.",
+ "source": "SMV open data API, register of holders, and BVL quotes; register of 2026-12-08.",
  "unit": "classes",
  "decimals": 0,
  "x": {
@@ -10,7 +10,7 @@
  },
  "series": [
   {
-   "label": "Kind of the largest holder of each share class",
+   "label": "The largest holder is a company in 164 of the 193 share classes",
    "points": [
     {
      "x": "State",

@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Mean cumulative abnormal return around a quarterly filing",
+ "title": "By day 60 stocks with good earnings news end 6.6 points above those with bad news",
  "subtitle": "Cumulative from the close of day -6, by tercile of the change in net income from a year before, over assets",
  "source": "SMV open data API, quarterly statements and BVL quotes.",
  "unit": "%",

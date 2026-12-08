@@ -1,7 +1,7 @@
 {
  "kind": "columns",
- "title": "Filing day against the due day, since July 2014",
- "subtitle": "Percent of individual statements by market day; 0 is the due day",
+ "title": "Since July 2014 the most common filing day is the due day, with 31.3% of statements",
+ "subtitle": "Percent of individual statements by calendar day; 0 is the due day",
  "source": "SMV open data API, quarterly statements.",
  "unit": "%",
  "decimals": 1,
@@ -13,131 +13,131 @@
  },
  "series": [
   {
-   "label": "Filing day against the due day, since July 2014",
+   "label": "Since July 2014 the most common filing day is the due day, with 31.3% of statements",
    "points": [
     {
      "x": -20,
-     "y": 1.29252
+     "y": 1.29239
     },
     {
      "x": -19,
-     "y": 1.04436
+     "y": 1.04425
     },
     {
      "x": -18,
-     "y": 1.27184
+     "y": 1.27171
     },
     {
      "x": -17,
-     "y": 1.24082
+     "y": 1.24069
     },
     {
      "x": -16,
-     "y": 1.003
+     "y": 1.00289
     },
     {
      "x": -15,
-     "y": 1.57171
+     "y": 1.57155
     },
     {
      "x": -14,
-     "y": 0.971978
+     "y": 0.971878
     },
     {
      "x": -13,
-     "y": 1.47865
+     "y": 1.47849
     },
     {
      "x": -12,
-     "y": 1.66477
+     "y": 1.6646
     },
     {
      "x": -11,
-     "y": 1.99566
+     "y": 1.99545
     },
     {
      "x": -10,
-     "y": 1.77851
+     "y": 1.77833
     },
     {
      "x": -9,
-     "y": 1.36491
+     "y": 1.36476
     },
     {
      "x": -8,
-     "y": 2.07838
+     "y": 2.07816
     },
     {
      "x": -7,
-     "y": 4.54968
+     "y": 4.54921
     },
     {
      "x": -6,
-     "y": 5.35622
+     "y": 5.35567
     },
     {
      "x": -5,
-     "y": 5.83187
+     "y": 5.83127
     },
     {
      "x": -4,
-     "y": 5.29418
+     "y": 5.29363
     },
     {
      "x": -3,
-     "y": 5.73881
+     "y": 5.73821
     },
     {
      "x": -2,
-     "y": 2.71947
+     "y": 2.71919
     },
     {
      "x": -1,
-     "y": 10.5987
+     "y": 10.5976
     },
     {
      "x": 0,
-     "y": 31.3411
+     "y": 31.3379
     },
     {
      "x": 1,
-     "y": 1.16844
+     "y": 1.16832
     },
     {
      "x": 2,
-     "y": 0.196464
+     "y": 0.196443
     },
     {
      "x": 3,
-     "y": 0.206804
+     "y": 0.206782
     },
     {
      "x": 4,
-     "y": 0.124082
+     "y": 0.124069
     },
     {
      "x": 5,
-     "y": 0.113742
+     "y": 0.11373
     },
     {
      "x": 6,
-     "y": 0.155103
+     "y": 0.155087
     },
     {
      "x": 7,
-     "y": 0.124082
+     "y": 0.124069
     },
     {
      "x": 8,
-     "y": 0.165443
+     "y": 0.165426
     },
     {
      "x": 9,
-     "y": 0.103402
+     "y": 0.103391
     },
     {
      "x": 10,
-     "y": 0.217144
+     "y": 0.217122
     }
    ]
   }

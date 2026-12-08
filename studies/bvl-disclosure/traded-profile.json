@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Share of stocks that trade on each day around a filing",
+ "title": "Already on day -10, 45% of stocks with a filing trade, against 39% on placebo days",
  "subtitle": "Percent of events with a trade",
  "source": "SMV open data API (mvnet.smv.gob.pe), BVL daily quotes, SMV material-event filings from 2010.",
  "unit": "%",

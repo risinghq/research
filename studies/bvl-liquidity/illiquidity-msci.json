@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Illiquidity around MSCI's 2015-16 review of Peru",
+ "title": "During MSCI's 2015-16 review the same amount traded moved prices 2.2 times as much as in the year before",
  "subtitle": "Log illiquidity against the mean month. Higher means the same amount traded moves the price more.",
  "source": "SMV open data API (mvnet.smv.gob.pe), BVL daily quotes.",
  "unit": "",

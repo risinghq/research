@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Share of statements filed on the due day and after it",
+ "title": "64.8% of 2020Q1 statements came after the ordinary limit, the most of any quarter",
  "subtitle": "Percent of individual statements. The due day is the SMV limit, moved past closed days.",
  "source": "SMV open data API, quarterly statements.",
  "unit": "%",
@@ -402,7 +402,7 @@
     },
     {
      "x": "2026-Q2",
-     "y": 31.7919
+     "y": 31.6092
     }
    ]
   },
@@ -799,7 +799,7 @@
     },
     {
      "x": "2026-Q2",
-     "y": 10.4046
+     "y": 10.9195
     }
    ]
   }

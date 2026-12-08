@@ -1,8 +1,8 @@
 {
  "kind": "columns",
- "title": "Share classes by free float, 100 less the listed stakes",
- "subtitle": "Share classes in each band of free float",
- "source": "SMV open data API, register of holders, and BVL quotes; register of 2026-11-19.",
+ "title": "129 of 193 share classes have less than 10% of their shares outside the listed holders",
+ "subtitle": "Share classes in each band of free float, 100 less the listed stakes",
+ "source": "SMV open data API, register of holders, and BVL quotes; register of 2026-12-08.",
  "unit": "classes",
  "decimals": 0,
  "x": {
@@ -10,11 +10,11 @@
  },
  "series": [
   {
-   "label": "Share classes by free float, 100 less the listed stakes",
+   "label": "129 of 193 share classes have less than 10% of their shares outside the listed holders",
    "points": [
     {
      "x": "0-10%",
-     "y": 128.0
+     "y": 129.0
     },
     {
      "x": "10-20%",
@@ -22,7 +22,7 @@
     },
     {
      "x": "20-30%",
-     "y": 5.0
+     "y": 4.0
     },
     {
      "x": "30-40%",

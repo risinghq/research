@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Share of the amount traded through the largest firms",
+ "title": "The three largest firms have handled between 53.5% and 71.8% of each year's amount since 2010",
  "subtitle": "Percent of bought plus sold, by each year's ranking",
  "source": "SMV open data API (mvnet.smv.gob.pe), amounts traded by each SAB.",
  "unit": "%",

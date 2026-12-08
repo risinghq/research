@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Local stocks with at least one trade, per year",
+ "title": "The local stocks that traded fell from 239 in 1996 to 100 in 2025",
  "subtitle": "Stocks",
  "source": "SMV open data API (mvnet.smv.gob.pe), BVL daily quotes.",
  "unit": "stocks",
