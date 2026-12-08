@@ -27,7 +27,7 @@ if TYPE_CHECKING:
 OUT = Path(__file__).parent
 REGISTER = OUT.parent / "peru-universities-rankings"
 OPENALEX = "OpenAlex, fetched 2026-11-21 (CC0)"
-SJR = f"{OPENALEX}; {scimago.SOURCE}"
+SJR = f"OpenAlex, fetched 2026-12-08 (CC0); {scimago.SOURCE}"
 LEIDEN = "OpenAlex, fetched 2026-11-21; CWTS Leiden Ranking Open Edition 2026"
 # An article whose journal SJR does not list in the article's year, or whose
 # journal has no ISSN in OpenAlex.
