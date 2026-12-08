@@ -28,21 +28,21 @@ OpenAlex and NOAA:
 - [How Peru's public universities spend their canon](studies/peru-universities-canon/README.md)
 - [How much Peru's universities publish](studies/peru-universities-rankings/README.md)
 - [More than half of Peru's university research appears in ungraded journals](studies/peru-universities-journals/README.md)
-- [The profits of Peru's microfinance firms](studies/peru-microfinance-profits/README.md)
-- [Peru's private investment](studies/peru-private-investment/README.md)
-- [How Peru's municipalities spend their investment budget](studies/peru-municipal-investment/README.md)
-- [The 2026 coastal El Niño and Peru's economy](studies/peru-el-nino/README.md)
-- [Peru's formal jobs and pay in 2026](studies/peru-jobs-wages/README.md)
-- [Peru's inflation, the sol and the policy rate in 2026](studies/peru-inflation/README.md)
-- [Peru's external accounts and the price of copper in 2026](studies/peru-external/README.md)
-- [Peru's public finances in 2026](studies/peru-public-finances/README.md)
+- [Peru's municipal savings banks nearly doubled their profits in 2026](studies/peru-microfinance-profits/README.md)
+- [Peru's private investment is growing fast, from a low base](studies/peru-private-investment/README.md)
+- [Peru's municipalities have spent 60% of their 2026 investment budget, with December still to come](studies/peru-municipal-investment/README.md)
+- [The sea off Peru is the warmest on record, and fishing and food prices show it](studies/peru-el-nino/README.md)
+- [Peru's formal jobs are growing fast, but pay has fallen behind prices](studies/peru-jobs-wages/README.md)
+- [Oil, then food, pushed Peru's inflation to 6.27%, and the central bank has raised its rate](studies/peru-inflation/README.md)
+- [Copper has fallen 18.5% since August, after lifting Peru's external accounts to a high](studies/peru-external/README.md)
+- [Peru's deficit is the smallest since 2015, and its debt already meets the 2035 goal](studies/peru-public-finances/README.md)
 
 [docs/mef.md](docs/mef.md) and [docs/sbs.md](docs/sbs.md) describe the MEF and
 SBS sources.
 
 The world around Peru, on the open data of FRED, the ECB and Eurostat:
 
-- [Long rates and the dollar in 2026](studies/world-economy/README.md)
+- [Inflation came back in 2026, and US long rates and the dollar rose](studies/world-economy/README.md)
 
 Replications rebuild a published chart from its public data and rerun it as
 the data updates; [docs/replications.md](docs/replications.md) describes them.

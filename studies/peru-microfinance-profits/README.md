@@ -6,47 +6,44 @@ published: 2026-11-21
 data: 2026-09-30
 ---
 
-# The profits of Peru's microfinance firms
+# Peru's municipal savings banks nearly doubled their profits in 2026
 
-This article asks how much Peru's microfinance firms earned in 2026, against
-earlier years, and which firms earned more on their equity.
+From January to September 2026, the eleven savings banks owned by Peru's
+municipalities, the cajas municipales, earned S/ 1,124.5 million. In the same
+months of 2019, their best year before 2025, they earned S/ 304.7 million.
+2025 was already a record, and 2026 is 93.1% above it.
 
-The Superintendencia de Banca, Seguros y AFP (SBS) supervises four systems of
-microfinance firms: the cajas municipales, savings banks owned by
-municipalities; the cajas rurales; the empresas financieras; and the empresas
-de crédito. Each month it publishes every firm's balance sheet, income
-statement and indicators.
+They did not just grow. Return on equity, the profit a firm earns on its
+owners' money, reached 24.1% for the system, the highest of any September
+since 2010. The previous high was 16.3%, in 2012. All eleven cajas earned
+more than a year before, and ten raised their return.
 
-- The cajas municipales earned S/ 1,124.5 million from January to September
-  2026, up 93.1% on 2025. Their best January to September before 2025 was
-  S/ 304.7 million, in 2019. All eleven earned more, and ten raised their
-  return on equity; CMAC Del Santa's fell.
-- The system's return on equity, 24.1%, is the highest of any September since
-  2010. The previous high was 16.3%, in 2012.
-- The cajas rurales earned S/ 17.7 million, up from S/ 7.9 million. They lost
-  money in nine of the eleven Septembers from 2014 to 2024.
-- The empresas financieras earned S/ 158.5 million, 16.3% less, and the
-  empresas de crédito S/ 91.0 million, 52.4% more.
-- Of the 26 firms that reported in both Septembers, 24 earned more. InFinance
-  XP and Vívela earned less.
+The SBS, which supervises banks, insurers and pension funds, oversees three
+other kinds of microfinance firm: the cajas rurales, the empresas financieras
+and the empresas de crédito. Most of them earned more too. Of the 26 firms
+that reported in both Septembers, 24 did.
 
-## Profits
+## The cajas municipales lead the rise
 
 ![Microfinance profits, January to September](https://research.rising.sh/peru-microfinance-profits/profits.svg)
 
-Net profit is the year to date, so each point is January to September of its
-year, in current soles. The cajas municipales' S/ 1,124.5 million of 2026 is
-93.1% more than 2025's. The pandemic shows as the drop of 2020 and 2021: the
-cajas municipales lost S/ 14.6 million in 2021, and the financieras lost money
-in both years.
+Each point is January to September of its year, in current soles. The
+pandemic shows as the drop of 2020 and 2021: the cajas municipales lost
+S/ 14.6 million in 2021, and the financieras lost money in both years.
 
-## Return on equity
+The other systems moved less. The cajas rurales earned S/ 17.7 million, up
+from S/ 7.9 million, after losing money in nine of the eleven Septembers from
+2014 to 2024. The empresas de crédito earned S/ 91.0 million, 52.4% more. The
+empresas financieras are the exception: S/ 158.5 million, 16.3% less. Only two
+firms earned less than a year before, InFinance XP and Vívela.
+
+## Returns rose at 22 of 26 firms
 
 ![Return on equity by firm](https://research.rising.sh/peru-microfinance-profits/roe.svg)
 
-Return on equity is the SBS's net profit over average equity, annualised. The
-red tick marks September 2025. 22 of the 26 firms that reported in both
-Septembers had a higher return than a year before.
+The SBS computes return on equity as the last twelve months' profit over
+average equity. The red tick marks September 2025. 22 of the 26 firms had a
+higher return than a year before.
 
 The five cajas municipales with the highest return are CMCP Lima (30.6%),
 Piura (30.1%), Huancayo (29.2%), Cusco (25.8%) and Arequipa (23.1%). CMCP Lima
@@ -55,19 +52,23 @@ eleven by profit. The highest return in each other system is Financiera
 Qapaq's, 36.8%, among the financieras; Santander Consumo's, 26.7%, among the
 empresas de crédito; and CRAC Incasur's, 7.9%, among the cajas rurales.
 
-InFinance XP lost S/ 3.8 million from January to September 2026, yet shows a
-return on equity of 0.93%. The SBS annualises profit as the last twelve
-months, October 2025 to September 2026, so a loss this year can sit beside a
-positive return.
+The twelve-month window can mislead. InFinance XP lost S/ 3.8 million from
+January to September 2026, yet shows a return of 0.93%: its profit from
+October to December 2025 outweighs this year's loss.
 
-## Arrears
+## Fewer loans are in arrears
 
 ![Loans in arrears by firm](https://research.rising.sh/peru-microfinance-profits/arrears.svg)
 
-Arrears are loans past due or in court collection over direct loans, the
-SBS's "morosidad". They fell at 23 of the 26 firms: eight cajas municipales
-and every caja rural, financiera and empresa de crédito. They rose at three
-cajas municipales, Del Santa, Maynas and Paita.
+A lender's profit depends on borrowers paying. The SBS's arrears ratio, its
+"morosidad", is the share of loans past due or in court collection. It fell
+at 23 of the 26 firms: eight cajas municipales and every caja rural,
+financiera and empresa de crédito. It rose at three cajas municipales, Del
+Santa, Maynas and Paita.
+
+Fewer bad loans fit higher profits, since a lender that sets aside less for
+losses keeps more. These data show the two moving together; they do not
+measure provisions, so they cannot say how much of the profit came from it.
 
 ## Limits
 
