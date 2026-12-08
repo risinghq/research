@@ -209,8 +209,8 @@
   "stocks_rebased": {
     "S&P 500": {
       "latest": {
-        "period": "2026-12-03",
-        "value": 107.7
+        "period": "2026-12-04",
+        "value": 106.1
       },
       "low": {
         "period": "2026-03-30",
@@ -219,8 +219,8 @@
     },
     "Nasdaq Composite": {
       "latest": {
-        "period": "2026-12-03",
-        "value": 109.3
+        "period": "2026-12-04",
+        "value": 106.7
       },
       "low": {
         "period": "2026-03-30",
