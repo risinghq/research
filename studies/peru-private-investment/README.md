@@ -8,13 +8,12 @@ data: 2026-10-31
 
 # Peru's private investment
 
-Gross fixed private investment is what firms and households spend on
-buildings, machinery and equipment. The Banco Central de Reserva del Perú
-(BCRP) publishes it each quarter in the national accounts, and each month it
-asks firms how much they plan to invest. Every series below comes from
-BCRPData with its code. On 2026-11-21
-[Gestión](https://gestion.pe/economia/inversion-privada-crece-por-quinto-trimestre-a-doble-digito-pero-esta-vez-a-menor-ritmo-noticia/)
-reported the fifth quarter of double-digit growth.
+This article asks how fast Peru's private investment is growing, from what
+level, and whether firms plan to keep investing. Gross fixed private
+investment is what firms and households spend on buildings, machinery and
+equipment. The Banco Central de Reserva del Perú (BCRP) publishes it each
+quarter in the national accounts, and each month it asks firms how much they
+plan to invest. Every series below comes from BCRPData with its code.
 
 - Private investment grew 13.6% in the third quarter of 2026 on a year
   before, after 17.8% in the second. It has grown 10% or more for five
@@ -106,12 +105,8 @@ above 50, and construction rose most, from 53.8 to 69.4.
   and a small shop weigh the same. It covers the firms BCRP surveys, not all
   firms.
 - **No investment total.** BCRPData publishes the investment index by sector
-  only. BBVA Research's
-  [Situación Perú of December 2026](https://www.bbvaresearch.com/wp-content/uploads/2026/12/Situacion_Peru_Diciembre_2026.pdf)
-  charts a total index of confidence to invest, at 55 for three months and 64
-  for twelve in October 2026. A simple mean of the five sectors gives 54.4 and
-  66.1, so this article does not chart a total. BBVA's forecasts are not
-  reproduced.
+  only. A mean of the five sectors would weigh a small sector as much as a
+  large one, so this article does not chart a total.
 - **Share of GDP.** The chart averages four quarterly shares, which differs
   slightly from the share of yearly totals.
 

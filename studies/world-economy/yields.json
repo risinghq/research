@@ -1,8 +1,8 @@
 {
  "kind": "line",
- "title": "Thirty-year government bond yields",
- "subtitle": "US Treasury constant maturity and the euro area AAA curve, percent, daily",
- "source": "FRED, Federal Reserve Bank of St. Louis; ECB",
+ "title": "The US 30-year yield rose from 4.84% at the end of 2025 to 5.37% on 4 December",
+ "subtitle": "Thirty-year government bond yields, percent, daily: the US Treasury and, in grey, the euro area AAA curve",
+ "source": "FRED, Federal Reserve Bank of St. Louis; ECB Data Portal",
  "unit": "%",
  "decimals": 2,
  "x": {
@@ -5785,8 +5785,15 @@
      "x": "2026-12-04",
      "y": 3.57893
     }
-   ]
+   ],
+   "context": true
   }
  ],
- "view": "2026-01-02"
+ "view": "2026-01-02",
+ "references": [
+  {
+   "y": 4.84,
+   "label": "US, end of 2025"
+  }
+ ]
 }

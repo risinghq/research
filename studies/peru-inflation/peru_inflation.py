@@ -1,14 +1,14 @@
 """Peru's inflation, the sol and the policy rate in 2026: BCRP's series on
 Lima's consumer prices, firms' inflation expectations, the interbank exchange
-rate and the reference rate. The charts reproduce the price and monetary charts
-of BBVA Research's "Situación Perú" of December 2026 from public sources;
-BBVA's forecasts are not reproduced.
+rate and the reference rate, with the world oil prices behind Lima's fuel
+prices.
 
 BCRP publishes a month's consumer prices on the first day of the next month,
 and the expectations survey about a month after it closes.
 """
 
 import argparse
+import itertools
 import json
 import sys
 
@@ -18,6 +18,8 @@ from typing import TYPE_CHECKING
 
 import bcrp
 import figures
+import fred
+import httpx2
 import replication
 
 
@@ -34,10 +36,14 @@ FOOD = "PN09822PM"
 FUEL = "PN01309PM"
 FARES = "PN01310PM"
 EXPECTED = "PD12912AM"
-SOL_MONTHLY = "PN01206PM"
 RATE = "PD12301MD"
 # BCRP's inflation target is 2% with a tolerance of one point either side.
-TARGET_TOP = 3.0
+TARGET = (1.0, 3.0)
+BRENT = "DCOILBRENTEU"
+# New York Harbor ultra-low-sulfur diesel, in dollars a gallon; a barrel holds
+# 42 gallons.
+DIESEL = "DDFUELNYH"
+GALLONS = 42
 
 type Values = list[tuple[str, float]]
 
@@ -75,14 +81,10 @@ def real_rate(rate: Values, expected: Values) -> Values:
 
 
 def shared(series: Mapping[str, Values]) -> dict[str, Values]:
-    """Each series cut to the months every series has, since a period chart
+    """Each series cut to the periods every series has, since a line chart
     draws all its lines on one x."""
-    months = set.intersection(*({x for x, _ in v} for v in series.values()))
-    return {k: [(x, y) for x, y in v if x in months] for k, v in series.items()}
-
-
-def flat(values: Sequence[tuple[str, float]], y: float) -> Values:
-    return [(x, y) for x, _ in values]
+    common = set.intersection(*({x for x, _ in v} for v in series.values()))
+    return {k: [(x, y) for x, y in v if x in common] for k, v in series.items()}
 
 
 def since(values: Sequence[tuple[str, float]], first: str) -> Values:
@@ -99,6 +101,8 @@ def line_chart(
     *,
     axis: str = "month",
     view: str | None = None,
+    references: Mapping[str, float] | None = None,
+    zones: Mapping[str, tuple[float, float]] | None = None,
 ) -> dict[str, object]:
     return figures.chart(
         "line",
@@ -106,6 +110,8 @@ def line_chart(
         figures.Axis(axis),  # type: ignore[arg-type]
         [{"label": label, "points": points(v)} for label, v in series.items()],
         view=view,
+        references=references,
+        zones=zones,
     )
 
 
@@ -120,6 +126,95 @@ def last_change(values: Sequence[tuple[date, float]]) -> tuple[str, float, float
     raise ValueError(message)
 
 
+def last_rise_before(values: Sequence[tuple[date, float]], day: str) -> str | None:
+    """The last day before `day` on which the value rose."""
+    rises = [
+        now.isoformat()
+        for (_, before), (now, after) in itertools.pairwise(values)
+        if after > before and now.isoformat() < day
+    ]
+    return rises[-1] if rises else None
+
+
+def most_since(values: Values) -> str | None:
+    """The last period before the latest with a value at least as high."""
+    y = values[-1][1]
+    higher = [p for p, v in values[:-1] if v >= y]
+    return higher[-1] if higher else None
+
+
+def run_start(values: Values, floor: float) -> str | None:
+    """The first period of the latest run above `floor`."""
+    start = None
+    for x, y in values:
+        start = (start or x) if y > floor else None
+    return start
+
+
+def inflation_title(cpi: Values) -> str:
+    month, value = cpi[-1]
+    title = f"Lima's inflation was {value:.2f}% in {figures.month_label(month)}"
+    previous = most_since(cpi)
+    return (
+        f"{title}, the most since {figures.month_label(previous)}"
+        if previous
+        else title
+    )
+
+
+def groups_title(groups: Mapping[str, Values]) -> str:
+    month = groups["Fuels"][-1][0]
+    fuels, fares = groups["Fuels"][-1][1], groups["Transport fares"][-1][1]
+    return (
+        f"Fuels cost {fuels:.1f}% more in {figures.month_label(month)} than a year "
+        f"before, and transport fares {fares:.1f}% more"
+    )
+
+
+def expectations_title(expected: Values) -> str:
+    month, value = expected[-1]
+    start = run_start(expected, TARGET[1])
+    if start and start != month:
+        return (
+            f"Firms have expected inflation above BCRP's 3% ceiling since "
+            f"{figures.month_label(start)}"
+        )
+    return f"Firms expected {value:.2f}% inflation in {figures.month_label(month)}"
+
+
+def rate_title(rate_daily: Sequence[tuple[date, float]]) -> str:
+    changed, before, after = last_change(rate_daily)
+    verb = "raised" if after > before else "cut"
+    title = f"BCRP {verb} its rate to {after:.2f}% on {figures.day_label(changed)}"
+    if after < before:
+        return title
+    previous = last_rise_before(rate_daily, changed)
+    if previous is None:
+        return title
+    return f"{title}, its first rise since {figures.month_label(previous)}"
+
+
+def sol_title(this_year: Sequence[tuple[date, float]], year: int) -> str:
+    low, high = min(y for _, y in this_year), max(y for _, y in this_year)
+    return f"The sol moved between {low:.3f} and {high:.3f} per dollar in {year}"
+
+
+def before_year(values: Values, year: int) -> float:
+    """The last value before `year` begins."""
+    return [y for x, y in values if x < f"{year}-01-01"][-1]
+
+
+def oil_title(oil: Mapping[str, Values], year: int) -> str:
+    brent = oil["Brent crude"]
+    start = before_year(brent, year)
+    day, top = max(since(brent, f"{year}-01-01"), key=lambda v: v[1])
+    peaked = figures.day_label(day, year=False)
+    return (
+        f"Brent crude peaked at ${top:.0f} a barrel on {peaked}, up from "
+        f"${start:.0f} at the end of {year - 1}"
+    )
+
+
 def date_readme(out: Path, month: str) -> None:
     readme = out / "README.md"
     if readme.exists():
@@ -132,10 +227,13 @@ def rounded(values: Sequence[tuple[str, float]], n: int = 1) -> dict[str, float]
     return {x: round(y, n) for x, y in values}
 
 
-def run(client: bcrp.BcrpClient, out: Path, today: date) -> dict[str, object]:
+def run(
+    client: bcrp.BcrpClient, http: httpx2.Client, out: Path, today: date
+) -> dict[str, object]:
     def monthly(code: str) -> Values:
         return client.periods(code, "2014-1", f"{today.year}-12")
 
+    year = today.year
     cpi = monthly(CPI)
     core = monthly(CORE)
     groups = shared(
@@ -147,9 +245,17 @@ def run(client: bcrp.BcrpClient, out: Path, today: date) -> dict[str, object]:
         }
     )
     expected = monthly(EXPECTED)
-    sol_monthly = monthly(SOL_MONTHLY)
     rate_daily = client.series(RATE, date(2015, 1, 1), today)
-    sol_daily = client.series(bcrp.SOL, date(2025, 1, 1), today)
+    sol_daily = client.series(bcrp.SOL, date(year - 1, 1, 1), today)
+    oil_first = f"{year - 1}-01-01"
+    oil = shared(
+        {
+            "Brent crude": fred.series(http, BRENT, oil_first),
+            "New York diesel": [
+                (x, y * GALLONS) for x, y in fred.series(http, DIESEL, oil_first)
+            ],
+        }
+    )
     latest = cpi[-1][0]
     rate = [(x, y) for x, y in month_end(rate_daily) if x <= latest]
     rates = shared(
@@ -159,29 +265,27 @@ def run(client: bcrp.BcrpClient, out: Path, today: date) -> dict[str, object]:
         }
     )
     inflation = shared({"All prices": cpi, "Excluding food and energy": core})
-    inflation["Top of the target range"] = flat(inflation["All prices"], TARGET_TOP)
-    expectations = {
-        "Expected inflation": since(expected, "2015-01"),
-        "Top of the target range": flat(since(expected, "2015-01"), TARGET_TOP),
-    }
-    changed, rate_before, rate_now = last_change(rate_daily)
+    target = {"BCRP target range": TARGET}
+    this_year = [(d, y) for d, y in sol_daily if d.year == year]
     charts = {
         "inflation": line_chart(
             figures.Style(
-                "Inflation in Peru",
+                inflation_title(cpi),
                 "Lima's consumer prices, percent change on the same month a "
-                "year before; BCRP targets 1% to 3%",
+                "year before",
                 PRICES,
                 "%",
                 1,
             ),
             {k: since(v, "2015-01") for k, v in inflation.items()},
             view="2019-12",
+            zones=target,
         ),
         "price-groups": line_chart(
             figures.Style(
-                "Prices in Lima by group",
-                "Percent change on the same month a year before",
+                groups_title(groups),
+                "Lima's consumer prices by group, percent change on the same "
+                "month a year before",
                 PRICES,
                 "%",
                 1,
@@ -191,19 +295,20 @@ def run(client: bcrp.BcrpClient, out: Path, today: date) -> dict[str, object]:
         ),
         "expectations": line_chart(
             figures.Style(
-                "Inflation expected by Peru's firms",
+                expectations_title(expected),
                 "Inflation firms expect over the next twelve months, percent, "
                 "BCRP's monthly survey",
                 BCRP,
                 "%",
                 2,
             ),
-            expectations,
+            {"Expected inflation": since(expected, "2015-01")},
             view="2022-01",
+            zones=target,
         ),
         "policy-rate": line_chart(
             figures.Style(
-                "BCRP's policy rate",
+                rate_title(rate_daily),
                 "Reference rate at the end of each month and the same rate less "
                 "the inflation firms expect over the next twelve months, percent",
                 BCRP,
@@ -215,7 +320,7 @@ def run(client: bcrp.BcrpClient, out: Path, today: date) -> dict[str, object]:
         ),
         "sol": line_chart(
             figures.Style(
-                "The sol against the US dollar",
+                sol_title(this_year, year),
                 "Interbank exchange rate, soles per dollar, daily",
                 BCRP,
                 "",
@@ -223,45 +328,54 @@ def run(client: bcrp.BcrpClient, out: Path, today: date) -> dict[str, object]:
             ),
             {"Soles per dollar": sol_daily},
             axis="day",
+            view=f"{year}-01-01",
         ),
-        "sol-monthly": line_chart(
+        "oil": line_chart(
             figures.Style(
-                "The sol against the US dollar since 2015",
-                "Interbank exchange rate, soles per dollar, monthly average",
-                BCRP,
-                "",
-                3,
+                oil_title(oil, year),
+                "Brent crude and New York Harbor diesel, US dollars a barrel, daily",
+                f"{fred.SOURCE}; US Energy Information Administration",
+                "$",
+                2,
             ),
-            {"Soles per dollar": since(sol_monthly, "2015-01")},
-            view="2021-12",
+            oil,
+            axis="day",
+            view=f"{year}-01-01",
         ),
     }
     for name, value in charts.items():
         figures.write(out, name, value)
     date_readme(out, latest)
-    this_year = [(d, y) for d, y in sol_daily if d.year == today.year]
     low = min(this_year, key=lambda v: v[1])
     high = max(this_year, key=lambda v: v[1])
+    changed, rate_before, rate_now = last_change(rate_daily)
     result: dict[str, object] = {
         "latest_month": latest,
-        "inflation_pct": rounded(since(cpi, "2025-12"), 2),
-        "core_inflation_pct": rounded(since(core, "2025-12"), 2),
+        "inflation_pct": rounded(since(cpi, f"{year - 1}-12"), 2),
+        "core_inflation_pct": rounded(since(core, f"{year - 1}-12"), 2),
         "inflation_peak_pct": max(cpi, key=lambda v: v[1]),
         "group_inflation_pct": {
-            k: rounded(since(v, "2025-12")) for k, v in groups.items()
+            k: rounded(since(v, f"{year - 1}-12")) for k, v in groups.items()
         },
-        "expected_inflation_pct": rounded(since(expected, "2025-12"), 2),
+        "expected_inflation_pct": rounded(since(expected, f"{year - 1}-12"), 2),
         "policy_rate_pct": rate_now,
         "policy_rate_before_pct": rate_before,
         "policy_rate_changed": changed,
         "real_rate_pct": round(rate_now - expected[-1][1], 2),
         "real_rate_month_end_pct": rounded(
-            since(rates["Policy rate less expected inflation"], "2025-12"), 2
+            since(rates["Policy rate less expected inflation"], f"{year - 1}-12"), 2
         ),
         "sol_latest": (sol_daily[-1][0].isoformat(), round(sol_daily[-1][1], 3)),
         "sol_low_this_year": (low[0].isoformat(), round(low[1], 3)),
         "sol_high_this_year": (high[0].isoformat(), round(high[1], 3)),
-        "sol_monthly_average": rounded(since(sol_monthly, "2025-12"), 3),
+        "oil_usd_per_barrel": {
+            k: {
+                "end_of_last_year": round(before_year(v, year), 2),
+                "peak_this_year": max(since(v, f"{year}-01-01"), key=lambda t: t[1]),
+                "latest": v[-1],
+            }
+            for k, v in oil.items()
+        },
     }
     text = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
     (out / "numbers.json").write_text(text, encoding="utf-8")
@@ -275,10 +389,14 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument("--out", type=Path, default=OUT)
     args = parser.parse_args(argv)
     client = bcrp.BcrpClient()
+    http = httpx2.Client(
+        timeout=120, follow_redirects=True, headers={"User-Agent": bcrp.USER_AGENT}
+    )
     try:
-        run(client, args.out, date.today())
+        run(client, http, args.out, date.today())
     finally:
         client.close()
+        http.close()
     sys.stdout.write(f"wrote {args.out}\n")
 
 

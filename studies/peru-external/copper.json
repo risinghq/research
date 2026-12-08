@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "The price of copper",
+ "title": "Copper traded at $5.49 a pound on 4 December 2026, 18.5% below its peak of $6.74 on 17 August",
  "subtitle": "US dollars per pound, London Metal Exchange, daily",
  "source": "BCRP, BCRPData",
  "unit": "$",
@@ -3073,6 +3073,12 @@
      "y": 5.49142
     }
    ]
+  }
+ ],
+ "marks": [
+  {
+   "x": "2026-08-17",
+   "label": "2026 peak"
   }
  ]
 }

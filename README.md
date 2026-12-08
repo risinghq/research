@@ -34,7 +34,7 @@ OpenAlex and NOAA:
 - [The 2026 coastal El Niño and Peru's economy](studies/peru-el-nino/README.md)
 - [Peru's formal jobs and pay in 2026](studies/peru-jobs-wages/README.md)
 - [Peru's inflation, the sol and the policy rate in 2026](studies/peru-inflation/README.md)
-- [Peru's external accounts and metal prices in 2026](studies/peru-external/README.md)
+- [Peru's external accounts and the price of copper in 2026](studies/peru-external/README.md)
 - [Peru's public finances in 2026](studies/peru-public-finances/README.md)
 
 [docs/mef.md](docs/mef.md) and [docs/sbs.md](docs/sbs.md) describe the MEF and
@@ -42,7 +42,7 @@ SBS sources.
 
 The world around Peru, on the open data of FRED, the ECB and Eurostat:
 
-- [The world economy Peru faces at the end of 2026](studies/world-economy/README.md)
+- [Long rates and the dollar in 2026](studies/world-economy/README.md)
 
 Replications rebuild a published chart from its public data and rerun it as
 the data updates; [docs/replications.md](docs/replications.md) describes them.

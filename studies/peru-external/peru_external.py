@@ -1,12 +1,10 @@
-"""Peru's external accounts and metal prices in 2026: BCRP's series on copper
-and gold, the terms of trade, the balance of payments, the central bank's
-reserves and the country's external assets and liabilities, with the CFTC's
-count of speculators' copper futures. The charts reproduce the external charts
-of BBVA Research's "Situación Perú" of December 2026 from public sources;
-BBVA's forecasts are not reproduced.
+"""Peru's external accounts in 2026: the price of copper and speculators'
+copper futures, the terms of trade, the current account, the central bank's
+reserves and the country's external assets and liabilities, from BCRP's series
+and the CFTC's futures reports.
 
 BCRP publishes the balance of payments about seven weeks after a quarter ends,
-and the monthly trade balance about six weeks after a month ends.
+and the terms of trade about six weeks after a month ends.
 """
 
 import argparse
@@ -28,12 +26,10 @@ if TYPE_CHECKING:
 
 OUT = Path(__file__).parent
 BCRP = "BCRP, BCRPData"
-# US cents per pound and US dollars per troy ounce, London Metal Exchange and
-# London fixing, as BCRP republishes them each day.
+# US cents per pound on the London Metal Exchange, as BCRP republishes it each
+# day.
 COPPER = "PD04701XD"
-GOLD = "PD04704XD"
 TERMS = "PN38923BM"
-TRADE = "PN38723BM"
 RESERVES = "PN01051MM"
 # The current account and goods exports, in US dollar millions and as a
 # percent of the quarter's GDP. Exports never come near zero, so their ratio
@@ -137,6 +133,7 @@ def chart(
     *,
     axis: str,
     view: str | None = None,
+    marks: Sequence[Mapping[str, object]] = (),
 ) -> dict[str, object]:
     return figures.chart(
         kind,  # type: ignore[arg-type]
@@ -144,6 +141,105 @@ def chart(
         figures.Axis(axis),  # type: ignore[arg-type]
         [{"label": label, "points": points(v)} for label, v in series.items()],
         view=view,
+        marks=marks,
+    )
+
+
+def year_peak(daily: Daily) -> tuple[date, float]:
+    """The highest value in the year of the latest day."""
+    year = daily[-1][0].year
+    return max((v for v in daily if v[0].year == year), key=lambda v: v[1])
+
+
+def copper_title(copper: Daily) -> str:
+    """The latest price against the year's peak."""
+    day, now = copper[-1]
+    peak_day, peak = year_peak(copper)
+    title = f"Copper traded at ${now:.2f} a pound on {figures.day_label(day)}"
+    if peak <= now:
+        return f"{title}, its highest in {day.year}"
+    return (
+        f"{title}, {(1 - now / peak) * 100:.1f}% below its peak of ${peak:.2f} on "
+        f"{figures.day_label(peak_day, year=False)}"
+    )
+
+
+def positions_title(positions: Daily) -> str:
+    """The latest net position against the year's largest."""
+    day, now = positions[-1]
+    peak_day, peak = year_peak(positions)
+    on = figures.day_label(day, year=False)
+    if peak <= now:
+        return f"Speculators held {now:,.0f} net long copper futures on {on}, their most in {day.year}"
+    to = f"{now:,.0f} on {on}" if now >= 0 else f"a net short of {-now:,.0f} on {on}"
+    return (
+        f"Speculators cut their net long copper futures from {peak:,.0f} on "
+        f"{figures.day_label(peak_day, year=False)} to {to}"
+    )
+
+
+def terms_title(terms: Values) -> str:
+    month, now = terms[-1]
+    peak_month, peak = max(terms, key=lambda v: v[1])
+    if peak <= now:
+        return (
+            f"Peru's terms of trade reached {now:.1f} in {figures.month_label(month)}, "
+            f"their highest since at least {terms[0][0][:4]}"
+        )
+    return (
+        f"Peru's terms of trade were {now:.1f} in {figures.month_label(month)}, "
+        f"down from a peak of {peak:.1f} in {figures.month_label(peak_month)}"
+    )
+
+
+def current_title(current: Values) -> str:
+    """The latest four-quarter balance against the largest of the last two
+    years."""
+    quarter, now = current[-1]
+    noun = "surplus" if now >= 0 else "deficit"
+    title = (
+        f"Peru's current account {noun} was {abs(now):.2f}% of GDP in the four "
+        f"quarters to {figures.quarter_label(quarter)}"
+    )
+    peak_quarter, peak = max(current[-8:], key=lambda v: v[1])
+    if now >= 0 and peak > now:
+        return (
+            f"{title}, down from {peak:.2f}% in {figures.quarter_label(peak_quarter)}"
+        )
+    return title
+
+
+def reserves_title(reserves: Values) -> str:
+    month, now = reserves[-1]
+    peak_month, peak = max(reserves, key=lambda v: v[1])
+    title = (
+        f"BCRP's net international reserves were ${now:.1f} billion at the end of "
+        f"{figures.month_label(month)}"
+    )
+    if peak <= now:
+        return f"{title}, their most since at least {reserves[0][0][:4]}"
+    return f"{title}, after a high of ${peak:.1f} billion in {figures.month_label(peak_month)}"
+
+
+def position_title(net: Values) -> str:
+    """The latest net position against the first quarter `net` holds."""
+    start_quarter, start = net[0]
+    quarter, now = net[-1]
+    side = (
+        "liabilities exceeded its assets"
+        if now < 0
+        else "assets exceeded its liabilities"
+    )
+    title = (
+        f"Peru's external {side} by {abs(now):.1f}% of GDP in "
+        f"{figures.quarter_label(quarter)}"
+    )
+    if (now < 0) != (start < 0) or abs(now) == abs(start):
+        return title
+    way = "down" if abs(now) < abs(start) else "up"
+    return (
+        f"{title}, {way} from {abs(start):.1f}% in "
+        f"{figures.quarter_label(start_quarter)}"
     )
 
 
@@ -178,10 +274,8 @@ def run(
 
     first_day = date(today.year - 2, 1, 1)
     copper = scaled(client.series(COPPER, first_day, today), 0.01)
-    gold = client.series(GOLD, first_day, today)
     positions = cftc_net(http, first_day)
     terms = monthly(TERMS)
-    trade = scaled(rolling_sum(monthly(TRADE), 12), 0.001)
     reserves = scaled(monthly(RESERVES, "2010-1"), 0.001)
     current = current_account(
         quarterly(CURRENT), quarterly(EXPORTS), quarterly(EXPORTS_GDP)
@@ -192,11 +286,12 @@ def run(
         "Net position": quarterly(NET_GDP),
     }
     reserves_gdp = quarterly(RESERVES_GDP)
+    copper_peak = year_peak(copper)
     charts = {
         "copper": chart(
             "line",
             figures.Style(
-                "The price of copper",
+                copper_title(copper),
                 "US dollars per pound, London Metal Exchange, daily",
                 BCRP,
                 "$",
@@ -204,11 +299,17 @@ def run(
             ),
             {"Copper": copper},
             axis="day",
+            marks=[
+                {
+                    "x": copper_peak[0].isoformat(),
+                    "label": f"{copper_peak[0].year} peak",
+                }
+            ],
         ),
         "copper-positions": chart(
             "line",
             figures.Style(
-                "Speculators' bets on copper",
+                positions_title(positions),
                 "Non-commercial traders' long less short COMEX copper futures, "
                 "contracts, weekly",
                 CFTC_SOURCE,
@@ -217,21 +318,10 @@ def run(
             {"Net long contracts": positions},
             axis="day",
         ),
-        "gold": chart(
-            "line",
-            figures.Style(
-                "The price of gold",
-                "US dollars per troy ounce, London, daily",
-                BCRP,
-                "$",
-            ),
-            {"Gold": gold},
-            axis="day",
-        ),
         "terms-of-trade": chart(
             "line",
             figures.Style(
-                "Peru's terms of trade",
+                terms_title(terms),
                 "Export prices over import prices, index 2007 = 100, monthly",
                 BCRP,
                 "",
@@ -244,7 +334,7 @@ def run(
         "current-account": chart(
             "columns",
             figures.Style(
-                "Peru's current account",
+                current_title(current),
                 "Balance over the last four quarters, percent of GDP",
                 BCRP,
                 "%",
@@ -253,24 +343,10 @@ def run(
             {"Current account": since(current, "2012-Q1")},
             axis="quarter",
         ),
-        "trade-balance": chart(
-            "line",
-            figures.Style(
-                "Peru's trade balance",
-                "Goods exports less imports over the last twelve months, "
-                "US dollar billions",
-                BCRP,
-                "$",
-                1,
-            ),
-            {"Trade balance": since(trade, "2010-01")},
-            axis="month",
-            view="2019-01",
-        ),
         "reserves": chart(
             "line",
             figures.Style(
-                "BCRP's net international reserves",
+                reserves_title(reserves),
                 "US dollar billions at the end of each month",
                 BCRP,
                 "$",
@@ -282,7 +358,7 @@ def run(
         "external-position": chart(
             "line",
             figures.Style(
-                "Peru's external assets and liabilities",
+                position_title(since(position["Net position"], "2019-Q4")),
                 "Stock at the end of each quarter, percent of GDP over the last "
                 "four quarters",
                 BCRP,
@@ -295,21 +371,15 @@ def run(
     for name, value in charts.items():
         figures.write(out, name, value)
     latest_month = terms[-1][0]
-    date_readme(out, max(latest_month, trade[-1][0], reserves[-1][0]))
-    gold_peak = max(gold, key=lambda v: v[1])
-    copper_peak = max(copper, key=lambda v: v[1])
+    date_readme(out, max(latest_month, reserves[-1][0]))
     result: dict[str, object] = {
         "copper": changes(copper),
         "copper_peak": (copper_peak[0].isoformat(), round(copper_peak[1], 2)),
-        "gold": changes(gold),
-        "gold_peak": (gold_peak[0].isoformat(), round(gold_peak[1])),
-        "gold_from_peak_pct": round((gold[-1][1] / gold_peak[1] - 1) * 100, 1),
         "copper_net_long_contracts": {
             d.isoformat(): round(y) for d, y in positions[-6:]
         },
         "terms_of_trade": rounded(since(terms, f"{today.year - 1}-01")),
         "terms_of_trade_yearly": rounded(since(yearly_mean(terms), "2007")),
-        "trade_balance_12m_usd_bn": rounded(since(trade, f"{today.year - 1}-01")),
         "current_account_4q_pct_gdp": rounded(since(current, "2019-Q4"), 2),
         "reserves_usd_bn": rounded(since(reserves, f"{today.year - 1}-01")),
         "reserves_pct_gdp": rounded(since(reserves_gdp, "2019-Q4")),
@@ -324,7 +394,7 @@ def run(
 
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
-        description="Chart Peru's external accounts and metal prices."
+        description="Chart Peru's external accounts and the price of copper."
     )
     parser.add_argument("--out", type=Path, default=OUT)
     args = parser.parse_args(argv)

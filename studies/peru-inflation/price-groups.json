@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "Prices in Lima by group",
- "subtitle": "Percent change on the same month a year before",
+ "title": "Fuels cost 28.0% more in November 2026 than a year before, and transport fares 18.5% more",
+ "subtitle": "Lima's consumer prices by group, percent change on the same month a year before",
  "source": "BCRP, BCRPData, from INEI's Lima consumer price index",
  "unit": "%",
  "decimals": 1,

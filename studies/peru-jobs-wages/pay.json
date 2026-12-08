@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "Formal pay and prices in Peru",
- "subtitle": "Average monthly pay declared by employers and Lima's consumer prices, percent change on the same month a year before",
+ "title": "Formal pay rose 3.8% in the year to September 2026 and Lima's prices rose 4.5%, so pay after prices fell 0.7%",
+ "subtitle": "Average monthly formal pay and Lima's consumer prices, percent change on the same month a year before",
  "source": "BCRP, BCRPData, from SUNAT's Planilla Electrónica; Lima consumer prices",
  "unit": "%",
  "decimals": 1,

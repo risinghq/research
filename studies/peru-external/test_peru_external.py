@@ -31,7 +31,6 @@ ANSWERS = {
     study.EXPORTS: [(q, "50") for q in QUARTERS],
     study.EXPORTS_GDP: [(q, "25") for q in QUARTERS],
     study.COPPER: PRICES,
-    study.GOLD: PRICES,
 }
 
 
@@ -73,14 +72,32 @@ def test_a_run_charts_prices_positions_and_the_external_accounts(
         "year_to_date_pct": 10.0,
         "year_pct": 37.5,
     }
-    assert numbers["gold_peak"] == ["2026-11-04", 600]
+    assert numbers["copper_peak"] == ["2026-11-04", 6.0]
     assert numbers["copper_net_long_contracts"] == {
         "2026-12-01": 300,
         "2026-12-08": -200,
     }
     assert numbers["current_account_4q_pct_gdp"] == {"2026-Q4": 5.0}
-    assert numbers["trade_balance_12m_usd_bn"] == {"2026-12": 12.0}
     assert "data: 2026-12-01" in (tmp_path / "README.md").read_text("utf-8")
-    chart = json.loads((tmp_path / "external-position.json").read_text("utf-8"))
-    labels = [s["label"] for s in chart["series"]]
+    charts = {
+        name: json.loads((tmp_path / f"{name}.json").read_text("utf-8"))
+        for name in (
+            "copper",
+            "copper-positions",
+            "current-account",
+            "external-position",
+        )
+    }
+    assert {name: c["title"] for name, c in charts.items()} == {
+        "copper": "Copper traded at $5.50 a pound on 4 December 2026, 8.3% below "
+        "its peak of $6.00 on 4 November",
+        "copper-positions": "Speculators cut their net long copper futures from "
+        "300 on 1 December to a net short of 200 on 8 December",
+        "current-account": "Peru's current account surplus was 5.00% of GDP in "
+        "the four quarters to December 2026",
+        "external-position": "Peru's external assets exceeded its liabilities by "
+        "10.0% of GDP in December 2026",
+    }
+    assert charts["copper"]["marks"] == [{"x": "2026-11-04", "label": "2026 peak"}]
+    labels = [s["label"] for s in charts["external-position"]["series"]]
     assert labels == ["Assets", "Liabilities", "Net position"]
