@@ -30,7 +30,7 @@ issuers can be measured.
 The abnormal move peaks on day 1. Many filings arrive after the session, and a
 thin stock may trade a day late.
 
-![A filing's abnormal move peaks on day 1, at X% against Y% on placebo days](https://research.rising.sh/bvl-disclosure/abs-return-profile.svg)
+![A filing's abnormal move peaks on day 1, at 1.35% against 1.13% on placebo days](https://research.rising.sh/bvl-disclosure/abs-return-profile.svg)
 
 The traded amount stays at its placebo level until day 0. Over days −5 to −1 the
 excess is −0.005 in log(1 + ratio), with an interval that includes zero. On days
@@ -42,7 +42,7 @@ Stocks with a filing trade on more days than on placebo days, but the gap is
 already there at day −10. Weeks around a filing are busier than the quiet weeks
 the placebos come from, so the gap is not a build-up before the news.
 
-![Already on day -10, X% of stocks with a filing trade, against Y% on placebo days](https://research.rising.sh/bvl-disclosure/traded-profile.svg)
+![Already on day -10, 45% of stocks with a filing trade, against 39% on placebo days](https://research.rising.sh/bvl-disclosure/traded-profile.svg)
 
 ## No run-up before the news
 

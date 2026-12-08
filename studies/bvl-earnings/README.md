@@ -14,8 +14,8 @@ earnings news in them.
 
 The SMV publishes a summary of each statement: total assets, liabilities,
 equity, revenue and net income, with the day it registered the statement. The
-data hold 35,936 statements from 581 filers, 2002Q1 to 2026Q2. The timing
-results use the individual statements of issuers: 19,693 from 384 issuers.
+data hold 35,939 statements from 582 filers, 2002Q1 to 2026Q2. The timing
+results use the individual statements of issuers: 19,694 from 384 issuers.
 Since July 2014 an issuer has had 30 days after a quarter for its individual
 statements, and 45 days after the fourth quarter
 ([Resolución SMV 013-2014-SMV/01](https://cdn.www.gob.pe/uploads/document/file/4191726/013-2014.pdf)).
@@ -26,8 +26,8 @@ statements, and 45 days after the fourth quarter
 - In 2020Q1, 64.8% came after the ordinary limit, during the COVID-19
   extensions.
 - Prices do not move with the news before the filing. On days 0 and 1 the
-  good-news third beats the bad-news third by 2.15%, and the gap widens to
-  3.84% by day 60.
+  good-news third beats the bad-news third by 2.15%, and the gap grows by
+  another 3.84% over days 2 to 60.
 
 ## Issuers file on the last day
 
@@ -62,13 +62,17 @@ third gains 0.90% against the market and the bottom third loses 1.25%. Before
 the filing the gap is +0.25% [−0.11, +0.66], so prices do not move with the
 news ahead of it. After day 1 the gap keeps widening.
 
-![By day 60 stocks with good earnings news end X points above those with bad news](https://research.rising.sh/bvl-earnings/drift.svg)
+![By day 60 stocks with good earnings news end 6.6 points above those with bad news](https://research.rising.sh/bvl-earnings/drift.svg)
 
 | Window        | Good less bad | 95% interval |
 | ------------- | ------------: | ------------ |
 | Days −5 to −1 |        +0.25% | −0.11, +0.66 |
 | Days 0 to 1   |        +2.15% | +1.74, +2.59 |
 | Days 2 to 60  |        +3.84% | +2.15, +5.38 |
+
+The table averages each event's window sum. The chart adds up each day's mean
+over the events that traded, which gives the slightly larger 6.6 points at day
+60.
 
 The reaction on days 0 and 1 was largest before 2010 (+3.32%) and has held
 between 1.4% and 2.0% since. The drift after day 1 appears in every period at
