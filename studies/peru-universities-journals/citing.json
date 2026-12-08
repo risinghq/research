@@ -1,6 +1,6 @@
 {
  "kind": "bars",
- "title": "Citations that come from core journals",
+ "title": "69% of the works citing UPCH's articles are in core journals, 9% of those citing UCV's",
  "subtitle": "Works citing three random samples of 100 articles each, 2021 to 2024; whiskers span the samples",
  "source": "OpenAlex, fetched 2026-11-21 (CC0)",
  "unit": "%",

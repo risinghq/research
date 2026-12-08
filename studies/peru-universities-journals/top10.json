@@ -1,6 +1,6 @@
 {
  "kind": "bars",
- "title": "Articles among the world's 10% most cited",
+ "title": "UCV has the most articles among the world's 10% most cited on OpenAlex's count, 23.4%, and 4.5% on Leiden's",
  "subtitle": "2021 to 2024; OpenAlex counts every article and citing work, Leiden core articles, core citations and fractional authorship",
  "source": "OpenAlex, fetched 2026-11-21; CWTS Leiden Ranking Open Edition 2026",
  "unit": "%",

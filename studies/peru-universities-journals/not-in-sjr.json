@@ -1,7 +1,7 @@
 {
  "kind": "bars",
- "title": "Articles in journals SJR does not list",
- "subtitle": "Share in journals outside SJR in the article's year, 2021 to 2024; the 20 universities with most",
+ "title": "UCV published 78% of its articles in journals SJR does not list, Científica 17%",
+ "subtitle": "Share in journals outside SJR in the article's year, 2021 to 2024; the 20 universities with most articles",
  "source": "OpenAlex, fetched 2026-11-21 (CC0); SCImago Journal Rank",
  "unit": "%",
  "decimals": 0,

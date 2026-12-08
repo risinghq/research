@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Peruvian articles in graded journals",
+ "title": "The share of Peruvian articles in leading journals fell from 5.5% in 2015 to 3.1% in 2024",
  "subtitle": "Share of journal articles with a Peruvian author, by the journal's level in the Norwegian register as OpenAlex lists it today",
  "source": "OpenAlex, fetched 2026-11-21 (CC0); Norwegian Register for Scientific Journals",
  "unit": "%",

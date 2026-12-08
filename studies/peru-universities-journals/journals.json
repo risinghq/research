@@ -1,8 +1,8 @@
 {
  "kind": "line",
- "title": "Journal articles a year",
- "subtitle": "Articles with an author at a university of the group; 2025 still filling",
- "source": "OpenAlex, fetched 2026-11-21 (CC0); SUNEDU register (ODC-BY)",
+ "title": "Three foreign journals outside the core set published 3,001 Peruvian articles from 2021 to 2024",
+ "subtitle": "Articles a year with a Peruvian author, in the three journals with most of them in 2021 to 2024; none is core",
+ "source": "OpenAlex, fetched 2026-11-21 (CC0)",
  "unit": "articles",
  "decimals": 0,
  "x": {
@@ -10,149 +10,149 @@
  },
  "series": [
   {
-   "label": "Public",
+   "label": "Ciencia Latina (Paraguay)",
    "points": [
     {
      "x": "2015",
-     "y": 2106
+     "y": 0
     },
     {
      "x": "2016",
-     "y": 2395
+     "y": 0
     },
     {
      "x": "2017",
-     "y": 2752
+     "y": 0
     },
     {
      "x": "2018",
-     "y": 3160
+     "y": 0
     },
     {
      "x": "2019",
-     "y": 4799
+     "y": 0
     },
     {
      "x": "2020",
-     "y": 5352
+     "y": 56
     },
     {
      "x": "2021",
-     "y": 6706
+     "y": 366
     },
     {
      "x": "2022",
-     "y": 6919
+     "y": 624
     },
     {
      "x": "2023",
-     "y": 6929
+     "y": 496
     },
     {
      "x": "2024",
-     "y": 7177
+     "y": 302
     },
     {
      "x": "2025",
-     "y": 7702
+     "y": 255
     }
    ]
   },
   {
-   "label": "Private, licensed",
+   "label": "Revista de Climatología (Spain)",
    "points": [
     {
      "x": "2015",
-     "y": 2677
+     "y": 0
     },
     {
      "x": "2016",
-     "y": 2996
+     "y": 0
     },
     {
      "x": "2017",
-     "y": 3090
+     "y": 0
     },
     {
      "x": "2018",
-     "y": 3689
+     "y": 0
     },
     {
      "x": "2019",
-     "y": 4333
+     "y": 0
     },
     {
      "x": "2020",
-     "y": 5579
+     "y": 0
     },
     {
      "x": "2021",
-     "y": 7555
+     "y": 0
     },
     {
      "x": "2022",
-     "y": 7847
+     "y": 0
     },
     {
      "x": "2023",
-     "y": 8630
+     "y": 418
     },
     {
      "x": "2024",
-     "y": 8370
+     "y": 210
     },
     {
      "x": "2025",
-     "y": 9374
+     "y": 0
     }
    ]
   },
   {
-   "label": "Licence denied",
+   "label": "Horizontes (Bolivia)",
    "points": [
     {
      "x": "2015",
-     "y": 147
+     "y": 0
     },
     {
      "x": "2016",
-     "y": 331
+     "y": 0
     },
     {
      "x": "2017",
-     "y": 289
+     "y": 0
     },
     {
      "x": "2018",
-     "y": 207
+     "y": 1
     },
     {
      "x": "2019",
-     "y": 254
+     "y": 1
     },
     {
      "x": "2020",
-     "y": 494
+     "y": 1
     },
     {
      "x": "2021",
-     "y": 330
+     "y": 69
     },
     {
      "x": "2022",
-     "y": 290
+     "y": 149
     },
     {
      "x": "2023",
-     "y": 271
+     "y": 188
     },
     {
      "x": "2024",
-     "y": 419
+     "y": 179
     },
     {
      "x": "2025",
-     "y": 253
+     "y": 252
     }
    ]
   }

@@ -1,192 +1,107 @@
 ---
-summary: Peru's universities nearly tripled their journal articles from 2015 to 2024, but ten of them write half the articles in core international journals. OpenAlex counts for every university in SUNEDU's register, set beside the rankings that disagree about who leads.
+summary: Peru's universities nearly tripled their journal articles from 2015 to 2024, but ten of them hold half the articles in core international journals. Cayetano Heredia publishes 3.2 core articles per staff member, twenty times César Vallejo, which is why the global rankings disagree about who leads.
 topic: peru-universities
 status: finished
 published: 2026-11-20
 data: 2026-11-21
 ---
 
-# The research record of Peru's universities
+# How much Peru's universities publish
 
-On 2026-11-18 Percy Mayta-Tristán
-posted
-[which Peruvian universities appear most in global rankings in 2026](https://x.com/MaytaTristan/status/2123099835351888118).
-The rankings disagree about who leads Peru, because each mixes different
-indicators.
-Most of them draw on one record: the journal articles of each university.
-The figures below count them from OpenAlex for every university in SUNEDU's
-register.
+This article asks how many journal articles Peru's universities publish, how
+many reach the core international journals, and how that output sets their
+place in the global rankings.
 
-- Peruvian institutions published 5,417 journal articles in 2015 and 15,128 in
-  2024. Articles in core journals, the international set bibliometric
-  rankings count, went from 1,280 to 4,759.
-- Ten universities write half of the core articles. Of the 112 universities
+Most global rankings draw on one record: the journal articles of each
+university. The figures below count them from OpenAlex, an open catalogue of
+scholarly works, for every university in SUNEDU's register. CWTS, which builds
+the Leiden Ranking, defines core journals as international journals that cite
+and are cited by one another; OpenAlex marks them.
+
+- Peruvian institutions published 5,417 journal articles in 2015 and 15,128
+  in 2024. Articles in core journals went from 1,280 to 4,759.
+- Ten universities hold half of the core articles. Of the 112 universities
   OpenAlex records, 19 published fewer than ten core articles in four years.
-  Universities in Lima write 64%.
+  Universities in Lima hold 64%.
 - San Marcos and César Vallejo published about 7,500 articles each from 2021
   to 2024, twice PUCP's 3,881. A quarter of San Marcos' and a tenth of César
   Vallejo's are in core journals. For Cayetano Heredia it is 61%.
-- The three journals with most Peruvian articles are foreign, outside the core
-  set, and fill largely with Peruvian authors. A Spanish climatology journal
-  published under ten articles a year until 2022 and 460 in 2023; 418 had a
-  Peruvian author.
-- A quarter of Peru's 2021 to 2024 articles are in journals SJR ranks Q1 or
-  Q2, and more than half in journals it does not list. At Cayetano Heredia
-  half are in Q1 or Q2; at César Vallejo, 7%.
 - Per member of academic staff, Cayetano Heredia published 3.2 core articles
   in four years, nine times PUCP's 0.36 and twenty times César Vallejo's 0.16.
+- Rankings that weigh citations put Cayetano Heredia first in Peru. Rankings
+  that count totals, reputation or the web put PUCP first.
 
-## Where the core articles are
-
-![Articles in core journals](https://research.rising.sh/peru-universities-rankings/concentration.svg)
-
-CWTS, which builds the Leiden Ranking, defines core journals as international
-journals that cite and are cited by one another. OpenAlex marks them. From
-2021 to 2024, San Marcos, Cayetano Heredia and PUCP each published between
-1,688 and 1,951 core articles. Científica follows with 1,449. Summed over the
-universities, the ten largest hold 49.5% of core articles and the twenty
-largest 69%.
-
-Licensed private universities hold 62% and public universities 38%. The 45
-universities SUNEDU denied a licence hold 0.8%. SUNEDU's register lists 143
-universities; OpenAlex has no record for 31 of them, 27 of those denied a
-licence.
+Where the articles appear, and who cites them, is the subject of
+[Where Peru's universities publish](../peru-universities-journals/README.md).
 
 ## Growth since 2015
 
-![Articles a year in core journals](https://research.rising.sh/peru-universities-rankings/growth.svg)
+Public universities published 5.7 times as many core-journal articles in 2024
+as in 2015, and licensed private universities 4.5 times.
 
-Public universities published 349 core articles in 2015 and 1,973 in 2024,
-5.7 times as many. Licensed private universities went from 673 to 2,999, 4.5
-times. Each line counts an article once however many universities of its
-group sign it.
+![Core-journal articles a year by public, licensed private and licence-denied universities, 2015 to 2025](https://research.rising.sh/peru-universities-rankings/growth.svg)
 
-![Journal articles a year](https://research.rising.sh/peru-universities-rankings/growth-all.svg)
+Public universities went from 349 core articles in 2015 to 1,973 in 2024, and
+licensed private universities from 673 to 2,999. Each line counts an article
+once however many universities of its group sign it. Counting every journal
+article, both groups grew more than threefold, and licensed private
+universities published more than public ones in every year but 2019.
 
-Counting every journal article, both groups grew more than threefold.
-Licensed private universities published more than public ones in every year
-but 2019.
+César Vallejo published 1,988 journal articles in 2024, 21 times its 96 of
+2015.
 
-![Journal articles a year, five universities](https://research.rising.sh/peru-universities-rankings/articles.svg)
+![Journal articles a year by the five universities with most, 2015 to 2025](https://research.rising.sh/peru-universities-rankings/articles.svg)
 
-The largest single change is César Vallejo's. It published 283 articles in
-2019 and 1,590 in 2021, and more than any other Peruvian university in 2023
-and 2024.
+César Vallejo published 283 articles in 2019 and 1,590 in 2021, and more than
+any other Peruvian university in 2023 and 2024. San Marcos published 916 in
+2015 and 1,837 in 2024.
+
+## Where the core articles are
+
+Ten universities hold 49.5% of the core-journal articles of Peru's
+universities from 2021 to 2024.
+
+![Core-journal articles 2021 to 2024 by the 15 universities with most](https://research.rising.sh/peru-universities-rankings/concentration.svg)
+
+San Marcos, Cayetano Heredia and PUCP each published between 1,688 and 1,951
+core articles. Científica follows with 1,449. Summed over the universities,
+the twenty largest hold 69%. Licensed private universities hold 62% and
+public universities 38%. The 45 universities SUNEDU denied a licence hold
+0.8%. SUNEDU's register lists 143 universities; OpenAlex has no record for 31
+of them, 27 of those denied a licence.
 
 ## Volume is not reach
 
-![Share of articles in core journals](https://research.rising.sh/peru-universities-rankings/core-share.svg)
+Of the twenty universities with most articles, Cayetano Heredia placed 60.6%
+in core journals and César Vallejo 9.8%.
 
-Among the twenty universities with most articles, the share in core journals
-runs from 61% at Cayetano Heredia to 10% at César Vallejo and 11% at the
-Universidad Nacional de San Martín. Core journals publish mostly in English
-and favour fields with international literatures. A low share means the
-articles reach the international literature less; it does not by itself say
-they are weaker.
+![Share of journal articles in core journals, 2021 to 2024, at the 20 universities with most articles](https://research.rising.sh/peru-universities-rankings/core-share.svg)
 
-![Articles in the university's five most-used journals](https://research.rising.sh/peru-universities-rankings/venues.svg)
-
-César Vallejo placed 30% of its articles in five journals, more than any of
-the twenty. At PUCP the five most-used journals hold 6%.
-
-![Peruvian articles in three foreign journals](https://research.rising.sh/peru-universities-rankings/journals.svg)
-
-The three journals with most Peruvian articles from 2021 to 2024 are none of
-Peru's own:
-
-| Journal | Based in | Peruvian articles | All articles | Core | In SJR or the Norwegian register |
-| ------- | -------- | ----------------- | ------------ | ---- | -------------------------------- |
-| Ciencia Latina Revista Científica Multidisciplinar | Paraguay | 1,788 | 10,143 | No | No |
-| Revista de Climatología | Spain | 628 | 682 | No | No |
-| Horizontes Revista de Investigación en Ciencias de la Educación | Bolivia | 585 | 697 | No | No; in SciELO |
-
-Revista de Climatología published one article in 2020 and none in 2021 or
-2022. In 2023 it published 460, and 418 had a Peruvian author. OpenAlex
-records none for 2025. Its
-[2023 Peruvian articles](https://api.openalex.org/works?filter=primary_location.source.id:S2737847956,publication_year:2023,authorships.institutions.country_code:PE)
-are on public management, law and education, not climate. Horizontes went
-from one Peruvian article in 2020 to 188 in 2023. The Retraction Watch
-Hijacked Journal Checker listed none of the three on 2026-11-21. These
-figures do not judge the journals; they show where the volume went.
-
-## Journal grades
-
-Core is one line drawn through the journals. Two public lists grade them
-more finely. SCImago Journal Rank (SJR) ranks the journals Scopus indexes
-within each field and splits each field into quartiles, Q1 the highest. The
-Norwegian Register for Scientific Journals marks journals level 1, which
-meets basic academic standards, or level 2, the leading fifth of a field;
-OpenAlex records which journals each list holds. Both grade the journal, not
-the article: a strong article can appear in a Q4 journal, and a journal
-outside both lists is ungraded, not rejected.
-
-![Articles in top-quartile journals](https://research.rising.sh/peru-universities-rankings/top-quartiles.svg)
-
-From 2021 to 2024, 24% of Peru's 57,931 journal articles appeared in Q1 or Q2
-journals in the year they were published, and 55% in journals SJR does not
-list. Among the twenty universities with most articles, the Q1 or Q2 share
-runs from 51% at Cayetano Heredia, 47% at Científica and 45% at San Ignacio
-de Loyola to 7% at César Vallejo and 14% at the Universidad Nacional del
-Altiplano. Private licensed universities placed 27% of their articles in Q1
-or Q2 and public ones 20%.
-
-![Articles in journals SJR does not list](https://research.rising.sh/peru-universities-rankings/not-in-sjr.svg)
-
-César Vallejo published 78% of its articles in journals SJR does not list,
-the Universidad Nacional de San Martín 70% and the Universidad Nacional de
-Trujillo 64%. At Científica it is 17% and at Cayetano
-Heredia 25%. Of Peru's articles outside SJR, 13% are in journals SciELO
-indexes, and 2% are in journals the Norwegian register grades; the rest have
-neither grade. The share outside SJR fell each year, from 60% in 2021 to 50%
-in 2024.
-
-![Peruvian articles in graded journals](https://research.rising.sh/peru-universities-rankings/graded-years.svg)
-
-Over the longer run, the share in journals the Norwegian register grades
-stayed between 26% and 33% from 2015 to 2025 while the articles tripled.
-The share at level 2 fell from 5.5% in 2015 to 3.1% in 2024: the leading
-journals took a smaller part of the growth.
+The Universidad Nacional de San Martín follows César Vallejo with 11%. Core
+journals publish mostly in English and favour fields with international
+literatures. A low share means the articles reach the international
+literature less; it does not by itself say they are weaker.
 
 ## Size
 
-![Core articles per academic staff member](https://research.rising.sh/peru-universities-rankings/per-staff.svg)
+Cayetano Heredia published 3.2 core articles per academic staff member from
+2021 to 2024, twenty times César Vallejo's 0.16.
+
+![Core-journal articles 2021 to 2024 per academic staff member at twelve universities in THE's data](https://research.rising.sh/peru-universities-rankings/per-staff.svg)
 
 Totals favour large universities. THE's 2027 data give the students and the
 students per staff member of twelve Peruvian universities, which yields their
-academic staff. Cayetano Heredia has about 590 staff and published 3.2 core
-articles per staff member from 2021 to 2024. Toribio Rodríguez de Mendoza, a
-public university in Amazonas with about 330 staff, follows with 1.1. PUCP,
-with about 4,600 staff, has 0.36. César Vallejo, with 361,748 students and
-about 4,400 staff, has 0.16.
-
-## Which citations count
-
-![Articles among the world's 10% most cited](https://research.rising.sh/peru-universities-rankings/top10.svg)
-
-OpenAlex marks an article among the world's 10% most cited for its field and
-year, counting every work that cites it. On that flag César Vallejo has the
-highest share of the eight universities in the Leiden Ranking, 23.4%. The
-Leiden Ranking builds the same indicator from OpenAlex with core publications,
-citations from core journals and fractional counting. There César Vallejo has
-4.5%, and San Ignacio de Loyola, 8.3%, and Cayetano Heredia, 7.7%, lead.
-
-![Citations that come from core journals](https://research.rising.sh/peru-universities-rankings/citing.svg)
-
-Who cites the articles accounts for much of the gap. Of the works citing
-Cayetano Heredia's sampled articles, 69% are in core journals; for César
-Vallejo's, 9%. Theses are 27% of the works citing César Vallejo's articles
-and 4% of those citing Cayetano Heredia's. A quarter of the works citing César
-Vallejo's articles carry César Vallejo's own affiliation; for the other nine
-universities sampled it is between 4% and 9%. Peruvian universities deposit
-their students' theses in open repositories, and OpenAlex counts them as
-citing works.
+academic staff. Cayetano Heredia has about 590 staff. Toribio Rodríguez de
+Mendoza, a public university in Amazonas with about 330 staff, follows with
+1.1. PUCP, with about 4,600 staff, has 0.36. César Vallejo, with 361,748
+students and about 4,400 staff, has 0.16.
 
 ## What the rankings reward
 
-The rankings Mayta-Tristán counted are not independent votes. Several are
-built on the same citation databases, so counting the rankings a university
-leads counts the same articles more than once. What separates them is
-whether they reward totals or rates.
+The global rankings disagree about which university leads Peru. They are not
+independent votes: several are built on the same citation databases, so
+counting the rankings a university leads counts the same articles more than
+once. What separates them is whether they reward totals or rates.
 
 | Ranking | Edition | What orders it | First in Peru |
 | ------- | ------- | -------------- | ------------- |
@@ -210,12 +125,11 @@ whether they reward totals or rates.
 PUCP leads nine and Cayetano Heredia six. Rankings that weigh citations
 heavily (CWUR, U.S. News, NTU, THE) put Cayetano Heredia first; rankings that
 count totals, reputation or the web put PUCP first. The record above explains
-both. PUCP publishes fewer core articles than Cayetano Heredia but
-far more articles overall, and Cayetano Heredia, an eighth PUCP's size in
-staff, publishes far more per person and is cited more often from core
-journals. THE's 2027 pillars show the split: Cayetano Heredia scores
-63.7 on research quality and PUCP 30.9; PUCP scores 26.2 on teaching and
-Cayetano Heredia 17.8.
+both. PUCP publishes fewer core articles than Cayetano Heredia but far more
+articles overall, and Cayetano Heredia, an eighth PUCP's size in staff,
+publishes far more per person. THE's 2027 pillars show the split: Cayetano
+Heredia scores 63.7 on research quality and PUCP 30.9; PUCP scores 26.2 on
+teaching and Cayetano Heredia 17.8.
 
 [`ranks.csv`](ranks.csv) holds each Peru rank read, with a link to its page.
 Universities that share a rank or band share a place. THE lists some
@@ -241,17 +155,6 @@ which has no dated edition.
 - **Years.** OpenAlex dates about a thousand back issues of San Marcos'
   journals to 2014, so the series start in 2015. OpenAlex is still adding
   2025 articles.
-- **Citing samples.** Each university has three random samples of 100
-  articles. The whiskers span the three, and a few highly cited articles move
-  a sample a lot.
-- **Top 10%.** OpenAlex and Leiden differ in counting, field classification
-  and publication set as well as in which citations count, so the gap has
-  more than one cause.
-- **Grades.** SJR quartiles are matched by ISSN for the article's year; an
-  article in a journal without an ISSN in OpenAlex counts as outside SJR.
-  The Norwegian levels are the ones OpenAlex lists today, so a journal
-  downgraded since counts at its current level in every year. A journal's
-  best quartile is its best field; in its other fields it may rank lower.
 - **Staff.** THE's student and staff figures are the universities' own
   submissions, and universities count part-time staff differently.
 
@@ -302,11 +205,14 @@ University Rankings data: Source: QS Quacquarelli Symonds
 Symonds.
 
 [`peru_universities_rankings.py`](peru_universities_rankings.py) reads the
-files, writes every chart and [`numbers.json`](numbers.json), and reads no
-network. OpenAlex updates continuously, so a later fetch differs slightly.
-`openalex.py --articles` makes about 300 requests; a free OpenAlex API key in
-`OPENALEX_API_KEY` keeps both fetches inside one day's budget. SCImago's
-yearly lists sit behind a browser check: save each from
+files and writes [`numbers.json`](numbers.json), this article's charts, and
+the charts of
+[Where Peru's universities publish](../peru-universities-journals/README.md)
+into that article's folder. It reads no network. OpenAlex updates
+continuously, so a later fetch differs slightly. `openalex.py --articles`
+makes about 300 requests; a free OpenAlex API key in `OPENALEX_API_KEY` keeps
+both fetches inside one day's budget. SCImago's yearly lists sit behind a
+browser check: save each from
 `https://www.scimagojr.com/journalrank.php?out=xls&year=YEAR` as
 `sjr-YEAR.csv` in one folder and pass the folder to `sjr.py`.
 

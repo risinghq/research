@@ -1,6 +1,5 @@
 """The profits, returns on equity and arrears of Peru's microfinance firms,
-from the SBS's monthly workbooks, testing Gestión's article of 2026-11-20 on
-the cajas' profits to September.
+from the SBS's monthly workbooks, January to September of each year.
 
 `--raw DIR` rebuilds `entities.csv` from SBS workbooks saved in DIR under
 their SBS names, any extension. The SBS answers scripts with a challenge
@@ -29,7 +28,8 @@ OUT = Path(__file__).parent
 SOURCE = "SBS, Estadísticas del Sistema Financiero"
 FIRST = 2010
 LAST = 2026
-# September: the month Gestión's article reports.
+# September, the latest month the SBS had published when the workbooks were
+# read.
 MONTH = 9
 FIELDS = ("net_profit", "roe", "arrears")
 TOTAL = "Total"
@@ -38,32 +38,8 @@ TOTAL = "Total"
 RENAMES = {"Financiera Oh!": "InFinance XP"}
 # The day the SBS's September 2026 workbooks were read.
 READ = date(2026, 11, 21)
-# Gestión's figures, 2026-11-20, in millions of soles, percent and firms.
-GESTION: dict[str, object] = {
-    "cajas_municipales": {"profit": 1124.5, "growth_pct": 93.1, "firms_up": 11},
-    "cajas_rurales": {"profit": 17.7, "firms_up": 4},
-    "financieras": {"profit": 158.5, "growth_pct": -16, "firms_up": 5},
-    "empresas_de_credito": {"profit": 91, "growth_pct": 52, "firms_up": 4},
-    "firms_up": 24,
-    "firms": 26,
-    "roe_pct": {
-        "Financiera Qapaq": 36.8,
-        "Mitsui Auto Finance": 18.8,
-        "Financiera Proempresa": 18.1,
-        "Santander Consumo": 26.7,
-        "Vívela": 13.5,
-        "TOTAL Servicios Financieros": 13.3,
-    },
-}
-# The five cajas municipales the article calls the most profitable, in its
-# order, without a figure or a measure.
-GESTION_TOP_CAJAS = (
-    "CMCP Lima",
-    "CMAC Piura",
-    "CMAC Huancayo",
-    "CMAC Cusco",
-    "CMAC Arequipa",
-)
+# How many cajas municipales the article names by return on equity.
+TOP_CAJAS = 5
 
 Rows = list[dict[str, str]]
 
@@ -198,11 +174,34 @@ def rising(firms: Mapping[str, Mapping[str, object]], field: str) -> list[str]:
     return sorted(n for n, f in firms.items() if up(f))
 
 
+def falling(firms: Mapping[str, Mapping[str, object]], field: str) -> list[str]:
+    def down(f: Mapping[str, object]) -> bool:
+        now, before = f[f"{field}_{LAST}"], f[f"{field}_{LAST - 1}"]
+        return isinstance(now, float) and isinstance(before, float) and now < before
+
+    return sorted(n for n, f in firms.items() if down(f))
+
+
+def profits_title(table: Table) -> str:
+    key = "cajas_municipales"
+    now = table.value(key, LAST, TOTAL, "net_profit")
+    before = table.value(key, LAST - 1, TOTAL, "net_profit")
+    if now is None or before is None:
+        message = f"no {key} total for September {LAST - 1} or {LAST}"
+        raise ValueError(message)
+    change = growth(now, before)
+    return (
+        f"Peru's {sbs.SYSTEMS[key].name.lower()} earned S/ {now / 1000:,.1f} "
+        f"million from January to September {LAST}, {abs(change):.1f}% "
+        f"{'more' if change >= 0 else 'less'} than a year before"
+    )
+
+
 def profits_chart(table: Table) -> dict[str, object]:
     return figures.chart(
         "line",
         figures.Style(
-            "Microfinance profits, January to September",
+            profits_title(table),
             "Net profit from January to September of each year, by system, "
             "current soles",
             SOURCE,
@@ -262,7 +261,9 @@ def run(out: Path) -> dict[str, object]:
             firms,
             "roe",
             figures.Style(
-                "Return on equity by firm",
+                f"{len(rising(firms, 'roe'))} of {len(firms)} microfinance firms "
+                f"had a higher return on equity in September {LAST} than a "
+                "year before",
                 f"Net profit over average equity, annualised, September {LAST}; "
                 f"the tick marks September {LAST - 1}",
                 SOURCE,
@@ -274,7 +275,9 @@ def run(out: Path) -> dict[str, object]:
             firms,
             "arrears",
             figures.Style(
-                "Loans in arrears by firm",
+                f"Loans in arrears fell at {len(falling(firms, 'arrears'))} of "
+                f"{len(firms)} microfinance firms from September {LAST - 1} to "
+                f"September {LAST}",
                 f"Loans past due or in court collection over direct loans, "
                 f"September {LAST}; the tick marks September {LAST - 1}",
                 SOURCE,
@@ -312,17 +315,13 @@ def run(out: Path) -> dict[str, object]:
     result = {
         "month": f"{LAST}-{MONTH:02d}",
         "read": READ.isoformat(),
-        "gestion": GESTION,
         "systems": systems,
         "firms": len(firms),
         "firms_profit_up": len(rising(firms, "net_profit")),
         # Firms with a profit in one of the two years only.
         "gone": changed(table, firms, LAST - 1),
         "new": changed(table, firms, LAST),
-        "cajas_by_roe": sorted(cajas, key=lambda n: -cajas[n])[
-            : len(GESTION_TOP_CAJAS)
-        ],
-        "gestion_top_cajas": list(GESTION_TOP_CAJAS),
+        "cajas_by_roe": sorted(cajas, key=lambda n: -cajas[n])[:TOP_CAJAS],
         "by_firm": firms,
     }
     text = json.dumps(result, indent=2, ensure_ascii=False) + "\n"

@@ -8,6 +8,9 @@ data: 2026-12-07
 
 # How Peru's municipalities spend their investment budget
 
+This article asks how much of their investment budget Peru's municipalities
+spend, how much of it waits for December, and which fall behind.
+
 Peru's municipalities build most of the country's local public works:
 roads, water and sewage, schools, markets and parks. The
 [Ley Orgánica de Municipalidades](https://leyes.congreso.gob.pe/Documentos/Leyes/27972.pdf)
@@ -27,11 +30,6 @@ money from sources other than the Treasury's ordinary resources, such as
 the canon, stays with the municipality as a balance for the next year
 (article 50).
 
-On 2026-12-02
-[Gestión](https://gestion.pe/economia/municipalidades-contrarreloj-mas-de-500-no-han-ejecutado-ni-la-mitad-de-recursos-para-obras-inversion-publica-a-paso-lento-noticia/)
-reported that more than 500 municipalities had spent less than half of their
-investment budget with a month to go.
-
 - Local governments had spent S/ 20,937 million on projects by the end of
   November 2026, 59.5% of their S/ 35,208 million budget after changes. The
   share was 59.4% at the same point of 2025 and 48.7% in 2023.
@@ -50,14 +48,14 @@ are activities, not projects, and are left out.
 
 ## The year's pace
 
-![How fast municipalities spend their investment budget](https://research.rising.sh/peru-municipal-investment/pace.svg)
+![Local governments' share of the investment budget spent since January, by month, in 2024, 2025 and 2026](https://research.rising.sh/peru-municipal-investment/pace.svg)
 
 Spending on projects starts slowly and speeds up through the year. By the
 end of June 2026 local governments had spent a quarter of their budget,
 24.5%. 2026 ran a little behind 2025 from July to October and caught up in
 November. Both ran ahead of 2024 all year.
 
-![How much of their investment budget municipalities spend](https://research.rising.sh/peru-municipal-investment/execution.svg)
+![Local governments' share of the investment budget spent by the end of November and in the whole year, 2012 to 2026](https://research.rising.sh/peru-municipal-investment/execution.svg)
 
 From 2012 to 2023, local governments had spent about half of their
 investment budget by the end of November, between 48.3% and 52.9% in all
@@ -70,7 +68,7 @@ S/ 35,208 million in 2026. The 2026 PIM is the largest since at least 2012.
 
 ## December
 
-![December's share of the year's investment](https://research.rising.sh/peru-municipal-investment/december.svg)
+![December's share of local governments' investment spending each year, 2012 to 2025](https://research.rising.sh/peru-municipal-investment/december.svg)
 
 December carried more spending than any other month in every year from 2012 to 2025. In 2025 local
 governments spent S/ 4,115 million on projects in December, 18.7% of the
@@ -78,13 +76,13 @@ year. The share was highest in 2020, 29.7%, and lowest in 2018, 16.8%.
 
 ## Municipalities
 
-![Municipalities by the share of their investment budget spent](https://research.rising.sh/peru-municipal-investment/bands.svg)
+![Municipalities by the share of their investment budget spent by the end of November, 2025 and 2026, in bands of ten points](https://research.rising.sh/peru-municipal-investment/bands.svg)
 
 Most municipalities had spent between 40% and 80% of their budget by the end
 of November 2026. 178 had spent less than 30%, against 246 at the same point
 of 2025, and 84 had spent 90% or more, against 61.
 
-![The 20 largest municipal investment budgets of 2026](https://research.rising.sh/peru-municipal-investment/largest.svg)
+![Share spent by the end of November 2026 by the 20 municipalities with the largest investment budgets](https://research.rising.sh/peru-municipal-investment/largest.svg)
 
 Lima Metropolitana has the largest budget, S/ 1,564.4 million, and had spent
 66.6% of it. San Marcos follows with S/ 1,132.5 million and 43.9%. It is
@@ -134,10 +132,6 @@ November 2026:
   them out.
 - **2026.** The budget and spending of 2026 change until the year closes.
   The data of 7 December holds S/ 629 million of December's spending so far.
-- **Gestión's count.** Gestión counted 533 of 1,891 municipalities below half
-  and S/ 20,913 million spent of S/ 35,031 million, 59.7%, on 30 November.
-  This article counts 625 of 1,892 with the data of 7 December. Budgets
-  changed in the week between, and the two counts are not reconciled.
 
 ## Data
 

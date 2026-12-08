@@ -1,7 +1,7 @@
 {
  "kind": "bars",
- "title": "Share of articles in core journals",
- "subtitle": "The 20 universities with most journal articles, 2021 to 2024",
+ "title": "Of the 20 universities with most articles, UPCH placed 60.6% in core journals and UCV 9.8%",
+ "subtitle": "Share of journal articles in core journals, 2021 to 2024",
  "source": "OpenAlex, fetched 2026-11-21 (CC0)",
  "unit": "%",
  "decimals": 0,
