@@ -19,9 +19,12 @@ members = [
     "fred",
     "mef",
     "nahb",
+    "openalex",
     "replication",
     "sbs",
+    "scimago",
     "smv",
+    "sunat",
 ]
 
 [manifest.dependency-groups]
@@ -115,7 +118,7 @@ wheels = [
 
 [[package]]
 name = "bcrp"
-version = "0.1.0"
+version = "0.0.0"
 source = { editable = "packages/bcrp" }
 dependencies = [
     { name = "httpx2" },
@@ -126,7 +129,7 @@ requires-dist = [{ name = "httpx2" }]
 
 [[package]]
 name = "bls"
-version = "0.1.0"
+version = "0.0.0"
 source = { editable = "packages/bls" }
 dependencies = [
     { name = "httpx2" },
@@ -137,7 +140,7 @@ requires-dist = [{ name = "httpx2" }]
 
 [[package]]
 name = "bvl"
-version = "0.1.0"
+version = "0.0.0"
 source = { editable = "packages/bvl" }
 dependencies = [
     { name = "bcrp" },
@@ -183,7 +186,7 @@ wheels = [
 
 [[package]]
 name = "figures"
-version = "0.1.0"
+version = "0.0.0"
 source = { editable = "packages/figures" }
 dependencies = [
     { name = "pandas" },
@@ -194,7 +197,7 @@ requires-dist = [{ name = "pandas" }]
 
 [[package]]
 name = "fred"
-version = "0.1.0"
+version = "0.0.0"
 source = { editable = "packages/fred" }
 dependencies = [
     { name = "httpx2" },
@@ -343,7 +346,7 @@ wheels = [
 
 [[package]]
 name = "mef"
-version = "0.1.0"
+version = "0.0.0"
 source = { editable = "packages/mef" }
 dependencies = [
     { name = "httpx2" },
@@ -405,7 +408,7 @@ wheels = [
 
 [[package]]
 name = "nahb"
-version = "0.1.0"
+version = "0.0.0"
 source = { editable = "packages/nahb" }
 dependencies = [
     { name = "httpx2" },
@@ -470,6 +473,17 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/fd/49/b04b1f12231e6fbcf26fd5e7949f629530e11c46a6fcd91923f61b017243/numpy-2.5.5-cp315-cp315t-win_amd64.whl", hash = "sha256:410eab02c6718cb42d06ccbb8604659f3522d2ce06ae70cacd5042092659f5af", size = 12898288, upload-time = "2026-11-15T21:32:23.871Z" },
     { url = "https://files.pythonhosted.org/packages/36/7b/935a5896b0bd441c6dd6da81f39bc5ebf8d5da891b7dcff768e1e1c088b5/numpy-2.5.5-cp315-cp315t-win_arm64.whl", hash = "sha256:b6ecbc1ff292c6799067d8064a4dd35cd25ba9d1a24aa41dd635d701691a49b5", size = 10891314, upload-time = "2026-11-15T21:32:26.357Z" },
 ]
+
+[[package]]
+name = "openalex"
+version = "0.0.0"
+source = { editable = "packages/openalex" }
+dependencies = [
+    { name = "httpx2" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "httpx2" }]
 
 [[package]]
 name = "openpyxl"
@@ -681,7 +695,7 @@ wheels = [
 
 [[package]]
 name = "replication"
-version = "0.1.0"
+version = "0.0.0"
 source = { editable = "packages/replication" }
 dependencies = [
     { name = "figures" },
@@ -721,7 +735,7 @@ wheels = [
 
 [[package]]
 name = "sbs"
-version = "0.1.0"
+version = "0.0.0"
 source = { editable = "packages/sbs" }
 dependencies = [
     { name = "openpyxl" },
@@ -735,8 +749,13 @@ requires-dist = [
 ]
 
 [[package]]
+name = "scimago"
+version = "0.0.0"
+source = { editable = "packages/scimago" }
+
+[[package]]
 name = "smv"
-version = "0.1.0"
+version = "0.0.0"
 source = { editable = "packages/smv" }
 dependencies = [
     { name = "httpx2" },
@@ -744,6 +763,21 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [{ name = "httpx2" }]
+
+[[package]]
+name = "sunat"
+version = "0.0.0"
+source = { editable = "packages/sunat" }
+dependencies = [
+    { name = "httpx2" },
+    { name = "openpyxl" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx2" },
+    { name = "openpyxl" },
+]
 
 [[package]]
 name = "truststore"

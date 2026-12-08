@@ -192,9 +192,7 @@ the rest of the world reads.
 | [`staff.csv`](staff.csv) | THE World University Rankings 2027: students and students per staff |
 | [`leiden.csv`](leiden.csv) | CWTS Leiden Ranking Open Edition 2026, CC0 |
 | [`ranks.csv`](ranks.csv) | Each ranking's own page: each Peru rank read, with a link to its page |
-| `output.csv`, `groups.csv`, `journals.csv`, `journal-years.csv`, `venues.csv`, `citing.csv`, `articles-by-year.csv` | OpenAlex, CC0, fetched 2026-11-21 by [`openalex.py`](openalex.py) |
-| `articles.csv`, `sources.csv`, `grades-by-year.csv` | OpenAlex, CC0, fetched 2026-11-21 by `openalex.py --articles`: every 2021 to 2024 article with its journal, and each journal's ISSNs and lists |
-| [`sjr.csv`](sjr.csv) | [SCImago Journal Rank](https://www.scimagojr.com), from Scopus data: the best quartile, 2021 to 2024, of the journals in `sources.csv`, written by [`sjr.py`](sjr.py) |
+| `output.csv`, `groups.csv`, `venues.csv`, `articles-by-year.csv` | OpenAlex, CC0, fetched 2026-11-21 by [`fetch_rankings.py`](fetch_rankings.py) |
 
 Times Higher Education data are used with THE's permission. QS World
 University Rankings data: Source: QS Quacquarelli Symonds
@@ -202,22 +200,15 @@ University Rankings data: Source: QS Quacquarelli Symonds
 Symonds.
 
 [`peru_universities_rankings.py`](peru_universities_rankings.py) reads the
-files and writes [`numbers.json`](numbers.json), this article's charts, and
-the charts of
-[More than half of Peru's university research appears in ungraded journals](../peru-universities-journals/README.md)
-into that article's folder. It reads no network. OpenAlex updates
-continuously, so a later fetch differs slightly. `openalex.py --articles`
-makes about 300 requests; a free OpenAlex API key in `OPENALEX_API_KEY` keeps
-both fetches inside one day's budget. SCImago's yearly lists sit behind a
-browser check: save each from
-`https://www.scimagojr.com/journalrank.php?out=xls&year=YEAR` as
-`sjr-YEAR.csv` in one folder and pass the folder to `sjr.py`.
+files and writes [`numbers.json`](numbers.json) and this article's charts. It
+reads no network. OpenAlex updates continuously, so a later fetch differs
+slightly; a free OpenAlex API key in `OPENALEX_API_KEY` raises the daily
+budget. The journals article reads the register, `output.csv` and
+`leiden.csv` from this folder.
 
 ```bash
 mise run install
-uv run studies/peru-universities-rankings/openalex.py
-uv run studies/peru-universities-rankings/openalex.py --articles
-uv run studies/peru-universities-rankings/sjr.py FOLDER
+uv run studies/peru-universities-rankings/fetch_rankings.py
 uv run studies/peru-universities-rankings/peru_universities_rankings.py
 ```
 

@@ -8,7 +8,6 @@ months.
 """
 
 import argparse
-import io
 import json
 import sys
 
@@ -19,19 +18,15 @@ from typing import TYPE_CHECKING
 import bcrp
 import figures
 import httpx2
-import openpyxl
 import replication
+import sunat
 
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
 OUT = Path(__file__).parent
-SUNAT_JOBS = (
-    "https://www.sunat.gob.pe/estadisticasestudios/nota_tributaria/cdro_C7.xlsx"
-)
 BCRP = "BCRP, BCRPData, from SUNAT's Planilla Electrónica"
-SUNAT = "SUNAT, Planilla Electrónica, cuadro C7"
 JOBS = {"PN31880GM": "All formal jobs", "PN31882GM": "Private jobs"}
 JOBS_LEVEL = "PN31879GM"
 INCOME = "PN31884GM"
@@ -49,49 +44,8 @@ SECTORS = {
     "comercio": "Trade",
     "otros servicios": "Services, public jobs included",
 }
-_MONTHS = {
-    "ene": 1,
-    "feb": 2,
-    "mar": 3,
-    "abr": 4,
-    "may": 5,
-    "jun": 6,
-    "jul": 7,
-    "ago": 8,
-    "set": 9,
-    "sep": 9,
-    "oct": 10,
-    "nov": 11,
-    "dic": 12,
-}
 
 type Values = list[tuple[str, float]]
-
-
-def parse_sectors(content: bytes) -> dict[str, Values]:
-    """Payroll jobs by month for each sector of the CIIU revision 3 sheet:
-    years along row 4, months along row 5, sector labels in column B."""
-    sheet = openpyxl.load_workbook(io.BytesIO(content), data_only=True)["cdro_C7"]
-    rows = list(sheet.iter_rows(values_only=True))
-    columns: list[tuple[int, str]] = []
-    year = None
-    for i, (top, month) in enumerate(zip(rows[3], rows[4], strict=True)):
-        if isinstance(top, int):
-            year = top
-        key = str(month or "").strip().rstrip(".").lower()
-        if year is not None and key in _MONTHS:
-            columns.append((i, f"{year}-{_MONTHS[key]:02}"))
-    result: dict[str, Values] = {}
-    for row in rows:
-        label = str(row[1] or "").strip().lower()
-        for prefix, name in SECTORS.items():
-            if label.startswith(prefix) and name not in result:
-                result[name] = [
-                    (x, float(cell))
-                    for i, x in columns
-                    if isinstance(cell := row[i], int | float)
-                ]
-    return {name: result[name] for name in SECTORS.values() if name in result}
 
 
 def year_before(month: str) -> str:
@@ -205,7 +159,7 @@ def sector_chart(
         figures.Style(
             title,
             f"Payroll jobs by sector, change from a year before to {stamp}, thousands",
-            SUNAT,
+            sunat.PAYROLL_SOURCE,
             "thousand",
             1,
         ),
@@ -234,9 +188,7 @@ def rounded(values: Sequence[tuple[str, float]], n: int = 1) -> dict[str, float]
 
 
 def run(client: bcrp.BcrpClient, http: httpx2.Client, out: Path) -> dict[str, object]:
-    answer = http.get(SUNAT_JOBS)
-    answer.raise_for_status()
-    sectors = parse_sectors(answer.content)
+    sectors = sunat.payroll_jobs(sunat.fetch_payroll_jobs(http), SECTORS)
 
     def monthly(code: str) -> Values:
         return client.periods(code, "2015-1", "2030-12")
