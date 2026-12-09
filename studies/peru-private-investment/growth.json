@@ -1,6 +1,6 @@
 {
  "kind": "columns",
- "title": "Peru's private investment grew 13.6% on a year before in the third quarter of 2026, its fifth quarter in a row at 10% or more",
+ "title": "Private investment has grown 10% or more for 5 quarters in a row",
  "subtitle": "Gross fixed private investment, real, percent change on the same quarter a year before",
  "source": "BCRP, BCRPData",
  "unit": "%",
@@ -443,5 +443,11 @@
    ]
   }
  ],
- "view": "2022-Q1"
+ "view": "2022-Q1",
+ "references": [
+  {
+   "y": 10.0,
+   "label": "10%"
+  }
+ ]
 }

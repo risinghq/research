@@ -1,6 +1,6 @@
 {
  "kind": "bars",
- "title": "Of the 20 universities with most articles, UPCH placed 60.6% in core journals and UCV 9.8%",
+ "title": "11 of the 20 universities with most articles placed a larger share than average in core journals",
  "subtitle": "Share of journal articles in core journals, 2021 to 2024",
  "source": "OpenAlex, fetched 2026-11-21 (CC0)",
  "unit": "%",
@@ -13,35 +13,35 @@
    "label": "Share in core journals",
    "points": [
     {
-     "x": "UPCH",
+     "x": "Cayetano Heredia",
      "y": 60.6
     },
     {
-     "x": "Científica",
+     "x": "Científica del Sur",
      "y": 57.4
     },
     {
-     "x": "USIL",
+     "x": "San Ignacio de Loyola",
      "y": 52.2
     },
     {
-     "x": "UPC",
+     "x": "Ciencias Aplicadas (UPC)",
      "y": 45.2
     },
     {
-     "x": "UNSA",
+     "x": "San Agustín (Arequipa)",
      "y": 44.7
     },
     {
-     "x": "UPN",
+     "x": "Privada del Norte",
      "y": 43.7
     },
     {
-     "x": "PUCP",
+     "x": "Católica (PUCP)",
      "y": 43.5
     },
     {
-     "x": "UNALM",
+     "x": "La Molina",
      "y": 43.2
     },
     {
@@ -49,50 +49,56 @@
      "y": 42.6
     },
     {
-     "x": "UTP",
+     "x": "Tecnológica del Perú",
      "y": 37.0
     },
     {
-     "x": "ULima",
+     "x": "Universidad de Lima",
      "y": 34.7
     },
     {
-     "x": "USMP",
+     "x": "San Martín de Porres",
      "y": 29.1
     },
     {
-     "x": "UPeU",
+     "x": "Peruana Unión",
      "y": 28.5
     },
     {
-     "x": "UNMSM",
+     "x": "San Marcos",
      "y": 25.2
     },
     {
-     "x": "URP",
+     "x": "Ricardo Palma",
      "y": 25.2
     },
     {
-     "x": "UNFV",
+     "x": "Federico Villarreal",
      "y": 22.6
     },
     {
-     "x": "UNT",
+     "x": "Nacional de Trujillo",
      "y": 22.5
     },
     {
-     "x": "UNA Puno",
+     "x": "Altiplano (Puno)",
      "y": 14.8
     },
     {
-     "x": "UNSM",
+     "x": "Nacional de San Martín",
      "y": 11.3
     },
     {
-     "x": "UCV",
+     "x": "César Vallejo",
      "y": 9.8
     }
    ]
+  }
+ ],
+ "references": [
+  {
+   "y": 30.7,
+   "label": "Average, all universities"
   }
  ]
 }

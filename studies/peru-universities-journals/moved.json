@@ -1,7 +1,7 @@
 {
  "kind": "bars",
- "title": "18 of the 20 universities with most articles published a smaller share outside SJR in 2024 than in 2021",
- "subtitle": "Share of each university's journal articles in journals SJR does not list that year; the 20 with most articles, 2021 to 2024",
+ "title": "18 of the 20 universities with most articles put a smaller share in unranked journals in 2024 than in 2021",
+ "subtitle": "Share of each university's journal articles in journals SCImago's ranking (SJR) did not list that year; the 20 with most articles, 2021 to 2024",
  "source": "OpenAlex, fetched 2026-12-08 (CC0); SCImago Journal Rank",
  "unit": "%",
  "decimals": 0,
@@ -45,7 +45,7 @@
      "y": 43.7
     },
     {
-     "x": "PUCP",
+     "x": "Católica (PUCP)",
      "y": 38.9
     },
     {
@@ -65,7 +65,7 @@
      "y": 29.2
     },
     {
-     "x": "UPC",
+     "x": "Ciencias Aplicadas (UPC)",
      "y": 27.5
     },
     {
@@ -131,7 +131,7 @@
     "y": 61.6
    },
    {
-    "x": "PUCP",
+    "x": "Católica (PUCP)",
     "y": 47.0
    },
    {
@@ -151,7 +151,7 @@
     "y": 38.1
    },
    {
-    "x": "UPC",
+    "x": "Ciencias Aplicadas (UPC)",
     "y": 39.6
    },
    {

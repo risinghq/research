@@ -66,32 +66,23 @@ def running(values: Sequence[tuple[str, float]], floor: float) -> int:
 
 
 def growth_title(private: Sequence[tuple[str, float]]) -> str:
-    quarter, value = private[-1]
-    head = (
-        f"Peru's private investment grew {value:.1f}% on a year before in the "
-        f"{ordinal(int(quarter[-1]))} quarter of {quarter[:4]}"
-    )
     streak = running(private, 10)
-    if streak < 2:
-        return head
-    return f"{head}, its {ordinal(streak)} quarter in a row at 10% or more"
-
-
-def ordinal(n: int) -> str:
-    words = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh"]
-    return words[n - 1] if n <= len(words) else f"{n}th"
+    if streak >= 2:
+        return (
+            f"Private investment has grown 10% or more for {streak} quarters in a row"
+        )
+    return f"Private investment grew {private[-1][1]:.1f}% in a year"
 
 
 def share_title(mean: Sequence[tuple[str, float]]) -> str:
     quarter, value = mean[-1]
-    peak_quarter, peak = max(mean, key=lambda t: t[1])
-    head = (
-        f"Private investment was {value:.1f}% of Peru's GDP in the four quarters "
-        f"to {figures.quarter_label(quarter)}"
-    )
+    peak_quarter, _ = max(mean, key=lambda t: t[1])
     if peak_quarter == quarter:
-        return f"{head}, the highest since at least {mean[0][0][:4]}"
-    return f"{head}, below its {peak:.1f}% peak in {peak_quarter[:4]}"
+        return f"Private investment is the largest share of Peru's economy since at least {mean[0][0][:4]}"
+    return (
+        f"Private investment is {value:.1f}% of Peru's economy, "
+        f"below its {peak_quarter[:4]} peak"
+    )
 
 
 def growth_chart(private: Sequence[tuple[str, float]]) -> dict[str, object]:
@@ -108,6 +99,7 @@ def growth_chart(private: Sequence[tuple[str, float]]) -> dict[str, object]:
         figures.Axis("quarter"),
         [{"label": "Latest estimate", "points": points(private)}],
         view="2022-Q1",
+        references={"10%": 10},
     )
 
 
@@ -137,37 +129,37 @@ def share_chart(share: Sequence[tuple[str, float]]) -> dict[str, object]:
     )
 
 
+def weakest(sectors: Mapping[str, Sequence[tuple[str, float]]]) -> str:
+    return min(sectors, key=lambda code: sectors[code][-1][1])
+
+
 def expectations_title(sectors: Mapping[str, Sequence[tuple[str, float]]]) -> str:
-    code, (month, value) = min(
-        ((code, values[-1]) for code, values in sectors.items()),
-        key=lambda t: t[1][1],
-    )
-    side = "below" if value < 50 else "above"
-    return (
-        f"{SECTORS[code]} firms had the weakest plans to invest in "
-        f"{figures.month_label(month)}, at {value:.1f}, {side} the 50 that "
-        "splits more from less"
-    )
+    below = [code for code, values in sectors.items() if values[-1][1] < 50]
+    if not below:
+        return "No sector's firms plan to invest less"
+    if len(below) == 1:
+        return f"{SECTORS[below[0]]} is the only sector whose firms plan to invest less"
+    return f"Firms in {len(below)} of {len(sectors)} sectors plan to invest less"
 
 
 def expectations_chart(
     sectors: Mapping[str, Sequence[tuple[str, float]]],
 ) -> dict[str, object]:
+    first = weakest(sectors)
+    ordered = [first, *(code for code in sectors if code != first)]
     return figures.chart(
         "line",
         figures.Style(
             expectations_title(sectors),
-            "Firms' investment plans for the next three months, index of BCRP's "
-            "monthly business survey by sector; above 50, more firms expect to "
-            "invest more than less",
+            "Firms' investment plans for the next three months, index of the "
+            "central bank's monthly business survey by sector; above 50, more "
+            "firms expect to invest more than less",
             SOURCE,
         ),
         figures.Axis("month"),
-        [
-            {"label": SECTORS[code], "points": points(values)}
-            for code, values in sectors.items()
-        ],
+        [{"label": SECTORS[code], "points": points(sectors[code])} for code in ordered],
         view="2022-01",
+        references={"As many more as less": 50},
     )
 
 
@@ -186,16 +178,17 @@ def confidence_title(values: Sequence[tuple[str, float]]) -> str:
     numbers = confidence_numbers(values)
     peak = str(numbers["peak"])
     before = numbers["peak_last_as_high"]
-    since = (
-        f"the highest since {figures.month_label(str(before))}"
-        if before
-        else "the highest on record"
-    )
-    month, value = values[-1]
-    head = f"Firms' outlook for Peru's economy peaked in {figures.month_label(peak)}"
-    if peak == month:
-        return f"{head}, {since}"
-    return f"{head}, {since}, and fell to {value:.1f} by {figures.month_label(month)}"
+    if peak != values[-1][0]:
+        return (
+            "Firms have grown less hopeful about Peru's economy since "
+            f"{figures.month_label(peak)}"
+        )
+    if before:
+        return (
+            "Firms are the most hopeful about Peru's economy since "
+            f"{figures.month_label(str(before))}"
+        )
+    return "Firms are the most hopeful about Peru's economy on record"
 
 
 def confidence_chart(
@@ -205,9 +198,9 @@ def confidence_chart(
         "line",
         figures.Style(
             title,
-            "What Peru's firms expect of the economy, index of BCRP's monthly "
-            "business survey; above 50, more firms expect it to improve than to "
-            "worsen",
+            "What Peru's firms expect of the economy, index of the central "
+            "bank's monthly business survey; above 50, more firms expect it to "
+            "improve than to worsen",
             SOURCE,
         ),
         figures.Axis("month"),
@@ -216,6 +209,7 @@ def confidence_chart(
             for code, values in confidence.items()
         ],
         view="2019-10",
+        references={"As many better as worse": 50},
     )
 
 

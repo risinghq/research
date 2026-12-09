@@ -71,7 +71,7 @@ in September.
 The central bank (BCRP) holds reserves in foreign currency, which it can
 sell to steady the sol.
 
-![BCRP's net international reserves](https://research.rising.sh/peru-external/reserves.svg)
+![The central bank's net international reserves](https://research.rising.sh/peru-external/reserves.svg)
 
 After their rise to $98.4 billion in May 2026, reserves fell to $92.2 billion in September and rose back to $98.3 billion in
 November.

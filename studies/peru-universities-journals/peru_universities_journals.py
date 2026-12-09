@@ -49,33 +49,9 @@ GROUPS = {
     "denied": "Licence denied",
 }
 SHOWN = 20
-# This article is read outside Peru, where the register's acronyms mean
-# nothing; its charts name each university as Peruvians say it.
-NAMES = {
-    "Científica": "Científica del Sur",
-    "Continental": "Continental",
-    "PUCP": "PUCP",
-    "UCV": "César Vallejo",
-    "ULima": "Universidad de Lima",
-    "UNA Puno": "Altiplano (Puno)",
-    "UNALM": "La Molina",
-    "UNFV": "Federico Villarreal",
-    "UNMSM": "San Marcos",
-    "UNSA": "San Agustín (Arequipa)",
-    "UNSM": "Nacional de San Martín",
-    "UNT": "Nacional de Trujillo",
-    "UPC": "UPC",
-    "UPCH": "Cayetano Heredia",
-    "UPN": "Privada del Norte",
-    "UPeU": "Peruana Unión",
-    "URP": "Ricardo Palma",
-    "USIL": "San Ignacio de Loyola",
-    "USMP": "San Martín de Porres",
-    "UTP": "Tecnológica del Perú",
-    "Wiener": "Norbert Wiener",
-}
 TOP = frozenset({"Q1", "Q2"})
 GRADES = ("Q1 or Q2", "Q3, Q4 or no quartile", "Not in SJR")
+GRADE_LABELS = dict(zip(GRADES, ("Top half", "Bottom half", "Unranked"), strict=True))
 NORWAY = frozenset({"norway-1", "norway-2"})
 
 
@@ -118,6 +94,10 @@ class Register:
 
     def code(self, short: str) -> str:
         return next(c for c, u in self.universities.items() if u["short"] == short)
+
+    def display(self, short: str) -> str:
+        """The name a reader outside Peru can follow, for a chart label."""
+        return self.universities[self.code(short)]["display"]
 
 
 @dataclass(frozen=True)
@@ -294,12 +274,11 @@ def journals_chart(
     names = {row["source"]: row["journal"] for row in journals}
     shown = dict.fromkeys(row["source"] for row in rows)
     if any(grades.graded(source) for source in shown):
-        message = "the title says neither SJR nor the Norwegian register grades them"
+        message = "the title says the journals are unranked"
         raise ValueError(message)
     total: Counter[str] = Counter()
     for row in rows:
         total[row["year"]] += int(row["peru"])
-    before = sum(n for y, n in total.items() if y < "2020")
     peak = max(total, key=total.__getitem__)
     series = [
         {
@@ -315,8 +294,8 @@ def journals_chart(
     return figures.chart(
         "line",
         figures.Style(
-            f"Three journals outside SJR and the Norwegian register published "
-            f"{before:,} Peruvian articles before 2020 and {total[peak]:,} in {peak}",
+            f"Three unranked foreign journals printed {total[peak]:,} Peruvian "
+            f"articles in {peak}, up from almost none",
             f"Articles a year with a Peruvian author, in the three journals with most "
             f"of them in {WINDOW}",
             OPENALEX,
@@ -349,12 +328,14 @@ def citing_shares(
     return result
 
 
-def citing_chart(shares: Mapping[str, Mapping[str, object]]) -> dict[str, object]:
+def citing_chart(
+    register: Register, shares: Mapping[str, Mapping[str, object]]
+) -> dict[str, object]:
     core = {name: entry["core"] for name, entry in shares.items()}
     order = sorted(core, key=lambda n: -core[n]["pct"])  # type: ignore[index]
     points = [
         {
-            "x": NAMES[name],
+            "x": register.display(name),
             "y": core[name]["pct"],  # type: ignore[index]
             "low": core[name]["low"],  # type: ignore[index]
             "high": core[name]["high"],  # type: ignore[index]
@@ -365,10 +346,12 @@ def citing_chart(shares: Mapping[str, Mapping[str, object]]) -> dict[str, object
     return figures.chart(
         "bars",
         figures.Style(
-            f"{high['y']:.0f}% of the works citing {high['x']}'s articles are in "
-            f"core journals, {low['y']:.0f}% of those citing {low['x']}'s",
-            "Works citing three random samples of 100 articles each, 2021 to 2024; "
-            "whiskers span the samples",
+            f"Works citing {high['x']} are {figures.times(high['y'] / low['y'])} "
+            f"as likely to be in core journals as those citing {low['x']}",
+            "Share of the works citing each university's articles that appear in "
+            "core journals, the international journals that cite one another; "
+            "three random samples of 100 articles each, 2021 to 2024; whiskers "
+            "span the samples",
             OPENALEX,
             "%",
         ),
@@ -385,17 +368,22 @@ def top10_chart(
         {name: share(row["top10"], row["articles"]) for name, row in output.items()}
     )
     core = [
-        {"x": NAMES[name], "y": float(row["pp_top10"])} for name, row in leiden.items()
+        {"x": register.display(name), "y": float(row["pp_top10"])}
+        for name, row in leiden.items()
     ]
     lead = next(iter(every))
+    core_lead = max(leiden, key=lambda n: float(leiden[n]["pp_top10"]))
+    if core_lead == lead:
+        message = "the title says the leader changes when only core citations count"
+        raise ValueError(message)
     return figures.chart(
         "bars",
         figures.Style(
-            f"{NAMES[lead]} has the most articles among the world's 10% most cited "
-            f"on OpenAlex's count, {every[lead]}%, and {leiden[lead]['pp_top10']}% "
-            "on Leiden's",
-            f"{WINDOW}; OpenAlex counts every article and citing work, Leiden "
-            "core articles, core citations and fractional authorship",
+            f"{register.display(lead)} leads Peru in highly cited articles until only "
+            "citations from core journals count",
+            f"Share of articles among the world's 10% most cited in their field, "
+            f"{WINDOW}; OpenAlex counts every citing work, the Leiden Ranking only "
+            "citations from core journals and fractional authorship",
             LEIDEN,
             "%",
             1,
@@ -403,36 +391,37 @@ def top10_chart(
         figures.Axis("category"),
         [
             {
-                "label": "OpenAlex, every article",
-                "points": [{"x": NAMES[k], "y": v} for k, v in every.items()],
+                "label": "Every citation (OpenAlex)",
+                "points": [
+                    {"x": register.display(k), "y": v} for k, v in every.items()
+                ],
             }
         ],
-        compare={"label": "Leiden Ranking", "points": core},
+        compare={"label": "Core citations only (Leiden)", "points": core},
     )
 
 
 def by_grade_chart(grades: Grades) -> dict[str, object]:
     counts = grade_counts(grades)
     first, last = years(grades)[0], years(grades)[-1]
-    out, top = counts[GRADES[2]], counts[GRADES[0]]
-    peak = max(out, key=out.__getitem__)
-    if peak in (first, last):
-        message = "the title says articles outside SJR peaked and then fell"
-        raise ValueError(message)
+    top = counts[GRADES[0]]
     return figures.chart(
         "line",
         figures.Style(
-            f"Articles in journals outside SJR peaked at {out[peak]:,} in {peak}; "
-            f"those in Q1 or Q2 journals rose from {top[first]:,} in {first} to "
-            f"{top[last]:,} in {last}",
-            "Journal articles a year by a Peruvian university, by the SJR quartile "
-            "of the journal in that year",
+            f"Peru's universities published {figures.times(top[last] / top[first])} as "
+            f"many articles in top-ranked journals in {last} as in {first}",
+            "Journal articles a year by a Peruvian university, by the journal's "
+            "place in its field on SCImago's ranking (SJR) that year: top half "
+            "(Q1 or Q2), bottom half, or not ranked",
             SJR,
             "articles",
         ),
         figures.Axis("year"),
         [
-            {"label": g, "points": [{"x": y, "y": n} for y, n in counts[g].items()]}
+            {
+                "label": GRADE_LABELS[g],
+                "points": [{"x": y, "y": n} for y, n in counts[g].items()],
+            }
             for g in GRADES
         ],
     )
@@ -448,10 +437,11 @@ def moved_chart(register: Register, grades: Grades) -> dict[str, object]:
     return figures.chart(
         "bars",
         figures.Style(
-            f"{fewer} of the {SHOWN} universities with most articles published a "
-            f"smaller share outside SJR in {last} than in {first}",
-            f"Share of each university's journal articles in journals SJR does not "
-            f"list that year; the {SHOWN} with most articles, {WINDOW}",
+            f"{fewer} of the {SHOWN} universities with most articles put a smaller "
+            f"share in unranked journals in {last} than in {first}",
+            f"Share of each university's journal articles in journals SCImago's "
+            f"ranking (SJR) did not list that year; the {SHOWN} with most "
+            f"articles, {WINDOW}",
             SJR,
             "%",
         ),
@@ -459,12 +449,14 @@ def moved_chart(register: Register, grades: Grades) -> dict[str, object]:
         [
             {
                 "label": last,
-                "points": [{"x": NAMES[n], "y": out[n][last]} for n in order],
+                "points": [
+                    {"x": register.display(n), "y": out[n][last]} for n in order
+                ],
             }
         ],
         compare={
             "label": first,
-            "points": [{"x": NAMES[n], "y": out[n][first]} for n in order],
+            "points": [{"x": register.display(n), "y": out[n][first]} for n in order],
         },
         references={f"Peru, {last}": national},
     )
@@ -475,22 +467,23 @@ def held_chart(grades: Grades) -> dict[str, object]:
     and last lists held fixed: SJR's additions against authors' choices."""
     first, last = years(grades)[0], years(grades)[-1]
     lines = {
-        "Each year's list": by_year(grades, unlisted),
-        f"{first} list, every year": fixed_list(grades, first)["not_in_sjr_pct"],
-        f"{last} list, every year": fixed_list(grades, last)["not_in_sjr_pct"],
+        f"{last} ranking held fixed": fixed_list(grades, last)["not_in_sjr_pct"],
+        f"{first} ranking held fixed": fixed_list(grades, first)["not_in_sjr_pct"],
+        "Each year's own ranking": by_year(grades, unlisted),
     }
-    held = lines[f"{last} list, every year"]
-    peak = max(held, key=held.__getitem__)
-    if peak in (first, last):
-        message = "the title says the share on the held list peaked and then fell"
+    held = lines[f"{last} ranking held fixed"]
+    floor = int(min(v for y, v in held.items() if y <= TURN))
+    if held[last] >= floor:
+        message = f"the title says the held share fell below {floor}% after {TURN}"
         raise ValueError(message)
     return figures.chart(
         "line",
         figures.Style(
-            f"On SJR's {last} list, the share outside SJR rose to {held[peak]}% in "
-            f"{peak} and fell to {held[last]}% in {last}",
-            "Share of journal articles by a Peruvian university in journals SJR "
-            "does not list",
+            f"Against today's ranking, the share in unranked journals stayed above "
+            f"{floor}% until {TURN}, then fell",
+            "Share of journal articles by a Peruvian university in journals that "
+            "SCImago's ranking (SJR) does not list, with each journal judged by "
+            "one year's list in every year",
             SJR,
             "%",
         ),
@@ -521,7 +514,7 @@ def run(out: Path) -> dict[str, object]:
         "moved": moved_chart(register, grades),
         "held": held_chart(grades),
         "top10": top10_chart(register, leiden),
-        "citing": citing_chart(citing),
+        "citing": citing_chart(register, citing),
     }
     for name, value in charts.items():
         figures.write(out, name, value)

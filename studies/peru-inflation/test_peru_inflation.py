@@ -103,20 +103,17 @@ def test_a_run_charts_prices_expectations_the_rate_the_sol_and_oil(
     names = ["inflation", "price-groups", "expectations", "policy-rate", "sol", "oil"]
     titles = {name: chart(tmp_path, name)["title"] for name in names}
     assert titles == {
-        "inflation": "Lima's inflation was 1.00% in January 2026, the most since "
-        "December 2025",
-        "price-groups": "Fuels cost 12.7% more in January 2026 than a year "
-        "before, and transport fares 12.7% more",
-        "expectations": "Firms expected 1.00% inflation in December 2025",
-        "policy-rate": "BCRP raised its rate to 4.50% on 2 January 2026, its "
-        "first rise since December 2025",
-        "sol": "The sol moved between 3.350 and 3.450 per dollar in 2026",
-        "oil": "Brent crude peaked at $90 a barrel on 5 January, up from $60 at "
-        "the end of 2025",
+        "inflation": "Lima's inflation is the highest since December 2025",
+        "price-groups": "Fuels cost 13% more than a year before",
+        "expectations": "Firms expect 1.0% inflation",
+        "policy-rate": "The central bank raised its rate for the first time "
+        "since December 2025",
+        "sol": "The sol stayed within 3% of its low against the dollar in 2026",
+        "oil": "Oil rose 50% between the end of 2025 and its peak on 5 January",
     }
     for name in ("inflation", "expectations"):
         assert chart(tmp_path, name)["zones"] == [
-            {"from": 1.0, "to": 3.0, "label": "BCRP target range"}
+            {"from": 1.0, "to": 3.0, "label": "Central bank target"}
         ]
     oil = chart(tmp_path, "oil")["series"]
     assert [[p["y"] for p in s["points"]] for s in oil] == [

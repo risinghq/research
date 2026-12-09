@@ -92,7 +92,10 @@ def points(values: Sequence[tuple[str, float]]) -> list[dict[str, object]]:
 
 
 def line_chart(
-    style: figures.Style, series: Mapping[str, Values], view: str
+    style: figures.Style,
+    series: Mapping[str, Values],
+    view: str,
+    references: Mapping[str, float] | None = None,
 ) -> dict[str, object]:
     return figures.chart(
         "line",
@@ -100,6 +103,7 @@ def line_chart(
         figures.Axis("month"),
         [{"label": label, "points": points(v)} for label, v in series.items()],
         view=view,
+        references=references,
     )
 
 
@@ -108,68 +112,53 @@ def moved(change: float) -> str:
 
 
 def jobs_title(growth: Values, mean_2016_2019: float) -> str:
-    month, value = growth[-1]
-    side = "above" if value >= mean_2016_2019 else "below"
-    return (
-        f"Formal jobs in Peru grew {value:.1f}% in the year to "
-        f"{figures.month_label(month)}, {side} the {mean_2016_2019:.1f}% "
-        "average of 2016 to 2019"
-    )
+    _, value = growth[-1]
+    pace = "faster" if value >= mean_2016_2019 else "slower"
+    return f"Formal jobs are growing {pace} than before the pandemic"
 
 
 def pay_title(pay: Mapping[str, Values]) -> str:
-    month, nominal = pay["Average pay"][-1]
-    prices = pay["Consumer prices"][-1][1]
     real = pay["Average pay after prices"][-1][1]
-    return (
-        f"Formal pay {moved(nominal)} in the year to "
-        f"{figures.month_label(month)} and Lima's prices {moved(prices)}, so "
-        f"pay after prices {moved(real)}"
-    )
+    if real >= 0:
+        return f"Formal pay beat Lima's prices by {real:.1f}% in a year"
+    return f"Formal pay fell {-real:.1f}% behind Lima's prices in a year"
 
 
-def sectors_title(month: str, growth: Mapping[str, float]) -> str:
+def sectors_title(growth: Mapping[str, float]) -> str:
     fastest = max(growth, key=lambda k: growth[k])
-    return (
-        f"{fastest} had {growth[fastest]:.1f}% more payroll jobs in "
-        f"{figures.month_label(month)} than a year before, the fastest growth "
-        "of any sector"
-    )
+    return f"{fastest} added payroll jobs fastest, {growth[fastest]:.0f}% in a year"
 
 
 def unemployment_title(rates: Values) -> str:
     month, value = rates[-1]
-    stamp = figures.month_label(month)
     if value <= min(y for _, y in rates):
-        return (
-            f"Lima's unemployment rate fell to {value:.2f}% in the three months "
-            f"to {stamp}, the lowest since at least {rates[0][0][:4]}"
-        )
+        return f"Lima's unemployment is the lowest since at least {rates[0][0][:4]}"
     before = dict(rates).get(year_before(month))
-    tail = "" if before is None else f", against {before:.2f}% a year before"
-    return f"Lima's unemployment rate was {value:.2f}% in the three months to {stamp}{tail}"
+    if before is None:
+        return f"Lima's unemployment rate is {value:.1f}%"
+    side = "lower" if value < before else "higher"
+    return f"Lima's unemployment is {side} than a year before"
 
 
 def sector_chart(
-    month: str, change: Mapping[str, float], title: str
+    month: str, growth: Mapping[str, float], title: str
 ) -> dict[str, object]:
     stamp = figures.month_label(month)
+    ranked = sorted(growth.items(), key=lambda kv: kv[1], reverse=True)
     return figures.chart(
         "bars",
         figures.Style(
             title,
-            f"Payroll jobs by sector, change from a year before to {stamp}, thousands",
+            f"Payroll jobs by sector, percent change from a year before to {stamp}",
             sunat.PAYROLL_SOURCE,
-            "thousand",
+            "%",
             1,
         ),
         figures.Axis("category"),
         [
             {
                 "label": "Change on a year before",
-                "points": [
-                    {"x": k, "y": figures.y_value(v / 1000)} for k, v in change.items()
-                ],
+                "points": [{"x": k, "y": figures.y_value(v)} for k, v in ranked],
             }
         ],
     )
@@ -239,6 +228,7 @@ def run(client: bcrp.BcrpClient, http: httpx2.Client, out: Path) -> dict[str, ob
             ),
             {k: since(v, "2016-01") for k, v in jobs.items()},
             "2022-01",
+            {"2016-2019 average": jobs_mean[all_jobs]},
         ),
         "pay": line_chart(
             figures.Style(
@@ -249,11 +239,14 @@ def run(client: bcrp.BcrpClient, http: httpx2.Client, out: Path) -> dict[str, ob
                 "%",
                 1,
             ),
-            {k: since(v, "2016-01") for k, v in pay.items()},
+            {
+                k: since(pay[k], "2016-01")
+                for k in ("Average pay after prices", "Average pay", "Consumer prices")
+            },
             "2022-01",
         ),
         "sectors": sector_chart(
-            sector_month, sector_change, sectors_title(sector_month, sector_growth)
+            sector_month, sector_growth, sectors_title(sector_growth)
         ),
         "lima-unemployment": line_chart(
             figures.Style(

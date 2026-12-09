@@ -89,15 +89,11 @@ def test_a_run_charts_prices_positions_and_the_external_accounts(
         )
     }
     assert {name: c["title"] for name, c in charts.items()} == {
-        "copper": "Copper traded at $5.50 a pound on 4 December 2026, 8.3% below "
-        "its peak of $6.00 on 4 November",
-        "copper-positions": "Speculators cut their net long copper futures from "
-        "300 on 1 December to a net short of 200 on 8 December",
-        "current-account": "Peru's current account surplus was 5.00% of GDP in "
-        "the four quarters to December 2026",
-        "external-position": "Peru's external assets exceeded its liabilities by "
-        "10.0% of GDP in December 2026",
+        "copper": "Copper has fallen 8.3% since its November peak",
+        "copper-positions": "Speculators now bet on lower copper prices",
+        "current-account": "Peru's surplus with the rest of the world is 5.00% of GDP",
+        "external-position": "Peru owns more abroad than it owes, by 10% of GDP",
     }
     assert charts["copper"]["marks"] == [{"x": "2026-11-04", "label": "2026 peak"}]
     labels = [s["label"] for s in charts["external-position"]["series"]]
-    assert labels == ["Assets", "Liabilities", "Net position"]
+    assert labels == ["Net position", "Assets", "Liabilities"]

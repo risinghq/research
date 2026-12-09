@@ -91,14 +91,13 @@ def test_a_run_charts_jobs_pay_sectors_and_unemployment(tmp_path: Path) -> None:
         for name in ("formal-jobs", "pay", "sectors", "lima-unemployment")
     }
     assert {name: c["title"] for name, c in charts.items()} == {
-        "formal-jobs": "Formal jobs in Peru grew 1.0% in the year to September "
-        "2026, below the 2.0% average of 2016 to 2019",
-        "pay": "Formal pay rose 6.0% in the year to September 2026 and Lima's "
-        "prices rose 4.0%, so pay after prices rose 1.9%",
-        "sectors": "Farming had 50.0% more payroll jobs in August 2026 than a "
-        "year before, the fastest growth of any sector",
-        "lima-unemployment": "Lima's unemployment rate fell to 4.30% in the "
-        "three months to October 2026, the lowest since at least 2026",
+        "formal-jobs": "Formal jobs are growing slower than before the pandemic",
+        "pay": "Formal pay beat Lima's prices by 1.9% in a year",
+        "sectors": "Farming added payroll jobs fastest, 50% in a year",
+        "lima-unemployment": "Lima's unemployment is the lowest since at least 2026",
     }
+    assert charts["formal-jobs"]["references"] == [
+        {"y": 2.0, "label": "2016-2019 average"}
+    ]
     assert {len(s["points"]) for s in charts["pay"]["series"]} == {2}
     assert "data: 2026-09-01" in (tmp_path / "README.md").read_text("utf-8")

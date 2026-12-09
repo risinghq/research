@@ -79,6 +79,14 @@ def day_label(day: date | str, *, year: bool = True) -> str:
     return f"{text} {when.year}" if year else text
 
 
+def times(ratio: float) -> str:
+    """A ratio as a whole multiple a reader can hold: 7.7 as "nearly 8 times"."""
+    whole = round(ratio)
+    if abs(ratio - whole) < 0.05:
+        return f"{whole} times"
+    return f"{'nearly' if ratio < whole else 'more than'} {whole} times"
+
+
 def x_value(value: object, kind: XKind) -> str | float:
     """`value` as the chart file's x: `YYYY`, `YYYY-Qn`, `YYYY-MM` or
     `YYYY-MM-DD` for a period, a number, or a category's name."""

@@ -1,6 +1,6 @@
 {
  "kind": "bars",
- "title": "Of the 20 largest municipal investment budgets of 2026, Ilabaya, Tacna, had spent the most by the end of November, 97.1%, and Cerro Colorado, Arequipa, the least, 39.8%",
+ "title": "Ilabaya, Tacna, has spent the most of the 20 largest municipal budgets",
  "subtitle": "Spending accrued on projects through Nov as a share of the year's budget after changes (PIM)",
  "source": "MEF, Datos Abiertos and Consulta Amigable",
  "unit": "%",
@@ -93,6 +93,12 @@
      "y": 39.8
     }
    ]
+  }
+ ],
+ "references": [
+  {
+   "y": 59.5,
+   "label": "All local governments"
   }
  ]
 }

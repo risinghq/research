@@ -75,12 +75,10 @@ def test_a_run_charts_the_fiscal_result_debt_and_bond_holders(tmp_path: Path) ->
         for name in ("fiscal-result", "revenue-spending", "regional-debt")
     }
     assert titles == {
-        "fiscal-result": "Peru's deficit was 0.7% of GDP in the twelve months "
-        "to October 2026",
-        "revenue-spending": "Peru's public spending fell to 20.0% of GDP in "
-        "2025, and revenue rose to 19.0%",
-        "regional-debt": "Peru carried the least public debt of five Latin "
-        "American countries in 2025, 30.0% of GDP",
+        "fiscal-result": "Peru's deficit is 0.7% of GDP",
+        "revenue-spending": "Peru's public spending fell to 20.0% of GDP in 2025",
+        "regional-debt": "Peru has the least public debt of five Latin American "
+        "countries",
     }
     assert chart(tmp_path, "fiscal-result")["references"] == [
         {"label": "2026 deficit ceiling", "y": -1.8}

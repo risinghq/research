@@ -10,6 +10,7 @@ and the expectations survey about a month after it closes.
 import argparse
 import itertools
 import json
+import math
 import sys
 
 from datetime import date
@@ -153,22 +154,15 @@ def run_start(values: Values, floor: float) -> str | None:
 
 def inflation_title(cpi: Values) -> str:
     month, value = cpi[-1]
-    title = f"Lima's inflation was {value:.2f}% in {figures.month_label(month)}"
     previous = most_since(cpi)
-    return (
-        f"{title}, the most since {figures.month_label(previous)}"
-        if previous
-        else title
-    )
+    if previous:
+        return f"Lima's inflation is the highest since {figures.month_label(previous)}"
+    return f"Lima's inflation was {value:.1f}% in {figures.month_label(month)}"
 
 
 def groups_title(groups: Mapping[str, Values]) -> str:
-    month = groups["Fuels"][-1][0]
-    fuels, fares = groups["Fuels"][-1][1], groups["Transport fares"][-1][1]
-    return (
-        f"Fuels cost {fuels:.1f}% more in {figures.month_label(month)} than a year "
-        f"before, and transport fares {fares:.1f}% more"
-    )
+    fuels = groups["Fuels"][-1][1]
+    return f"Fuels cost {fuels:.0f}% more than a year before"
 
 
 def expectations_title(expected: Values) -> str:
@@ -176,27 +170,29 @@ def expectations_title(expected: Values) -> str:
     start = run_start(expected, TARGET[1])
     if start and start != month:
         return (
-            f"Firms have expected inflation above BCRP's 3% ceiling since "
-            f"{figures.month_label(start)}"
+            "Firms have expected inflation above the central bank's 3% ceiling "
+            f"since {figures.month_label(start)}"
         )
-    return f"Firms expected {value:.2f}% inflation in {figures.month_label(month)}"
+    return f"Firms expect {value:.1f}% inflation"
 
 
 def rate_title(rate_daily: Sequence[tuple[date, float]]) -> str:
     changed, before, after = last_change(rate_daily)
-    verb = "raised" if after > before else "cut"
-    title = f"BCRP {verb} its rate to {after:.2f}% on {figures.day_label(changed)}"
     if after < before:
-        return title
+        return f"The central bank cut its rate to {after:.2f}%"
     previous = last_rise_before(rate_daily, changed)
     if previous is None:
-        return title
-    return f"{title}, its first rise since {figures.month_label(previous)}"
+        return f"The central bank raised its rate to {after:.2f}%"
+    return (
+        "The central bank raised its rate for the first time since "
+        f"{figures.month_label(previous)}"
+    )
 
 
 def sol_title(this_year: Sequence[tuple[date, float]], year: int) -> str:
     low, high = min(y for _, y in this_year), max(y for _, y in this_year)
-    return f"The sol moved between {low:.3f} and {high:.3f} per dollar in {year}"
+    spread = math.ceil((high / low - 1) * 100)
+    return f"The sol stayed within {spread}% of its low against the dollar in {year}"
 
 
 def before_year(values: Values, year: int) -> float:
@@ -209,10 +205,12 @@ def oil_title(oil: Mapping[str, Values], year: int) -> str:
     start = before_year(brent, year)
     day, top = max(since(brent, f"{year}-01-01"), key=lambda v: v[1])
     peaked = figures.day_label(day, year=False)
-    return (
-        f"Brent crude peaked at ${top:.0f} a barrel on {peaked}, up from "
-        f"${start:.0f} at the end of {year - 1}"
+    rise = (
+        "more than doubled"
+        if top >= 2 * start
+        else f"rose {(top / start - 1) * 100:.0f}%"
     )
+    return f"Oil {rise} between the end of {year - 1} and its peak on {peaked}"
 
 
 def date_readme(out: Path, month: str) -> None:
@@ -265,7 +263,7 @@ def run(
         }
     )
     inflation = shared({"All prices": cpi, "Excluding food and energy": core})
-    target = {"BCRP target range": TARGET}
+    target = {"Central bank target": TARGET}
     this_year = [(d, y) for d, y in sol_daily if d.year == year]
     charts = {
         "inflation": line_chart(
@@ -297,7 +295,7 @@ def run(
             figures.Style(
                 expectations_title(expected),
                 "Inflation firms expect over the next twelve months, percent, "
-                "BCRP's monthly survey",
+                "the central bank's monthly survey",
                 BCRP,
                 "%",
                 2,

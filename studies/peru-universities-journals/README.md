@@ -43,7 +43,7 @@ Articles in journals SJR does not list rose from 3,421 in 2015 to 8,032 in
 2021, then fell to 7,299 in 2024. Articles in Q1 or Q2 journals rose every
 year, from 685 to 3,711.
 
-![Articles in journals outside SJR peaked at 8,032 in 2021; those in Q1 or Q2 journals rose from 685 in 2015 to 3,711 in 2024](https://research.rising.sh/peru-universities-journals/by-grade.svg)
+![Journal articles by Peru's universities each year, 2015 to 2024, by the journal's place in SCImago's ranking](https://research.rising.sh/peru-universities-journals/by-grade.svg)
 
 ## Before 2021 the growth leaned toward journals outside SJR
 
@@ -58,7 +58,7 @@ Against the journals SJR listed in 2015, the share outside SJR barely moved:
 2021, Peru's new articles leaned toward journals that even today's list does
 not hold. After 2021 they turned toward journals it does.
 
-![On SJR's 2024 list, the share outside SJR rose to 65.7% in 2019 and fell to 51.4% in 2024](https://research.rising.sh/peru-universities-journals/held.svg)
+![Share of articles in journals outside SJR each year, judged by each year's list and by the 2015 and 2024 lists held fixed](https://research.rising.sh/peru-universities-journals/held.svg)
 
 Much of that growth went to journals that had almost no Peruvian authors
 before. The three journals with most Peruvian articles from 2021 to 2024 are
@@ -66,7 +66,7 @@ foreign, and neither SJR nor the Norwegian Register for Scientific Journals
 lists them. Together they published 2 Peruvian articles before 2020 and 1,102
 in 2023.
 
-![Three journals outside SJR and the Norwegian register published 2 Peruvian articles before 2020 and 1,102 in 2023](https://research.rising.sh/peru-universities-journals/journals.svg)
+![Articles with a Peruvian author each year in Ciencia Latina, Revista de Climatología and Horizontes](https://research.rising.sh/peru-universities-journals/journals.svg)
 
 Ciencia Latina, based in Paraguay, is large: Peruvian authors wrote 1,788 of
 its 10,143 articles. The other two are filled almost entirely by Peruvians.
@@ -112,7 +112,7 @@ the same way as the change. The data cannot show that they caused it.
 Of the twenty universities with most articles from 2021 to 2024, 18 published
 a smaller share outside SJR in 2024 than in 2021.
 
-![18 of the 20 universities with most articles published a smaller share outside SJR in 2024 than in 2021](https://research.rising.sh/peru-universities-journals/moved.svg)
+![Share of articles outside SJR in 2021 and 2024 for the 20 universities with most articles](https://research.rising.sh/peru-universities-journals/moved.svg)
 
 Some moved far. The Universidad Nacional del Altiplano in Puno went from 81.0%
 outside SJR to 44.6%, Tecnológica del Perú from 57.6% to 23.8%, and San
@@ -142,13 +142,13 @@ catalogue but counts only citations from core journals, the international
 journals that cite and are cited by one another. By that count César Vallejo
 has 4.5%, and San Ignacio de Loyola (8.3%) and Cayetano Heredia (7.7%) lead.
 
-![César Vallejo has the most articles among the world's 10% most cited on OpenAlex's count, 23.4%, and 4.5% on Leiden's](https://research.rising.sh/peru-universities-journals/top10.svg)
+![Share of each university's articles among the world's 10% most cited, counting every citation and counting only core citations](https://research.rising.sh/peru-universities-journals/top10.svg)
 
 The gap comes from who does the citing. We drew samples of each university's
 articles and looked up the works that cite them. 69% of the works citing
 Cayetano Heredia's articles are in core journals; for César Vallejo it is 9%.
 
-![69% of the works citing Cayetano Heredia's articles are in core journals, 9% of those citing César Vallejo's](https://research.rising.sh/peru-universities-journals/citing.svg)
+![Share of the works citing each university's articles that appear in core journals](https://research.rising.sh/peru-universities-journals/citing.svg)
 
 Much of the rest are theses. Peruvian universities deposit their students'
 theses in open repositories, and OpenAlex counts a thesis as a citing work.

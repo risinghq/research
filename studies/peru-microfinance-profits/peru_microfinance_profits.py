@@ -190,11 +190,13 @@ def profits_title(table: Table) -> str:
         message = f"no {key} total for September {LAST - 1} or {LAST}"
         raise ValueError(message)
     change = growth(now, before)
-    return (
-        f"Peru's {sbs.SYSTEMS[key].name.lower()} earned S/ {now / 1000:,.1f} "
-        f"million from January to September {LAST}, {abs(change):.1f}% "
-        f"{'more' if change >= 0 else 'less'} than a year before"
-    )
+    if change >= 100:
+        moved = "more than doubled their profits"
+    elif change >= 85:
+        moved = "nearly doubled their profits"
+    else:
+        moved = f"earned {abs(change):.0f}% {'more' if change >= 0 else 'less'}"
+    return f"Peru's municipal savings banks {moved} in a year"
 
 
 def profits_chart(table: Table) -> dict[str, object]:
@@ -261,9 +263,8 @@ def run(out: Path) -> dict[str, object]:
             firms,
             "roe",
             figures.Style(
-                f"{len(rising(firms, 'roe'))} of {len(firms)} microfinance firms "
-                f"had a higher return on equity in September {LAST} than a "
-                "year before",
+                f"Returns rose at {len(rising(firms, 'roe'))} of {len(firms)} "
+                "microfinance firms",
                 f"Net profit over average equity, annualised, September {LAST}; "
                 f"the tick marks September {LAST - 1}",
                 SOURCE,
@@ -275,9 +276,8 @@ def run(out: Path) -> dict[str, object]:
             firms,
             "arrears",
             figures.Style(
-                f"Loans in arrears fell at {len(falling(firms, 'arrears'))} of "
-                f"{len(firms)} microfinance firms from September {LAST - 1} to "
-                f"September {LAST}",
+                f"Overdue loans fell at {len(falling(firms, 'arrears'))} of "
+                f"{len(firms)} microfinance firms",
                 f"Loans past due or in court collection over direct loans, "
                 f"September {LAST}; the tick marks September {LAST - 1}",
                 SOURCE,

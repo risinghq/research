@@ -229,69 +229,61 @@ def pace_title(years: Mapping[str, Budget], through: int) -> str:
     """The open year's share spent at mid-year against its share now."""
     budget = years[str(DAILY[-1])]
     return (
-        f"Local governments had spent {budget.share(6):.1f}% of their "
-        f"{DAILY[-1]} investment budget by the end of June and "
-        f"{budget.share(through):.1f}% by the end of {calendar.month_name[through]}"
+        f"Local governments spent only {budget.share(6):.1f}% of their "
+        f"{DAILY[-1]} investment budget in the first half"
     )
 
 
 def execution_title(years: Mapping[str, Budget], through: int) -> str:
     last = str(DAILY[-1])
     now = years[last].share(through)
-    head = (
-        f"Local governments had spent {now:.1f}% of their investment budget by "
-        f"the end of {calendar.month_name[through]} {last}"
-    )
+    month = calendar.month_name[through]
     beaten = [y for y, b in years.items() if y != last and b.share(through) >= now]
     if not beaten:
-        return f"{head}, the highest share at that point since at least {min(years)}"
-    year = beaten[-1]
-    return f"{head}, below the {years[year].share(through):.1f}% of {year}"
+        return (
+            f"Local governments have spent more of their budget by {month} "
+            f"than in any year since at least {min(years)}"
+        )
+    return (
+        f"Local governments have spent less of their budget by {month} "
+        f"than in {beaten[-1]}"
+    )
 
 
 def december_title(closed: Mapping[str, Budget]) -> str:
     shares = {y: b.december() for y, b in closed.items()}
-    last = max(shares)
     return (
-        f"December took {shares[last]:.1f}% of local governments' investment "
-        f"spending in {last}, and between {min(shares.values()):.1f}% and "
-        f"{max(shares.values()):.1f}% each year from {min(shares)} to {last}"
+        f"December alone takes {shares[max(shares)]:.0f}% of local "
+        "governments' yearly investment spending"
     )
 
 
 def bands_title(units: Mapping[str, Mapping[str, Budget]], through: int) -> str:
     """`units` holds the municipalities of the closed year, then the open one."""
-    (closed, before), (last, now) = units.items()
+    (closed, before), (_, now) = units.items()
 
     def below(budgets: Mapping[str, Budget]) -> int:
         return sum(b.share(through) < HALF for b in budgets.values())
 
+    fewer = "fewer" if below(now) < below(before) else "more"
     return (
-        f"{below(now):,} of {len(now):,} municipalities had spent less than half "
-        f"of their investment budget by the end of {calendar.month_name[through]} "
-        f"{last}, against {below(before):,} of {len(before):,} in {closed}"
+        f"{below(now):,} municipalities have spent less than half their budget, "
+        f"{fewer} than in {closed}"
     )
 
 
-def largest_title(
-    units: Mapping[str, Budget],
-    names: Mapping[str, Mapping[str, str]],
-    shown: Sequence[str],
-    through: int,
-) -> str:
-    top, bottom = shown[0], shown[-1]
-    return (
-        f"Of the {len(shown)} largest municipal investment budgets of "
-        f"{DAILY[-1]}, {label(names[top])}, had spent the most by the end of "
-        f"{calendar.month_name[through]}, {units[top].share(through):.1f}%, and "
-        f"{label(names[bottom])}, the least, {units[bottom].share(through):.1f}%"
-    )
+def largest_title(names: Mapping[str, Mapping[str, str]], shown: Sequence[str]) -> str:
+    top = label(names[shown[0]])
+    # "Ilabaya, Tacna, has spent", but "Lima Metropolitana has spent".
+    if "," in top:
+        top += ","
+    return f"{top} has spent the most of the {len(shown)} largest municipal budgets"
 
 
 def pace_chart(years: Mapping[str, Budget], through: int) -> dict[str, object]:
     open_year = str(DAILY[-1])
     series = []
-    for year in [str(DAILY[-1] - 2), str(DAILY[-2]), open_year]:
+    for year in [open_year, str(DAILY[-2]), str(DAILY[-1] - 2)]:
         months = through if year == open_year else 12
         series.append(
             {
@@ -368,6 +360,7 @@ def december_chart(years: Mapping[str, Budget]) -> dict[str, object]:
                 "points": [{"x": y, "y": b.december()} for y, b in closed.items()],
             }
         ],
+        references={"An even month": 100 / 12},
     )
 
 
@@ -395,7 +388,7 @@ def bands_chart(
                     for i, n in enumerate(row)
                 ],
             }
-            for year, row in counts.items()
+            for year, row in reversed(counts.items())
         ],
     )
 
@@ -404,13 +397,14 @@ def largest_chart(
     units: Mapping[str, Budget],
     names: Mapping[str, Mapping[str, str]],
     through: int,
+    overall: float,
 ) -> dict[str, object]:
     shown = sorted(units, key=lambda u: -units[u].pim)[:SHOWN]
     shown.sort(key=lambda u: -units[u].share(through))
     return figures.chart(
         "bars",
         figures.Style(
-            largest_title(units, names, shown, through),
+            largest_title(names, shown),
             f"Spending accrued on projects through {MONTHS[through - 1]} as a "
             "share of the year's budget after changes (PIM)",
             SOURCE,
@@ -426,6 +420,7 @@ def largest_chart(
                 ],
             }
         ],
+        references={"All local governments": overall},
     )
 
 
@@ -448,7 +443,7 @@ def run(tables: Path, out: Path) -> dict[str, object]:
         "execution": execution_chart(years, through),
         "december": december_chart(years),
         "bands": bands_chart({closed: before, last: now}, through),
-        "largest": largest_chart(now, names, through),
+        "largest": largest_chart(now, names, through, years[last].share(through)),
     }
     for name, value in charts.items():
         figures.write(out, name, value)

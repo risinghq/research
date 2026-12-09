@@ -93,7 +93,7 @@ bought. By purpose, university education took 46% of canon spending from 2012
 to 2025 and infrastructure and equipment 42%. Applied and basic research
 together took 9%.
 
-![Canon spending of 2012 to 2025 by MEF functional group](https://research.rising.sh/peru-universities-canon/uses.svg)
+![Canon spending of 2012 to 2025 by purpose](https://research.rising.sh/peru-universities-canon/uses.svg)
 
 By the thing bought, buildings took 44% and machinery and equipment 21%. Most
 of the money went to projects, and the largest are new faculties and campus

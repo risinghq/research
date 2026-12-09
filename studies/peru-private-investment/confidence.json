@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "Firms' outlook for Peru's economy peaked in July 2026, the highest since November 2017, and fell to 49.5 by October 2026",
- "subtitle": "What Peru's firms expect of the economy, index of BCRP's monthly business survey; above 50, more firms expect it to improve than to worsen",
+ "title": "Firms have grown less hopeful about Peru's economy since July 2026",
+ "subtitle": "What Peru's firms expect of the economy, index of the central bank's monthly business survey; above 50, more firms expect it to improve than to worsen",
  "source": "BCRP, BCRPData",
  "unit": "",
  "decimals": 0,
@@ -1788,5 +1788,11 @@
    ]
   }
  ],
- "view": "2019-10"
+ "view": "2019-10",
+ "references": [
+  {
+   "y": 50,
+   "label": "As many better as worse"
+  }
+ ]
 }

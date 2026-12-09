@@ -38,7 +38,7 @@ universities collect themselves made up 16%, and mining canon and royalties
 
 ## The Treasury's part fell two years running
 
-![Public universities' opening budget from ordinary resources fell from S/ 5,096 million in 2024 to S/ 4,699 million in 2026](https://research.rising.sh/peru-universities-budget/ordinary.svg)
+![Treasury money in public universities' opening budgets, 2012 to 2026](https://research.rising.sh/peru-universities-budget/ordinary.svg)
 
 The 2026 figure is still above any year before 2024. The fall of the last two
 years undid a third of the 2024 jump.
@@ -49,21 +49,21 @@ Public universities spent 70% of their budget after changes in 2012 and 90%
 in 2025. Most large universities spent nine tenths or more. San Marcos spent
 95%.
 
-![The 20 largest public universities spent from 76.7% to 99.9% of their 2025 budgets](https://research.rising.sh/peru-universities-budget/execution.svg)
+![Share of the 2025 budget spent by the 20 largest public universities](https://research.rising.sh/peru-universities-budget/execution.svg)
 
 Investment is where money goes unspent, and the spread is wider. Toribio
 Rodríguez de Mendoza, in Amazonas, spent all of its S/ 97 million. San
 Antonio Abad, in Cusco, had the largest investment budget, S/ 140 million,
 and spent 56%.
 
-![The 20 largest public universities spent from 32.7% to 100% of their 2025 investment budgets](https://research.rising.sh/peru-universities-budget/investment.svg)
+![Share of the 2025 investment budget spent by the 20 largest public universities](https://research.rising.sh/peru-universities-budget/investment.svg)
 
 ## At San Marcos, pay took the increase
 
 San Marcos' opening budget grew in most years since 2012. Its largest step
 was 2024, when it rose 23%.
 
-![San Marcos' opening budget grew from S/ 361 million in 2012 to S/ 678 million in 2026](https://research.rising.sh/peru-universities-budget/unmsm.svg)
+![San Marcos' budget and spending, 2012 to 2026](https://research.rising.sh/peru-universities-budget/san-marcos.svg)
 
 In 2026 pay and pensions grew, while goods, services and investment fell.
 
@@ -82,11 +82,11 @@ The Treasury funds most of San Marcos' budget, so the cut to ordinary
 resources reaches it directly. Revenue it collects itself is the second
 source.
 
-![The Treasury's ordinary resources fund 63.4% of San Marcos' 2026 budget](https://research.rising.sh/peru-universities-budget/funding.svg)
+![San Marcos' budget by who pays for it, 2012 to 2026](https://research.rising.sh/peru-universities-budget/funding.svg)
 
 So far San Marcos spends its 2026 budget at the same pace as its 2025 one.
 
-![By the end of October, San Marcos had spent 72.6% of its 2026 budget, against 72.7% in 2025](https://research.rising.sh/peru-universities-budget/pace.svg)
+![Share of San Marcos' budget spent since January, 2025 and 2026](https://research.rising.sh/peru-universities-budget/pace.svg)
 
 A budget can grow and still shrink where a university works. At San Marcos
 pay grew faster than the total, so goods, services and investment fell. Across

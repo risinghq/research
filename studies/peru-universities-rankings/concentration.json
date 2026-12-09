@@ -1,6 +1,6 @@
 {
  "kind": "bars",
- "title": "Ten universities hold 49.5% of the core-journal articles of Peru's universities, 2021 to 2024",
+ "title": "Ten universities published half of Peru's university articles in core journals",
  "subtitle": "Journal articles in core journals, 2021 to 2024; the 15 universities with most",
  "source": "OpenAlex, fetched 2026-11-21 (CC0); SUNEDU register (ODC-BY)",
  "unit": "",
@@ -13,47 +13,47 @@
    "label": "Core articles",
    "points": [
     {
-     "x": "UNMSM",
+     "x": "San Marcos",
      "y": 1951
     },
     {
-     "x": "UPCH",
+     "x": "Cayetano Heredia",
      "y": 1882
     },
     {
-     "x": "PUCP",
+     "x": "Católica (PUCP)",
      "y": 1688
     },
     {
-     "x": "Científica",
+     "x": "Científica del Sur",
      "y": 1449
     },
     {
-     "x": "USIL",
+     "x": "San Ignacio de Loyola",
      "y": 943
     },
     {
-     "x": "UNSA",
+     "x": "San Agustín (Arequipa)",
      "y": 741
     },
     {
-     "x": "UCV",
+     "x": "César Vallejo",
      "y": 731
     },
     {
-     "x": "UNALM",
+     "x": "La Molina",
      "y": 691
     },
     {
-     "x": "UPC",
+     "x": "Ciencias Aplicadas (UPC)",
      "y": 671
     },
     {
-     "x": "UPN",
+     "x": "Privada del Norte",
      "y": 558
     },
     {
-     "x": "UTP",
+     "x": "Tecnológica del Perú",
      "y": 546
     },
     {
@@ -61,15 +61,15 @@
      "y": 521
     },
     {
-     "x": "Wiener",
+     "x": "Norbert Wiener",
      "y": 520
     },
     {
-     "x": "UNI",
+     "x": "Nacional de Ingeniería",
      "y": 447
     },
     {
-     "x": "ULima",
+     "x": "Universidad de Lima",
      "y": 419
     }
    ]

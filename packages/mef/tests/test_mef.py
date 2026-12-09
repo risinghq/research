@@ -112,3 +112,20 @@ def test_revenue_reads_the_daily_revenue_file_without_a_bom() -> None:
     client.close()
     assert [r["ANO_DOC"] for r in kept] == ["2026"]
     assert mef.collected(kept[0]) == {"PIA": 0.0, "PIM": 20.5, "RECAUDADO": 7.0}
+
+
+@pytest.mark.parametrize(
+    ("pliego", "name"),
+    [
+        ("U.N. MAYOR DE SAN MARCOS", "San Marcos"),
+        ("U.N. DE SAN ANTONIO ABAD DEL CUSCO", "San Antonio Abad del Cusco"),
+        ("U.N. DE LA AMAZONIA PERUANA", "Amazonia Peruana"),
+        ("U. N. AUTÓNOMA ALTOANDINA DE TARMA", "Autónoma Altoandina de Tarma"),
+        (
+            "U.N. DE EDUCACION ENRIQUE GUZMAN Y VALLE",
+            "Educacion Enrique Guzman y Valle",
+        ),
+    ],
+)
+def test_university_name_drops_the_prefix(pliego: str, name: str) -> None:
+    assert mef.university_name(pliego) == name

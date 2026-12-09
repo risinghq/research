@@ -92,15 +92,11 @@ def test_a_run_charts_the_sea_the_economy_and_farm_jobs(tmp_path: Path) -> None:
         for name in ("sea", "gdp", "primary", "farm-jobs", "prices")
     }
     assert {name: c["title"] for name, c in charts.items()} == {
-        "sea": "The sea off Peru's coast was 6.4°C warmer than usual in the week "
-        "of 2 December 2026, above the 4.5°C peak of June 1983",
-        "gdp": "Peru's primary sectors grew 1.0% in the year to November 2024, "
-        "and the rest of the economy grew 1.0%",
-        "primary": "Fishing output fell 72.9% in the year to November 2024",
-        "farm-jobs": "Farms declared 10,000 fewer jobs in December 2024 than a "
-        "year before, after 70,000 fewer in November 2024",
-        "prices": "Food and drink prices in Lima rose 7.37% in the year to "
-        "November 2024, against 1.00% for all items",
+        "sea": "The sea off Peru is 6.4°C warmer than usual, above the peak of 1983",
+        "gdp": "Farming, fishing and mining grew 1.0% in a year",
+        "primary": "Fishing output fell 73% in a year",
+        "farm-jobs": "Farms declared 10,000 fewer jobs than a year before",
+        "prices": "Food prices in Lima are rising faster than prices overall",
     }
     sea = charts["sea"]
     assert sea["marks"] == [{"x": "1983-06-29", "label": "1982-83, +4.5°C"}]

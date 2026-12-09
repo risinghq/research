@@ -1,7 +1,7 @@
 {
  "kind": "bars",
- "title": "69% of the works citing Cayetano Heredia's articles are in core journals, 9% of those citing César Vallejo's",
- "subtitle": "Works citing three random samples of 100 articles each, 2021 to 2024; whiskers span the samples",
+ "title": "Works citing Cayetano Heredia are nearly 8 times as likely to be in core journals as those citing César Vallejo",
+ "subtitle": "Share of the works citing each university's articles that appear in core journals, the international journals that cite one another; three random samples of 100 articles each, 2021 to 2024; whiskers span the samples",
  "source": "OpenAlex, fetched 2026-11-21 (CC0)",
  "unit": "%",
  "decimals": 0,
@@ -25,7 +25,7 @@
      "high": 65.6
     },
     {
-     "x": "PUCP",
+     "x": "Católica (PUCP)",
      "y": 53.3,
      "low": 50.1,
      "high": 55.8

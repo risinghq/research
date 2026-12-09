@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "UCV published 1,988 journal articles in 2024, 21 times its 96 of 2015",
- "subtitle": "Journal articles a year, the five universities with most; 2025 still filling",
+ "title": "César Vallejo published nearly 21 times as many journal articles in 2024 as in 2015",
+ "subtitle": "Journal articles a year, the five universities with most, the others in grey; 2025 still filling",
  "source": "OpenAlex, fetched 2026-11-21 (CC0)",
  "unit": "articles",
  "decimals": 0,
@@ -10,7 +10,7 @@
  },
  "series": [
   {
-   "label": "UCV",
+   "label": "César Vallejo",
    "points": [
     {
      "x": "2015",
@@ -59,7 +59,7 @@
    ]
   },
   {
-   "label": "UNMSM",
+   "label": "San Marcos",
    "points": [
     {
      "x": "2015",
@@ -105,10 +105,11 @@
      "x": "2025",
      "y": 1960
     }
-   ]
+   ],
+   "context": true
   },
   {
-   "label": "PUCP",
+   "label": "Católica (PUCP)",
    "points": [
     {
      "x": "2015",
@@ -154,10 +155,11 @@
      "x": "2025",
      "y": 1116
     }
-   ]
+   ],
+   "context": true
   },
   {
-   "label": "UPCH",
+   "label": "Cayetano Heredia",
    "points": [
     {
      "x": "2015",
@@ -203,10 +205,11 @@
      "x": "2025",
      "y": 881
     }
-   ]
+   ],
+   "context": true
   },
   {
-   "label": "Científica",
+   "label": "Científica del Sur",
    "points": [
     {
      "x": "2015",
@@ -252,7 +255,8 @@
      "x": "2025",
      "y": 834
     }
-   ]
+   ],
+   "context": true
   }
  ]
 }

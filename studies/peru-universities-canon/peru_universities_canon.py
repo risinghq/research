@@ -58,6 +58,16 @@ PROJECT = "PROYECTO"
 CAPITAL = "2.6"
 # MEF's functional groups for research.
 RESEARCH = ("INVESTIGACION APLICADA", "INVESTIGACION BASICA")
+PURPOSES = {
+    "EDUCACION SUPERIOR UNIVERSITARIA": "University education",
+    "INFRAESTRUCTURA Y EQUIPAMIENTO": "Buildings and equipment",
+    "INVESTIGACION APLICADA": "Applied research",
+    "INVESTIGACION BASICA": "Basic research",
+    "ASESORAMIENTO Y APOYO": "Advice and support",
+    "EDUCACION DE POST-GRADO": "Graduate education",
+    "PAGO DE LA DEUDA PUBLICA": "Debt payments",
+    "DIRECCION Y SUPERVISION SUPERIOR": "Senior management",
+}
 SHOWN = 20
 ITEMS_SHOWN = 10
 PROJECTS_SHOWN = 10
@@ -247,8 +257,8 @@ def fetch(client: mef.MefClient, out: Path) -> None:
     write_csv(out / "items.csv", ["item", "name"], sorted(tables.items.items()))
     write_csv(
         out / "universities.csv",
-        ["pliego", "mef_name", "name"],
-        [[c, n, short_name(n)] for c, n in sorted(tables.universities.items())],
+        ["pliego", "mef_name"],
+        sorted(tables.universities.items()),
     )
 
 
@@ -270,18 +280,6 @@ def write_csv(path: Path, header: Sequence[str], rows: Iterable[Sequence[str]]) 
 def read_csv(path: Path) -> list[dict[str, str]]:
     with path.open(encoding="utf-8", newline="") as file:
         return list(csv.DictReader(file))
-
-
-SMALL_WORDS = {"de", "del", "la", "y", "el", "los", "las"}
-
-
-def short_name(mef_name: str) -> str:
-    """MEF's upper-case pliego name as a label: `U.N. MAYOR DE SAN MARCOS` reads
-    `UN Mayor de San Marcos`."""
-    words = mef_name.replace("U. N.", "U.N.").split()
-    rest = words[1:] if words[0] == "U.N." else words
-    shown = [w.lower() if w.lower() in SMALL_WORDS else w.capitalize() for w in rest]
-    return " ".join(["UN", *shown] if words[0] == "U.N." else shown)
 
 
 def sentence_case(name: str) -> str:
@@ -340,15 +338,16 @@ def execution_pct(table: Table, year: str, **match: str) -> float:
 
 
 def execution_chart(table: Table, closed: int) -> dict[str, object]:
-    pim = table.total("pim", fund=CANON, year=str(closed))
-    spent = table.total("devengado", fund=CANON, year=str(closed))
+    shares = {y: execution_pct(table, y) for y in years(FIRST, closed)}
+    latest = shares[str(closed)]
+    record = (
+        f", their highest share since {FIRST}" if latest == max(shares.values()) else ""
+    )
     return figures.chart(
         "columns",
         figures.Style(
-            f"Public universities spent {share(spent, pim):.1f}% of their canon "
-            f"budget in {closed}, S/ {spent / 1e6:,.0f} million of "
-            f"S/ {pim / 1e6:,.0f} million, against "
-            f"{execution_pct(table, str(FIRST)):.1f}% in {FIRST}",
+            f"Public universities spent {latest:.0f}% of their canon budget in "
+            f"{closed}{record}",
             "Canon and royalty spending accrued as a share of the budget after "
             "the year's changes, all public universities",
             SOURCE,
@@ -358,9 +357,7 @@ def execution_chart(table: Table, closed: int) -> dict[str, object]:
         [
             {
                 "label": "Share spent",
-                "points": [
-                    {"x": y, "y": execution_pct(table, y)} for y in years(FIRST, closed)
-                ],
+                "points": [{"x": y, "y": v} for y, v in shares.items()],
             }
         ],
     )
@@ -373,14 +370,13 @@ def universities_chart(
     spent = table.by("pliego", "devengado", fund=CANON, year=year)
     shown = sorted(pim, key=lambda c: -pim[c])[:SHOWN]
     shown.sort(key=lambda c: -share(spent.get(c, 0.0), pim[c]))
-    most, least = shown[0], shown[-1]
+    average = execution_pct(table, year)
+    above = sum(share(spent.get(c, 0.0), pim[c]) > average for c in shown)
     return figures.chart(
         "bars",
         figures.Style(
-            f"Of the {len(shown)} largest university canon budgets of {year}, "
-            f"{names[most]} spent the most, "
-            f"{share(spent.get(most, 0.0), pim[most]):.1f}%, and {names[least]} "
-            f"the least, {share(spent.get(least, 0.0), pim[least]):.1f}%",
+            f"{above} of the {len(shown)} universities with the largest canon "
+            f"budgets spent above the average in {year}",
             f"Canon and royalty spending accrued in {year} as a share of the "
             f"budget after the year's changes; the {SHOWN} universities with the "
             "largest canon budgets",
@@ -397,6 +393,7 @@ def universities_chart(
                 ],
             }
         ],
+        references={"Average, all public universities": average},
     )
 
 
@@ -410,10 +407,11 @@ def uses_chart(table: Table, span: Sequence[str]) -> dict[str, object]:
     return figures.chart(
         "bars",
         figures.Style(
-            f"MEF classes {research:.1f}% of universities' canon spending from "
-            f"{span[0]} to {span[-1]} as research",
-            f"Canon and royalty spending accrued in {span[0]}-{span[-1]} by "
-            "MEF's functional group, all public universities, current soles",
+            f"Research took {research:.0f}% of universities' canon spending from "
+            f"{span[0]} to {span[-1]}",
+            f"Canon and royalty spending accrued in {span[0]}-{span[-1]} by the "
+            "purpose the Ministry of Economy records, all public universities, "
+            "current soles",
             SOURCE,
             UNIT,
         ),
@@ -422,7 +420,7 @@ def uses_chart(table: Table, span: Sequence[str]) -> dict[str, object]:
             {
                 "label": "Spent",
                 "points": [
-                    {"x": sentence_case(g), "y": millions(spent[g])}
+                    {"x": PURPOSES.get(g, sentence_case(g)), "y": millions(spent[g])}
                     for g in ranked(spent, 8)
                 ],
             }
@@ -463,9 +461,8 @@ def received_chart(table: Table, revenue: Table, last: int) -> dict[str, object]
     return figures.chart(
         "line",
         figures.Style(
-            f"Public universities received S/ {got / 1e6:,.0f} million of canon "
-            f"and royalties from {span[0]} to {span[-1]} and spent "
-            f"S/ {spent / 1e6:,.0f} million",
+            f"Public universities spent {share(spent, got):.0f}% of the canon "
+            f"they received from {span[0]} to {span[-1]}",
             "Canon and royalty transfers received and canon spending accrued, "
             f"all public universities, current soles; {last} to date",
             REVENUE_SOURCE,
@@ -493,13 +490,12 @@ def balance_chart(revenue: Table, last: int) -> dict[str, object]:
         return {"label": label, "points": points}
 
     held = revenue.total("recaudado", year=str(last), generica=BALANCE)
-    budgeted = revenue.total("pim", year=str(last), generica=BALANCE)
+    first = revenue.total("recaudado", year=str(FIRST), generica=BALANCE)
     return figures.chart(
         "line",
         figures.Style(
-            f"Public universities carried S/ {held / 1e6:,.0f} million of unspent "
-            f"canon into {last} and put {share(budgeted, held):.1f}% of it in "
-            "their budget",
+            f"Public universities' unspent canon has grown {held / first:.0f}-fold "
+            f"since {FIRST}",
             "Canon balance carried over from earlier years, as recorded at the "
             "start of each year, and the part of it in the budget after the "
             "year's changes, all public universities, current soles",
@@ -520,9 +516,8 @@ def balances_chart(
     return figures.chart(
         "bars",
         figures.Style(
-            f"{names[top]} carried S/ {held[top] / 1e6:,.0f} million of unspent "
-            f"canon into {year}, {share(held[top], sum(held.values())):.1f}% of "
-            "all public universities' balance",
+            f"{names[top]} holds {share(held[top], sum(held.values())):.0f}% of "
+            f"public universities' unspent canon in {year}",
             f"Canon balance carried over into {year}; the {BALANCES_SHOWN} "
             "universities with the largest, current soles",
             REVENUE_SOURCE,
@@ -588,7 +583,10 @@ def run(out: Path) -> dict[str, object]:
         for r in read_csv(OUT / "project_names.csv")
     }
     items = {r["item"]: r["name"] for r in read_csv(OUT / "items.csv")}
-    names = {r["pliego"]: r["name"] for r in read_csv(OUT / "universities.csv")}
+    names = {
+        r["pliego"]: mef.university_name(r["mef_name"])
+        for r in read_csv(OUT / "universities.csv")
+    }
     revenue = Table(read_csv(OUT / "revenue.csv"), REVENUE_KEY, REVENUE_MONEY)
     last = DAILY[-1]
     closed = last - 1
