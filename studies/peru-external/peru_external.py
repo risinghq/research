@@ -1,10 +1,10 @@
-"""Peru's external accounts in 2026: the price of copper and speculators'
-copper futures, the terms of trade, the current account, the central bank's
-reserves and the country's external assets and liabilities, from BCRP's series
-and the CFTC's futures reports.
+"""Peru's external accounts in 2026: the price of copper, the export and
+import price indexes behind the terms of trade, the current account, the
+central bank's reserves and the country's external assets and liabilities,
+from BCRP's series.
 
 BCRP publishes the balance of payments about seven weeks after a quarter ends,
-and the terms of trade about six weeks after a month ends.
+and the price indexes about six weeks after a month ends.
 """
 
 import argparse
@@ -18,7 +18,6 @@ from typing import TYPE_CHECKING
 
 import bcrp
 import figures
-import httpx2
 import replication
 
 
@@ -30,6 +29,8 @@ BCRP = "BCRP, BCRPData"
 # US cents per pound on the London Metal Exchange, as BCRP republishes it each
 # day.
 COPPER = "PD04701XD"
+EXPORT_PRICES = "PN38915BM"
+IMPORT_PRICES = "PN38919BM"
 TERMS = "PN38923BM"
 RESERVES = "PN01051MM"
 # The current account and goods exports, in US dollar millions and as a
@@ -42,10 +43,6 @@ RESERVES_GDP = "PN39331BQ"
 ASSETS_GDP = "PN39330BQ"
 LIABILITIES_GDP = "PN39334BQ"
 NET_GDP = "PN39350BQ"
-CFTC = "https://publicreporting.cftc.gov/resource/6dca-aqww.json"
-CFTC_SOURCE = "CFTC, Commitments of Traders, futures only"
-# COMEX copper grade #1 in the CFTC's legacy report.
-CFTC_COPPER = "085692"
 
 type Values = list[tuple[str, float]]
 type Daily = list[tuple[date, float]]
@@ -86,31 +83,6 @@ def changes(daily: Daily) -> dict[str, object]:
     for name, when in since.items():
         result[f"{name}_pct"] = round((now / on_or_before(daily, when)[1] - 1) * 100, 1)
     return result
-
-
-def cftc_net(http: httpx2.Client, first: date) -> Daily:
-    """Speculators' net long copper futures each week: non-commercial long
-    contracts less short ones."""
-    response = http.get(
-        CFTC,
-        params={
-            "$select": "report_date_as_yyyy_mm_dd,noncomm_positions_long_all,"
-            "noncomm_positions_short_all",
-            "$where": f"cftc_contract_market_code='{CFTC_COPPER}' "
-            f"AND report_date_as_yyyy_mm_dd >= '{first.isoformat()}'",
-            "$order": "report_date_as_yyyy_mm_dd",
-            "$limit": "5000",
-        },
-    )
-    response.raise_for_status()
-    return [
-        (
-            date.fromisoformat(row["report_date_as_yyyy_mm_dd"][:10]),
-            float(row["noncomm_positions_long_all"])
-            - float(row["noncomm_positions_short_all"]),
-        )
-        for row in response.json()
-    ]
 
 
 def scaled[X](
@@ -162,29 +134,29 @@ def copper_title(copper: Daily) -> str:
     return f"Copper has fallen {(1 - now / peak) * 100:.1f}% since its {month} peak"
 
 
-def positions_title(positions: Daily) -> str:
-    """The latest net position against the year's largest."""
-    day, now = positions[-1]
-    _, peak = year_peak(positions)
-    if now < 0:
-        return "Speculators now bet on lower copper prices"
-    if peak <= now:
-        return (
-            f"Speculators' bets on higher copper prices are the largest of {day.year}"
-        )
-    return f"Speculators have dropped {(1 - now / peak) * 100:.0f}% of their bets on higher copper prices"
-
-
-def terms_title(terms: Values) -> str:
-    _, now = terms[-1]
+def prices_title(terms: Values, exports: Values, imports: Values) -> str:
+    """Which of the two price indexes drove the terms of trade after their
+    latest peak."""
     peak_month, peak = max(terms, key=lambda v: v[1])
-    if peak <= now:
+    if peak <= terms[-1][1]:
         return (
             "Peru's export prices are the highest against its import prices on record"
         )
+    at_peak = dict(exports).get(peak_month)
+    at_peak_m = dict(imports).get(peak_month)
+    if at_peak is None or at_peak_m is None:
+        return "Peru's export prices have fallen against its import prices"
+    exports_change = (exports[-1][1] / at_peak - 1) * 100
+    if exports_change < 0:
+        return (
+            f"Export prices have fallen {-exports_change:.0f}% since "
+            f"{figures.month_label(peak_month)}"
+        )
+    imports_change = (imports[-1][1] / at_peak_m - 1) * 100
     return (
-        f"Peru's export prices have lost {(1 - now / peak) * 100:.0f}% against its "
-        f"import prices since {figures.month_label(peak_month)}"
+        f"Import prices have risen {imports_change:.0f}% since "
+        f"{figures.month_label(peak_month)}, against {exports_change:.0f}% "
+        "for export prices"
     )
 
 
@@ -196,7 +168,7 @@ def current_title(current: Values) -> str:
         return f"Peru spends more abroad than it earns, {-now:.1f}% of GDP"
     _, peak = max(current[-8:], key=lambda v: v[1])
     verb = "has narrowed to" if peak > now else "is"
-    return f"Peru's surplus with the rest of the world {verb} {now:.2f}% of GDP"
+    return f"Peru's surplus with the rest of the world {verb} {now:.1f}% of GDP"
 
 
 def reserves_title(reserves: Values) -> str:
@@ -239,9 +211,7 @@ def yearly_mean(monthly: Values) -> Values:
     return [(year, sum(v) / len(v)) for year, v in years.items()]
 
 
-def run(
-    client: bcrp.BcrpClient, http: httpx2.Client, out: Path, today: date
-) -> dict[str, object]:
+def run(client: bcrp.BcrpClient, out: Path, today: date) -> dict[str, object]:
     def monthly(code: str, first: str = "2006-1") -> Values:
         return client.periods(code, first, f"{today.year}-12")
 
@@ -250,7 +220,8 @@ def run(
 
     first_day = date(today.year - 2, 1, 1)
     copper = scaled(client.series(COPPER, first_day, today), 0.01)
-    positions = cftc_net(http, first_day)
+    export_prices = monthly(EXPORT_PRICES)
+    import_prices = monthly(IMPORT_PRICES)
     terms = monthly(TERMS)
     reserves = scaled(monthly(RESERVES, "2010-1"), 0.001)
     current = current_account(
@@ -282,30 +253,22 @@ def run(
                 }
             ],
         ),
-        "copper-positions": chart(
+        "trade-prices": chart(
             "line",
             figures.Style(
-                positions_title(positions),
-                "Contracts betting on a rise less those betting on a fall, held by "
-                "traders outside the copper trade, New York futures, weekly",
-                CFTC_SOURCE,
-                "contracts",
-            ),
-            {"Net long contracts": positions},
-            axis="day",
-        ),
-        "terms-of-trade": chart(
-            "line",
-            figures.Style(
-                terms_title(terms),
-                "Export prices over import prices, index 2007 = 100, monthly",
+                prices_title(terms, export_prices, import_prices),
+                "Indexes of the prices Peru gets for its exports and pays for "
+                "its imports, 2007 = 100, monthly",
                 BCRP,
                 "",
                 1,
             ),
-            {"Terms of trade": since(terms, "2007-01")},
+            {
+                "Export prices": export_prices,
+                "Import prices": import_prices,
+            },
             axis="month",
-            view="2015-01",
+            view="2024-01",
         ),
         "current-account": chart(
             "columns",
@@ -335,12 +298,12 @@ def run(
             "line",
             figures.Style(
                 position_title(since(position["Net position"], "2019-Q4")),
-                "Stock at the end of each quarter, percent of GDP over the last "
-                "four quarters",
+                "Assets abroad less liabilities abroad, percent of GDP over "
+                "the last four quarters, quarterly",
                 BCRP,
                 "%",
             ),
-            position,
+            {"Net position": position["Net position"]},
             axis="quarter",
         ),
     }
@@ -351,9 +314,8 @@ def run(
     result: dict[str, object] = {
         "copper": changes(copper),
         "copper_peak": (copper_peak[0].isoformat(), round(copper_peak[1], 2)),
-        "copper_net_long_contracts": {
-            d.isoformat(): round(y) for d, y in positions[-6:]
-        },
+        "export_price_index": rounded(since(export_prices, f"{today.year - 1}-12")),
+        "import_price_index": rounded(since(import_prices, f"{today.year - 1}-12")),
         "terms_of_trade": rounded(since(terms, f"{today.year - 1}-01")),
         "terms_of_trade_yearly": rounded(since(yearly_mean(terms), "2007")),
         "current_account_4q_pct_gdp": rounded(since(current, "2019-Q4"), 2),
@@ -375,14 +337,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument("--out", type=Path, default=OUT)
     args = parser.parse_args(argv)
     client = bcrp.BcrpClient()
-    http = httpx2.Client(
-        timeout=120, follow_redirects=True, headers={"User-Agent": bcrp.USER_AGENT}
-    )
     try:
-        run(client, http, args.out, date.today())
+        run(client, args.out, date.today())
     finally:
         client.close()
-        http.close()
     sys.stdout.write(f"wrote {args.out}\n")
 
 

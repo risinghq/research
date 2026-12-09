@@ -1,58 +1,48 @@
 ---
-summary: Copper, Peru's largest export, has fallen almost a fifth since its August peak. Peru still earns more abroad than it spends, but the surplus is shrinking.
+summary: Copper has fallen 18% since August, but Peru's export windfall peaked earlier, in February, when dearer oil raised the price of imports. The accounts that would show copper's full hit are not out yet.
 topic: peru-economy
 status: live
 published: 2026-12-07
 data: 2026-11-01
 ---
 
-# Copper's slide is eating into Peru's export windfall
+# Peru's export windfall peaked before copper fell
 
 On 17 August 2026 a pound of copper cost $6.74. By 4 December it cost $5.49,
-18.5% less. Copper is Peru's largest export, so its price reaches far into the
+18% less. Copper is Peru's largest export, so its price reaches far into the
 country's accounts with the rest of the world.
 
-Until August, copper's rise had lifted them. What Peru's exports buy abroad
-reached its most since at least 2006 in February. Peru earned more from the
-world than it paid out, and the central bank's reserves rose from
-$81.6 billion in January 2025 to $98.4 billion in May 2026.
-The fall since August is too recent to show in most of those accounts, which
-run to September.
+The windfall those accounts measure is already shrinking, but it peaked
+before copper did. What Peru earns for its exports, over what it pays for its
+imports, reached a record in February and then sagged as oil made imports
+dearer. Peru still takes in more from the world than it pays out, and the
+accounts that would show copper's fall, those of the last quarter of 2026,
+are not published yet.
 
-## Copper rose until August, then fell
+## Copper is down 18% from August
 
 ![The price of copper](https://research.rising.sh/peru-external/copper.svg)
 
 Copper rose through 2026 to $6.74 a pound on 17 August, then fell. On 4
-December it stood at $5.49, still 5.5% above a year before.
+December it stood at $5.49, below where it ended 2025 but still 5.5% above a
+year before.
 
-Funds bet on copper with futures, contracts to buy or sell it later. The
-CFTC, the US futures regulator, counts each week the COMEX copper futures
-that non-commercial traders, mostly funds, hold.
+## Dearer imports trimmed the windfall first
 
-![Speculators' bets on copper](https://research.rising.sh/peru-external/copper-positions.svg)
+Peru's exports mostly sell at world prices, and copper's kept rising into
+August. So why did the country's terms of trade, the price of what it sells
+over the price of what it buys, peak in February? Because the other side of
+the ratio moved: the prices of Peru's imports, oil among them, climbed faster
+than its export prices from March on.
 
-Their net bet on a rise peaked at 92,476 contracts on 8 September. It fell
-to 48,317 on 27 October and 8,199 on 1 December. The price fell with it.
+![Peru's export and import price indexes](https://research.rising.sh/peru-external/trade-prices.svg)
 
-## Peru's exports buy the most since at least 2006
+The index of import prices rose 15% between February and September, against
+4% for export prices. That pulled the terms of trade down from a record 206
+in February to 185 in September, a level still higher than in any month
+before 2026.
 
-The terms of trade are the price of Peru's exports over the price of its
-imports: how much a unit of exports buys abroad. The index is 100 in 2007.
-
-![Peru's terms of trade](https://research.rising.sh/peru-external/terms-of-trade.svg)
-
-| Year | 2019 | 2021 | 2023 | 2024 | 2025 | 2026 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Mean index | 103.2 | 125.3 | 121.3 | 136.1 | 163.2 | 190.0 |
-
-Mean of each year's months, 2007 = 100; 2026 covers January to September.
-
-The index rose 42% from January 2025 to 206.0 in February 2026, the highest
-since at least 2006. It dipped in mid-2026 and stood at 185.4 in September, below February's peak.
-The September figure predates copper's fall.
-
-## Peru earns more from the world than it pays
+## Peru still earns more than it spends abroad
 
 The current account adds the trade balance, services, income paid to and from
 abroad and remittances. A surplus means Peru earns more from the world than
@@ -60,72 +50,67 @@ it pays out.
 
 ![Peru's current account](https://research.rising.sh/peru-external/current-account.svg)
 
-Over four quarters it moved from a deficit of 4.07% of GDP in September 2022
-to a surplus of 4.32% in March 2026. It was 3.95% in September.
+Summed over four quarters, the balance went from a deficit of 4.1% of GDP
+in September 2022 to a surplus of 4.3% in March 2026, its widest in the
+series.
+It has narrowed since, to 3.9% in September.
 
-## Reserves have held near $98 billion
+## Reserves dipped in September and recovered
 
-The central bank (BCRP) holds reserves in foreign currency, which it can
-sell to steady the sol.
+The central bank holds reserves in foreign currency, which it can sell to
+steady the sol.
 
 ![The central bank's net international reserves](https://research.rising.sh/peru-external/reserves.svg)
 
-After their rise to $98.4 billion in May 2026, reserves fell to $92.2 billion in September and rose back to $98.3 billion in
-November.
+Reserves rose from $81.6 billion in January 2025 to $98.4 billion in May
+2026, dipped to $92.2 billion in September, and stood at $98.3 billion in
+November, near the record.
 
-## Peru's net debts abroad shrank against its economy
+## Net debts abroad keep shrinking
 
 Peru's external position sets everything residents own abroad against
-everything they owe abroad. Its liabilities exceed its assets by 23.1% of
-GDP, down from 35.0% at the end of 2019.
+everything they owe abroad. In September the debts exceeded the assets by
+23% of GDP, down from 35% at the end of 2019.
 
-![Peru's external assets and liabilities](https://research.rising.sh/peru-external/external-position.svg)
+![Peru's net external position](https://research.rising.sh/peru-external/external-position.svg)
 
-| | Q4 2019 | Q4 2024 | Q4 2025 | Q1 2026 | Q2 2026 | Q3 2026 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Reserves | 28.9 | 26.8 | 26.4 | 26.3 | 25.5 | 23.7 |
-| Assets | 58.0 | 60.0 | 59.8 | 58.7 | 58.9 | 57.1 |
-| Liabilities | 93.0 | 92.3 | 86.5 | 83.3 | 81.9 | 80.1 |
-| Net position | −35.0 | −32.3 | −26.7 | −24.5 | −23.1 | −23.1 |
+Part of the fall is the yardstick. GDP in dollars grew with the export-price
+boom, so even an unchanged stock of foreign debt shrinks as a share of it:
+liabilities fell from 93% to 80% of GDP while assets held near 58%.
 
-Percent of GDP over the last four quarters. Reserves are part of assets.
-
-The net position improved because liabilities shrank as a share of GDP, from
-93.0% to 80.1%. Assets held near 58%. Reserves fell as a share of GDP while
-they grew in dollars, because GDP in dollars grew faster.
-
-So Peru met copper's fall with a surplus, high reserves and net debts abroad
-smaller, against its economy, than in 2019. How far the fall cuts into the surplus will show in the
-accounts for the last quarter of 2026.
+So Peru met copper's fall with a near-record surplus, near-record reserves
+and lighter net debts than in 2019. Whether the fall has eaten into those
+earnings will show in the accounts for the last quarter of 2026, which the
+central bank publishes in February.
 
 ## Limits
 
+- **Lags.** Copper is daily. The price indexes and reserves are monthly and
+  end in September and November; the quarterly accounts end in the third
+  quarter, so they do not yet show copper's fall.
 - **Current account.** BCRPData gives each quarter's balance as a share of
   that quarter's GDP. The four-quarter share here divides the sum of four
-  quarters' balances by the sum of four quarters' GDP. GDP in dollars is goods
-  exports divided by their share of GDP.
-- **Lags.** Copper and futures are daily and weekly. The terms of trade end in
-  September and the quarterly accounts in the third quarter, so they do not
-  yet show copper's fall.
+  quarters' balances by the sum of four quarters' GDP. GDP in dollars is
+  goods exports divided by their share of GDP.
+- **Terms of trade.** The index is 100 in 2007, when the series starts; "a
+  record" means the highest since then.
 
 ## Data
 
 - [BCRPData](https://estadisticas.bcrp.gob.pe/estadisticas/series/): copper
-  (`PD04701XD`, US cents per pound), daily; terms of trade (`PN38923BM`,
+  (`PD04701XD`, US cents per pound), daily; the export (`PN38915BM`) and
+  import (`PN38919BM`) price indexes and the terms of trade (`PN38923BM`,
   2007 = 100) and net international reserves (`PN01051MM`), monthly; the
-  current account (`PN38975BQ`) and goods exports (`PN38977BQ`, `PN39004BQ` as
-  a share of GDP), quarterly; reserves (`PN39331BQ`), external assets
+  current account (`PN38975BQ`) and goods exports (`PN38977BQ`, `PN39004BQ`
+  as a share of GDP), quarterly; reserves (`PN39331BQ`), external assets
   (`PN39330BQ`), liabilities (`PN39334BQ`) and the net position (`PN39350BQ`)
   as a percent of GDP.
-- [CFTC Commitments of Traders](https://publicreporting.cftc.gov/Commitment-of-Traders/Legacy-Futures-Only/6dca-aqww):
-  legacy futures-only report, COMEX copper (market `085692`), non-commercial
-  long and short positions.
 
 ## Reproduce
 
-[`peru_external.py`](peru_external.py) fetches the BCRP and CFTC series and
-writes the charts and [`numbers.json`](numbers.json). The rerun workflow runs
-it each weekday.
+[`peru_external.py`](peru_external.py) fetches the BCRP series and writes the
+charts and [`numbers.json`](numbers.json). The rerun workflow runs it each
+weekday.
 
 ```bash
 mise run install
