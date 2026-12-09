@@ -10,7 +10,7 @@ data: 2026-11-13
 
 In 2025 the Lima Stock Exchange (BVL) was open on 246 days. Shares of Banco
 de Crédito del Perú changed hands on 238 of them. Shares of Interbank, another
-Peruvian bank, traded on 36. On the other 210 days nobody bought or sold
+Peruvian bank, traded on 36. On all the other days nobody bought or sold
 Interbank's shares on the exchange.
 
 Interbank is the common case, not the exception. Fewer local stocks trade on

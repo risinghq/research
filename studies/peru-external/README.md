@@ -9,9 +9,8 @@ data: 2026-11-01
 # Copper's slide is eating into Peru's export windfall
 
 On 17 August 2026 a pound of copper cost $6.74. By 4 December it cost $5.49,
-18.5% less, and 14.7% less than a month before. Copper is Peru's largest
-export, so its price reaches far into the country's accounts with the rest
-of the world.
+18.5% less. Copper is Peru's largest export, so its price reaches far into the
+country's accounts with the rest of the world.
 
 Until August, copper's rise had lifted them. What Peru's exports buy abroad
 reached its most since at least 2006 in February. Peru earned more from the
@@ -24,9 +23,8 @@ run to September.
 
 ![The price of copper](https://research.rising.sh/peru-external/copper.svg)
 
-Copper began 2026 at $5.70 a pound and rose to $6.74 on 17 August. It fell to
-$5.31 on 25 November and stood at $5.49 on 4 December, still 5.5% above a
-year before.
+Copper rose through 2026 to $6.74 a pound on 17 August, then fell. On 4
+December it stood at $5.49, still 5.5% above a year before.
 
 Funds bet on copper with futures, contracts to buy or sell it later. The
 CFTC, the US futures regulator, counts each week the COMEX copper futures
@@ -51,7 +49,7 @@ imports: how much a unit of exports buys abroad. The index is 100 in 2007.
 Mean of each year's months, 2007 = 100; 2026 covers January to September.
 
 The index rose 42% from January 2025 to 206.0 in February 2026, the highest
-since at least 2006. It fell to 179.0 in June and rose to 185.4 in September.
+since at least 2006. It dipped in mid-2026 and stood at 185.4 in September, below February's peak.
 The September figure predates copper's fall.
 
 ## Peru earns more from the world than it pays
@@ -63,8 +61,7 @@ it pays out.
 ![Peru's current account](https://research.rising.sh/peru-external/current-account.svg)
 
 Over four quarters it moved from a deficit of 4.07% of GDP in September 2022
-to a surplus of 4.32% in March 2026. The surplus was 4.30% in June and 3.95%
-in September.
+to a surplus of 4.32% in March 2026. It was 3.95% in September.
 
 ## Reserves have held near $98 billion
 

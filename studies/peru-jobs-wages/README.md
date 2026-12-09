@@ -9,8 +9,8 @@ data: 2026-09-01
 # Peru is adding formal jobs, but their pay buys less
 
 In September 2026, 6.56 million people in Peru were on a formal payroll,
-242,000 more than a year before. Formal jobs grew 3.8% that month and 4.8% in
-August, faster than the 2.7% a year of 2016 to 2019. In Lima, unemployment
+242,000 more than a year before. That growth is faster than the 2.7% a year
+of 2016 to 2019. In Lima, unemployment
 fell to its lowest rate since at least 2015.
 
 Pay is another story. Average formal pay rose 3.1% on a year before in the
@@ -27,19 +27,17 @@ series.
 
 ![Formal jobs in Peru](https://research.rising.sh/peru-jobs-wages/formal-jobs.svg)
 
-Formal jobs grew between 4.0% and 4.8% on a year before in every month from
-January to August 2026, and 3.8% in September. In the third quarter the gain
-averaged 273,000 jobs. Private jobs grew faster, between 5.0% and 6.4%, so
-public jobs grew more slowly.
+Formal jobs grew at least 4.0% on a year before in every month from January
+to August 2026, and 3.8% in September. In the third quarter the gain averaged
+273,000 jobs. Private jobs grew faster than the total, and public jobs more slowly.
 
 ## Pay rose less each quarter while prices rose more
 
 ![Formal pay and prices in Peru](https://research.rising.sh/peru-jobs-wages/pay.svg)
 
-Average formal pay was S/ 3,232 a month in September 2026. It rose 5.0% on a
-year before in the first quarter, 4.3% in the second and 3.1% in the third.
-Lima's prices rose 2.6%, 4.0% and 4.4% in the same quarters. So pay after
-prices rose 2.4% in the first quarter and fell 1.2% in the third.
+Pay growth slowed from 5.0% on a year before in the first quarter of 2026 to
+3.1% in the third, while Lima's price rises sped up. The chart shows the gap
+closing, then reversing. After prices, pay fell 1.2% in the third quarter.
 
 That reverses 2025, when prices rose less than 2% in most months and pay
 after prices grew between 1% and 2.5%.
@@ -74,9 +72,8 @@ averaged over three months.
 
 ![Unemployment in Metropolitan Lima](https://research.rising.sh/peru-jobs-wages/lima-unemployment.svg)
 
-It was 6.84% in the three months to March 2026 and 4.36% in the three months
-to October, down from 5.94% a year before. Before the pandemic it ran near
-6%. It peaked at 16.5% in the three months to September 2020.
+It was 4.36% in the three months to October 2026, down from 5.94% a year
+before. Before the pandemic it ran near 6%. The chart shows its peak in 2020.
 
 So more people in Peru have formal jobs, and fewer in Lima have none. What
 2026 has not brought is a raise: for the formal worker, prices have risen

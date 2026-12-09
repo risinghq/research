@@ -18,16 +18,16 @@ that few researchers abroad read, or few articles that many do. It can be
 large or small. Each choice moves a different university to the top.
 
 The rankings split in two. Nine put the Pontificia Universidad Católica (PUCP)
-first and six put Cayetano Heredia first. Cayetano Heredia is an eighth of
-PUCP's size in staff, but from 2021 to 2024 it published 3.2 articles in core
-international journals per staff member, nine times PUCP's rate. Rankings
+first and six put Cayetano Heredia first. Cayetano Heredia is a fraction of
+PUCP's size in staff, but from 2021 to 2024 it published nine times as many
+articles in core international journals per staff member. Rankings
 that weigh citations pick it. Rankings that count totals, reputation or web
 presence pick PUCP.
 
 ## Peru publishes nearly three times as much as in 2015
 
 Peruvian institutions published 5,417 journal articles in 2015 and 15,128 in
-2024. The articles in core journals grew faster, from 1,280 to 4,759.
+2024. The articles in core journals grew faster, to 4,759.
 
 Core journals are the international journals that cite and are cited by one
 another, a set defined by CWTS, the Leiden University centre that builds the
@@ -39,17 +39,17 @@ universities and 4.5 times at licensed private ones.
 
 César Vallejo grew most. It published 283 articles in 2019 and 1,590 in 2021,
 and published more than any other Peruvian university in 2023 and 2024. San
-Marcos, a public university, doubled over the decade, from 916 to 1,837.
+Marcos, a public university, doubled over the decade.
 
 ![Journal articles a year by the five universities with most, 2015 to 2025](https://research.rising.sh/peru-universities-rankings/articles.svg)
 
 ## A tenth of César Vallejo's articles reach core journals
 
-From 2021 to 2024 San Marcos and César Vallejo each published about 7,500
-articles, twice PUCP's 3,881. A quarter of San Marcos' were in core journals
-and a tenth of César Vallejo's. Cayetano Heredia, with 3,106 articles, placed
-61% there. Across all universities the share was 31%; the chart marks it, and
-11 of the 20 largest sit above it.
+From 2021 to 2024 San Marcos and César Vallejo each published about twice as
+many articles as PUCP. A quarter of San Marcos' were in core journals
+and a tenth of César Vallejo's. Cayetano Heredia placed 61% there. Across all
+universities the share was 31%; the chart marks that line and shows who sits
+above it.
 
 ![Share of journal articles in core journals, 2021 to 2024, at the 20 universities with most articles](https://research.rising.sh/peru-universities-rankings/core-share.svg)
 
@@ -68,9 +68,11 @@ published between 1,688 and 1,951.
 ![Core-journal articles 2021 to 2024 by the 15 universities with most](https://research.rising.sh/peru-universities-rankings/concentration.svg)
 
 The rest is thin. Of the 112 universities OpenAlex records, 19 published fewer
-than ten core articles in four years. Universities in Lima hold 64% of the
-core articles. Licensed private universities hold 62% and public ones 38%. The
-45 universities SUNEDU, the regulator, denied a licence hold under 1%.
+than ten core articles in four years.
+
+Universities in Lima hold 64% of the core articles. Licensed private
+universities hold 62%, more than public ones. The universities SUNEDU, the
+regulator, denied a licence hold under 1%.
 
 ## Per person, Cayetano Heredia leads by far
 
@@ -80,11 +82,9 @@ staff, and the order changes.
 
 ![Core-journal articles 2021 to 2024 per academic staff member at twelve universities in THE's data](https://research.rising.sh/peru-universities-rankings/per-staff.svg)
 
-Cayetano Heredia, with about 590 staff, published 3.2 core articles per staff
-member, nine times PUCP and twenty times César Vallejo. Second of the twelve
-universities in THE's data is Toribio
-Rodríguez de Mendoza, a public university in Amazonas with about 330 staff,
-at 1.1.
+Cayetano Heredia published 3.2 core articles per staff member, nine times
+PUCP. Second of the twelve universities in THE's data is Toribio
+Rodríguez de Mendoza, a public university in Amazonas, at 1.1.
 
 ## The rankings split on totals against rates
 
@@ -116,7 +116,7 @@ Rankings that weigh citations heavily (CWUR, U.S. News, NTU, THE) put
 Cayetano Heredia first. Rankings that count totals, reputation or the web put
 PUCP first. THE's 2027 scores show the split inside one ranking: Cayetano
 Heredia scores 63.7 on research quality against PUCP's 30.9, and PUCP scores
-26.2 on teaching against Cayetano Heredia's 17.8.
+higher on teaching.
 
 When a ranking names Peru's leading research university, ask whether it
 counts totals or rates. César Vallejo shows how far apart the two can be: its

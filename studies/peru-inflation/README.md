@@ -8,10 +8,9 @@ data: 2026-11-01
 
 # Oil, then food, pushed Lima's inflation to its highest since 2023
 
-In November 2026, transport fares in Lima cost 18.5% more than a year
-before, and fuel 28.0% more. Food and drink cost 7.4% more. Altogether, Lima's
-consumer prices rose 6.27% in the year to November, after 1.51% in the year
-to December 2025. Inflation was last this high in June 2023.
+In November 2026, fuel in Lima cost 28.0% more than a year before, and food
+and drink 7.4% more. Altogether, Lima's consumer prices rose 6.27% in the
+year to November. Inflation was last this high in June 2023.
 
 Peru's central bank, the BCRP, aims to keep inflation between 1% and 3% a
 year. Prices ran over that range from March 2026, first with fuels and fares
@@ -25,10 +24,10 @@ statistics agency, compiles for Metropolitan Lima.
 
 ![Inflation in Peru](https://research.rising.sh/peru-inflation/inflation.svg)
 
-Inflation stayed under 2.3% until February 2026. It rose to 3.80% in March and
-held near 4% until September. It then rose to 5.25% in October and 6.27% in
-November. Its last peak was 8.81%, in June 2022. Prices excluding food and energy followed the same path to
-September, then rose more slowly, to 4.87%. They have been above the range
+Inflation stayed under 2.3% until February 2026. It jumped in March and held
+near that level until September. It then rose to 6.27% in November. Its last
+peak was 8.81%, in June 2022. Prices excluding food and energy followed the
+same path to September, then rose more slowly. They have been above the range
 since March.
 
 ## Fuels and fares jumped in March, food in October
@@ -45,9 +44,9 @@ since March.
 Change on the same month a year before, percent.
 
 Fuels and transport fares jumped in March 2026. Fuels were cheaper than a year
-before until February and 11.8% dearer in March. Fares rose from 4.0% to 14.4%
-in the same month and have stayed near 18% since April. Food rose most in the
-last two months: 5.3% in October and 7.4% in November.
+before until February and 11.8% dearer in March. Fares jumped in the same
+month and have stayed near 18% since April. Food rose most in the last two
+months, to 7.4% in November.
 
 ## World oil prices more than doubled
 
@@ -76,9 +75,8 @@ month what inflation they expect over the next twelve months.
 
 ![Inflation expected by Peru's firms](https://research.rising.sh/peru-inflation/expectations.svg)
 
-The answer rose from 2.02% in January 2026 to 2.82% in April and 3.01% in
-July. It has stayed between 3.01% and 3.09% since, just over the top of the
-range. In October it was 3.05%.
+The answer rose from 2.02% in January 2026 to 3.01% in July. It has stayed
+between 3.01% and 3.09% since, just over the top of the range.
 
 ## The central bank raised its rate for the first time since 2023
 
@@ -103,9 +101,8 @@ A weaker currency makes imports dearer, so it can push inflation up too. In
 
 ![The sol against the US dollar](https://research.rising.sh/peru-inflation/sol.svg)
 
-The sol began 2026 near 3.36 per dollar and reached its low of 3.342 on 28
-January. It weakened to its high of 3.530 on 29 April, then strengthened to
-3.37 in August. It traded at 3.477 on 4 December.
+The sol stayed between its low of 3.342 per dollar on 28 January and its
+high of 3.530 on 29 April. It traded at 3.477 on 4 December.
 
 So Peru's inflation rose first with world oil and then with food. The
 central bank's answer so far is one quarter-point rise, which

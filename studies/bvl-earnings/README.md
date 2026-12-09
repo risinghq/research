@@ -27,24 +27,24 @@ has held at the limit since the 2014 rule.
 
 ![Median days from quarter end to filing, by quarter, sitting on the 30-day and 45-day limit lines since 2014](https://research.rising.sh/bvl-earnings/lag.svg)
 
-Since July 2014, 31.3% of statements came on the due day and 10.6% on the
-calendar day before. Only 6.7% came late: 1.2% the day after, and each later
-day 0.1% to 0.2%. Issuers whose shares trade wait for the due day more often
-(35.7%) than those with only bonds or other securities (26.1%).
+Since July 2014, 31.3% of statements came on the due day. Only 6.7% came
+late. The chart shows the other days, with the due day as the tall bar.
 
 ![Share of statements by day relative to the due day, with a tall bar at the due day](https://research.rising.sh/bvl-earnings/filing-day.svg)
+
+Issuers whose shares trade wait for the due day more often (35.7%) than those
+with only bonds or other securities (26.1%).
 
 Before 2017 the share on the due day swings, because issuers read the 30-day
 limit differently. From 2012 to 2015, 38% to 51% of second- and third-quarter
 statements came on 30 July or 30 October, plain 30 calendar days, a day before
-the SMV's limit. From 2017 the share on the due day stays between 23% and 50%,
-apart from 2020.
+the SMV's limit. From 2017 the share on the due day is steadier, apart from 2020.
 
 The one large break is 2020, when the SMV extended the limits during the
 COVID-19 emergency. Measured
-against the ordinary limit, 64.8% of first-quarter and 52.8% of second-quarter
-statements came late. In the other quarters since 2017, 0.5% to 11% did, apart
-from 19% in 2022Q1.
+against the ordinary limit, 64.8% of first-quarter statements came late, and
+more than half of second-quarter ones. In most other quarters since 2017, 11%
+or fewer did. The chart shows the spike.
 
 ![Share of each quarter's statements filed late and on the due day, with a spike in late filings in early 2020](https://research.rising.sh/bvl-earnings/due-day.svg)
 
@@ -75,8 +75,8 @@ over the events that traded, which gives the slightly larger 6.6 points at day
 60.
 
 The reaction on days 0 and 1 was largest before 2010 (+3.32%) and has held
-between 1.4% and 2.0% since. The drift after day 1 appears in every period at
-3% to 4.5%, though the 2015-19 interval includes zero.
+between 1.4% and 2.0% since. The drift after day 1 appears in every period,
+though the 2015-19 interval includes zero.
 
 All three lines fall against the market over the 60 days. The market index
 here averages stocks with equal weights, and such an index drifts up as trades

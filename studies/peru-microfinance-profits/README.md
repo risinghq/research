@@ -33,8 +33,10 @@ S/ 14.6 million in 2021, and the financieras lost money in both years.
 
 The other systems moved less. The cajas rurales earned S/ 17.7 million, up
 from S/ 7.9 million, after losing money in nine of the eleven Septembers from
-2014 to 2024. The empresas de crédito earned S/ 91.0 million, 52.4% more. The
-empresas financieras are the exception: S/ 158.5 million, 16.3% less. Only two
+2014 to 2024.
+
+The empresas de crédito earned 52.4% more. The empresas financieras are the
+exception, with 16.3% less. The chart shows each system's level. Only two
 firms earned less than a year before, InFinance XP and Vívela.
 
 ## Returns rose at 22 of 26 firms
@@ -45,12 +47,13 @@ The SBS computes return on equity as the last twelve months' profit over
 average equity. The red tick marks September 2025. 22 of the 26 firms had a
 higher return than a year before.
 
-The five cajas municipales with the highest return are CMCP Lima (30.6%),
-Piura (30.1%), Huancayo (29.2%), Cusco (25.8%) and Arequipa (23.1%). CMCP Lima
-is the smallest of the five: it earned S/ 20.3 million and ranks seventh of
-eleven by profit. The highest return in each other system is Financiera
-Qapaq's, 36.8%, among the financieras; Santander Consumo's, 26.7%, among the
-empresas de crédito; and CRAC Incasur's, 7.9%, among the cajas rurales.
+The five cajas municipales with the highest return are CMCP Lima, Piura,
+Huancayo, Cusco and Arequipa. CMCP Lima leads at 30.6%, yet it is the smallest
+of the five: it earned S/ 20.3 million and ranks seventh of eleven by profit.
+
+The highest return in each other system is Financiera Qapaq's, 36.8%, among
+the financieras; Santander Consumo's, 26.7%, among the empresas de crédito;
+and CRAC Incasur's, 7.9%, among the cajas rurales.
 
 The twelve-month window can mislead. InFinance XP lost S/ 3.8 million from
 January to September 2026, yet shows a return of 0.93%: its profit from

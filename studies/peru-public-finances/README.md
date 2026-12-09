@@ -24,9 +24,8 @@ Peru's government, regional governments and public firms make up the
 non-financial public sector. Its revenue less its spending and interest is the
 fiscal result, and the deficits it runs add to public debt.
 [Decreto Legislativo 1621](https://lpderecho.pe/decreto-legislativo-1621-retorno-gradual-reglas-macrofiscales-sector-publico-financiero/)
-of July 2024 caps the deficit at 2.8% of GDP in 2024, 2.2% in 2025, 1.8% in
-2026, 1.4% in 2027 and 1.0% from 2028. It caps gross debt at 38% of GDP, and
-asks that debt fall to 30% by 2035.
+of July 2024 caps the deficit at 2.8% of GDP in 2024 and tightens the cap each year to
+1.0% from 2028. It also asks that debt fall to 30% by 2035.
 
 ![Peru's fiscal result](https://research.rising.sh/peru-public-finances/fiscal-result.svg)
 
@@ -36,13 +35,12 @@ asks that debt fall to 30% by 2035.
 
 Percent of GDP over the twelve months to December.
 
-The deficit reached 8.7% of GDP in 2020. It widened again from 1.7% in 2022 to
-3.4% in 2024, over that year's 2.8% cap. It has narrowed since: 2.2% at the
-end of 2025, which met its cap exactly, 1.2% in June 2026 and 0.7% in
-October. It was 3.6% as recently as January 2025. The dashed line marks the
-2026 cap.
+The deficit widened to 3.4% of GDP in 2024, over that year's 2.8% cap. It has
+narrowed since, to 0.7% in October 2026, well under the 1.8% cap for 2026 that
+the dashed line marks. The chart also shows the far larger deficit of 2020, in
+the pandemic.
 
-## Spending fell more than revenue
+## Spending and revenue are back near their 2019 levels
 
 ![Peru's public revenue and spending](https://research.rising.sh/peru-public-finances/revenue-spending.svg)
 
@@ -54,9 +52,9 @@ October. It was 3.6% as recently as January 2025. The dashed line marks the
 
 Percent of GDP.
 
-Spending peaked at 24.2% of GDP in 2020 and fell to 19.9% in 2025. Revenue
-rose to 21.8% in 2022, fell to 18.7% in 2024 and recovered to 19.0%. Interest
-added 1.6% of GDP in 2025.
+Spending peaked at 24.2% of GDP in 2020, in the pandemic, and by 2025 was back
+near its 2019 level. Revenue also ended about where it was in 2019, near 19% of
+GDP, after a rise in 2022. The table gives each year.
 
 ## Debt is back under 30% of GDP
 
@@ -89,8 +87,8 @@ its figures compare across borders.
 General government, percent of GDP, IMF.
 
 Peru ran the smallest deficit of the five in 2025 and carried the least debt.
-Chile's debt rose from 28.3% of GDP in 2019 to 41.5%; Peru's from 26.5% to
-30.1%.
+Since 2019 Chile's debt rose 13 points of GDP, to 41.5%. Peru's rose less
+than 4 points.
 
 ## Foreign investors hold more of Peru's bonds
 
@@ -102,7 +100,7 @@ Chile's debt rose from 28.3% of GDP in 2019 to 41.5%; Peru's from 26.5% to
 | S/ billion | 63.4 | 56.1 | 55.0 | 67.3 | 80.8 | 87.7 |
 
 Non-residents held 56.6% of sovereign bonds in 2013. Their share fell to 34.6%
-in June 2024 and has risen since, to 44.7%, or S/ 87.7 billion, in September
+in June 2024 and has risen since, to 44.7% in September
 2026.
 
 ## Dollar bonds are cheap, sol bonds dearer
@@ -113,9 +111,9 @@ in basis points, hundredths of a percentage point.
 
 ![Peru's sovereign spread](https://research.rising.sh/peru-public-finances/embi.svg)
 
-The EMBIG Peru spread peaked at 365 basis points on 23 March 2020. In 2026 it ranged
-from 142 on 30 March to 102 on 24 September, its lowest since at least 2016.
-It stood at 132 on 4 December.
+The EMBIG Peru spread peaked at 365 basis points on 23 March 2020. In 2026 it fell
+to 102 on 24 September, its lowest since at least 2016, and stood at 132 on 4
+December.
 
 ![Peru's ten-year bond yield](https://research.rising.sh/peru-public-finances/bond-yield.svg)
 

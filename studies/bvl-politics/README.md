@@ -61,14 +61,13 @@ first round and the 2021 runoff.
 ![Each event's one-day move net of copper, with whiskers, the longest bars at elections](https://research.rising.sh/bvl-politics/day0-abnormal.svg)
 
 The 2011 runoff was −13.6% net of copper, and the week from day 0 to day +5
-summed to only −3.4%. The 2016 first round went the other way: +8.4%, the 12th
-largest day of 7,589, when the left's candidate, Verónika Mendoza, did not
-reach the runoff. The 2021 runoff fell 8.3%, the 14th largest day.
+summed to only −3.4%. The 2016 first round went the other way: +8.4%, when the
+left's candidate, Verónika Mendoza, did not reach the runoff.
 
 A runoff's verdict lands on one day. A first round's seems to sink in over
-the week. In 2011 and 2021 day 0 moved −3.1% and −1.6%, and the week added up
-to −11.3% and −8.3%. The 2026 first round moved +0.2% on day 0 and −5.5% over
-the week, and the 2026 runoff gave it back, with +8.5%.
+the week. In 2011 day 0 moved −3.1% and the week added up to −11.3%. The 2021 and
+2026 first rounds did the same, as the table shows. The 2026 runoff then gave
+it back, with +8.5%.
 
 The 2021 runoff did both. It fell 8.3% on the day and kept falling, to 13.0%
 over the week.
@@ -79,7 +78,7 @@ over the week.
 
 Congress's removal of Vizcarra (10 November 2020) is the exception: −5.0% net of
 copper, and the sol weakened 1.2%. His successor, Merino, resigned five days
-later, and that day moved −0.1%. Vizcarra's dissolution of Congress (−1.7%) and
+later, and that day barely moved the index. Vizcarra's dissolution of Congress (−1.7%) and
 Boluarte's removal (−1.6%) are the next largest.
 
 Castillo's self-coup and removal on 7 December 2022 left the index +0.7%. The

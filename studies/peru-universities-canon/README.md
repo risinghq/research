@@ -50,7 +50,7 @@ only in 2019, 2020 and 2025.
 
 ![Canon and royalties received and canon spent by public universities each year, 2012 to 2026](https://research.rising.sh/peru-universities-canon/received.svg)
 
-Transfers were S/ 429 million in 2012 and peaked at S/ 855 million in 2022.
+Transfers peaked at S/ 855 million in 2022. The chart shows the path from 2012.
 Mining canon is the largest source, two fifths of the total. Gas, through its
 canon and FOCAM, the fund for the regions of the Camisea gas field, is nearly
 a third. The number of universities with a canon budget grew from 41 in 2012
@@ -80,8 +80,8 @@ year's budget.
 
 ![Canon balance carried over into each year and the part of it in that year's budget, 2012 to 2026](https://research.rising.sh/peru-universities-canon/balance.svg)
 
-Quillabamba holds 23% of the total and put S/ 11.5 million of its balance in
-its 2026 budget. Diego Quispe Tito, which spent 3% of its 2025 budget, holds
+Quillabamba holds 23% of the total and put little of its balance in its 2026
+budget. Diego Quispe Tito, which spent 3% of its 2025 budget, holds
 the second largest balance, S/ 338 million.
 
 ![Canon balance carried over into 2026 by the 15 universities with the largest](https://research.rising.sh/peru-universities-canon/balances.svg)
