@@ -36,7 +36,8 @@ def chart(points: Sequence[replication.Point]) -> replication.Chart:
         kind="line",
         title=f"{title}, {record}" if record else title,
         subtitle="Monthly survey of US builders of single-family homes,"
-        " seasonally adjusted. Above 50, more builders call sales good than poor.",
+        " seasonally adjusted. Above 50, more builders rate the market good than"
+        " poor.",
         unit="",
         decimals=0,
         source="NAHB/Wells Fargo Housing Market Index, used with permission.",
