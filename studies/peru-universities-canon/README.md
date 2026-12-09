@@ -1,5 +1,5 @@
 ---
-summary: Peru's public universities began 2026 holding S/ 2,885 million of unspent mining, oil and gas revenue, ten times what they held in 2012. The money is meant for research, but most of what they spend buys buildings and equipment.
+summary: Peru's public universities began 2026 holding S/ 2,885 million of unspent mining, gas and oil canon, ten times what they held in 2012. Quillabamba holds the most because the Camisea gas field is in its province. Interest on the waiting money added a third of the pile-up.
 topic: peru-universities
 status: live
 published: 2026-11-21
@@ -8,22 +8,27 @@ data: 2026-11-21
 
 # Peru's public universities sit on four years of unspent mining and gas money
 
-The Universidad Nacional Intercultural de Quillabamba, a public university in
-Cusco, began 2026 holding S/ 664 million it had received and not spent. In
-2025 it spent S/ 33 million. At that pace its balance would last about twenty
-years.
+The Universidad Nacional Intercultural de Quillabamba is a small public
+university in La Convención, a province of Cusco. It began 2026 holding
+S/ 664 million it had received and not spent, more than any other public
+university. In 2025 it spent S/ 33 million of its canon. At that pace its
+balance would last about twenty years, and its 2026 budget includes only
+S/ 11.5 million of it.
 
-The money is canon: a share of the state's revenue from mining, gas and oil
-that the law sends to the regions where those resources are extracted, and
-part of it to their public universities, for research. What a university does
-not spend in a year stays with it and enters the next year as a balance. It
-can spend only the part its budget includes.
+Quillabamba has so much because the Camisea gas field is in its province.
+The canon is a share of the state's revenue from mining, gas and oil that
+the law sends to the regions where those resources are extracted, and part
+of it to their public universities, for research. The money follows the
+extraction, not the size of the university: 86% of Quillabamba's canon
+transfers since 2012 came through the gas canon and FOCAM, the fund for the
+regions of the Camisea field.
 
-Quillabamba is the largest case of a pattern. Peru's public universities
-began 2026 with S/ 2,885 million unspent, ten times what they held in 2012
-and nearly four years of their 2025 spending. Their 2026 budget includes a
-fifth of it. Of what they have spent since 2012, MEF classes 9% as research,
-and 80% bought buildings, equipment and other assets.
+The pattern repeats across the country. Peru's public universities began
+2026 with S/ 2,885 million unspent, ten times what they held in 2012 and
+nearly four years of their 2025 spending. Their 2026 budget includes a
+fifth of it. Of what they have spent since 2012, the Ministry of Economy
+and Finance (MEF) classes 9% as research, and 80% bought buildings,
+equipment and other assets.
 
 ## The law sends universities a share for research
 
@@ -50,55 +55,67 @@ only in 2019, 2020 and 2025.
 
 ![Canon and royalties received and canon spent by public universities each year, 2012 to 2026](https://research.rising.sh/peru-universities-canon/received.svg)
 
-Transfers peaked at S/ 855 million in 2022. The chart shows the path from 2012.
-Mining canon is the largest source, two fifths of the total. Gas, through its
-canon and FOCAM, the fund for the regions of the Camisea gas field, is nearly
+Transfers peaked at S/ 855 million in 2022. Mining canon is the largest
+source, two fifths of the total. Gas, through its canon and FOCAM, is nearly
 a third. The number of universities with a canon budget grew from 41 in 2012
 to 63 in 2026.
 
-## They spend a larger share each year
+## They now spend five times the share they did in 2012
 
 A university's canon budget is what it can spend in a year: the opening
-budget plus the year's changes, chiefly the balance it did not spend the year
-before. Universities spent 13% of that budget in 2012, passed half for the
-first time in 2019, and spent 66% in 2025.
+budget plus the year's changes, chiefly the balance it did not spend the
+year before. Universities spent 13% of that budget in 2012 and 66% in 2025.
+The rise is not steady: the share fell in 2018, in 2020, the year of the
+pandemic, and again in 2022 and 2023, when transfers peaked and budgets
+grew faster than spending.
 
 ![Share of the canon budget public universities spent each year, 2012 to 2025](https://research.rising.sh/peru-universities-canon/execution.svg)
 
-The average hides a wide spread. Among the twenty largest canon budgets of
-2025, the Universidad Nacional San Luis Gonzaga de Ica spent 97%. The
-Universidad Nacional de Arte Diego Quispe Tito del Cusco spent 3%.
+## The balance grows on its own
 
-![Share of its 2025 canon budget spent by each of the 20 universities with the largest canon budgets](https://research.rising.sh/peru-universities-canon/universities.svg)
-
-## The unspent money piles up
-
-Because universities spend less than they receive, the balance rose every
-year except 2020, from S/ 283 million at the start of 2012 to S/ 2,885
-million at the start of 2026. Only a part of each year's balance enters that
-year's budget.
+The unspent money piles up, and it earns. The balance earns interest, which
+MEF books as "other income": S/ 868 million of it since 2012. So the balance
+grew S/ 2,601 million between the start of 2012 and the start of 2026:
+unspent transfers explain S/ 1,687 million of it, interest most of the
+rest. In 2025 spending ran above the year's transfers, and the balance
+still rose: the year's interest covered the difference.
 
 ![Canon balance carried over into each year and the part of it in that year's budget, 2012 to 2026](https://research.rising.sh/peru-universities-canon/balance.svg)
 
-Quillabamba holds 23% of the total and put little of its balance in its 2026
-budget. Diego Quispe Tito, which spent 3% of its 2025 budget, holds
-the second largest balance, S/ 338 million.
+The gap between the two lines is a choice, not a rule: each year a
+university decides how much of its balance to put in the year's budget,
+and only that part can be spent. Universities have budgeted about a fifth
+of it.
 
-![Canon balance carried over into 2026 by the 15 universities with the largest](https://research.rising.sh/peru-universities-canon/balances.svg)
+## Some balances now cover centuries of spending
 
-## A tenth of the spending is classed as research
+Quillabamba's S/ 664 million is 23% of the total held. Measured against what
+each university actually spends, the largest balances look larger still:
+Diego Quispe Tito, the arts university of Cusco, spent S/ 1 million of its
+canon in 2025 and holds S/ 338 million, 323 years of its pace.
+
+![Canon balance carried over into 2026, as years of each university's 2025 canon spending](https://research.rising.sh/peru-universities-canon/balances.svg)
+
+At the other end, San Luis Gonzaga de Ica holds one year: it spent 97% of
+its 2025 canon budget. Two of the fifteen largest balances are missing from
+the chart: the Autónoma del Distrito de San Marcos and the Tecnológica de
+Chincha hold about S/ 28 million each and spent nothing at all in 2025, so
+their years of spending are undefined.
+
+## Four fifths of the spending buys assets
 
 MEF codes each line of spending twice: by its purpose and by the thing
-bought. By purpose, university education took 46% of canon spending from 2012
-to 2025 and infrastructure and equipment 42%. Applied and basic research
+bought. By the thing bought, four fifths of canon spending from 2012 to 2025
+went to assets: buildings 44%, machinery and equipment 21%. By purpose,
+university education took 46%, a code that covers buildings used for
+teaching, and infrastructure and equipment 42%. Applied and basic research
 together took 9%.
 
 ![Canon spending of 2012 to 2025 by purpose](https://research.rising.sh/peru-universities-canon/uses.svg)
 
-By the thing bought, buildings took 44% and machinery and equipment 21%. Most
-of the money went to projects, and the largest are new faculties and campus
-buildings. The largest of all is San Antonio Abad's project to support
-teaching, research and extension in Cusco, S/ 127 million.
+Most of the money went to projects, and the largest are new faculties and
+campus buildings. The largest of all is San Antonio Abad's project to
+support teaching, research and extension in Cusco, S/ 127 million.
 
 A label is not the content. A building coded under university education may
 hold laboratories, and a research line may pay for equipment. The records
@@ -106,10 +123,10 @@ show what the canon bought, not whether each purchase followed the rule in
 force that year.
 
 The canon is not short of money. It reaches the universities faster than
-they budget and spend it, and what they spend goes mostly to buildings. A
-rule that let universities budget more of their balance would show first in
-the share of the balance in each year's budget, the lower line in the balance
-chart.
+they budget and spend it, it earns interest while it waits, and what they
+spend goes mostly to buildings. A rule that let universities budget more of
+their balance would show first in the share of the balance in each year's
+budget, the lower line in the balance chart.
 
 ## Method
 
@@ -124,8 +141,8 @@ chart.
   transfers: [Consulta Amigable de Ingresos](https://apps5.mineco.gob.pe/transparenciaingresos/Navegador/default.aspx)
   for 2012 to 2024, by university, revenue group and resource type, and the
   open data's daily revenue file from 2025. The balance carried over is
-  counted apart. The rubro's other income, S/ 131 million in 2025, is not
-  counted as received.
+  counted apart. Other income, chiefly interest on the balance, S/ 131
+  million in 2025, is not counted as received.
 - **Budget** is the budget after changes (PIM). Each year's PIM carries
   earlier balances, so the yearly PIMs cannot be added up as money received.
   The canon PIM ran above the opening budget (PIA) every year except 2024.
