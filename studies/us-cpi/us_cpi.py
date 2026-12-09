@@ -29,19 +29,36 @@ FIRST_YEAR = 2000
 TARGET_PACE = (1.02 ** (1 / 12) - 1) * 100
 
 
+def months_above_pace(points: Sequence[replication.Point]) -> tuple[int, int]:
+    """How many months of the latest year rose faster than `TARGET_PACE`, out of
+    the months of that year with a value."""
+    year = replication.latest(points).period[:4]
+    valued = [p.value for p in points if p.period[:4] == year and p.value is not None]
+    return sum(value > TARGET_PACE for value in valued), len(valued)
+
+
+def how_often(above: int, valued: int) -> str:
+    """ "every month", "most months", "half the months" or "fewer than half the
+    months" for `above` out of `valued`; "no month" for none."""
+    if above == 0:
+        return "no month"
+    if above == valued:
+        return "every month"
+    if above * 2 > valued:
+        return "most months"
+    return "half the months" if above * 2 == valued else "fewer than half the months"
+
+
 def chart(points: Sequence[replication.Point]) -> replication.Chart:
-    last = replication.latest(points)
-    assert last.value is not None
-    verb = "rose" if last.value >= 0 else "fell"
-    side = "above" if last.value > TARGET_PACE else "below"
+    year = replication.latest(points).period[:4]
+    often = how_often(*months_above_pace(points))
     return replication.Chart(
         name="cpi",
         kind="columns",
-        title=f"Consumer prices {verb} {abs(last.value):.1f}% in"
-        f" {replication.spoken(last.period)}, {side} the pace of the 2% inflation"
-        " target",
+        title=f"Consumer prices rose faster than a 2% yearly pace in {often} of {year}",
         subtitle="Percent change from the month before in the prices of what US"
-        " households buy, seasonally adjusted",
+        " households buy, seasonally adjusted. The dashed line is the monthly"
+        " rise that adds up to 2% in a year.",
         unit="%",
         decimals=1,
         source="BLS, Consumer Price Index, series CUSR0000SA0.",

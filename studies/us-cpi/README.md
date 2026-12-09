@@ -1,5 +1,7 @@
 ---
-summary: The monthly change in U.S. consumer prices, updated after every consumer price report.
+summary:
+  Prices rose faster than a 2% yearly pace in most months of 2026, and October
+  was no break from that.
 topic: us-economy
 status: live
 published: 2026-11-20
@@ -11,44 +13,79 @@ outlet: Axios
 posted: 2026-11-10
 ---
 
-# How fast are U.S. consumer prices rising?
+# US consumer prices rose 3.5% in the first ten months of 2026
 
-On 2026-11-10 Axios charted the monthly change in the U.S. Consumer Price Index
-from January to October 2026, the day the Bureau of Labor Statistics (BLS)
-released the October index. The chart below rebuilds it from the BLS series
-it was drawn from, series `CUSR0000SA0`, all items for all urban consumers,
-U.S. city average, seasonally adjusted. The data is public domain and comes
-from the BLS Public Data API.
+In October 2026 the prices US households pay rose 0.35% from September. That is
+twice the 0.17% a month that adds up to 2% in a year.
 
-![Change in the Consumer Price Index, monthly](https://research.rising.sh/us-cpi/cpi.svg)
+October was not an exception. Prices rose faster than that pace in eight of the
+first ten months of 2026, and by 3.5% in all.
 
-Each bar is a month's index over the month before, as a percent change. The
-chart gains each new month the day BLS publishes it.
+The measure is the Consumer Price Index. The Bureau of Labor Statistics (BLS)
+prices a basket of what urban households buy, from rent and food to fuel and
+clothes, and tracks its cost. The chart shows the change from one month to the
+next. It is adjusted for the seasons, so that December shopping does not look
+like inflation.
+
+## Eight of ten months ran above a 2% yearly pace
+
+The dashed line marks the monthly rise that adds up to 2% in a year. March was
+the biggest rise at 0.87%, and June, at −0.42%, was the only fall.
+
+![Consumer prices rose faster than a 2% yearly pace in most months of 2026](https://research.rising.sh/us-cpi/cpi.svg)
+
+The line is a yardstick, not the official target. The Federal Reserve aims for
+2% a year on a
+[different gauge](https://www.federalreserve.gov/faqs/economy_14400.htm), the
+price index for personal consumption expenditures.
+
+## One month proves little, so read the run
+
+A single bar swings. After rising 0.47% in May, prices fell 0.42% in June, then
+rose 0.65% in September. Two months above the line say little; eight of ten say
+more.
+
+The index shows how much prices moved, not why.
+
+## At this pace prices would rise about 4% in a year
+
+A basket that cost $100 in December costs about $103.50 now. Repeated for a full
+year, this year's pace would add up to about 4%, twice the 2% yardstick.
+
+The next reports show whether this was a burst or the new pace. A run of months
+at or below 0.17% would point to a burst.
 
 ## What differs from the original
 
+[Axios](https://www.axios.com/2026/11/10/cpi-october-inflation-fed) charted the
+same series on 10 November 2026, the day BLS released the October index.
+
 - **Months.** The original shows January to October 2026. This chart opens on
   the same months and reaches back to January 2000.
-- **October 2025.** BLS collected no prices in October 2025, during the lapse
+- **October.** The original shows 0.4% for October, the figure BLS rounds to.
+  The index gives 0.35%, which rounds to the same 0.4%. On 9 December 2026
+  January to September matched the original to five decimals.
+- **A gap in 2025.** BLS collected no prices in October 2025, during the lapse
   in appropriations, so the series has no index for that month. October and
   November 2025 have no monthly change, and the chart leaves them empty.
 - **Revisions.** BLS revises the seasonal factors of the last five years with
-  each January index, published in February. The original keeps the numbers
-  of 2026-11-10. This chart shows the latest figures and draws the original's
+  each January index, published in February. The original keeps the numbers of
+  10 November. This chart shows the latest figures and draws the original's
   beside them.
 
-## Checked against the original
+## Method and limits
 
-The post's chart publishes the values it plots. On 2026-11-20 the BLS series gave the same change for January to September 2026 to five
-decimals. For October the original shows 0.4%, the figure BLS rounded in its
-release, and the index gives 0.35%, which rounds to the same 0.4%.
+The data is BLS series `CUSR0000SA0`: all items, all urban consumers, US city
+average, seasonally adjusted. It is public domain and comes from the BLS Public
+Data API. The 3.5% compounds the ten monthly changes from January to October.
+The chart gains each new month the day BLS publishes it.
 
 ## Reproduce
 
 [`us_cpi.py`](us_cpi.py) fetches the series from 1999 and writes the chart file
 [`cpi.json`](cpi.json) and [`numbers.json`](numbers.json). Its
-`revised_since_post` lists every month that changed at the original's one
-decimal. The rerun workflow runs the script every weekday.
+`revised_since_post` lists every month that changed at the precision the
+original published. The rerun workflow runs the script every weekday.
 
 ```bash
 mise run install
