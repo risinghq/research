@@ -9,8 +9,8 @@ data: 2026-12-07
 # Peru's municipalities are spending their investment budgets at a record pace
 
 San Marcos is a district of Huari, in Áncash, home to the Antamina mine. For
-2026 it has S/ 1,132.5 million to spend on public works, more than any
-municipality in Peru but Lima. By the end of November it had spent 43.9% of
+2026 it has more to spend on public works than any municipality in Peru
+but Lima. By the end of November it had spent 43.9% of
 it. In 2025 it had spent 51.2% by the same point and 63.9% by the end of the
 year.
 
@@ -60,9 +60,9 @@ since at least 2012, when it was S/ 18,854 million.
 ## 2024 to 2026 broke a long pattern
 
 From 2012 to 2023, local governments had spent about half of their
-investment budget by the end of November, between 48.3% and 52.9% in all
-years save 2014 (58.3%) and 2020 (36.2%), the year of the pandemic. Then
-2024 reached 54.6%, 2025 59.4% and 2026 59.5%.
+investment budget by the end of November in most years. Only 2014 and 2020,
+the year of the pandemic, fell well outside that band. Since 2024 the share
+has risen above it, to 59.5% in 2026, as the chart shows.
 
 ![Local governments' share of the investment budget spent by the end of November and in the whole year, 2012 to 2026](https://research.rising.sh/peru-municipal-investment/execution.svg)
 
@@ -73,8 +73,8 @@ share in the series.
 ## December carries the most spending
 
 December carried more spending than any other month in every year from 2012
-to 2025. In 2025 local governments spent S/ 4,115 million on projects in
-December, 18.7% of the year. The share was highest in 2020, 29.7%, and lowest
+to 2025. In 2025 local governments spent 18.7% of the year's project spending in
+December. The share was highest in 2020, 29.7%, and lowest
 in 2018, 16.8%.
 
 ![December's share of local governments' investment spending each year, 2012 to 2025](https://research.rising.sh/peru-municipal-investment/december.svg)
@@ -82,16 +82,16 @@ in 2018, 16.8%.
 ## A third of municipalities have spent less than half
 
 Most municipalities had spent between 40% and 80% of their budget by the end
-of November 2026. 178 had spent less than 30%, against 246 at the same point
-of 2025, and 84 had spent 90% or more, against 61. The 625 under half compare
+of November 2026. The chart shows fewer at the bottom than in 2025 and more
+at the top. The 625 under half compare
 with 770 of 1,891 in 2025.
 
 ![Municipalities by the share of their investment budget spent by the end of November, 2025 and 2026, in bands of ten points](https://research.rising.sh/peru-municipal-investment/bands.svg)
 
 Among the twenty largest budgets, Lima Metropolitana's is the largest,
-S/ 1,564.4 million, and it had spent 66.6%. Ilabaya, in Tacna, had spent the
-most, 97.1%, and Cerro Colorado, in Arequipa, the least, 39.8%. San Marcos,
-at 43.9%, is second from the bottom.
+and it had spent 66.6%. Ilabaya, in Tacna, had spent the most, 97.1%, and
+Cerro Colorado, in Arequipa, the least, 39.8%. San Marcos is second from the
+bottom.
 
 ![Share spent by the end of November 2026 by the 20 municipalities with the largest investment budgets](https://research.rising.sh/peru-municipal-investment/largest.svg)
 

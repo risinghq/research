@@ -31,9 +31,9 @@ together, as in 1982-83 and 1997-98, or apart, as in 2017.
 
 Each line is how far the region was above or below its mean for the same
 week of 1991-2020. Off Peru the sea was below its mean in January 2026, then
-warmed through the year: 1.8°C above it on average in May, 4.1°C in August
-and 5.7°C in November. Each coastal El Niño since 1981 peaked lower: 4.5°C in
-June 1983, 4.0°C in August 1997, 2.3°C in March 2017 and 3.5°C in July 2023.
+warmed through the year to 5.7°C above it on average in November. Each
+earlier coastal El Niño peaked lower, at 4.5°C in June 1983 at most. The chart
+shows the peaks of 1997, 2017 and 2023.
 
 This time the central Pacific warmed too. Niño 3.4 averaged 3.2°C above its
 mean in November 2026 and reached 3.5°C in the week of 2 December. Its
@@ -48,10 +48,10 @@ products, and the rest: manufacturing, construction, trade and services.
 
 ![Peru's primary sectors](https://research.rising.sh/peru-el-nino/primary.svg)
 
-Fishing output fell 72.9% on a year before in May 2026 and 51.9% in June,
-the months of the first anchoveta season. In May and June of 2023, the last
-coastal El Niño, it fell 73.4% and 69.8%. The processing of primary
-resources, mostly fishmeal, fell 33.4% in May. Both recovered by September.
+Fishing output fell 72.9% on a year before in May 2026 and by about half in
+June, the months of the first anchoveta season. In May 2023, the last coastal
+El Niño, it fell 73.4%. The processing of primary resources, mostly fishmeal,
+fell by a third in May. Both recovered by September.
 
 Farming fell 5.4% in June and again in September. Mining and hydrocarbons
 fell 5.5% in August and 6.3% in September, but the sea does not explain
@@ -62,18 +62,16 @@ that fall.
 ![Peru's GDP by kind of sector](https://research.rising.sh/peru-el-nino/gdp.svg)
 
 The primary sectors shrank on a year before in every month from February to
-September 2026: 5.8% in May, 6.9% in June and 4.3% in September. The rest of
-the economy grew between 3.9% and 5.2% every month. Together, GDP growth
-slowed from 3.9% in April to 2.1% in June and was 2.4% in September.
+September 2026, by 6.9% in June. The rest of the economy grew every month, by
+at least 3.9%. Together, GDP growth slowed from 3.9% in April to 2.1% in June.
 
 ## Food prices rose faster through the year
 
 ![Consumer prices in Lima](https://research.rising.sh/peru-el-nino/prices.svg)
 
-Consumer prices in Lima rose near 4% a year in mid-2026. Then they rose
-4.55% in the year to September, 5.25% to October and 6.27% to November. Food
-and drink rose faster: 3.99%, 5.28% and 7.37%. After the 2023 coastal El
-Niño and the price rises of 2022, food and drink inflation peaked at 13.2% in
+Consumer prices in Lima sped up through the second half of 2026, to 6.27% in
+the year to November. Food and drink rose faster, at 7.37%. After the 2023
+coastal El Niño and the price rises of 2022, food and drink inflation peaked at 13.2% in
 February 2023.
 
 ## Farm jobs fell after 2023's El Niño, not yet after this one

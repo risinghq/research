@@ -34,9 +34,8 @@ quarter of 2026 and 2.5% in the second, and grew 4.2% in the third.
 ## Still under its 2013 share of the economy
 
 To see the level, divide investment by GDP. That share fell from 20.9% in the
-year to September 2013 to 16.9% in 2017, rebounded to 20.1% in 2021 and fell
-back to 16.6% in 2025. Five quarters of fast growth have lifted it only to
-16.9%.
+year to September 2013 to 16.6% in 2025. The chart shows a rebound in 2021.
+Five quarters of fast growth have lifted it only to 16.9%.
 
 ![Private investment as a share of GDP](https://research.rising.sh/peru-private-investment/share.svg)
 

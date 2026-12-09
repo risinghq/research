@@ -30,7 +30,7 @@ eight equal firms.
 ![Yearly concentration index since 2010, rising and falling between the lines for four and eight equal firms](https://research.rising.sh/bvl-brokers/hhi.svg)
 
 Since 2019 the median day is more concentrated than the year: 2,733 against
-1,674 in 2019, and 2,063 against 1,404 in 2026. If every day had the same
+1,674 in 2019. If every day had the same
 shares, the two would match. The firms that carry a day's trading change from
 day to day, so the year's shares spread wider than a typical day's.
 
@@ -45,7 +45,7 @@ share peaked at 47.2% in 2018 and has been between 22.2% and 27.7% since 2022.
 BBVA led in 2012, 2013 and 2024, and Inteligo in 2010. BBVA's 2024 lead could
 come from a few large trades; the data do not identify them. A newer rival is
 Grupo Coril. It first entered the top five in 2022, with 7.9%, and was second
-in 2023 (17.5%), 2025 (16.7%) and 2026 (15.8%).
+in 2023, 2025 and 2026. The chart shows its share against Credicorp's.
 
 ![Yearly share of the leading firms since 2010, with Credicorp Capital on top in most years](https://research.rising.sh/bvl-brokers/leaders.svg)
 

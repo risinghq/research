@@ -9,9 +9,9 @@ data: 2026-11-20
 # The government cut its funding of Peru's public universities for 2026
 
 San Marcos, Peru's oldest university, has more money for 2026 than for 2025:
-its opening budget rose S/ 6.5 million, to S/ 678 million. Yet it has
-S/ 13.5 million less for goods and services and S/ 3.8 million less for
-investment. Pay rose S/ 19.4 million and took the whole increase and more.
+its opening budget rose S/ 6.5 million, to S/ 678 million. Yet it has less
+for goods and services and less for investment. Pay rose S/ 19.4 million and
+took the whole increase and more. The table below shows each group.
 
 San Marcos' total still rose. Across Peru's public universities, the money the
 Treasury puts in their opening budget fell S/ 298 million in 2026, to

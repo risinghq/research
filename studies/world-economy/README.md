@@ -30,11 +30,10 @@ Consumer prices, percent change on the same month a year before.
 
 Both central banks aim for inflation of 2% a year. US inflation stayed above
 it all year and peaked at 4.2% in May. Euro area inflation crossed it in
-March, peaked at 4.0% in October and was 3.7% in November.
+March, peaked at 4.0% in October and eased in November.
 
 Core inflation, which leaves out food and energy, moved far less: between
-2.4% and 2.9% in the United States and between 2.2% and 2.6% in the euro
-area. Most of the rise was in food and energy.
+2.4% and 2.9% in the United States and a little lower in the euro area. Most of the rise was in food and energy.
 
 ## The US pays more to borrow for thirty years
 
@@ -61,8 +60,8 @@ United States. When it rises, a dollar buys more of them.
 
 ![The dollar against 26 currencies](https://research.rising.sh/world-economy/dollar.svg)
 
-The index rose from 119.75 at the end of 2025 to 124.59 on 4 December, 4.0%
-higher and near its 2026 high of 124.62 a day before.
+The index rose 4.0% in the year, to 124.59 on 4 December, near its 2026 high
+of 124.62 a day before.
 
 So a borrower in dollars faced dearer money in 2026 on two counts: higher
 long rates, and a dollar that costs more in other currencies.

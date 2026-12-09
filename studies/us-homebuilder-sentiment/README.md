@@ -27,9 +27,9 @@ index combines the three answers and is seasonally adjusted. A reading above
 
 ![U.S. homebuilder sentiment index, monthly](https://research.rising.sh/us-homebuilder-sentiment/hmi.svg)
 
-The index fell to 25 in November 2026, from 29 in October and 38 a year
-earlier. It was last that low in April 2012, at 24. Since January 2000 it has
-ranged from 8 in January 2009 to 90 in November 2020. The chart gains each new
+The index fell to 25 in November 2026, from 29 in October. It was last
+that low in April 2012. The chart shows the range since January 2000, from the
+low of January 2009 to the high of November 2020. It gains each new
 month the day NAHB releases it, around the middle of the month.
 
 ## What differs from the original

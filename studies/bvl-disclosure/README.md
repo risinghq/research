@@ -65,7 +65,7 @@ Weeks with a filing are busier weeks, not weeks in which news builds up.
 
 A rule helps keep the window for a leak short. Each filing records the date
 of the decision behind it. From 2010 to 2013 only 35% to 39% of events were
-filed that day, and 41% to 45% the next. The SMV's material-event rules
+filed that day. The SMV's material-event rules
 of 2014 (Resolución SMV 005-2014-SMV/01, in force from 1 July 2014) made the
 day the event occurs or becomes known the latest filing date. Since 2015, 91%
 or more are filed the same day.

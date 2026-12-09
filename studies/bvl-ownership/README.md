@@ -10,8 +10,8 @@ data: 2026-12-09
 
 Scotiabank Peru's shares are listed on the Lima Stock Exchange (BVL), but one
 company owns 99.31% of them. In the twelve months to 13 November 2026 they
-traded on 55 of 233 market days. Ferreycorp has no holder above 9.2%, and
-60.7% of its shares sit outside its large holders. It traded on all 233 days.
+traded on 55 of 233 market days. Ferreycorp has no dominant holder, and
+most of its shares sit outside its large holders. It traded on every day.
 
 Scotiabank's register is the common case. The regulator, the SMV, lists the
 large holders of each issuer it supervises. In 129 of 193 share classes, less
@@ -30,10 +30,9 @@ have none.
 
 In 71.5% of classes one holder owns more than half. That holder is usually
 another company: a company is the largest holder in 164
-classes, the state in 18, a person in 10 and a pension fund in one,
-Ferreycorp. In 34.2% of all classes
-the majority holder is foreign. Of the 159 foreign holdings, the most common
-nationalities are Panama (36), Chile (19) and the United States (18).
+classes. The state, a person and a pension fund (Ferreycorp) hold far fewer.
+In 34.2% of all classes the majority holder is foreign. The most common
+nationality is Panama, then Chile and the United States.
 
 ![Share classes by the kind of their largest holder, with companies far ahead](https://research.rising.sh/bvl-ownership/largest-holder.svg)
 
@@ -52,7 +51,7 @@ assets, it is 0.57.
 Size hides the effect of float. Larger issuers trade more and have more
 concentrated registers: banks, utilities and mines held by a parent. Size and
 free float correlate at −0.35. Compare classes of similar size, and float
-matters: more float goes with trading on more days (0.37). In the 36 classes
+matters: more float goes with trading on more days (0.37). In the classes
 that trade often enough to measure it, more float also goes with smaller price
 moves per amount traded (−0.50).
 
