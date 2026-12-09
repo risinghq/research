@@ -132,3 +132,27 @@ def test_a_partial_rank_correlation_removes_a_shared_driver() -> None:
     y = size + 0.3 * pd.Series(rng.normal(size=500))
     assert ownership.rank_correlation(x, y) > 0.8
     assert abs(ownership.rank_correlation(x, y, size)) < 0.15
+
+
+def test_float_title_counts_the_thin_classes() -> None:
+    frame = pd.DataFrame({"free_float": [5.0, 8.0, 0.0, 40.0]})
+    assert ownership.float_title(frame).startswith("3 of 4")
+
+
+def test_float_title_falls_back_when_thin_classes_are_a_minority() -> None:
+    frame = pd.DataFrame({"free_float": [5.0, 80.0, 90.0, 40.0]})
+    assert ownership.float_title(frame) == "Share classes by their free float"
+
+
+def test_trading_title_claims_the_effect_only_when_both_halves_show_it() -> None:
+    rising = np.linspace(0, 1, 50)
+    sample = pd.DataFrame(
+        {
+            "assets": [1.0] * 50 + [100.0] * 50,
+            "free_float": np.concatenate([np.linspace(0, 100, 50)] * 2),
+            "coverage": np.concatenate([rising, rising]),
+        }
+    )
+    flat = sample.assign(coverage=lambda s: 1 - s["coverage"])
+    assert "similar size" in ownership.trading_title(sample)
+    assert "similar size" not in ownership.trading_title(flat)

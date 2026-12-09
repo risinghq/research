@@ -251,6 +251,31 @@ def bands(frame: pd.DataFrame) -> pd.DataFrame:
     )
 
 
+def float_title(frame: pd.DataFrame) -> str:
+    """The free-float chart's title, from the share of thin classes."""
+    thin = int((frame["free_float"] < 10).sum())
+    if thin * 2 <= len(frame):
+        return "Share classes by their free float"
+    return (
+        f"{thin} of {len(frame)} share classes have less than 10% of their "
+        "shares outside the main holders"
+    )
+
+
+def trading_title(sample: pd.DataFrame) -> str:
+    """The scatter's title, from whether float helps within both size halves."""
+    median = sample["assets"].median()
+    halves = (
+        sample[sample["assets"] < median],
+        sample[sample["assets"] >= median],
+    )
+    if all(
+        rank_correlation(half["free_float"], half["coverage"]) > 0 for half in halves
+    ):
+        return "Among companies of a similar size, more float goes with more trading"
+    return "A class's trading days against its free float"
+
+
 def run(db: Path, out: Path) -> dict[str, object]:
     holders = load(db)
     snapshot = str(holders["fetched_on"].iloc[0])
@@ -273,14 +298,6 @@ def run(db: Path, out: Path) -> dict[str, object]:
             amihud, "free_float", "amihud", rng, control="assets"
         ),
     }
-    float_test = tests["free_float_coverage"]
-    if not float_test["low"] < 0 < float_test["high"]:
-        raise ValueError("the float-trading title says float does not matter")
-    if tests["assets_coverage"]["low"] <= 0:
-        raise ValueError("the float-trading title says size matters")
-    thin = int((frame["free_float"] < 10).sum())
-    if thin * 2 <= len(frame):
-        raise ValueError("the free-float title says most classes are thin")
     kinds = frame.groupby("largest_kind").size().reindex(KINDS, fill_value=0)
 
     edges = range(0, 101, 10)
@@ -292,41 +309,48 @@ def run(db: Path, out: Path) -> dict[str, object]:
             [f"{a}-{a + 10}%" for a in edges[:-1]]
         ),
         figures.Style(
-            "Most share classes have less than 10% of their shares outside the"
-            " main holders",
+            float_title(frame),
             "Share classes in each band of free float, 100 less the listed stakes",
             source,
             unit="classes",
         ),
         figures.Axis("category"),
     )
-    figures.bars(
-        out,
-        "largest-holder",
-        kinds.rename(index=str.capitalize),
-        figures.Style(
-            f"In {kinds.max() / kinds.sum():.0%} of share classes the largest"
-            f" holder is a {kinds.idxmax()}",
-            "Share classes",
-            source,
-            unit="classes",
-        ),
-    )
-    figures.scatter(
+    median_assets = sample["assets"].median()
+    halves = {
+        "Smaller half by assets": sample[sample["assets"] < median_assets],
+        "Larger half by assets": sample[sample["assets"] >= median_assets],
+    }
+    figures.write(
         out,
         "float-trading",
-        sample.set_index("ticker")["free_float"],
-        sample.set_index("ticker")["coverage"] * 100,
-        figures.Style(
-            "How often a share class trades follows the company's size, not its"
-            " free float",
-            "Percent of market days with a trade in the last 12 months, against free"
-            " float: 100 less the listed stakes. Point area is total assets.",
-            source,
-            unit="%",
+        figures.chart(
+            "scatter",
+            figures.Style(
+                trading_title(sample),
+                "Percent of market days with a trade in the last 12 months,"
+                " against free float: 100 less the listed stakes. Point area is"
+                " total assets.",
+                source,
+                unit="%",
+            ),
+            figures.Axis("number", label="Free float", unit="%"),
+            [
+                {
+                    "label": label,
+                    "points": [
+                        {
+                            "x": figures.y_value(row["free_float"]),
+                            "y": figures.y_value(row["coverage"] * 100),
+                            "name": row["ticker"],
+                            "size": figures.y_value(row["assets"]),
+                        }
+                        for _, row in rows.iterrows()
+                    ],
+                }
+                for label, rows in halves.items()
+            ],
         ),
-        figures.Axis("number", label="Free float", unit="%"),
-        size=sample["assets"],
     )
     numbers: dict[str, object] = {
         "snapshot": snapshot,
