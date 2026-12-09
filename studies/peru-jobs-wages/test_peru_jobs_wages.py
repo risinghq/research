@@ -93,7 +93,7 @@ def test_a_run_charts_jobs_pay_sectors_and_unemployment(tmp_path: Path) -> None:
     assert {name: c["title"] for name, c in charts.items()} == {
         "formal-jobs": "Formal jobs are growing slower than before the pandemic",
         "pay": "Formal pay beat Lima's prices by 1.9% in a year",
-        "sectors": "Farming added payroll jobs fastest, 50% in a year",
+        "sectors": "Farming added the most formal jobs in a year",
         "lima-unemployment": "Lima's unemployment is the lowest since at least 2026",
     }
     assert charts["formal-jobs"]["references"] == [

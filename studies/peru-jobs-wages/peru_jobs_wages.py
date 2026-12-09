@@ -124,9 +124,9 @@ def pay_title(pay: Mapping[str, Values]) -> str:
     return f"Formal pay fell {-real:.1f}% behind Lima's prices in a year"
 
 
-def sectors_title(growth: Mapping[str, float]) -> str:
-    fastest = max(growth, key=lambda k: growth[k])
-    return f"{fastest} added payroll jobs fastest, {growth[fastest]:.0f}% in a year"
+def sectors_title(change: Mapping[str, float]) -> str:
+    most = max(change, key=lambda k: change[k])
+    return f"{most.split(',')[0]} added the most formal jobs in a year"
 
 
 def unemployment_title(rates: Values) -> str:
@@ -141,24 +141,23 @@ def unemployment_title(rates: Values) -> str:
 
 
 def sector_chart(
-    month: str, growth: Mapping[str, float], title: str
+    month: str, change: Mapping[str, float], title: str
 ) -> dict[str, object]:
     stamp = figures.month_label(month)
-    ranked = sorted(growth.items(), key=lambda kv: kv[1], reverse=True)
+    ranked = sorted(change.items(), key=lambda kv: kv[1], reverse=True)
     return figures.chart(
         "bars",
         figures.Style(
             title,
-            f"Payroll jobs by sector, percent change from a year before to {stamp}",
+            f"Payroll jobs by sector, change on a year before to {stamp}, in thousands",
             sunat.PAYROLL_SOURCE,
-            "%",
-            1,
+            "thousand jobs",
         ),
         figures.Axis("category"),
         [
             {
                 "label": "Change on a year before",
-                "points": [{"x": k, "y": figures.y_value(v)} for k, v in ranked],
+                "points": [{"x": k, "y": figures.y_value(v / 1000)} for k, v in ranked],
             }
         ],
     )
@@ -246,7 +245,7 @@ def run(client: bcrp.BcrpClient, http: httpx2.Client, out: Path) -> dict[str, ob
             "2022-01",
         ),
         "sectors": sector_chart(
-            sector_month, sector_growth, sectors_title(sector_growth)
+            sector_month, sector_change, sectors_title(sector_change)
         ),
         "lima-unemployment": line_chart(
             figures.Style(
@@ -284,6 +283,9 @@ def run(client: bcrp.BcrpClient, http: httpx2.Client, out: Path) -> dict[str, ob
         "pay_growth_pct_quarterly_2026": {
             k: quarters(since(v, "2026-01")) for k, v in pay.items()
         },
+        "pay_after_prices_growth_pct_2025": rounded(
+            [(x, y) for x, y in real if x.startswith("2025")]
+        ),
         "sector_month": sector_month,
         "sector_jobs_change_thousands": {
             k: round(v / 1000, 1) for k, v in sector_change.items()

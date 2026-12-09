@@ -1,10 +1,10 @@
 {
  "kind": "bars",
- "title": "Farming added payroll jobs fastest, 18% in a year",
- "subtitle": "Payroll jobs by sector, percent change from a year before to August 2026",
+ "title": "Services added the most formal jobs in a year",
+ "subtitle": "Payroll jobs by sector, change on a year before to August 2026, in thousands",
  "source": "SUNAT, Planilla Electrónica, cuadro C7",
- "unit": "%",
- "decimals": 1,
+ "unit": "thousand jobs",
+ "decimals": 0,
  "x": {
   "kind": "category"
  },
@@ -13,32 +13,32 @@
    "label": "Change on a year before",
    "points": [
     {
-     "x": "Farming",
-     "y": 18.3
+     "x": "Services, public jobs included",
+     "y": 116.469
     },
     {
-     "x": "Mining and hydrocarbons",
-     "y": 11.5
+     "x": "Farming",
+     "y": 87.662
     },
     {
      "x": "Trade",
-     "y": 6.8
+     "y": 51.284
     },
     {
      "x": "Construction",
-     "y": 6.5
+     "y": 19.791
     },
     {
-     "x": "Services, public jobs included",
-     "y": 3.3
+     "x": "Mining and hydrocarbons",
+     "y": 15.773
     },
     {
      "x": "Manufacturing",
-     "y": 2.1
+     "y": 12.803
     },
     {
      "x": "Fishing",
-     "y": -6.9
+     "y": -1.176
     }
    ]
   }
