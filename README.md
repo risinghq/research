@@ -33,9 +33,9 @@ OpenAlex and NOAA:
 - [Peru's municipalities have spent 60% of their 2026 investment budget, with December still to come](studies/peru-municipal-investment/README.md)
 - [The sea off Peru is the warmest on record, and fishing and food prices show it](studies/peru-el-nino/README.md)
 - [Peru's formal jobs are growing fast, but pay has fallen behind prices](studies/peru-jobs-wages/README.md)
-- [Oil, then food, pushed Peru's inflation to 6.27%, and the central bank has raised its rate](studies/peru-inflation/README.md)
-- [Copper has fallen 18.5% since August, after lifting Peru's external accounts to a high](studies/peru-external/README.md)
-- [Peru's deficit is the smallest since 2015, and its debt already meets the 2035 goal](studies/peru-public-finances/README.md)
+- [Peru's inflation has spread beyond fuel and food](studies/peru-inflation/README.md)
+- [Peru's export windfall peaked before copper fell](studies/peru-external/README.md)
+- [Peru's deficit is the smallest since 2015](studies/peru-public-finances/README.md)
 
 [docs/mef.md](docs/mef.md) and [docs/sbs.md](docs/sbs.md) describe the MEF and
 SBS sources.
