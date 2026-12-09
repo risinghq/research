@@ -1,6 +1,7 @@
 ---
 summary: Fewer stocks trade on Lima's exchange each decade, and most of them trade on only a few days a year. Yet a trade today moves prices no further than it did thirty years ago.
 topic: bvl
+by: David
 status: finished
 published: 2026-11-14
 data: 2026-11-13

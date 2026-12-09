@@ -1,6 +1,7 @@
 ---
 summary: In most share classes on Lima's stock exchange, less than a tenth of the shares sit outside the large holders. A bigger free float does not make a stock trade more on its own. Among companies of a similar size, it does.
 topic: bvl
+by: David
 status: finished
 published: 2026-11-18
 data: 2026-12-09

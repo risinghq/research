@@ -1,6 +1,7 @@
 ---
 summary: Copper has fallen 18% since August, but Peru's export windfall peaked earlier, in February, when dearer oil raised the price of imports. The accounts that would show copper's full hit are not out yet.
 topic: peru-economy
+by: David
 status: live
 published: 2026-12-07
 data: 2026-11-01

@@ -1,6 +1,7 @@
 ---
 summary: US homebuilders have rated their market poor for 31 months, and November's reading is below the pandemic low.
 topic: us-economy
+by: David
 status: live
 published: 2026-11-20
 data: 2026-11-30

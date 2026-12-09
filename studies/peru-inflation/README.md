@@ -1,6 +1,7 @@
 ---
 summary: Peru's inflation reached 6.3% in November, its highest since 2023. Oil set it off through fuels and fares, then food prices jumped, and the rise has spread past food and energy to the whole index.
 topic: peru-economy
+by: David
 status: live
 published: 2026-12-07
 data: 2026-11-01

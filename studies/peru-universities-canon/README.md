@@ -1,6 +1,7 @@
 ---
 summary: Peru's public universities began 2026 holding S/ 2,885 million of unspent mining, gas and oil canon, ten times what they held in 2012. Quillabamba holds the most because the Camisea gas field is in its province. Interest on the waiting money added a third of the pile-up.
 topic: peru-universities
+by: David
 status: live
 published: 2026-11-21
 data: 2026-11-21

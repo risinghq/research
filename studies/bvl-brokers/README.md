@@ -1,6 +1,7 @@
 ---
 summary: The three largest brokerage firms have handled more than half of the money traded on Lima's stock exchange every year since 2010. A single trading day is more concentrated still, and the gap is growing.
 topic: bvl
+by: David
 status: finished
 published: 2026-11-17
 data: 2026-11-13

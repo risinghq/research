@@ -1,6 +1,7 @@
 ---
 summary: A pound of ground beef costs 41% more than in January 2023, while prices overall rose 13%.
 topic: us-economy
+by: David
 status: live
 published: 2026-11-20
 data: 2026-10-31

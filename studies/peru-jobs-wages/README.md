@@ -1,6 +1,7 @@
 ---
 summary: Peru had 242,000 more formal jobs in September than a year before. Pay rose more slowly than Lima's prices, so what a wage buys fell 0.7%.
 topic: peru-economy
+by: David
 status: live
 published: 2026-12-07
 data: 2026-09-01

@@ -1,6 +1,7 @@
 ---
 summary: Private investment in Peru has grown more than 10% a year for five quarters, and its share of the economy is only now climbing back from a slide that began in 2022.
 topic: peru-economy
+by: David
 status: live
 published: 2026-11-21
 data: 2026-10-31

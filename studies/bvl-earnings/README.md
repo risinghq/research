@@ -1,6 +1,7 @@
 ---
 summary: About a third of Lima's listed companies file quarterly results on the legal deadline day. Once the numbers are public, prices take about three months to finish absorbing the news.
 topic: bvl
+by: David
 status: finished
 published: 2026-11-18
 data: 2026-11-18

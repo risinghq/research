@@ -1,6 +1,7 @@
 ---
 summary: Lending to the US government for thirty years earned 5.37% a year in early December, half a point more than at the end of 2025. The dollar rose 4% but has not regained what it lost in 2025.
 topic: world-economy
+by: David
 status: live
 published: 2026-12-07
 data: 2026-11-01
