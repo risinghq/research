@@ -21,8 +21,8 @@ lenders expect their money back in cheaper dollars, they ask for more.
 
 ![Inflation in the United States and the euro area](https://research.rising.sh/world-economy/inflation.svg)
 
-Both central banks — the Federal Reserve in the United States and the
-European Central Bank in the euro area — aim for inflation of 2% a year. US
+Both central banks, the Federal Reserve in the United States and the
+European Central Bank in the euro area, aim for inflation of 2% a year. US
 inflation stayed above it all year and peaked at 4.2% in May. Euro area
 inflation crossed it in March, peaked at 4.0% in October and eased to 3.7% in
 November.
@@ -40,11 +40,11 @@ government.
 ![Thirty-year US government bond yield](https://research.rising.sh/world-economy/yields.svg)
 
 The US yield rose 0.53 points in the year to 5.37% on 4 December. It peaked
-at 5.67% on 7 October and eased from there. The comparable euro area rate —
-the yield on the bonds of the euro governments rated safest — rose only 0.10
+at 5.67% on 7 October and eased from there. The comparable euro area rate,
+the yield on the bonds of the euro governments rated safest, rose only 0.10
 points, to 3.58%.
 
-## The dollar gained 4%, still short of its 2025 level
+## The dollar gained 4%, still short of where 2025 began
 
 The Federal Reserve's broad dollar index weighs 26 currencies by their trade
 with the United States. When it rises, a dollar buys more of them. It does
@@ -52,12 +52,13 @@ not measure the sol or any one currency.
 
 ![The dollar against 26 currencies](https://research.rising.sh/world-economy/dollar.svg)
 
-The index rose 4.0% in 2026, to 124.59 on 4 December. It stands below its
-level a year before: it fell about 8% through 2025, so this year's rise is a
-climb back, not a new high.
+The index rose 4.0% in 2026, to 124.59 on 4 December, which is above its
+level a year before. It is still below the 129.46 where 2025 began: the
+index fell about 8% through 2025, so this year's rise is a climb back, not a
+new high.
 
 So a borrower in dollars faced dearer money in 2026 on two counts: higher
-long rates, and a dollar that costs more in other currencies — though less
+long rates, and a dollar that costs more in other currencies, though less
 than it did at the start of 2025.
 
 ## Limits
