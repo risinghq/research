@@ -1,7 +1,7 @@
 {
  "kind": "columns",
- "title": "Change in the Consumer Price Index",
- "subtitle": "Monthly, seasonally adjusted, all items",
+ "title": "Consumer prices rose 0.4% in October 2026, above the pace of the 2% inflation target",
+ "subtitle": "Percent change from the month before in the prices of what US households buy, seasonally adjusted",
  "source": "BLS, Consumer Price Index, series CUSR0000SA0.",
  "unit": "%",
  "decimals": 1,
@@ -1670,5 +1670,11 @@
     "y": 0.4
    }
   ]
- }
+ },
+ "references": [
+  {
+   "y": 0.165158,
+   "label": "Pace of 2% a year"
+  }
+ ]
 }

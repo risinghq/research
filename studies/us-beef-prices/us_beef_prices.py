@@ -24,21 +24,36 @@ if TYPE_CHECKING:
 OUT = Path(__file__).parent
 # The series starts in January 1984.
 FIRST_YEAR = 1984
-CHART = replication.Chart(
-    name="beef",
-    kind="line",
-    title="Ground beef price per pound",
-    subtitle="Monthly, 100% beef, U.S. city average",
-    unit="$",
-    decimals=2,
-    source="BLS, Average Price Data, series APU0000703112.",
-)
+
+
+def chart(points: Sequence[replication.Point], base: str) -> replication.Chart:
+    """The chart, its title comparing the latest price with the `base` month's."""
+    last = replication.latest(points)
+    then = {point.period: point.value for point in points}[base]
+    assert last.value is not None
+    assert then is not None
+    change = last.value / then - 1
+    return replication.Chart(
+        name="beef",
+        kind="line",
+        title=f"A pound of ground beef cost {abs(change):.0%}"
+        f" {'more' if change >= 0 else 'less'} in {replication.spoken(last.period)}"
+        f" than in {replication.spoken(base)}",
+        subtitle="Average US price in dollars of a pound of 100% ground beef, monthly",
+        unit="$",
+        decimals=2,
+        source="BLS, Average Price Data, series APU0000703112.",
+        references=((replication.spoken(base), then),),
+    )
 
 
 def run(client: bls.BlsClient, out: Path, today: date) -> dict[str, object]:
     found = client.series([bls.GROUND_BEEF], FIRST_YEAR, today.year)
     points = replication.levels(found[bls.GROUND_BEEF])
-    return replication.publish(out, CHART, points, replication.read_original(OUT))
+    original = replication.read_original(OUT)
+    return replication.publish(
+        out, chart(points, min(original.values)), points, original
+    )
 
 
 def main(argv: Sequence[str] | None = None) -> None:

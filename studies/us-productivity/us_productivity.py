@@ -24,21 +24,35 @@ if TYPE_CHECKING:
 
 OUT = Path(__file__).parent
 FIRST_YEAR = 2000
-CHART = replication.Chart(
-    name="productivity",
-    kind="columns",
-    title="Change in U.S. output per hour of labor",
-    subtitle="Quarterly, annual rate, nonfarm business sector",
-    unit="%",
-    decimals=1,
-    source="BLS, Productivity and Costs, series PRS85006092.",
-)
+
+
+def chart(points: Sequence[replication.Point]) -> replication.Chart:
+    last = replication.latest(points)
+    assert last.value is not None
+    high = last.value >= 0
+    title = (
+        f"Output per hour of work {'grew' if high else 'fell'} at a"
+        f" {abs(last.value):.1f}% yearly pace in {replication.spoken(last.period)}"
+    )
+    record = replication.since(points, "fastest" if high else "steepest", high=high)
+    return replication.Chart(
+        name="productivity",
+        kind="columns",
+        title=f"{title}, {record}" if record else title,
+        subtitle="Percent change from the quarter before in what US businesses"
+        " outside farming produce per hour worked, as if it lasted a year",
+        unit="%",
+        decimals=1,
+        source="BLS, Productivity and Costs, series PRS85006092.",
+    )
 
 
 def run(client: bls.BlsClient, out: Path, today: date) -> dict[str, object]:
     found = client.series([bls.PRODUCTIVITY], FIRST_YEAR, today.year)
     points = replication.levels(found[bls.PRODUCTIVITY], quarterly=True)
-    return replication.publish(out, CHART, points, replication.read_original(OUT))
+    return replication.publish(
+        out, chart(points), points, replication.read_original(OUT)
+    )
 
 
 def main(argv: Sequence[str] | None = None) -> None:

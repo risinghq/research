@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "Ground beef price per pound",
- "subtitle": "Monthly, 100% beef, U.S. city average",
+ "title": "A pound of ground beef cost 41% more in October 2026 than in January 2023",
+ "subtitle": "Average US price in dollars of a pound of 100% ground beef, monthly",
  "source": "BLS, Average Price Data, series APU0000703112.",
  "unit": "$",
  "decimals": 2,
@@ -2766,5 +2766,11 @@
     "y": 6.792
    }
   ]
- }
+ },
+ "references": [
+  {
+   "y": 4.791,
+   "label": "January 2023"
+  }
+ ]
 }

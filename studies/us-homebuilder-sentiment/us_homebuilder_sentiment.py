@@ -19,20 +19,36 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
 
 OUT = Path(__file__).parent
-CHART = replication.Chart(
-    name="hmi",
-    kind="line",
-    title="U.S. homebuilder sentiment index",
-    subtitle="Monthly survey of single-family homebuilders, seasonally adjusted",
-    unit="",
-    decimals=0,
-    source="NAHB/Wells Fargo Housing Market Index, used with permission.",
-)
+
+
+def chart(points: Sequence[replication.Point]) -> replication.Chart:
+    *_, before, last = [point for point in points if point.value is not None]
+    assert last.value is not None
+    assert before.value is not None
+    high = last.value >= before.value
+    title = (
+        f"Homebuilder confidence {'rose' if high else 'fell'} to {last.value:.0f}"
+        f" in {replication.spoken(last.period)}"
+    )
+    record = replication.since(points, "highest" if high else "lowest", high=high)
+    return replication.Chart(
+        name="hmi",
+        kind="line",
+        title=f"{title}, {record}" if record else title,
+        subtitle="Monthly survey of US builders of single-family homes,"
+        " seasonally adjusted. Above 50, more builders call sales good than poor.",
+        unit="",
+        decimals=0,
+        source="NAHB/Wells Fargo Housing Market Index, used with permission.",
+        references=(("As many good as poor", 50.0),),
+    )
 
 
 def run(client: nahb.NahbClient, out: Path) -> dict[str, object]:
     points = replication.levels(client.history())
-    return replication.publish(out, CHART, points, replication.read_original(OUT))
+    return replication.publish(
+        out, chart(points), points, replication.read_original(OUT)
+    )
 
 
 def main(argv: Sequence[str] | None = None) -> None:

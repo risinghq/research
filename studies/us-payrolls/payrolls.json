@@ -1,7 +1,7 @@
 {
  "kind": "columns",
- "title": "Change in U.S. nonfarm payrolls",
- "subtitle": "Monthly, seasonally adjusted",
+ "title": "US employers cut 6,000 jobs in November 2026, by a first estimate",
+ "subtitle": "Change from the month before in jobs on payrolls outside farming, seasonally adjusted. The last two months are early estimates.",
  "source": "BLS, Current Employment Statistics, series CES0000000001.",
  "unit": "jobs",
  "decimals": 0,

@@ -1,7 +1,7 @@
 {
  "kind": "columns",
- "title": "Change in U.S. output per hour of labor",
- "subtitle": "Quarterly, annual rate, nonfarm business sector",
+ "title": "Output per hour of work grew at a 4.9% yearly pace in the third quarter of 2026, the fastest since the third quarter of 2020",
+ "subtitle": "Percent change from the quarter before in what US businesses outside farming produce per hour worked, as if it lasted a year",
  "source": "BLS, Productivity and Costs, series PRS85006092.",
  "unit": "%",
  "decimals": 1,

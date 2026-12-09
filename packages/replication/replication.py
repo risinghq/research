@@ -25,6 +25,7 @@ if TYPE_CHECKING:
 _DATA_LINE = re.compile(r"^data: .*$", re.MULTILINE)
 _FIELD = re.compile(r"^([a-z]+): (.+)$", re.MULTILINE)
 _QUARTER = re.compile(r"^(\d{4})-Q([1-4])$")
+_ORDINALS = ("first", "second", "third", "fourth")
 
 
 class Observation(Protocol):
@@ -58,7 +59,8 @@ class Original:
 
 @dataclass(frozen=True)
 class Chart:
-    """How a replication's series is drawn. `name` is the chart file's stem."""
+    """How a replication's series is drawn. `name` is the chart file's stem;
+    `references` are labelled lines on the value scale."""
 
     name: str
     kind: Literal["columns", "line"]
@@ -67,6 +69,41 @@ class Chart:
     unit: str
     decimals: int
     source: str
+    references: tuple[tuple[str, float], ...] = ()
+
+
+def spoken(value: str) -> str:
+    """A period as a reader says it: `2026-10` reads "October 2026" and
+    `2026-Q3` "the third quarter of 2026"."""
+    quarter = _QUARTER.match(value)
+    if quarter:
+        return f"the {_ORDINALS[int(quarter[2]) - 1]} quarter of {quarter[1]}"
+    return _pandas_period(value).strftime("%B %Y")
+
+
+def latest(points: Sequence[Point]) -> Point:
+    """The last point the source published a value for."""
+    return [point for point in points if point.value is not None][-1]
+
+
+def since(points: Sequence[Point], word: str, *, high: bool) -> str | None:
+    """How long the latest value has gone unmatched, as "the highest since
+    March 2022"; None when a value within the last year matched it."""
+    valued = [point for point in points if point.value is not None]
+    *before, last = valued
+    assert last.value is not None
+    reached = [
+        point
+        for point in before
+        if point.value is not None
+        and (point.value >= last.value if high else point.value <= last.value)
+    ]
+    if not reached:
+        return f"the {word} since {spoken(valued[0].period)}"
+    year_ago = _pandas_period(last.period).to_timestamp() - pd.DateOffset(years=1)
+    if _pandas_period(reached[-1].period).to_timestamp() >= year_ago:
+        return None
+    return f"the {word} since {spoken(reached[-1].period)}"
 
 
 def period(day: date, *, quarterly: bool = False) -> str:
@@ -181,6 +218,7 @@ def chart_file(
         ),
         figures.Axis("quarter" if _QUARTER.match(points[0].period) else "month"),
         [{"label": "Latest estimate", "points": latest}],
+        references=dict(chart.references) or None,
         view=min(original.values),
         compare={
             "label": f"{original.outlet}, {original.posted}",
