@@ -1,53 +1,50 @@
 ---
-summary: Peru's universities published three times as many articles in 2024 as in 2015. Before 2021 the growth leaned toward journals no ranking lists; only since then has a growing share gone to ranked ones.
+summary: Half of the journal articles Peru's universities published in 2024 appeared in journals no ranking lists, down from three quarters in 2015. On a fixed list of journals the share fell from 63% in 2021 to 51% in 2024, most of it in the last year; the 2021 rules point the same way, and the data cannot show they caused it.
 topic: peru-universities
 status: finished
 published: 2026-12-08
 data: 2026-12-08
 ---
 
-# Since 2021, Peru's universities publish more in ranked journals
+# The unranked share of Peru's university research has fallen every year since 2021
 
 Revista de Climatología is a Spanish journal about climate. It published one
 article in 2020 and none in the next two years. In 2023 it published 460, and
 418 of them had an author at a Peruvian institution. Those articles were
 [about public management, law and education](https://api.openalex.org/works?filter=primary_location.source.id:S2737847956,publication_year:2023,authorships.institutions.country_code:PE),
-not climate. OpenAlex records none of its articles for 2025.
+not climate. OpenAlex, the open catalogue of scholarly works these figures
+come from, records none of its articles for 2025.
 
 A count of articles cannot see any of this. When a university says how many
 articles its staff published, an article in this journal counts the same as
-one in *The Lancet*. To know what the count is worth, you have to ask where the
-articles appeared, and who cited them.
+one in *The Lancet*. To know what the count is worth, you have to ask where
+the articles appeared.
 
 SCImago Journal Rank (SJR) is the usual yardstick. It takes the journals in
-the Scopus database and ranks each field by the citations its journals
-receive, in quarters from Q1, the top, to Q4. Of the journal articles
-Peru's universities published from 2015 to 2024, 62% appeared in journals SJR
-did not list that year, and one in five in Q1 or Q2 journals. The share
-outside SJR fell from 75% in 2015 to 51% in 2024. Before 2021 most of that
-fall came from SJR adding journals. The universities' own move came after.
+Scopus, Elsevier's citation database, and ranks each field by the citations
+its journals receive, in quarters from Q1, the top, to Q4. Of the journal
+articles Peru's universities published from 2015 to 2024, 62% appeared in
+journals SJR did not list that year.
 
 A grade belongs to the journal, not the article. A good article can appear in
 a Q4 journal, and a journal SJR does not list is ungraded, not bad. A grade
 says where an article sits, not what it is worth.
 
-## Articles tripled in a decade
+## The unranked share fell to half in 2024
 
 Peru's universities published 4,570 journal articles in 2015 and 14,204 in
-2024. Most of the growth came before 2021.
+2024. The share of them in journals outside SJR fell from 75% to 51%.
 
-SCImago's
+![Share of each year's journal articles by the journal's place in SCImago's ranking](https://research.rising.sh/peru-universities-journals/shares.svg)
+
+SCImago's own
 [country table](https://www.scimagojr.com/countrysearch.php?country=PE),
-which counts every Scopus document with a Peruvian address, has the same
-shape: 2,177 in 2015 and 11,617 in 2024.
+which counts every Scopus document with a Peruvian address, shows the same
+rise, and a faster one: 5.3 times the 2015 count against 3.1 times for the
+universities' articles in OpenAlex. Scopus-indexed output grew faster than
+output as a whole, which fits the move toward indexed journals.
 
-Articles in journals SJR does not list rose until 2021, to 8,032, then fell to
-7,299 in 2024. The chart shows the Q1 or Q2 band growing every year, to 3,711
-in 2024.
-
-![Journal articles by Peru's universities each year, 2015 to 2024, by the journal's place in SCImago's ranking](https://research.rising.sh/peru-universities-journals/by-grade.svg)
-
-## Before 2021 the growth leaned toward journals outside SJR
+## The yardstick moves, so hold it fixed
 
 SJR's list grows each year, so a falling share outside it can mean either
 that authors changed journals or that SJR added the journals they already
@@ -55,18 +52,20 @@ used. To separate the two, we gave every journal the grade of one fixed year
 in every year.
 
 Against the journals SJR listed in 2015, the share outside SJR barely moved:
-74.9% in 2015 and 69.5% in 2024. Against the 2024 list, the chart shows the
-share rising until 2019, then falling to 51.4% in 2024. Before
-2021, Peru's new articles leaned toward journals that even today's list does
-not hold. After 2021 they turned toward journals it does.
+74.9% in 2015 and 69.5% in 2024. Against the 2024 list, the share rose until
+2019 and has fallen every year since 2021: 62.8% in 2021 to 51.4% in 2024,
+with the steepest fall in the last year. The fall on the fixed list is the
+part that is authors' own choice, not SJR's regrading.
 
 ![Share of articles in journals outside SJR each year, judged by each year's list and by the 2015 and 2024 lists held fixed](https://research.rising.sh/peru-universities-journals/held.svg)
 
-Much of that growth went to journals that had almost no Peruvian authors
-before. The three journals with most Peruvian articles from 2021 to 2024 are
-foreign, and neither SJR nor the Norwegian Register for Scientific Journals
-lists them. Together they published 2 Peruvian articles before 2020 and 1,102
-in 2023.
+## Three unranked journals took much of the growth
+
+Much of the growth outside SJR went to journals that had almost no Peruvian
+authors before. The three journals with most Peruvian articles from 2021 to
+2024 are foreign, and neither SJR nor the Norwegian Register for Scientific
+Journals, another grading list, holds them. Together they published
+2 Peruvian articles before 2020 and 1,102 in 2023.
 
 ![Articles with a Peruvian author each year in Ciencia Latina, Revista de Climatología and Horizontes](https://research.rising.sh/peru-universities-journals/journals.svg)
 
@@ -84,18 +83,9 @@ outside SJR, 13% are in journals in SciELO, the library of Latin American
 journals, and 2% in journals the Norwegian register grades. The rest have no
 grade on either list.
 
-## Since 2021 the growth has gone to ranked journals
+## The rules changed in 2021; the share has fallen every year since
 
-From 2021 to 2024 the universities' articles in Q1 or Q2 journals rose by
-58%, while those outside SJR fell. The share in Q1 or Q2 journals went from
-18.3% to 26.1%.
-
-The fixed lists show this is authors' choice, not SJR's regrading. On the 2024
-list, the share in Q1 or Q2 journals stayed near a fifth from 2015 to 2021,
-then rose to 26.1% in 2024. On the 2021 list it rose too, to 23.1% in 2024.
-
-The rules that reward researchers changed in 2021. In August 2021
-CONCYTEC, Peru's science council, issued a
+In August 2021 CONCYTEC, Peru's science council, issued a
 [new regulation](https://busquedas.elperuano.pe/dispositivo/NL/1987453-1) for
 RENACYT, its register of researchers. It counts only articles in Scopus, Web of
 Science and SciELO, and scores them by quartile: 5 points for a Q1 article and
@@ -105,8 +95,14 @@ which the [university law](https://www.minedu.gob.pe/reforma-universitaria/pdf/l
 sets at half of their pay. Some universities pay per article on the same
 scale: the Universidad Nacional de Ingeniería
 [pays](https://vri.uni.edu.pe/wp-content/uploads/2023/06/RR-1350-2023.pdf) up
-to S/ 10,000 for a Q1 article, far more than for one in SciELO. These rules point
-the same way as the change. The data cannot show that they caused it.
+to S/ 10,000 for a Q1 article, far more than for one in SciELO.
+
+The share in Q1 or Q2 journals did rise from 18.3% of articles in 2021 to
+26.1% in 2024. On the 2024 list held fixed the unranked share fell every
+year after the rule, and more than half of that fall came in 2024 itself.
+An article takes a year or more to go from submission to print, so a fall
+from 2022 on is the timing the rule would produce. The rules point the same
+way as the change. The data cannot show that they caused it.
 
 ## Nearly every large university moved, from very different starting points
 
@@ -124,50 +120,17 @@ The starting points still set the order. From 2021 to 2024 Cayetano Heredia
 placed half its articles in Q1 or Q2 journals. César Vallejo, which published
 more than twice as many articles, placed one in fourteen. Its share outside
 SJR fell, but at 66.1% it is still the highest of the twenty. It placed 30%
-of its articles in its five most-used journals, where PUCP placed 6%.
+of its articles in its five most-used journals, where the Catholic
+University placed 6%.
 
 Being private or public explains little of the gap. From 2021 to 2024
 licensed private universities placed 26% of their articles in Q1 or Q2
 journals and public ones 19.5%. The spread inside each group is far wider.
 
-## Who cites the articles
-
-Citations are the usual test of whether research is read. But a count of
-citations depends on which citations you count.
-
-OpenAlex, an open catalogue of scholarly works, marks an article as among the
-world's 10% most cited for its field and year, counting every work that cites
-it. By that count César Vallejo leads Peru, with 23.4% of its articles in the
-world's top 10%. The Leiden Ranking builds the same measure from the same
-catalogue but counts only citations from core journals, the international
-journals that cite and are cited by one another. By that count César Vallejo
-has 4.5%, and San Ignacio de Loyola and Cayetano Heredia lead. The chart
-shows both counts for each university.
-
-![Share of each university's articles among the world's 10% most cited, counting every citation and counting only core citations](https://research.rising.sh/peru-universities-journals/top10.svg)
-
-The gap comes from who does the citing. We drew samples of each university's
-articles and looked up the works that cite them. 69% of the works citing
-Cayetano Heredia's articles are in core journals; for César Vallejo it is 9%.
-
-![Share of the works citing each university's articles that appear in core journals](https://research.rising.sh/peru-universities-journals/citing.svg)
-
-Much of the rest are theses. Peruvian universities deposit their students'
-theses in open repositories, and OpenAlex counts a thesis as a citing work.
-Theses are 27% of the works citing César Vallejo's articles and 4% of those
-citing Cayetano Heredia's. A quarter of the works citing César Vallejo carry
-its own affiliation; at the other nine universities it is a small share.
-
-## What it means
-
-A total of articles or of citations rewards volume wherever it appears.
-Peru's universities tripled their volume in a decade, and the fastest years,
-before 2021, leaned toward journals no list grades. That is the part of the
-record a count hides. Since 2021 the direction has turned: the growth now goes
-to ranked journals, and most large universities have moved with it. How many
-articles each university publishes, and how that sets its place in the global
-rankings, is the subject of
-[How much Peru's universities publish](../peru-universities-rankings/README.md).
+So Peru's universities publish far more than they did, and every year since
+2021 a growing share of it reaches journals the rankings list. Whether the
+articles are read is a different question, one of citation counts, which
+[the rankings article](../peru-universities-rankings/README.md) takes up.
 
 ## Method
 
@@ -183,12 +146,6 @@ rankings, is the subject of
   year.
 - **Largest universities** are the twenty with most articles from 2021 to
   2024.
-- **Top 10%.** The OpenAlex share uses its own flag. The Leiden share is the
-  Leiden Ranking's value, which uses core publications, citations from core
-  journals and fractional counting.
-- **Citing works.** For each of ten universities we drew three random samples
-  of 100 articles and looked up the works that cite them. The whiskers span
-  the three samples.
 
 ## Limits
 
@@ -202,9 +159,6 @@ rankings, is the subject of
 - **Fixed lists.** A journal that left Scopus before 2024 counts as outside
   SJR on the 2024 list in every year, and a journal SJR added after 2015
   counts as outside on the 2015 list.
-- **Top 10%.** OpenAlex and Leiden also differ in field classification and
-  publication set, so the gap has more than one cause.
-- **Samples.** A few highly cited articles move a sample of 100 a lot.
 - **Years.** OpenAlex is still adding 2025 articles.
 
 ## Reproduce
@@ -217,7 +171,8 @@ rankings, is the subject of
 
 The university register, `output.csv` and the Leiden file come from
 [the rankings article's folder](../peru-universities-rankings/README.md),
-whose Reproduce section lists their sources.
+whose Reproduce section lists their sources. `citing.csv` feeds that
+article's charts too.
 [`peru_universities_journals.py`](peru_universities_journals.py) reads the
 files and writes this article's charts and [`numbers.json`](numbers.json),
 which holds every figure quoted here. It reads no network.

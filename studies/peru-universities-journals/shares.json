@@ -1,148 +1,150 @@
 {
  "kind": "line",
- "title": "Peru's universities published more than 5 times as many articles in top-ranked journals in 2024 as in 2015",
- "subtitle": "Journal articles a year by a Peruvian university, by the journal's place in its field on SCImago's ranking (SJR) that year: top half (Q1 or Q2), bottom half, or not ranked",
+ "title": "The share in unranked journals fell to 51% in 2024",
+ "subtitle": "Share of each year's journal articles by a Peruvian university, by the journal's place in its field on SCImago's ranking (SJR) that year: top half (Q1 or Q2), bottom half, or not ranked",
  "source": "OpenAlex, fetched 2026-12-08 (CC0); SCImago Journal Rank",
- "unit": "articles",
+ "unit": "%",
  "decimals": 0,
  "x": {
   "kind": "period"
  },
  "series": [
   {
+   "label": "Unranked",
+   "points": [
+    {
+     "x": "2015",
+     "y": 74.9
+    },
+    {
+     "x": "2016",
+     "y": 74.3
+    },
+    {
+     "x": "2017",
+     "y": 70.7
+    },
+    {
+     "x": "2018",
+     "y": 69.2
+    },
+    {
+     "x": "2019",
+     "y": 67.4
+    },
+    {
+     "x": "2020",
+     "y": 59.8
+    },
+    {
+     "x": "2021",
+     "y": 62.6
+    },
+    {
+     "x": "2022",
+     "y": 59.3
+    },
+    {
+     "x": "2023",
+     "y": 55.5
+    },
+    {
+     "x": "2024",
+     "y": 51.4
+    }
+   ]
+  },
+  {
    "label": "Top half",
    "points": [
     {
      "x": "2015",
-     "y": 685
+     "y": 15.0
     },
     {
      "x": "2016",
-     "y": 808
+     "y": 15.3
     },
     {
      "x": "2017",
-     "y": 903
+     "y": 16.1
     },
     {
      "x": "2018",
-     "y": 1166
+     "y": 18.0
     },
     {
      "x": "2019",
-     "y": 1417
+     "y": 16.6
     },
     {
      "x": "2020",
-     "y": 1829
+     "y": 18.2
     },
     {
      "x": "2021",
-     "y": 2348
+     "y": 18.3
     },
     {
      "x": "2022",
-     "y": 2742
+     "y": 20.8
     },
     {
      "x": "2023",
-     "y": 3299
+     "y": 23.9
     },
     {
      "x": "2024",
-     "y": 3711
+     "y": 26.1
     }
-   ]
+   ],
+   "context": true
   },
   {
    "label": "Bottom half",
    "points": [
     {
      "x": "2015",
-     "y": 464
+     "y": 10.2
     },
     {
      "x": "2016",
-     "y": 547
+     "y": 10.4
     },
     {
      "x": "2017",
-     "y": 739
+     "y": 13.2
     },
     {
      "x": "2018",
-     "y": 828
+     "y": 12.8
     },
     {
      "x": "2019",
-     "y": 1355
+     "y": 15.9
     },
     {
      "x": "2020",
-     "y": 2218
+     "y": 22.1
     },
     {
      "x": "2021",
-     "y": 2447
+     "y": 19.1
     },
     {
      "x": "2022",
-     "y": 2618
+     "y": 19.9
     },
     {
      "x": "2023",
-     "y": 2849
+     "y": 20.6
     },
     {
      "x": "2024",
-     "y": 3194
+     "y": 22.5
     }
-   ]
-  },
-  {
-   "label": "Unranked",
-   "points": [
-    {
-     "x": "2015",
-     "y": 3421
-    },
-    {
-     "x": "2016",
-     "y": 3912
-    },
-    {
-     "x": "2017",
-     "y": 3969
-    },
-    {
-     "x": "2018",
-     "y": 4480
-    },
-    {
-     "x": "2019",
-     "y": 5741
-    },
-    {
-     "x": "2020",
-     "y": 6011
-    },
-    {
-     "x": "2021",
-     "y": 8032
-    },
-    {
-     "x": "2022",
-     "y": 7797
-    },
-    {
-     "x": "2023",
-     "y": 7664
-    },
-    {
-     "x": "2024",
-     "y": 7299
-    }
-   ]
+   ],
+   "context": true
   }
  ]
 }
