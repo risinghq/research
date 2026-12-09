@@ -50,15 +50,17 @@ PRICES = {
     "PN01273PM": "All items",
     "PN09822PM": "Food and drink",
 }
-# The weeks around each strong warming of the Niño 1+2 region since 1981, to
-# find each one's peak.
+# The weeks around each strong warming since 1981, to find each one's peak.
+# 2015-16 warmed the central Pacific, not the coast.
 EPISODES = {
     "1982-83": ("1982-06-01", "1983-12-31"),
     "1997-98": ("1997-03-01", "1998-08-31"),
+    "2015-16": ("2015-01-01", "2016-06-30"),
     "2017": ("2017-01-01", "2017-06-30"),
     "2023": ("2023-02-01", "2024-03-31"),
     "2026": ("2026-01-01", "2027-12-31"),
 }
+COASTAL = ("1982-83", "1997-98", "2017", "2023")
 _WEEK = re.compile(r"^\s*(\d{2}[A-Z]{3}\d{4})")
 _NUMBER = re.compile(r"-?\d+\.\d")
 
@@ -136,40 +138,63 @@ def sea_title(coast: Values) -> str:
 def gdp_title(gdp: Mapping[str, Values]) -> str:
     month, primary = gdp["Primary sectors"][-1]
     rest = dict(gdp["Non-primary sectors"])[month]
-    if (primary >= 0) != (rest >= 0):
-        verb, other = ("grew", "shrank") if primary >= 0 else ("shrank", "grew")
-        return f"Farming, fishing and mining {verb} while the rest of Peru's economy {other}"
-    return f"Farming, fishing and mining {moved(primary, 'grew', 'shrank')} in a year"
+    return (
+        f"In the year to {figures.month_label(month)}, Peru's primary sectors "
+        f"{moved(primary, 'grew', 'shrank')} and the rest of the economy "
+        f"{moved(rest, 'grew', 'shrank')}"
+    )
 
 
 def fishing_title(fishing: Values) -> str:
     month, value = fishing[-1]
     worst_month, worst = min(since(fishing, f"{month[:4]}-01"), key=lambda t: t[1])
     if worst_month == month or worst >= 0:
-        return f"Fishing output {moved(value, n=0)} in a year"
-    if value >= 0:
         return (
-            f"Fishing has recovered from a {abs(worst):.0f}% fall in "
-            f"{figures.month_label(worst_month)}"
+            f"Fishing output {moved(value, n=0)} in the year to "
+            f"{figures.month_label(month)}"
         )
-    return f"Fishing output is still {abs(value):.0f}% below a year before"
+    return (
+        f"Fishing output in {figures.month_label(worst_month)} was "
+        f"{abs(worst):.0f}% below a year before, its worst month of the year"
+    )
 
 
 def prices_title(prices: Mapping[str, Values]) -> str:
-    month, food = prices["Food and drink"][-1]
-    everything = dict(prices["All items"])[month]
-    if food > everything:
-        return "Food prices in Lima are rising faster than prices overall"
-    return f"Food prices in Lima {moved(food)} in a year"
+    food = prices["Food and drink"]
+    everything = dict(prices["All items"])
+    month, latest = food[-1]
+    first = None
+    for x, y in reversed(food):
+        if x not in everything or y <= everything[x]:
+            break
+        first = x
+    if first is None:
+        return (
+            f"Food prices in Lima {moved(latest)} in the year to "
+            f"{figures.month_label(month)}, no faster than prices overall"
+        )
+    return (
+        "Food prices in Lima have risen faster than prices overall since "
+        f"{figures.month_label(first)}"
+    )
 
 
-def jobs_title(change: Values) -> str:
-    month, value = change[-1]
-    low_month, low = min(change, key=lambda t: t[1])
-    if value >= 0 and low < 0 and low_month != month:
-        return f"Farms are adding jobs again after the losses of {low_month[:4]}"
-    more = "more" if value >= 0 else "fewer"
-    return f"Farms declared {abs(round(value, -2)):,.0f} {more} jobs than a year before"
+def year_after(change: Values, peak: str) -> Values:
+    """The twelve months after the month of `peak`."""
+    return [(x, y) for x, y in change if x > peak[:7]][:12]
+
+
+def jobs_title(change: Values, peak: str | None) -> str:
+    after = year_after(change, peak) if peak else []
+    if peak is None or not after:
+        _, value = change[-1]
+        more = "more" if value >= 0 else "fewer"
+        return f"Farms declared {abs(round(value, -2)):,.0f} {more} jobs than a year before"
+    falls = sum(1 for _, y in after if y < 0)
+    return (
+        f"Farm jobs fell in {falls} of the {len(after)} months after the "
+        f"{peak[:4]} coastal El Niño peaked"
+    )
 
 
 def sea_chart(
@@ -193,8 +218,13 @@ def sea_chart(
         marks=[
             {"x": x, "label": f"{name}, {y:+.1f}°C"}
             for name, (x, y) in top.items()
-            if name != "2026"
+            if name in COASTAL
         ],
+        references={
+            "Coast's record before 2026": max(
+                y for name, (_, y) in top.items() if name in COASTAL
+            )
+        },
     )
 
 
@@ -210,11 +240,11 @@ def growth_chart(
     )
 
 
-def jobs_chart(change: Values) -> dict[str, object]:
+def jobs_chart(change: Values, peak: str | None) -> dict[str, object]:
     return figures.chart(
         "columns",
         figures.Style(
-            jobs_title(change),
+            jobs_title(change, peak),
             "Farm jobs in Peru declared by employers, change on the same month a "
             "year before, thousands",
             sunat.PAYROLL_SOURCE,
@@ -223,6 +253,26 @@ def jobs_chart(change: Values) -> dict[str, object]:
         ),
         figures.Axis("month"),
         [{"label": "Farming", "points": points([(x, y / 1000) for x, y in change])}],
+        marks=[{"x": peak[:7], "label": f"{peak[:4]} coastal El Niño peaks"}]
+        if peak
+        else [],
+    )
+
+
+def fishing_chart(fishing: Values) -> dict[str, object]:
+    return figures.chart(
+        "columns",
+        figures.Style(
+            fishing_title(fishing),
+            "Real output of Peru's fishing sector, percent change on the same "
+            "month a year before",
+            BCRP,
+            "%",
+            1,
+        ),
+        figures.Axis("month"),
+        [{"label": "Fishing", "points": points(since(fishing, "2025-01"))}],
+        marks=[{"x": "2026-05", "label": "Anchoveta fishing halted, 12 May"}],
     )
 
 
@@ -265,19 +315,13 @@ def run(client: bcrp.BcrpClient, http: httpx2.Client, out: Path) -> dict[str, ob
             {k: since(v, "2015-01") for k, v in lead(gdp, "Primary sectors").items()},
             "2022-01",
         ),
-        "primary": growth_chart(
-            fishing_title(primary["Fishing"]),
-            "Real output of Peru's primary sectors, percent change on the same "
-            "month a year before",
-            {k: since(v, "2015-01") for k, v in lead(primary, "Fishing").items()},
-            "2022-01",
-        ),
-        "farm-jobs": jobs_chart(farm),
+        "fishing": fishing_chart(primary["Fishing"]),
+        "farm-jobs": jobs_chart(farm, top["2023"][0] if "2023" in top else None),
         "prices": growth_chart(
             prices_title(prices),
             "Consumer prices in Lima, percent change on the same month a year before",
             {k: since(v, "2015-01") for k, v in lead(prices, "Food and drink").items()},
-            "2022-01",
+            "2025-01",
         ),
     }
     for name, value in charts.items():
@@ -293,7 +337,7 @@ def run(client: bcrp.BcrpClient, http: httpx2.Client, out: Path) -> dict[str, ob
         "coast_weeks_of_2026_above_1983_peak": sum(
             1 for x, y in coast if x >= "2026" and y > top["1982-83"][1]
         ),
-        "episode_peaks_c": top,
+        "episode_peaks_c": {label: peaks(v) for label, v in weekly.items()},
         "gdp_growth_pct_2026": {
             k: rounded(since(v, "2026-01")) for k, v in gdp.items()
         },

@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Food prices in Lima are rising faster than prices overall",
+ "title": "Food prices in Lima have risen faster than prices overall since October 2026",
  "subtitle": "Consumer prices in Lima, percent change on the same month a year before",
  "source": "BCRP, BCRPData",
  "unit": "%",
@@ -1164,5 +1164,5 @@
    ]
   }
  ],
- "view": "2022-01"
+ "view": "2025-01"
 }
