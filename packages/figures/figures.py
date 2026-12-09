@@ -80,11 +80,13 @@ def day_label(day: date | str, *, year: bool = True) -> str:
 
 
 def times(ratio: float) -> str:
-    """A ratio as a whole multiple a reader can hold: 7.7 as "nearly 8 times"."""
+    """A ratio as a whole multiple a reader can hold: 7.7 as "nearly 8 times",
+    2.2 as "more than twice"."""
     whole = round(ratio)
+    multiple = "twice" if whole == 2 else f"{whole} times"
     if abs(ratio - whole) < 0.05:
-        return f"{whole} times"
-    return f"{'nearly' if ratio < whole else 'more than'} {whole} times"
+        return multiple
+    return f"{'nearly' if ratio < whole else 'more than'} {multiple}"
 
 
 def x_value(value: object, kind: XKind) -> str | float:

@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "The firms trading on the BVL went from 26 in 2016 to 19 in 2026",
- "subtitle": "Firms per year",
+ "title": "The Lima exchange has 7 fewer brokerage firms trading than in 2016",
+ "subtitle": "Brokerage firms with any trading in the year",
  "source": "SMV open data API (mvnet.smv.gob.pe), amounts traded by each SAB.",
  "unit": "",
  "decimals": 0,

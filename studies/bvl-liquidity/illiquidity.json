@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "Trading moved BVL prices most in 2002 and least in 2007",
- "subtitle": "Log illiquidity against the mean month. Higher means the same amount traded moves the price more.",
+ "title": "A trade moved Lima prices nearly 7 times as far in 2002 as in 2007",
+ "subtitle": "How far a trade of a given size moves a stock's price, against the average month, on a log scale: 0.7 means twice as far. Higher means a thinner market.",
  "source": "SMV open data API (mvnet.smv.gob.pe), BVL daily quotes.",
  "unit": "",
  "decimals": 2,

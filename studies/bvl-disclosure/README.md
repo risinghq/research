@@ -31,7 +31,7 @@ Luz del Sur is rare.
 The move peaks on the day after the filing. Many filings come after the
 session closes, and a thin stock may not trade until a day later.
 
-![A filing's abnormal move peaks on day 1, at 1.35% against 1.13% on placebo days](https://research.rising.sh/bvl-disclosure/abs-return-profile.svg)
+![Average size of a stock's move on each day around a filing against ordinary days, peaking the day after](https://research.rising.sh/bvl-disclosure/abs-return-profile.svg)
 
 The traded amount tells the same story. It stays at its ordinary level until
 the filing, then rises.
@@ -59,7 +59,7 @@ One pattern looks like a leak and is not. Stocks trade on more days around a
 filing than on ordinary days, but the gap is already there ten days before.
 Weeks with a filing are busier weeks, not weeks in which news builds up.
 
-![Already on day -10, 45% of stocks with a filing trade, against 39% on placebo days](https://research.rising.sh/bvl-disclosure/traded-profile.svg)
+![Share of stocks that trade on each day around a filing against ordinary days, higher even ten days before](https://research.rising.sh/bvl-disclosure/traded-profile.svg)
 
 ## Since 2014, firms file on the day of the decision
 
@@ -70,7 +70,7 @@ of 2014 (Resolución SMV 005-2014-SMV/01, in force from 1 July 2014) made the
 day the event occurs or becomes known the latest filing date. Since 2015, 91%
 or more are filed the same day.
 
-![Since 2015 at least 91% of filings are made on the day of the decision](https://research.rising.sh/bvl-disclosure/filing-gap.svg)
+![Yearly share of filings made on the day of the decision, near the top since 2015](https://research.rising.sh/bvl-disclosure/filing-gap.svg)
 
 Same-day filings carry the whole price effect. Filings made a day late show no
 reaction that separates from zero, and no run-up either.

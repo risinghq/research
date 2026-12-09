@@ -42,6 +42,7 @@ DUE_OFFSETS = range(-20, 11)
 # A group with fewer events gets a count and no estimates.
 MIN_EVENTS = 30
 RULE_FROM = pd.Timestamp("2014-07-01")
+ORDINALS = {1: "first", 2: "second", 3: "third", 4: "fourth"}
 ISSUER = "EMPRESAS EMISORAS"
 
 # Peru's national holidays as (month, day, first year). Holy Thursday and Good
@@ -318,29 +319,31 @@ def _figures(
         "lag",
         {"Median days after quarter end": by_quarter["median_lag"]},
         figures.Style(
-            f"Since mid-2014 the median issuer has filed {lag[~fourth].mode()[0]:.0f}"
-            f" days after a quarter ends and {lag[fourth].mode()[0]:.0f} after the"
-            " fourth",
-            "Median days from the end of the fiscal quarter to the filing,"
-            " individual statements",
+            f"Since the 2014 rule the typical company has filed "
+            f"{lag[~fourth].mode()[0]:.0f} days after a quarter, the last day allowed",
+            "Median days from the end of the quarter to the filing, individual"
+            " statements. The fourth quarter's limit is 45 days.",
             STATEMENTS_SOURCE,
             unit="days",
         ),
         quarter,
         marks=rule,
+        references={"Limit": 30, "Limit, fourth quarter": 45},
     )
+    worst_quarter = ends[worst].to_period("Q")
     figures.lines(
         out,
         "due-day",
         {
+            "Filed late": by_quarter["late"] * 100,
             "Filed on the due day": by_quarter["on_due_day"] * 100,
-            "Filed after it": by_quarter["late"] * 100,
         },
         figures.Style(
-            f"{by_quarter['late'].iloc[worst]:.1%} of {ends[worst].to_period('Q')}"
-            " statements came after the ordinary limit, the most of any quarter",
-            "Percent of individual statements. The due day is the SMV limit,"
-            " moved past closed days.",
+            f"{by_quarter['late'].iloc[worst]:.0%} of statements for the "
+            f"{ORDINALS[worst_quarter.quarter]} quarter of {worst_quarter.year} "
+            "came late, the most of any quarter",
+            "Percent of individual statements. The due day is the SMV's limit,"
+            " moved past closed days; late is after it.",
             STATEMENTS_SOURCE,
             unit="%",
             decimals=1,
@@ -353,9 +356,9 @@ def _figures(
         "filing-day",
         shares * 100,
         figures.Style(
-            f"Since July 2014 the most common filing day is {busiest_day}, with"
-            f" {shares.max():.1%} of statements",
-            "Percent of individual statements by calendar day; 0 is the due day",
+            f"Companies file on {busiest_day} more than on any other day",
+            "Percent of individual statements since July 2014 by calendar day; 0"
+            " is the due day, the last day allowed",
             STATEMENTS_SOURCE,
             unit="%",
             decimals=1,
@@ -382,10 +385,12 @@ def _figures(
         "drift",
         {f"{name.capitalize()} news": path for name, path in paths.items()},
         figures.Style(
-            f"By day {offsets[-1]} stocks with good earnings news end {gap:.1f}"
-            " points above those with bad news",
-            "Cumulative from the close of day -6, by tercile of the change in"
-            " net income from a year before, over assets",
+            f"Stocks with good earnings news end {gap:.0f} points above those with"
+            " bad news",
+            f"Average return in percent from the close of day {SPAN[0] - 1} to"
+            f" day {offsets[-1]} in market days (day 0 is the filing), for the"
+            " third of filings with the best, middle and worst change in net"
+            " income from a year before, scaled by assets",
             EVENTS_SOURCE,
             unit="%",
             decimals=2,

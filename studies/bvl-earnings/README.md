@@ -17,7 +17,7 @@ after the fourth.
 
 Once the results are out, prices do not settle in a day. Stocks with good
 earnings news beat those with bad news by 2.15% on the filing day and the
-next. Over the following two months the gap widens by another 3.84%.
+next. Over the following three months the gap widens by another 3.84%.
 
 ## Most issuers file on the due day
 
@@ -25,14 +25,14 @@ The SMV publishes a summary of each statement, with the day it registered it:
 19,694 individual statements from 384 issuers, 2002 to 2026. Their median lag
 has held at the limit since the 2014 rule.
 
-![Since mid-2014 the median issuer has filed 30 days after a quarter ends and 45 after the fourth](https://research.rising.sh/bvl-earnings/lag.svg)
+![Median days from quarter end to filing, by quarter, sitting on the 30-day and 45-day limit lines since 2014](https://research.rising.sh/bvl-earnings/lag.svg)
 
 Since July 2014, 31.3% of statements came on the due day and 10.6% on the
 calendar day before. Only 6.7% came late: 1.2% the day after, and each later
 day 0.1% to 0.2%. Issuers whose shares trade wait for the due day more often
 (35.7%) than those with only bonds or other securities (26.1%).
 
-![Since July 2014 the most common filing day is the due day, with 31.3% of statements](https://research.rising.sh/bvl-earnings/filing-day.svg)
+![Share of statements by day relative to the due day, with a tall bar at the due day](https://research.rising.sh/bvl-earnings/filing-day.svg)
 
 Before 2017 the share on the due day swings, because issuers read the 30-day
 limit differently. From 2012 to 2015, 38% to 51% of second- and third-quarter
@@ -46,7 +46,7 @@ against the ordinary limit, 64.8% of first-quarter and 52.8% of second-quarter
 statements came late. In the other quarters since 2017, 0.5% to 11% did, apart
 from 19% in 2022Q1.
 
-![64.8% of 2020Q1 statements came after the ordinary limit, the most of any quarter](https://research.rising.sh/bvl-earnings/due-day.svg)
+![Share of each quarter's statements filed late and on the due day, with a spike in late filings in early 2020](https://research.rising.sh/bvl-earnings/due-day.svg)
 
 ## Prices take the news over weeks
 
@@ -62,7 +62,7 @@ differ, by +0.25%, a gap that cannot be told from zero. So the news does not
 reach prices early. But it does not finish reaching them on the day either:
 after day 1 the gap keeps widening.
 
-![By day 60 stocks with good earnings news end 6.6 points above those with bad news](https://research.rising.sh/bvl-earnings/drift.svg)
+![Average return after a filing for good, middle and bad earnings news, with the good-news line pulling away from the bad](https://research.rising.sh/bvl-earnings/drift.svg)
 
 | Window        | Good less bad | 95% interval |
 | ------------- | ------------: | ------------ |

@@ -31,7 +31,7 @@ The index is the Peru General, under three names: the IGBVL to April 2015, the
 S&P/BVL Peru General to August 2025 and the MSCI NUAM Peru General after it.
 The chart marks each event with its number in the table.
 
-![The Peru General index through 15 elections, removals and resignations since 2011](https://research.rising.sh/bvl-politics/index-events.svg)
+![Weekly Peru General index since 2010, with numbered marks at each political event](https://research.rising.sh/bvl-politics/index-events.svg)
 
 | #   | Day 0      | Event                         | Day 0  | Days 0 to +5 |
 | --: | ---------- | ----------------------------- | -----: | -----------: |
@@ -58,7 +58,7 @@ Both columns are abnormal log returns, net of copper.
 The three largest day-0 moves came after elections: the 2011 runoff, the 2016
 first round and the 2021 runoff.
 
-![The largest day-0 moves net of copper followed the 2011 runoff, 2016 first round and 2021 runoff](https://research.rising.sh/bvl-politics/day0-abnormal.svg)
+![Each event's one-day move net of copper, with whiskers, the longest bars at elections](https://research.rising.sh/bvl-politics/day0-abnormal.svg)
 
 The 2011 runoff was −13.6% net of copper, and the week from day 0 to day +5
 summed to only −3.4%. The 2016 first round went the other way: +8.4%, the 12th
@@ -73,7 +73,7 @@ the week, and the 2026 runoff gave it back, with +8.5%.
 The 2021 runoff did both. It fell 8.3% on the day and kept falling, to 13.0%
 over the week.
 
-![Over days 0 to +5 the index fell 13.0% net of copper after the 2021 runoff, the largest move of the week](https://research.rising.sh/bvl-politics/car.svg)
+![Each event's six-session move net of copper, with whiskers, the longest bar at the 2021 runoff](https://research.rising.sh/bvl-politics/car.svg)
 
 ## Removals and resignations mostly do not
 
@@ -95,7 +95,7 @@ against the dollar after the 2016 first round, its largest day-0 move. It
 weakened most after the 2021 runoff (2.7%) and the 2020 removal of Vizcarra
 (1.2%).
 
-![The sol's largest day-0 move followed the 2016 first round: it strengthened 3.2% against the dollar](https://research.rising.sh/bvl-politics/sol-day0.svg)
+![Each event's one-day change in the sol against the dollar, the longest bar at the 2016 first round](https://research.rising.sh/bvl-politics/sol-day0.svg)
 
 An election decides who governs for five years. A removal hands office to a
 successor that the constitution names in advance. Investors priced the first

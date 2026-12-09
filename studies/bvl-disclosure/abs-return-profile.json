@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "A filing's abnormal move peaks on day 1, at 1.35% against 1.13% on placebo days",
- "subtitle": "Mean absolute abnormal return. Day 0 is the first market day on or after the filing date.",
+ "title": "The day after a filing, stocks move 20% more than on an ordinary day",
+ "subtitle": "Average size of the price move net of the market, up or down. Day 0 is the first market day on or after the filing date.",
  "source": "SMV open data API (mvnet.smv.gob.pe), BVL daily quotes, SMV material-event filings from 2010.",
  "unit": "%",
  "decimals": 2,

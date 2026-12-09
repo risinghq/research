@@ -1,7 +1,7 @@
 {
  "kind": "columns",
- "title": "Since July 2014 the most common filing day is the due day, with 31.3% of statements",
- "subtitle": "Percent of individual statements by calendar day; 0 is the due day",
+ "title": "Companies file on the due day more than on any other day",
+ "subtitle": "Percent of individual statements since July 2014 by calendar day; 0 is the due day, the last day allowed",
  "source": "SMV open data API, quarterly statements.",
  "unit": "%",
  "decimals": 1,
@@ -13,7 +13,7 @@
  },
  "series": [
   {
-   "label": "Since July 2014 the most common filing day is the due day, with 31.3% of statements",
+   "label": "Companies file on the due day more than on any other day",
    "points": [
     {
      "x": -20,

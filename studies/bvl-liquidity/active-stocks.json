@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "The local stocks that traded fell from 239 in 1996 to 100 in 2025",
- "subtitle": "Stocks",
+ "title": "The number of Peruvian stocks that trade has fallen by 58% since 1996",
+ "subtitle": "Local stocks that traded at least once in the year",
  "source": "SMV open data API (mvnet.smv.gob.pe), BVL daily quotes.",
  "unit": "stocks",
  "decimals": 0,

@@ -1,7 +1,7 @@
 {
  "kind": "bars",
- "title": "The sol's largest day-0 move followed the 2016 first round: it strengthened 3.2% against the dollar",
- "subtitle": "Log change on the first session after the news; positive is a weaker sol",
+ "title": "The sol strengthened 3.2% against the dollar after the 2016 first round, its largest one-day move",
+ "subtitle": "Percent change on the first session after the news; above zero is a weaker sol",
  "source": "SMV API (BVL index levels), BCRP API (sol per dollar, copper).",
  "unit": "%",
  "decimals": 2,
@@ -10,7 +10,7 @@
  },
  "series": [
   {
-   "label": "The sol's largest day-0 move followed the 2016 first round: it strengthened 3.2% against the dollar",
+   "label": "The sol strengthened 3.2% against the dollar after the 2016 first round, its largest one-day move",
    "points": [
     {
      "x": "1. 2011 first round",
