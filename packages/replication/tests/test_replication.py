@@ -96,3 +96,27 @@ def test_a_value_matched_within_the_year_is_not_news() -> None:
     points = _months(*[1] * 12, 9, 5, 8)
 
     assert replication.since(points, "highest", high=True) is None
+
+
+def test_a_context_series_is_drawn_grey_beside_the_latest_estimate() -> None:
+    points = _months(1, None, 3)
+    chart = replication.Chart(
+        "demo",
+        "line",
+        "Title",
+        "Subtitle",
+        "$",
+        2,
+        "Source",
+        context=(("Prices overall", _months(1, 1.5, 2)),),
+    )
+    original = replication.Original("Axios", "2026-01-01", {"2024-01": 1})
+
+    file = replication.chart_file(chart, points, original)
+
+    series = file["series"]
+    assert isinstance(series, list)
+    assert [s["label"] for s in series] == ["Latest estimate", "Prices overall"]
+    assert "context" not in series[0]
+    assert series[1]["context"] is True
+    assert [p["y"] for p in series[1]["points"]] == [1, 1.5, 2]

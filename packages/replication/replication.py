@@ -60,7 +60,8 @@ class Original:
 @dataclass(frozen=True)
 class Chart:
     """How a replication's series is drawn. `name` is the chart file's stem;
-    `references` are labelled lines on the value scale."""
+    `references` are labelled lines on the value scale; `context` are series
+    drawn grey behind the latest estimate, each a label and its points."""
 
     name: str
     kind: Literal["columns", "line"]
@@ -70,6 +71,7 @@ class Chart:
     decimals: int
     source: str
     references: tuple[tuple[str, float], ...] = ()
+    context: tuple[tuple[str, Sequence[Point]], ...] = ()
 
 
 def spoken(value: str) -> str:
@@ -217,7 +219,17 @@ def chart_file(
             chart.title, chart.subtitle, chart.source, chart.unit, chart.decimals
         ),
         figures.Axis("quarter" if _QUARTER.match(points[0].period) else "month"),
-        [{"label": "Latest estimate", "points": latest}],
+        [
+            {"label": "Latest estimate", "points": latest},
+            *(
+                {
+                    "label": label,
+                    "context": True,
+                    "points": [{"x": p.period, "y": p.value} for p in drawn],
+                }
+                for label, drawn in chart.context
+            ),
+        ],
         references=dict(chart.references) or None,
         view=min(original.values),
         compare={
