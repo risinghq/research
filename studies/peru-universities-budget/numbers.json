@@ -1,5 +1,4 @@
 {
-  "latest_month": "2026-11",
   "universities": 65,
   "unmsm": {
     "2012": {
@@ -109,6 +108,19 @@
     "2024": 5096451569,
     "2025": 4997072184,
     "2026": 4699167815
+  },
+  "opening_change": {
+    "Pay": 71020725,
+    "Pensions": 22682794,
+    "Goods and services": -95586186,
+    "Donations": -155056,
+    "Other spending": 20557084,
+    "Investment": -272928660
+  },
+  "pim_change": {
+    "Treasury": -271819902,
+    "Investment": -526795744,
+    "added_in_year": 700310544
   },
   "all_execution_pct": {
     "2012": 70.1,
@@ -470,10 +482,5 @@
   "daily_against_zip_devengado": {
     "daily": 6967055836,
     "zip": 6967056652
-  },
-  "unmsm_pace_through": "Oct",
-  "unmsm_pace_pct": {
-    "2025": 72.7,
-    "2026": 72.6
   }
 }

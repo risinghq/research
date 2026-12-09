@@ -1,5 +1,5 @@
 ---
-summary: The money Peru's government gives its public universities from general revenue fell by S/ 298 million for 2026, after nearly tripling from 2012 to 2024. The universities now spend most of their budgets, but leave a quarter of their investment money unspent.
+summary: The money Peru's Treasury gives its public universities fell S/ 298 million for 2026, a second fall in a row. The cut did not land on pay, which grew anyway; it landed on investment, down 16%.
 topic: peru-universities
 status: live
 published: 2026-11-21
@@ -8,21 +8,22 @@ data: 2026-11-20
 
 # The government cut its funding of Peru's public universities for 2026
 
-San Marcos, Peru's oldest university, has more money for 2026 than for 2025:
-its opening budget rose S/ 6.5 million, to S/ 678 million. Yet it has less
-for goods and services and less for investment. Pay rose S/ 19.4 million and
-took the whole increase and more. The table below shows each group.
+La Molina, Peru's agricultural university, has S/ 35 million less for 2026
+than for 2025. Its budget to build and equip fell 40%, to S/ 36 million.
+Pay at La Molina barely moved.
 
-San Marcos' total still rose. Across Peru's public universities, the money the
-Treasury puts in their opening budget fell S/ 298 million in 2026, to
-S/ 4,699 million. It had nearly tripled from 2012 to a peak of
-S/ 5,096 million in 2024, and 2026 is the second fall in a row.
+La Molina's is the largest cut of any public university, but not the only
+one. For 2026 the Treasury put S/ 298 million less into the universities'
+opening budgets than for 2025, a fall of 6% to S/ 4,699 million. It is the
+second fall in a row: Treasury money nearly tripled from 2012 to a peak of
+S/ 5,096 million in 2024 and has shrunk since.
 
-The cut comes as the universities spend more of what they get. In 2025 they
-spent 90% of their budgets, the most since the data begin in 2012. Investment
-is the exception: they spent three quarters of their investment budgets.
+The cut did not land evenly. Pay, which universities must raise as salaries
+and staffing grow, kept rising. So did pensions. What absorbed the cut was
+investment: buildings, laboratories and equipment, down 16% across all
+public universities, and goods and services, down 6%.
 
-## Where the money comes from
+## The Treasury gives most of each university's money
 
 Each year Congress passes the budget law by 30 November for the year after:
 [Law 32185](https://mef.gob.pe/contenidos/presu_publ/anexos/ppto2025/Ley_N_32185-LeydePpto2025.pdf)
@@ -36,36 +37,35 @@ universities' opening budget for 2026. Fees and other revenue the
 universities collect themselves made up 16%, and mining canon and royalties
 13%.
 
-## The Treasury's part fell two years running
+## Treasury money fell for the second year running
 
 ![Treasury money in public universities' opening budgets, 2012 to 2026](https://research.rising.sh/peru-universities-budget/ordinary.svg)
 
-The 2026 figure is still above any year before 2024. The fall of the last two
-years undid a third of the 2024 jump.
+The 2026 figure is still above any year before 2024. The two falls since the
+peak have undone a third of the 2024 jump.
 
-## They spend more of what they get, except on investment
+## The cut landed on investment, not pay
 
-Public universities spent 70% of their budget after changes in 2012 and 90%
-in 2025. Most large universities spent nine tenths or more. San Marcos spent
-95%.
+Across all public universities, the 2026 opening budgets moved like this:
 
-![Share of the 2025 budget spent by the 20 largest public universities](https://research.rising.sh/peru-universities-budget/execution.svg)
+![Change in the opening budget from 2025 to 2026 by spending group](https://research.rising.sh/peru-universities-budget/changes.svg)
 
-Investment is where money goes unspent, and the spread is wider. Toribio
-Rodríguez de Mendoza, in Amazonas, spent all of its S/ 97 million. San
-Antonio Abad, in Cusco, had the largest investment budget, S/ 140 million,
-and spent 56%.
+Investment lost S/ 273 million and goods and services S/ 96 million, while
+pay gained S/ 71 million and pensions S/ 23 million. Pay is the group a
+university can least control: salaries and pensions rise with rules set
+nationally, so the cut lands on what is left.
 
-![Share of the 2025 investment budget spent by the 20 largest public universities](https://research.rising.sh/peru-universities-budget/investment.svg)
+## At San Marcos the budget rose, and pay took it
 
-## At San Marcos, pay took the increase
+San Marcos, the largest university, is the exception. The Treasury raised
+its money by S/ 21 million for 2026 and its opening budget rose
+S/ 6.5 million, to S/ 678 million.
 
-San Marcos' opening budget grew in most years since 2012. Its largest step
-was 2024, when it rose 23%.
+![San Marcos' opening budget, 2012 to 2026](https://research.rising.sh/peru-universities-budget/san-marcos.svg)
 
-![San Marcos' budget and spending, 2012 to 2026](https://research.rising.sh/peru-universities-budget/san-marcos.svg)
-
-In 2026 pay and pensions grew, while goods, services and investment fell.
+Yet San Marcos shows the same squeeze from inside. Pay and pensions grew
+S/ 23 million, more than the whole increase, so its goods, services and
+investment money still fell.
 
 | Spending group | 2025 | 2026 | Change |
 | -------------- | ---: | ---: | -----: |
@@ -78,20 +78,27 @@ In 2026 pay and pensions grew, while goods, services and investment fell.
 
 Opening budget, million soles.
 
-The Treasury funds most of San Marcos' budget, so the cut to ordinary
-resources reaches it directly. Revenue it collects itself is the second
-source.
+## Universities spend nearly all they get, except investment money
 
-![San Marcos' budget by who pays for it, 2012 to 2026](https://research.rising.sh/peru-universities-budget/funding.svg)
+The cut lands where universities already underspend. In 2025 they spent 90%
+of their budgets, the most since the data begin in 2012. On investment they
+spent three quarters.
 
-So far San Marcos spends its 2026 budget at the same pace as its 2025 one.
+![Share of the year's budget spent, all spending and investment, 2012 to 2025](https://research.rising.sh/peru-universities-budget/spent.svg)
 
-![Share of San Marcos' budget spent since January, 2025 and 2026](https://research.rising.sh/peru-universities-budget/pace.svg)
+So the 2026 cut falls twice on the same place: investment takes the largest
+share of the reduction, and investment is the money universities were
+already slowest to use.
 
-A budget can grow and still shrink where a university works. At San Marcos
-pay grew faster than the total, so goods, services and investment fell. Across
-the public universities the total itself fell: the Treasury's part is 6% lower
-in 2026 than in 2025.
+The opening budget is not final: transfers and credits, most of them the
+executive's decrees rather than acts of Congress, change it during the
+year. By 20 November they had added S/ 700 million to the universities' 2026
+budgets, still short of the S/ 779 million all of 2025 saw.
+
+The cut holds anyway. The Treasury's budget after changes stands S/ 271
+million below 2025's, and investment's S/ 527 million below: deeper than
+the opening cut, because last year's in-year additions to investment were
+larger.
 
 ## Method
 
@@ -107,8 +114,6 @@ in 2026 than in 2025.
   (devengado) over the PIM: goods received and work done, not money only
   committed.
 - **Spending groups** are MEF's genéricas, 2.1 to 2.6.
-- **Pace** counts spending accrued since January against the year's PIM.
-  MEF adds each day's spending as it comes, so the current month is partial.
 - **Universities** are every pliego from 510 to 583 in the education sector,
   except 540, the Asamblea Nacional de Rectores that SUNEDU replaced in 2014.
   Universities created since 2012 appear from their first budget.

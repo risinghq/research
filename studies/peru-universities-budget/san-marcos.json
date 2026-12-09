@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "San Marcos' opening budget has nearly doubled since 2012",
- "subtitle": "Budget approved at the start of the year, budget after the year's changes, and spending, millions of current soles; spending through Nov 2026",
+ "title": "San Marcos' opening budget still rose for 2026, to S/ 678 million",
+ "subtitle": "Budget approved at the start of the year, millions of current soles",
  "source": "MEF, Datos Abiertos: Comparación de Presupuesto y Ejecución de Gasto",
  "unit": "million soles",
  "decimals": 0,
@@ -71,137 +71,6 @@
     {
      "x": "2026",
      "y": 677.749
-    }
-   ]
-  },
-  {
-   "label": "Budget after changes",
-   "points": [
-    {
-     "x": "2012",
-     "y": 379.575
-    },
-    {
-     "x": "2013",
-     "y": 420.793
-    },
-    {
-     "x": "2014",
-     "y": 473.659
-    },
-    {
-     "x": "2015",
-     "y": 500.127
-    },
-    {
-     "x": "2016",
-     "y": 490.802
-    },
-    {
-     "x": "2017",
-     "y": 530.418
-    },
-    {
-     "x": "2018",
-     "y": 525.443
-    },
-    {
-     "x": "2019",
-     "y": 517.924
-    },
-    {
-     "x": "2020",
-     "y": 575.296
-    },
-    {
-     "x": "2021",
-     "y": 557.815
-    },
-    {
-     "x": "2022",
-     "y": 582.853
-    },
-    {
-     "x": "2023",
-     "y": 600.02
-    },
-    {
-     "x": "2024",
-     "y": 749.561
-    },
-    {
-     "x": "2025",
-     "y": 757.079
-    },
-    {
-     "x": "2026",
-     "y": 745.682
-    }
-   ]
-  },
-  {
-   "label": "Spent",
-   "points": [
-    {
-     "x": "2012",
-     "y": 353.853
-    },
-    {
-     "x": "2013",
-     "y": 360.56
-    },
-    {
-     "x": "2014",
-     "y": 411.946
-    },
-    {
-     "x": "2015",
-     "y": 436.453
-    },
-    {
-     "x": "2016",
-     "y": 418.59
-    },
-    {
-     "x": "2017",
-     "y": 476.408
-    },
-    {
-     "x": "2018",
-     "y": 484.924
-    },
-    {
-     "x": "2019",
-     "y": 488.555
-    },
-    {
-     "x": "2020",
-     "y": 463.37
-    },
-    {
-     "x": "2021",
-     "y": 471.958
-    },
-    {
-     "x": "2022",
-     "y": 516.345
-    },
-    {
-     "x": "2023",
-     "y": 559.268
-    },
-    {
-     "x": "2024",
-     "y": 700.404
-    },
-    {
-     "x": "2025",
-     "y": 716.8
-    },
-    {
-     "x": "2026",
-     "y": 582.217,
-     "preliminary": true
     }
    ]
   }

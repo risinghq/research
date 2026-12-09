@@ -1,0 +1,136 @@
+{
+ "kind": "line",
+ "title": "Universities leave 25% of their investment budget unspent",
+ "subtitle": "Spending accrued as a share of the year's budget after changes, all public universities",
+ "source": "MEF, Datos Abiertos: Comparación de Presupuesto y Ejecución de Gasto",
+ "unit": "%",
+ "decimals": 0,
+ "x": {
+  "kind": "period"
+ },
+ "series": [
+  {
+   "label": "Investment budget",
+   "points": [
+    {
+     "x": "2012",
+     "y": 30.1
+    },
+    {
+     "x": "2013",
+     "y": 33.5
+    },
+    {
+     "x": "2014",
+     "y": 46.4
+    },
+    {
+     "x": "2015",
+     "y": 45.3
+    },
+    {
+     "x": "2016",
+     "y": 46.4
+    },
+    {
+     "x": "2017",
+     "y": 58.1
+    },
+    {
+     "x": "2018",
+     "y": 62.5
+    },
+    {
+     "x": "2019",
+     "y": 61.5
+    },
+    {
+     "x": "2020",
+     "y": 58.6
+    },
+    {
+     "x": "2021",
+     "y": 65.4
+    },
+    {
+     "x": "2022",
+     "y": 63.3
+    },
+    {
+     "x": "2023",
+     "y": 59.2
+    },
+    {
+     "x": "2024",
+     "y": 72.2
+    },
+    {
+     "x": "2025",
+     "y": 75.1
+    }
+   ]
+  },
+  {
+   "label": "All spending",
+   "points": [
+    {
+     "x": "2012",
+     "y": 70.1
+    },
+    {
+     "x": "2013",
+     "y": 67.6
+    },
+    {
+     "x": "2014",
+     "y": 72.4
+    },
+    {
+     "x": "2015",
+     "y": 73.0
+    },
+    {
+     "x": "2016",
+     "y": 75.4
+    },
+    {
+     "x": "2017",
+     "y": 81.0
+    },
+    {
+     "x": "2018",
+     "y": 83.4
+    },
+    {
+     "x": "2019",
+     "y": 82.0
+    },
+    {
+     "x": "2020",
+     "y": 77.0
+    },
+    {
+     "x": "2021",
+     "y": 80.8
+    },
+    {
+     "x": "2022",
+     "y": 85.2
+    },
+    {
+     "x": "2023",
+     "y": 83.7
+    },
+    {
+     "x": "2024",
+     "y": 87.1
+    },
+    {
+     "x": "2025",
+     "y": 90.1
+    }
+   ],
+   "context": true
+  }
+ ]
+}

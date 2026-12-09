@@ -1,0 +1,42 @@
+{
+ "kind": "bars",
+ "title": "Universities' 2026 opening budgets cut investment 16% while pay still grew",
+ "subtitle": "Change in the opening budget from 2025 to 2026 by spending group, all public universities, millions of current soles",
+ "source": "MEF, Datos Abiertos: Comparación de Presupuesto y Ejecución de Gasto",
+ "unit": "million soles",
+ "decimals": 0,
+ "x": {
+  "kind": "category"
+ },
+ "series": [
+  {
+   "label": "Change",
+   "points": [
+    {
+     "x": "Investment",
+     "y": -272.929
+    },
+    {
+     "x": "Goods and services",
+     "y": -95.5862
+    },
+    {
+     "x": "Donations",
+     "y": -0.155056
+    },
+    {
+     "x": "Other spending",
+     "y": 20.5571
+    },
+    {
+     "x": "Pensions",
+     "y": 22.6828
+    },
+    {
+     "x": "Pay",
+     "y": 71.0207
+    }
+   ]
+  }
+ ]
+}
