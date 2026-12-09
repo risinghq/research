@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from datetime import date
 
+import pandas as pd
 import pytest
 import replication
 
@@ -60,3 +61,38 @@ def test_a_value_is_revised_only_when_it_differs_at_the_posted_precision(
     posted: float, now: float | None, expected: bool
 ) -> None:
     assert replication.revised(posted, now) is expected
+
+
+@pytest.mark.parametrize(
+    ("period", "said"),
+    [("2026-10", "October 2026"), ("2026-Q3", "the third quarter of 2026")],
+)
+def test_a_period_reads_as_a_reader_says_it(period: str, said: str) -> None:
+    assert replication.spoken(period) == said
+
+
+def _months(*values: float | None) -> list[replication.Point]:
+    periods = pd.period_range("2024-01", periods=len(values), freq="M")
+    return [replication.Point(str(p), v) for p, v in zip(periods, values, strict=True)]
+
+
+def test_the_latest_value_is_dated_by_the_last_month_that_reached_it() -> None:
+    points = _months(9, *[5] * 14, 8, None)
+
+    assert replication.since(points, "highest", high=True) == (
+        "the highest since January 2024"
+    )
+
+
+def test_a_value_never_reached_before_is_dated_by_the_first_month() -> None:
+    points = _months(3, 2, 1)
+
+    assert replication.since(points, "lowest", high=False) == (
+        "the lowest since January 2024"
+    )
+
+
+def test_a_value_matched_within_the_year_is_not_news() -> None:
+    points = _months(*[1] * 12, 9, 5, 8)
+
+    assert replication.since(points, "highest", high=True) is None

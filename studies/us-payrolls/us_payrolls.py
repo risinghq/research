@@ -24,15 +24,25 @@ if TYPE_CHECKING:
 
 OUT = Path(__file__).parent
 FIRST_YEAR = 2000
-CHART = replication.Chart(
-    name="payrolls",
-    kind="columns",
-    title="Change in U.S. nonfarm payrolls",
-    subtitle="Monthly, seasonally adjusted",
-    unit="jobs",
-    decimals=0,
-    source="BLS, Current Employment Statistics, series CES0000000001.",
-)
+
+
+def chart(points: Sequence[replication.Point]) -> replication.Chart:
+    last = replication.latest(points)
+    assert last.value is not None
+    title = (
+        f"US employers {'added' if last.value >= 0 else 'cut'}"
+        f" {abs(last.value):,.0f} jobs in {replication.spoken(last.period)}"
+    )
+    return replication.Chart(
+        name="payrolls",
+        kind="columns",
+        title=f"{title}, by a first estimate" if last.preliminary else title,
+        subtitle="Change from the month before in jobs on payrolls outside"
+        " farming, seasonally adjusted. The last two months are early estimates.",
+        unit="jobs",
+        decimals=0,
+        source="BLS, Current Employment Statistics, series CES0000000001.",
+    )
 
 
 def run(client: bls.BlsClient, out: Path, today: date) -> dict[str, object]:
@@ -42,7 +52,9 @@ def run(client: bls.BlsClient, out: Path, today: date) -> dict[str, object]:
         replication.levels(found), 1, lambda now, before: round((now - before) * 1000)
     )
     points = [p for p in jobs if p.period >= f"{FIRST_YEAR}-01"]
-    return replication.publish(out, CHART, points, replication.read_original(OUT))
+    return replication.publish(
+        out, chart(points), points, replication.read_original(OUT)
+    )
 
 
 def main(argv: Sequence[str] | None = None) -> None:

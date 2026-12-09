@@ -25,15 +25,28 @@ if TYPE_CHECKING:
 
 OUT = Path(__file__).parent
 FIRST_YEAR = 2000
-CHART = replication.Chart(
-    name="cpi",
-    kind="columns",
-    title="Change in the Consumer Price Index",
-    subtitle="Monthly, seasonally adjusted, all items",
-    unit="%",
-    decimals=1,
-    source="BLS, Consumer Price Index, series CUSR0000SA0.",
-)
+# The monthly rise that compounds to the Federal Reserve's 2% a year.
+TARGET_PACE = (1.02 ** (1 / 12) - 1) * 100
+
+
+def chart(points: Sequence[replication.Point]) -> replication.Chart:
+    last = replication.latest(points)
+    assert last.value is not None
+    verb = "rose" if last.value >= 0 else "fell"
+    side = "above" if last.value > TARGET_PACE else "below"
+    return replication.Chart(
+        name="cpi",
+        kind="columns",
+        title=f"Consumer prices {verb} {abs(last.value):.1f}% in"
+        f" {replication.spoken(last.period)}, {side} the pace of the 2% inflation"
+        " target",
+        subtitle="Percent change from the month before in the prices of what US"
+        " households buy, seasonally adjusted",
+        unit="%",
+        decimals=1,
+        source="BLS, Consumer Price Index, series CUSR0000SA0.",
+        references=(("Pace of 2% a year", TARGET_PACE),),
+    )
 
 
 def run(client: bls.BlsClient, out: Path, today: date) -> dict[str, object]:
@@ -45,7 +58,9 @@ def run(client: bls.BlsClient, out: Path, today: date) -> dict[str, object]:
         lambda now, before: round((now / before - 1) * 100, 5),
     )
     points = [p for p in monthly if p.period >= f"{FIRST_YEAR}-01"]
-    return replication.publish(out, CHART, points, replication.read_original(OUT))
+    return replication.publish(
+        out, chart(points), points, replication.read_original(OUT)
+    )
 
 
 def main(argv: Sequence[str] | None = None) -> None:

@@ -25,15 +25,28 @@ if TYPE_CHECKING:
 OUT = Path(__file__).parent
 # The final demand index starts in November 2009.
 FIRST_YEAR = 2009
-CHART = replication.Chart(
-    name="ppi",
-    kind="line",
-    title="Year-over-year change in the Producer Price Index",
-    subtitle="Monthly, seasonally adjusted, final demand",
-    unit="%",
-    decimals=1,
-    source="BLS, Producer Price Index, series WPSFD4.",
-)
+
+
+def chart(points: Sequence[replication.Point]) -> replication.Chart:
+    last = replication.latest(points)
+    assert last.value is not None
+    high = last.value >= 0
+    title = (
+        f"Producer prices {'rose' if high else 'fell'} {abs(last.value):.1f}% in"
+        f" the year to {replication.spoken(last.period)}"
+    )
+    record = replication.since(points, "most" if high else "steepest fall", high=high)
+    return replication.Chart(
+        name="ppi",
+        kind="line",
+        title=f"{title}, {record}" if record else title,
+        subtitle="Percent change from a year before in the prices US producers"
+        " get for goods, services and construction sold to final buyers."
+        " Monthly, seasonally adjusted.",
+        unit="%",
+        decimals=1,
+        source="BLS, Producer Price Index, series WPSFD4.",
+    )
 
 
 def run(client: bls.BlsClient, out: Path, today: date) -> dict[str, object]:
@@ -43,7 +56,9 @@ def run(client: bls.BlsClient, out: Path, today: date) -> dict[str, object]:
         12,
         lambda now, before: round((now / before - 1) * 100, 5),
     )
-    return replication.publish(out, CHART, points, replication.read_original(OUT))
+    return replication.publish(
+        out, chart(points), points, replication.read_original(OUT)
+    )
 
 
 def main(argv: Sequence[str] | None = None) -> None:

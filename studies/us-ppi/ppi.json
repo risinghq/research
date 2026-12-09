@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "Year-over-year change in the Producer Price Index",
- "subtitle": "Monthly, seasonally adjusted, final demand",
+ "title": "Producer prices rose 6.5% in the year to October 2026, the most since November 2022",
+ "subtitle": "Percent change from a year before in the prices US producers get for goods, services and construction sold to final buyers. Monthly, seasonally adjusted.",
  "source": "BLS, Producer Price Index, series WPSFD4.",
  "unit": "%",
  "decimals": 1,
