@@ -1,8 +1,8 @@
-"""Peru's public finances in 2026: BCRP's series on the fiscal result, public
-revenue and spending, public debt, the sovereign bonds that non-residents hold,
-the EMBIG spread and the ten-year bond yield, with the IMF's debt for Peru and
-four other Latin American countries. Each chart's title states what its latest
-data show.
+"""Peru's public finances in 2026: BCRP's series on the fiscal result, the
+general government's monthly revenue and spending, public debt, the sovereign
+bonds that non-residents hold, the EMBIG spread and the ten-year bond yield,
+with the IMF's debt for Peru and four other Latin American countries. Each
+chart's title states what its latest data show.
 
 BCRP publishes the monthly fiscal result about four weeks after a month ends,
 public debt about seven weeks after a quarter ends, and its annual tables
@@ -19,6 +19,7 @@ from typing import TYPE_CHECKING
 
 import bcrp
 import figures
+import fred
 import httpx2
 import replication
 
@@ -36,6 +37,10 @@ RESULT = "PN39524FM"
 REVENUE = "PM05769FA"
 SPENDING = "PM05772FA"
 INTEREST = "PM05777FA"
+# Monthly, millions of soles: the general government's current revenue and
+# its non-financial spending.
+MONTHLY_REVENUE = "PN02204FM"
+MONTHLY_SPENDING = "PN02207FM"
 # Quarterly, percent of GDP: gross public debt, and debt net of the public
 # sector's financial assets.
 DEBT = "PN03432FQ"
@@ -46,14 +51,18 @@ BONDS = "PN03424FQ"
 BONDS_ABROAD = "PN03426FQ"
 # Daily, basis points over US Treasuries, J.P. Morgan's EMBIG Peru index.
 EMBI = "PD43663XD"
-# Daily, percent, the ten-year sol government bond.
+# Daily, percent, the ten-year sol government bond, and FRED's ten-year US
+# Treasury yield the EMBIG spread adds to.
 YIELD = "PD31893DD"
+TREASURY = "DGS10"
 
 # Decreto Legislativo 1621 of July 2024, articles 2 and 3: the deficit may not
-# exceed 1.8% of GDP in 2026, and gross debt may not exceed 38% of GDP until
-# it falls to 30% by 2035.
+# exceed 2.8% of GDP in 2024 or 1.8% in 2026, and gross debt may not exceed
+# 38% of GDP until it falls to 30% by 2035.
+DEFICIT_CEILING_2024 = -2.8
 DEFICIT_CEILING_2026 = -1.8
 DEBT_CEILING = 38.0
+DEBT_GOAL = 30.0
 
 IMF = "https://www.imf.org/external/datamapper/api/v1"
 IMF_SOURCE = "IMF, World Economic Outlook"
@@ -166,12 +175,10 @@ def year_ends(quarterly: Values) -> Values:
     )
 
 
-def moved(now: float, before: float) -> str:
-    return "rose" if now > before else "fell" if now < before else "held"
-
-
-def has_moved(now: float, before: float) -> str:
-    return "has risen" if now > before else "has fallen" if now < before else "is"
+def shared_days(*series: Daily) -> list[Daily]:
+    """Each daily series cut to the days every series has."""
+    common = set.intersection(*({d for d, _ in s} for s in series))
+    return [[(d, y) for d, y in s if d in common] for s in series]
 
 
 def result_title(result: Values) -> str:
@@ -184,14 +191,31 @@ def result_title(result: Values) -> str:
     return f"Peru's deficit is {-now:.1f}% of GDP"
 
 
+def rolling_sum(values: Values, n: int) -> Values:
+    """The sum of each run of `n` periods, for the periods that close one."""
+    return [
+        (values[i][0], sum(y for _, y in values[i - n + 1 : i + 1]))
+        for i in range(n - 1, len(values))
+    ]
+
+
+def a_year_ago(values: Values) -> float:
+    """The value of the same month a year before the latest, or the earliest
+    in the series."""
+    month, _ = values[-1]
+    before = dict(values).get(f"{int(month[:4]) - 1}{month[4:]}")
+    if before is not None:
+        return before
+    return values[max(0, len(values) - 13)][1]
+
+
 def balance_title(revenue: Values, spending: Values) -> str:
-    """How spending moved in the latest year both series publish."""
-    years = sorted(set(dict(revenue)) & set(dict(spending)))
-    last, before = years[-1], years[-2]
-    s = dict(spending)
+    """How the last twelve months' revenue grew against spending."""
+    r, s = a_year_ago(revenue), a_year_ago(spending)
+    now_r, now_s = revenue[-1][1], spending[-1][1]
     return (
-        f"Peru's public spending {moved(s[last], s[before])} to {s[last]:.1f}% "
-        f"of GDP in {last}"
+        f"Revenue has grown {(now_r / r - 1) * 100:.0f}% in a year, spending "
+        f"{(now_s / s - 1) * 100:.0f}%"
     )
 
 
@@ -212,33 +236,17 @@ def peers_title(gross: Mapping[str, Values]) -> str:
     return f"Peru has more public debt than {len(less)} of four Latin American peers"
 
 
-def holders_title(share: Values) -> str:
-    """The latest share against its low of the last four years."""
-    _, now = share[-1]
-    _, low = min(share[-16:], key=lambda v: v[1])
-    if low < now:
-        return f"Foreign investors' share of Peru's government bonds has risen to {now:.0f}%"
-    return f"Foreign investors hold {now:.0f}% of Peru's government bonds"
-
-
-def spread_title(embi: Daily) -> str:
-    day, now = embi[-1]
-    low = min(y for d, y in embi if d.year == day.year)
-    if low <= min(y for _, y in embi):
+def borrowing_title(yields: Daily, dollar: Daily) -> str:
+    """The latest sol yield against the dollar yield (US Treasuries plus the
+    EMBIG spread), and the gap between them against its widest."""
+    sol_now, dollar_now = yields[-1][1], dollar[-1][1]
+    gaps = [y - d for (_, y), (_, d) in zip(yields, dollar, strict=True)]
+    if sol_now - dollar_now >= max(gaps):
         return (
-            "The extra interest investors charge Peru hit its lowest since at "
-            f"least {embi[0][0].year}"
+            f"Peru borrows at {sol_now:.1f}% in soles and {dollar_now:.1f}% "
+            f"in dollars, the widest gap since {yields[0][0].year}"
         )
-    return f"Investors charge Peru {now / 100:.1f} points more than the U.S. to borrow"
-
-
-def yield_title(yields: Daily) -> str:
-    day, now = yields[-1]
-    _, start = on_or_before(yields, date(day.year - 1, 12, 31))
-    return (
-        f"Peru's ten-year borrowing cost {has_moved(now, start)} to {now:.1f}% "
-        f"since the end of {day.year - 1}"
-    )
+    return f"Peru borrows at {sol_now:.1f}% in soles and {dollar_now:.1f}% in dollars"
 
 
 def run(
@@ -254,13 +262,30 @@ def run(
     revenue = annual(REVENUE)
     spending = annual(SPENDING)
     interest = annual(INTEREST)
+    revenue_12m = scaled(
+        rolling_sum(client.periods(MONTHLY_REVENUE, "2010-1", f"{today.year}-12"), 12),
+        0.001,
+    )
+    spending_12m = scaled(
+        rolling_sum(client.periods(MONTHLY_SPENDING, "2010-1", f"{today.year}-12"), 12),
+        0.001,
+    )
     debt = {"Gross debt": quarterly(DEBT), "Net debt": quarterly(NET_DEBT)}
     bonds = quarterly(BONDS)
     abroad = quarterly(BONDS_ABROAD)
     share = ratio(abroad, bonds)
     first_day = date(2016, 1, 1)
-    embi = client.series(EMBI, first_day, today)
-    yields = client.series(YIELD, first_day, today)
+    treasury, embi, yields = shared_days(
+        [
+            (date.fromisoformat(d), y)
+            for d, y in fred.series(http, TREASURY, first_day.isoformat())
+        ],
+        client.series(EMBI, first_day, today),
+        client.series(YIELD, first_day, today),
+    )
+    dollar_yield = [
+        (d, t + e / 100) for (d, t), (_, e) in zip(treasury, embi, strict=True)
+    ]
     deficit = imf(http, IMF_DEFICIT, today.year - 1)
     gross = imf(http, IMF_DEBT, today.year - 1)
     year = gross["Peru"][-1][0]
@@ -280,19 +305,24 @@ def run(
             {"Fiscal result": result},
             axis="month",
             view="2015-01",
-            references={"2026 deficit ceiling": DEFICIT_CEILING_2026},
+            references={
+                "2024 cap": DEFICIT_CEILING_2024,
+                "2026 cap": DEFICIT_CEILING_2026,
+            },
         ),
         "revenue-spending": chart(
             "line",
             figures.Style(
-                balance_title(revenue, spending),
-                "Non-financial public sector, percent of GDP, yearly",
+                balance_title(revenue_12m, spending_12m),
+                "General government revenue and non-financial spending over "
+                "the last twelve months, billions of soles",
                 BCRP,
-                "%",
+                "",
                 1,
             ),
-            {"Non-financial spending": spending, "Revenue": revenue},
-            axis="year",
+            {"Revenue": revenue_12m, "Spending": spending_12m},
+            axis="month",
+            view="2024-01",
         ),
         "public-debt": chart(
             "line",
@@ -306,7 +336,10 @@ def run(
             ),
             debt,
             axis="quarter",
-            references={"Debt ceiling until 2035": DEBT_CEILING},
+            references={
+                "Ceiling until debt reaches 30%": DEBT_CEILING,
+                "Goal for 2035": DEBT_GOAL,
+            },
         ),
         "regional-debt": chart(
             "bars",
@@ -320,42 +353,23 @@ def run(
             {"Gross debt": sorted(latest, key=lambda v: v[1])},
             axis="category",
         ),
-        "bonds-non-residents": chart(
+        "borrowing-costs": chart(
             "line",
             figures.Style(
-                holders_title(share),
-                "Percent of sovereign bonds outstanding at the end of each quarter",
-                BCRP,
-                "%",
-                1,
-            ),
-            {"Held by non-residents": since(share, "2008-Q1")},
-            axis="quarter",
-        ),
-        "embi": chart(
-            "line",
-            figures.Style(
-                spread_title(embi),
-                "Extra yield on Peru's dollar bonds over US Treasuries, "
-                "J.P. Morgan's EMBIG Peru, basis points (100 is one percentage "
-                "point), daily",
-                BCRP,
-                "bp",
-            ),
-            {"Peru's premium": embi},
-            axis="day",
-        ),
-        "bond-yield": chart(
-            "line",
-            figures.Style(
-                yield_title(yields),
-                "Sol government bond maturing in ten years, percent, daily",
-                BCRP,
+                borrowing_title(yields, dollar_yield),
+                "Yield on a sol government bond maturing in ten years, and on a "
+                "dollar bond (the ten-year US Treasury yield plus J.P. "
+                "Morgan's EMBIG Peru spread), percent, daily",
+                f"{BCRP}; {fred.SOURCE}",
                 "%",
                 2,
             ),
-            {"Ten-year yield": yields},
+            {
+                "Ten-year sol bond yield": yields,
+                "Ten-year dollar bond yield": dollar_yield,
+            },
             axis="day",
+            view="2024-01-01",
         ),
     }
     for name, value in charts.items():
@@ -364,6 +378,8 @@ def run(
 
     numbers: dict[str, object] = {
         "fiscal_result_12m_pct_gdp": rounded(since(result, f"{today.year - 1}-01")),
+        "revenue_12m_sol_bn": rounded(since(revenue_12m, f"{today.year - 2}-01")),
+        "spending_12m_sol_bn": rounded(since(spending_12m, f"{today.year - 2}-01")),
         "revenue_pct_gdp": rounded(since(revenue, "2017")),
         "non_financial_spending_pct_gdp": rounded(since(spending, "2017")),
         "interest_pct_gdp": rounded(since(interest, "2017")),
@@ -376,6 +392,7 @@ def run(
         ),
         "embi_bp": moves(embi),
         "ten_year_yield_pct": moves(yields),
+        "ten_year_dollar_yield_pct": moves(dollar_yield),
         "imf_deficit_pct_gdp": {
             k: rounded(since(v, "2019")) for k, v in deficit.items()
         },

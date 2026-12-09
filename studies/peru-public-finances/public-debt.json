@@ -911,7 +911,11 @@
  "references": [
   {
    "y": 38.0,
-   "label": "Debt ceiling until 2035"
+   "label": "Ceiling until debt reaches 30%"
+  },
+  {
+   "y": 30.0,
+   "label": "Goal for 2035"
   }
  ]
 }

@@ -970,8 +970,12 @@
  "view": "2015-01",
  "references": [
   {
+   "y": -2.8,
+   "label": "2024 cap"
+  },
+  {
    "y": -1.8,
-   "label": "2026 deficit ceiling"
+   "label": "2026 cap"
   }
  ]
 }
