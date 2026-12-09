@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "The US 30-year yield rose from 4.84% at the end of 2025 to 5.37% on 4 December",
+ "title": "The US 30-year yield rose from 4.84% at the end of 2025 to 5.37% on 7 December",
  "subtitle": "Thirty-year government bond yields, percent, daily: the US Treasury and, in grey, the euro area AAA curve",
  "source": "FRED, Federal Reserve Bank of St. Louis; ECB Data Portal",
  "unit": "%",
@@ -2895,6 +2895,10 @@
     {
      "x": "2026-12-04",
      "y": 5.37
+    },
+    {
+     "x": "2026-12-07",
+     "y": 5.37
     }
    ]
   },
@@ -5784,6 +5788,10 @@
     {
      "x": "2026-12-04",
      "y": 3.57893
+    },
+    {
+     "x": "2026-12-07",
+     "y": 3.58246
     }
    ],
    "context": true
