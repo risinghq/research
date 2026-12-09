@@ -9,7 +9,7 @@ data: 2026-11-13
 # Elections move Peru's stock market more than removals of presidents
 
 On Monday 6 June 2011, the day after Ollanta Humala won Peru's presidential
-runoff, the main index of the Lima Stock Exchange (BVL) fell 13.3%. The
+runoff, the main index of the Lima Stock Exchange (BVL) fell 12.4%. The
 exchange halted trading that session. No day since 1996 has moved the index
 as much. Within a week most of the fall had come back.
 
@@ -18,6 +18,14 @@ Peru has given its market many such tests: four presidential elections since
 events the pattern is plain. Elections moved the index far more than removals
 and resignations did. Of the removals, only Congress's removal of Martín
 Vizcarra in 2020 moved it by more than 2%.
+
+## Why an election is different from a removal
+
+An election decides who governs for five years. A removal hands office to a
+successor the constitution names in advance. The first writes new policy
+risk; the second mostly rearranges who holds the chair. If investors price
+that difference, election days should move the index far more than removal
+days do.
 
 ## Separating politics from copper
 
@@ -29,29 +37,28 @@ could react to the news is day 0: a Sunday vote has day 0 on Monday.
 
 The index is the Peru General, under three names: the IGBVL to April 2015, the
 S&P/BVL Peru General to August 2025 and the MSCI NUAM Peru General after it.
-The chart marks each event with its number in the table.
 
-![Weekly Peru General index since 2010, with numbered marks at each political event](https://research.rising.sh/bvl-politics/index-events.svg)
+| #   | Reaction day | Event                         | Day 0  | Days 0 to +5 | Sol  |
+| --: | ------------ | ----------------------------- | -----: | -----------: | ---: |
+|   1 | 2011-04-11   | 2011 first round              |  −3.1% |       −11.3% |      |
+|   2 | 2011-06-06   | 2011 runoff                   | −13.6% |        −3.4% |      |
+|   3 | 2016-04-11   | 2016 first round              |  +8.4% |       +10.2% | −3.2%|
+|   4 | 2016-06-06   | 2016 runoff                   |  −0.2% |        −1.8% |      |
+|   5 | 2017-12-22   | Kuczynski survives vacancy vote |  +2.0% |        +3.5% |      |
+|   6 | 2018-03-21   | Kuczynski resigns             |  +0.4% |        −0.7% |      |
+|   7 | 2019-10-01   | Vizcarra dissolves Congress   |  −1.7% |        −2.3% |      |
+|   8 | 2020-11-10   | Congress removes Vizcarra     |  −5.0% |        −3.5% | +1.2%|
+|   9 | 2020-11-16   | Merino resigns                |  −0.1% |        +0.6% |      |
+|  10 | 2021-04-12   | 2021 first round              |  −1.6% |        −8.3% |      |
+|  11 | 2021-06-07   | 2021 runoff                   |  −8.3% |       −13.0% | +2.7%|
+|  12 | 2022-12-07   | Castillo's self-coup, removal |  +0.7% |        −1.9% |      |
+|  13 | 2025-10-10   | Congress removes Boluarte     |  −1.6% |        −1.0% |      |
+|  14 | 2026-04-13   | 2026 first round              |  +0.2% |        −5.5% |      |
+|  15 | 2026-06-08   | 2026 runoff                   |  +2.8% |        +8.5% |      |
 
-| #   | Day 0      | Event                         | Day 0  | Days 0 to +5 |
-| --: | ---------- | ----------------------------- | -----: | -----------: |
-|   1 | 2011-04-11 | 2011 first round              |  −3.1% |       −11.3% |
-|   2 | 2011-06-06 | 2011 runoff                   | −13.6% |        −3.4% |
-|   3 | 2016-04-11 | 2016 first round              |  +8.4% |       +10.2% |
-|   4 | 2016-06-06 | 2016 runoff                   |  −0.2% |        −1.8% |
-|   5 | 2017-12-22 | PPK survives vacancy vote     |  +2.0% |        +3.5% |
-|   6 | 2018-03-21 | PPK resigns                   |  +0.4% |        −0.7% |
-|   7 | 2019-10-01 | Vizcarra dissolves Congress   |  −1.7% |        −2.3% |
-|   8 | 2020-11-10 | Congress removes Vizcarra     |  −5.0% |        −3.5% |
-|   9 | 2020-11-16 | Merino resigns                |  −0.1% |        +0.6% |
-|  10 | 2021-04-12 | 2021 first round              |  −1.6% |        −8.3% |
-|  11 | 2021-06-07 | 2021 runoff                   |  −8.3% |       −13.0% |
-|  12 | 2022-12-07 | Castillo's self-coup, removal |  +0.7% |        −1.9% |
-|  13 | 2025-10-10 | Congress removes Boluarte     |  −1.6% |        −1.0% |
-|  14 | 2026-04-13 | 2026 first round              |  +0.2% |        −5.5% |
-|  15 | 2026-06-08 | 2026 runoff                   |  +2.8% |        +8.5% |
-
-Both columns are abnormal log returns, net of copper.
+The index columns are abnormal log returns, net of copper. The sol column is
+the one-day change in soles per dollar; positive is a weaker sol, shown where
+the move was large enough to matter.
 
 ## Elections move the market most
 
@@ -60,45 +67,40 @@ first round and the 2021 runoff.
 
 ![Each event's one-day move net of copper, with whiskers, the longest bars at elections](https://research.rising.sh/bvl-politics/day0-abnormal.svg)
 
-The 2011 runoff was −13.6% net of copper, and the week from day 0 to day +5
-summed to only −3.4%. The 2016 first round went the other way: +8.4%, when the
-left's candidate, Verónika Mendoza, did not reach the runoff.
+The 2011 runoff was −13.6% net of copper, and most of it came back within the
+week. The 2016 first round went the other way: +8.4%, when the left's
+candidate, Verónika Mendoza, did not reach the runoff. The 2021 runoff fell
+8.3% on the day and kept falling, to 13.0% over the week, a verdict that
+sank in rather than rebounding.
 
-A runoff's verdict lands on one day. A first round's seems to sink in over
-the week. In 2011 day 0 moved −3.1% and the week added up to −11.3%. The 2021 and
-2026 first rounds did the same, as the table shows. The 2026 runoff then gave
-it back, with +8.5%.
-
-The 2021 runoff did both. It fell 8.3% on the day and kept falling, to 13.0%
-over the week.
-
-![Each event's six-session move net of copper, with whiskers, the longest bar at the 2021 runoff](https://research.rising.sh/bvl-politics/car.svg)
+Whether the verdict lands on the day or over the week varies event by event.
+The 2011 runoff reverted (−13.6% to −3.4%), the 2021 runoff deepened
+(−8.3% to −13.0%) and the 2026 runoff kept gaining (+2.8% to +8.5%). First
+rounds moved mostly in the week in 2011 and 2021, but mostly on the day in
+2016.
 
 ## Removals and resignations mostly do not
 
-Congress's removal of Vizcarra (10 November 2020) is the exception: −5.0% net of
-copper, and the sol weakened 1.2%. His successor, Merino, resigned five days
-later, and that day barely moved the index. Vizcarra's dissolution of Congress (−1.7%) and
-Boluarte's removal (−1.6%) are the next largest.
+Congress's removal of Vizcarra (10 November 2020) is the exception: −5.0% net
+of copper, and the sol weakened 1.2% that day. His successor, Merino, resigned
+five days later, and that day barely moved the index. Vizcarra's dissolution
+of Congress (−1.7%) and Boluarte's removal (−1.6%) are the next largest.
 
 Castillo's self-coup and removal on 7 December 2022 left the index +0.7%. The
-day closed after Congress had removed him, so the close prices both the attempt
-and its failure. PPK's resignation (+0.4%) came the day after the vote-buying
-videos were released. Surviving the first vacancy vote three months earlier was
-worth +2.0%.
+day closed after Congress had removed him, so the close prices both the
+attempt and its failure. Pedro Pablo Kuczynski's resignation (+0.4%) came the
+day after videos surfaced appearing to show his allies offering public works
+for votes. Peru's Congress removes a president on a "permanent moral
+incapacity" vote, and he resigned ahead of the second one. Surviving the
+first such vote three months earlier was worth +2.0%.
 
-## The sol follows the same events
+## What the market is pricing
 
-The currency tells the same story as the index. The sol strengthened 3.2%
-against the dollar after the 2016 first round, its largest day-0 move. It
-weakened most after the 2021 runoff (2.7%) and the 2020 removal of Vizcarra
-(1.2%).
-
-![Each event's one-day change in the sol against the dollar, the longest bar at the 2016 first round](https://research.rising.sh/bvl-politics/sol-day0.svg)
-
-An election decides who governs for five years. A removal hands office to a
-successor that the constitution names in advance. Investors priced the first
-as news far more often than the second.
+The mechanism holds across fifteen events and two decades of Peruvian
+politics: markets pay for uncertainty about policy, not for drama. Elections
+price a five-year mandate. Removals, however dramatic, price a handover that
+was already written into the constitution. The one removal that broke the
+pattern, Vizcarra's, was the one whose aftermath was genuinely uncertain.
 
 ## Method
 

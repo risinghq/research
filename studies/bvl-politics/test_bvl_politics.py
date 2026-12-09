@@ -4,6 +4,13 @@ import pandas as pd
 import pytest
 
 
+def test_day0_title_states_the_election_finding() -> None:
+    assert (
+        politics.day0_title(3)
+        == "The three largest one-day moves net of copper all came after elections"
+    )
+
+
 def synthetic(shock: float, beta: float = 0.5) -> pd.DataFrame:
     """An index driven by copper with `beta`, plus one shock on day 300."""
     rng = np.random.default_rng(7)

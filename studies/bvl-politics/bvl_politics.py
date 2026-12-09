@@ -27,7 +27,6 @@ from bvl import panel, store, study
 
 CHAIN = ("IGBVL", "SPBLPGPT", "MXNUAMPEGEN")
 BCRP_SOURCE = "SMV API (BVL index levels), BCRP API (sol per dollar, copper)."
-LEVEL_FROM = "2010-01-01"
 ESTIMATION = (-260, -11)
 # Days 0 to REACTION_DAYS - 1 form the cumulative window.
 REACTION_DAYS = 6
@@ -164,10 +163,6 @@ def largest(table: pd.DataFrame, column: str, n: int = 1) -> pd.DataFrame:
     return table.loc[table[column].abs().sort_values(ascending=False).index[:n]]
 
 
-def move(change: float, up: str, down: str) -> str:
-    return f"{up if change > 0 else down} {abs(change):.1%}"
-
-
 def is_election(label: str) -> bool:
     return label.endswith(("first round", "runoff"))
 
@@ -181,39 +176,22 @@ def elections_first(table: pd.DataFrame, column: str) -> int:
     )
 
 
+def day0_title(leading: int) -> str:
+    return (
+        f"The {COUNTS.get(leading, leading)} largest one-day moves net of"
+        " copper all came after elections"
+    )
+
+
 def run(db: Path, out: Path) -> dict[str, object]:
     index = peru_general(db)
     daily = index.join(bcrp_returns(db, pd.DatetimeIndex(index.index)))
     table = event_table(daily)
     labels = pd.Index([e.label for e in EVENTS], name="event")
-    level = daily.loc[LEVEL_FROM:, "level"]
-    # A week's last close: at a page's width a daily line draws the same.
-    weekly = level.resample("W-FRI").last().dropna()
-    week = largest(table, "car").iloc[0]
-    sol = largest(table, "sol").iloc[0]
     leading = elections_first(table, "abnormal")
     if leading < 2:
         raise ValueError("the day-0 title says elections lead; they do not")
-    growth = float(weekly.iloc[-1] / level.iloc[0])
-    if growth < 1.5:
-        raise ValueError(f"the index title says it grew; it is {growth:.2f} times")
 
-    figures.lines(
-        out,
-        "index-events",
-        {"Peru General": weekly / level.iloc[0] * 100},
-        figures.Style(
-            f"Peru's stock index is {figures.times(growth)} its "
-            f"{level.index[0].year} level, through {len(EVENTS)} elections, "
-            "removals and resignations",
-            f"Weekly close, index {level.index[0].date()} = 100. Each mark is"
-            " the week of an event, by its number in the table.",
-            BCRP_SOURCE,
-            decimals=1,
-        ),
-        figures.Axis("day"),
-        marks={e.day0: str(n) for n, e in enumerate(EVENTS, 1)},
-    )
     numbered = pd.Index([f"{n}. {label}" for n, label in enumerate(labels, 1)])
     abnormal = pd.Series(table["abnormal"].to_numpy() * 100, numbered)
     band = pd.Series(1.96 * table["sd"].to_numpy() * 100, numbered)
@@ -222,8 +200,7 @@ def run(db: Path, out: Path) -> dict[str, object]:
         "day0-abnormal",
         abnormal,
         figures.Style(
-            f"The {COUNTS.get(leading, leading)} largest one-day moves net of"
-            " copper all came after elections",
+            day0_title(leading),
             "Percent move of the index on the first session after the news that"
             " copper does not explain. Whiskers span 95% of ordinary days.",
             BCRP_SOURCE,
@@ -232,39 +209,6 @@ def run(db: Path, out: Path) -> dict[str, object]:
         ),
         low=abnormal - band,
         high=abnormal + band,
-    )
-    car = pd.Series(table["car"].to_numpy() * 100, numbered)
-    car_band = band * np.sqrt(REACTION_DAYS)
-    figures.bars(
-        out,
-        "car",
-        car,
-        figures.Style(
-            f"Peru's stock index {move(week.car, 'rose', 'fell')} net of copper"
-            f" in the week after the {week.event}, more than after any other"
-            " event",
-            "Percent move over the first six sessions after the news that copper"
-            " does not explain. Whiskers span 95% of ordinary weeks.",
-            BCRP_SOURCE,
-            unit="%",
-            decimals=2,
-        ),
-        low=car - car_band,
-        high=car + car_band,
-    )
-    figures.bars(
-        out,
-        "sol-day0",
-        pd.Series(table["sol"].to_numpy() * 100, numbered),
-        figures.Style(
-            f"The sol {move(sol.sol, 'weakened', 'strengthened')} against the"
-            f" dollar after the {sol.event}, its largest one-day move",
-            "Percent change on the first session after the news; above zero is a"
-            " weaker sol",
-            BCRP_SOURCE,
-            unit="%",
-            decimals=2,
-        ),
     )
 
     returns = daily["r"]
