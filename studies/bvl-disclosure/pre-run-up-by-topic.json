@@ -1,7 +1,7 @@
 {
  "kind": "bars",
  "title": "No topic's price moved toward the news before the filing",
- "subtitle": "Excess signed return over days -5 to -1, with the 95% bootstrap interval clustered by day 0",
+ "subtitle": "The price move in the five days before a filing, taken in the direction the filing then moved, minus the same move on the stock's ordinary days. Whiskers: the 95% interval.",
  "source": "SMV open data API (mvnet.smv.gob.pe), BVL daily quotes, SMV material-event filings from 2010.",
  "unit": "%",
  "decimals": 2,
@@ -10,55 +10,55 @@
  },
  "series": [
   {
-   "label": "No topic's price moved toward the news before the filing",
+   "label": "Move over the stock's ordinary days",
    "points": [
     {
-     "x": "results",
-     "y": -0.289,
-     "low": -0.552,
-     "high": -0.037
-    },
-    {
-     "x": "dividends",
-     "y": -0.553,
-     "low": -0.936,
-     "high": -0.201
-    },
-    {
-     "x": "capital",
-     "y": -0.651,
-     "low": -1.417,
-     "high": 0.162
-    },
-    {
-     "x": "debt",
+     "x": "Debt",
      "y": 0.103,
      "low": -0.36,
      "high": 0.59
     },
     {
-     "x": "legal",
-     "y": -0.06,
-     "low": -1.256,
-     "high": 1.153
-    },
-    {
-     "x": "governance",
-     "y": -0.317,
-     "low": -0.523,
-     "high": -0.111
-    },
-    {
-     "x": "news",
+     "x": "Press and analysts",
      "y": -0.033,
      "low": -1.255,
      "high": 1.241
     },
     {
-     "x": "other",
+     "x": "Legal and sanctions",
+     "y": -0.06,
+     "low": -1.256,
+     "high": 1.153
+    },
+    {
+     "x": "Other",
      "y": -0.19,
      "low": -0.487,
      "high": 0.087
+    },
+    {
+     "x": "Financial results",
+     "y": -0.289,
+     "low": -0.552,
+     "high": -0.037
+    },
+    {
+     "x": "Governance",
+     "y": -0.317,
+     "low": -0.523,
+     "high": -0.111
+    },
+    {
+     "x": "Dividends",
+     "y": -0.553,
+     "low": -0.936,
+     "high": -0.201
+    },
+    {
+     "x": "Capital and mergers",
+     "y": -0.651,
+     "low": -1.417,
+     "high": 0.162
     }
    ]
   }

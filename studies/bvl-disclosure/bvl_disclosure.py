@@ -80,6 +80,17 @@ TOPICS: dict[str, tuple[str, ...]] = {
     "news": ("PRENSA", "MEDIOS", "ANALISTAS"),
     "other": ("OTRAS CIRCUNSTANCIAS", "OTROS"),
 }
+# Reader-facing names for the topics, in the order a chart lists them.
+TOPIC_LABELS = {
+    "results": "Financial results",
+    "dividends": "Dividends",
+    "capital": "Capital and mergers",
+    "debt": "Debt",
+    "legal": "Legal and sanctions",
+    "governance": "Governance",
+    "news": "Press and analysts",
+    "other": "Other",
+}
 
 
 def topic(kind: str) -> str:
@@ -285,17 +296,6 @@ def gap_shares(gap: pd.Series, year: pd.Series) -> pd.DataFrame:
     return table.reindex(columns=list(GAPS), fill_value=0.0)
 
 
-def excludes_zero(result: dict[str, float]) -> bool:
-    return result["low"] > 0 or result["high"] < 0
-
-
-def amount_title(overall: dict[str, Any]) -> str:
-    before, during = overall["log_volume_pre5"], overall["log_volume_event"]
-    if during["low"] > 0 and not excludes_zero(before):
-        return "Traded amounts rise on the filing, not in the week before it"
-    return "Traded amount around a filing, against the stock's own baseline"
-
-
 def run_up_title(signed: dict[str, dict[str, float]]) -> str:
     early = [topic for topic, result in signed.items() if result["low"] > 0]
     if not early:
@@ -338,10 +338,10 @@ def _figures(
 ) -> None:
     source = SOURCE.removesuffix(".") + ", SMV material-event filings from 2010."
     day = figures.Axis("number", label="Day", decimals=0)
-    event_returns, event_amount, event_traded = eventstudy.profile(
+    event_returns, _, event_traded = eventstudy.profile(
         grid, sample["column"].to_numpy(), sample["day0"].to_numpy(), PROFILE_SPAN
     )
-    placebo_returns, placebo_amount, placebo_traded = eventstudy.profile(
+    placebo_returns, _, placebo_traded = eventstudy.profile(
         grid, placebos["column"].to_numpy(), placebos["day0"].to_numpy(), PROFILE_SPAN
     )
     offsets = pd.Index(range(PROFILE_SPAN[0], PROFILE_SPAN[1] + 1), name="day")
@@ -351,7 +351,7 @@ def _figures(
     figures.lines(
         out,
         "abs-return-profile",
-        {"Filing": moves, "Placebo day": still},
+        {"Filing": moves, "Ordinary day": still},
         figures.Style(
             f"{day_after(peak).capitalize()}, stocks move"
             f" {moves[peak] / still[peak] - 1:.0%} more than on an ordinary day",
@@ -371,7 +371,7 @@ def _figures(
     figures.lines(
         out,
         "traded-profile",
-        {"Filing": traded, "Placebo day": idle},
+        {"Filing": traded, "Ordinary day": idle},
         figures.Style(
             f"Stocks with a filing already trade more often than usual "
             f"{-offsets[0]} days before it",
@@ -382,44 +382,38 @@ def _figures(
         ),
         day,
     )
-    figures.lines(
-        out,
-        "amount-profile",
-        {
-            "Filing": pd.Series(np.nanmean(np.log1p(event_amount), axis=0), offsets),
-            "Placebo day": pd.Series(
-                np.nanmean(np.log1p(placebo_amount), axis=0), offsets
-            ),
-        },
-        figures.Style(
-            amount_title(overall),
-            "Mean log(1 + amount / baseline). The baseline is the mean daily"
-            " amount over days -250 to -30.",
-            source,
-            decimals=2,
-        ),
-        day,
-    )
     signed = {
         name: result["signed_pre5"]
         for name, result in by_topic.items()
         if isinstance(result.get("signed_pre5"), dict)
     }
-    excess = pd.Series({t: v["excess"] * 100 for t, v in signed.items()})
-    figures.bars(
+    ranked = sorted(signed, key=lambda t: -signed[t]["excess"])
+    points = [
+        {
+            "x": TOPIC_LABELS[t],
+            "y": figures.y_value(signed[t]["excess"] * 100),
+            "low": figures.y_value(signed[t]["low"] * 100),
+            "high": figures.y_value(signed[t]["high"] * 100),
+        }
+        for t in ranked
+    ]
+    figures.write(
         out,
         "pre-run-up-by-topic",
-        excess,
-        figures.Style(
-            run_up_title(signed),
-            "Excess signed return over days -5 to -1, with the 95% bootstrap"
-            " interval clustered by day 0",
-            source,
-            unit="%",
-            decimals=2,
+        figures.chart(
+            "bars",
+            figures.Style(
+                run_up_title(signed),
+                "The price move in the five days before a filing, taken in the"
+                " direction the filing then moved, minus the same move on the"
+                " stock's ordinary days. Whiskers: the 95% interval.",
+                source,
+                unit="%",
+                decimals=2,
+            ),
+            figures.Axis("category"),
+            [{"label": "Move over the stock's ordinary days", "points": points}],
         ),
-        low=pd.Series({t: v["low"] * 100 for t, v in signed.items()}),
-        high=pd.Series({t: v["high"] * 100 for t, v in signed.items()}),
     )
     figures.lines(
         out,
