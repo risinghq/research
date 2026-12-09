@@ -25,6 +25,8 @@ if TYPE_CHECKING:
 OUT = Path(__file__).parent
 # The final demand index starts in November 2009.
 FIRST_YEAR = 2009
+# The average before the pandemic is the yardstick for a normal year.
+BASE_YEAR = "2020"
 
 
 def chart(points: Sequence[replication.Point]) -> replication.Chart:
@@ -36,16 +38,19 @@ def chart(points: Sequence[replication.Point]) -> replication.Chart:
         f" the year to {replication.spoken(last.period)}"
     )
     record = replication.since(points, "most" if high else "steepest fall", high=high)
+    before = [p.value for p in points if p.period < BASE_YEAR and p.value is not None]
+    calm = sum(before) / len(before)
     return replication.Chart(
         name="ppi",
         kind="line",
         title=f"{title}, {record}" if record else title,
         subtitle="Percent change from a year before in the prices US producers"
         " get for goods, services and construction sold to final buyers."
-        " Monthly, seasonally adjusted.",
+        " Monthly, seasonally adjusted. The last four months are early estimates.",
         unit="%",
         decimals=1,
         source="BLS, Producer Price Index, series WPSFD4.",
+        references=((f"Average before {BASE_YEAR}", calm),),
     )
 
 
