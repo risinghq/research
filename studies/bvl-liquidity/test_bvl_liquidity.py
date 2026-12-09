@@ -39,3 +39,16 @@ def test_days_traded_counts_each_stock_against_the_years_market_days() -> None:
     days = liquidity.days_traded(quotes, 2025)
 
     assert days == {"year": 2025, "market_days": 3, "stocks": {"AAAC1": 3, "BBBC1": 1}}
+
+
+def test_coverage_title_states_the_rare_share() -> None:
+    title = liquidity.coverage_title(0.63, 2025)
+    assert "63%" in title and "2025" in title and "fifth" in title
+
+
+def test_illiquidity_title_claims_only_what_the_effects_show() -> None:
+    assert (
+        liquidity.illiquidity_title(0.077, -0.239, 1996, 2025)
+        == "A trade moves prices no further in 2025 than it did in 1996"
+    )
+    assert "further in 2025" in liquidity.illiquidity_title(0.077, 0.5, 1996, 2025)

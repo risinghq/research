@@ -1,8 +1,8 @@
 {
   "first_day": "1996-01-02",
-  "last_day": "2026-11-13",
+  "last_day": "2026-12-04",
   "local_tickers": 619,
-  "stock_months": 19029,
+  "stock_months": 19039,
   "coverage_by_year": [
     {
       "year": 1996,
@@ -324,99 +324,99 @@
   "illiquidity_by_year": [
     {
       "year": 1996,
-      "effect": 0.077
+      "effect": 0.076
     },
     {
       "year": 1997,
-      "effect": -0.141
+      "effect": -0.142
     },
     {
       "year": 1998,
-      "effect": 0.548
+      "effect": 0.546
     },
     {
       "year": 1999,
-      "effect": -0.151
+      "effect": -0.153
     },
     {
       "year": 2000,
-      "effect": 0.399
+      "effect": 0.397
     },
     {
       "year": 2001,
-      "effect": 0.912
+      "effect": 0.91
     },
     {
       "year": 2002,
-      "effect": 1.032
+      "effect": 1.03
     },
     {
       "year": 2003,
-      "effect": 0.641
+      "effect": 0.64
     },
     {
       "year": 2004,
-      "effect": 0.509
+      "effect": 0.507
     },
     {
       "year": 2005,
-      "effect": 0.244
+      "effect": 0.242
     },
     {
       "year": 2006,
-      "effect": -0.144
+      "effect": -0.145
     },
     {
       "year": 2007,
-      "effect": -0.861
+      "effect": -0.863
     },
     {
       "year": 2008,
-      "effect": -0.152
+      "effect": -0.154
     },
     {
       "year": 2009,
-      "effect": 0.024
+      "effect": 0.022
     },
     {
       "year": 2010,
-      "effect": -0.674
+      "effect": -0.675
     },
     {
       "year": 2011,
-      "effect": -0.467
+      "effect": -0.469
     },
     {
       "year": 2012,
-      "effect": -0.723
+      "effect": -0.725
     },
     {
       "year": 2013,
-      "effect": -0.464
+      "effect": -0.465
     },
     {
       "year": 2014,
-      "effect": -0.528
+      "effect": -0.53
     },
     {
       "year": 2015,
-      "effect": 0.205
+      "effect": 0.203
     },
     {
       "year": 2016,
-      "effect": 0.109
+      "effect": 0.108
     },
     {
       "year": 2017,
-      "effect": -0.408
+      "effect": -0.409
     },
     {
       "year": 2018,
-      "effect": -0.209
+      "effect": -0.21
     },
     {
       "year": 2019,
-      "effect": -0.081
+      "effect": -0.082
     },
     {
       "year": 2020,
@@ -424,7 +424,7 @@
     },
     {
       "year": 2021,
-      "effect": 0.084
+      "effect": 0.083
     },
     {
       "year": 2022,
@@ -432,11 +432,11 @@
     },
     {
       "year": 2023,
-      "effect": 0.273
+      "effect": 0.272
     },
     {
       "year": 2024,
-      "effect": -0.044
+      "effect": -0.043
     },
     {
       "year": 2025,
@@ -444,12 +444,12 @@
     },
     {
       "year": 2026,
-      "effect": -0.147
+      "effect": -0.112
     }
   ],
   "msci": {
-    "before_2014_08_to_2015_07": -0.269,
-    "review_2015_08_to_2016_06": 0.504,
-    "after_2016_07_to_2017_06": -0.218
+    "before_2014_08_to_2015_07": -0.27,
+    "review_2015_08_to_2016_06": 0.503,
+    "after_2016_07_to_2017_06": -0.219
   }
 }

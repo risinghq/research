@@ -106,6 +106,30 @@ def msci_shift(monthly: pd.Series) -> dict[str, float]:
     }
 
 
+def active_stocks_title(ratio: float, first_year: int) -> str:
+    return (
+        f"The number of Peruvian stocks that trade has fallen by "
+        f"{1 - ratio:.0%} since {first_year}"
+    )
+
+
+def coverage_title(rare_share: float, last_year: int) -> str:
+    return (
+        f"{rare_share:.0%} of {last_year} stocks traded on under a fifth of market days"
+    )
+
+
+def illiquidity_title(
+    first_effect: float, last_effect: float, first_year: int, last_year: int
+) -> str:
+    if last_effect <= first_effect:
+        return (
+            f"A trade moves prices no further in {last_year} than it did in"
+            f" {first_year}"
+        )
+    return f"A trade moves prices further in {last_year} than it did in {first_year}"
+
+
 def run(db: Path, out: Path) -> dict[str, object]:
     quotes = panel.local_quotes(db)
     coverage = coverage_by_year(quotes)
@@ -114,8 +138,8 @@ def run(db: Path, out: Path) -> dict[str, object]:
     monthly = time_effects(np.log(amihud["amihud"]), amihud["ticker"], amihud["month"])
     monthly.index = pd.PeriodIndex(monthly.index).to_timestamp()
     complete = coverage.loc[coverage.index < pd.Timestamp.today().year]
+    yearly_full = yearly.loc[yearly.index < pd.Timestamp.today().year]
     stocks = complete["stocks"]
-    often = complete["daily_share"]
     shift = msci_shift(monthly)
     review = np.exp(
         shift["review_2015_08_to_2016_06"] - shift["before_2014_08_to_2015_07"]
@@ -127,8 +151,7 @@ def run(db: Path, out: Path) -> dict[str, object]:
         "active-stocks",
         {"Local stocks that traded": complete["stocks"]},
         figures.Style(
-            f"The number of Peruvian stocks that trade has fallen by "
-            f"{1 - stocks.iloc[-1] / stocks.iloc[0]:.0%} since {stocks.index[0]}",
+            active_stocks_title(stocks.iloc[-1] / stocks.iloc[0], stocks.index[0]),
             "Local stocks that traded at least once in the year",
             SOURCE,
             unit="stocks",
@@ -143,8 +166,7 @@ def run(db: Path, out: Path) -> dict[str, object]:
             "Traded on under 20% of days": complete["rare_share"] * 100,
         },
         figures.Style(
-            f"In no year did more than {often.max():.0%} of stocks trade on four "
-            "market days in five",
+            coverage_title(complete["rare_share"].iloc[-1], complete.index[-1]),
             "Percent of the stocks that traded in the year, by the share of market"
             " days they traded on, counted between a stock's first and last trade",
             SOURCE,
@@ -154,11 +176,9 @@ def run(db: Path, out: Path) -> dict[str, object]:
         year,
     )
     illiquidity = (
-        "How far a trade of a given size moves a stock's price, against the"
-        " average month, on a log scale: 0.7 means twice as far. Higher means a"
-        " thinner market."
+        "Fixed-effect measure of how far a trade moves a stock's price: 0 is the"
+        " average month, 0.7 means twice the move. Higher means a thinner market."
     )
-    swing = figures.times(float(np.exp(yearly.max() - yearly.min())))
     figures.lines(
         out,
         "illiquidity",
@@ -167,8 +187,12 @@ def run(db: Path, out: Path) -> dict[str, object]:
             "12-month mean": monthly.rolling(12, min_periods=6).mean(),
         },
         figures.Style(
-            f"A trade moved Lima prices {swing} as far in {yearly.idxmax()} as in "
-            f"{yearly.idxmin()}",
+            illiquidity_title(
+                yearly.iloc[0],
+                yearly_full.iloc[-1],
+                yearly.index[0],
+                yearly_full.index[-1],
+            ),
             illiquidity,
             SOURCE,
             decimals=2,

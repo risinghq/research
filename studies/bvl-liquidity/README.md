@@ -1,5 +1,5 @@
 ---
-summary: Fewer stocks trade on Lima's exchange each decade, and most of them trade on only a few days a year. In a market that thin, the same trade moves prices much more.
+summary: Fewer stocks trade on Lima's exchange each decade, and most of them trade on only a few days a year. Yet a trade today moves prices no further than it did thirty years ago.
 topic: bvl
 status: finished
 published: 2026-11-14
@@ -15,9 +15,9 @@ Interbank's shares on the exchange.
 
 Interbank is the common case, not the exception. Fewer local stocks trade on
 the BVL each decade: 239 in 1996, 147 in 2010 and 100 in 2025. Most of
-those that do trade, trade on a few days a year. And in 2015 and 2016, while
-the index provider MSCI weighed demoting Peru, the same trade moved prices
-about twice as much as the year before.
+those that do trade, trade on a few days a year. The surprise is the other
+side of it: a trade today moves prices no further than a trade of the same
+size did in 1996.
 
 ## Fewer stocks trade at all
 
@@ -30,12 +30,12 @@ by more than half in thirty years. It reached its low, 93, in 2023.
 
 Among the stocks that trade, the typical one trades on a small share of days.
 In every year since 2000 the median stock traded on fewer than a third of
-market days. In 2020 it traded on one day in twenty. The stocks that trade
-nearly every day, like Banco de Crédito, are a small group.
+market days; in 2020 it traded on one day in twenty. The share trading on
+under a fifth of days has climbed from 44% in 1996 to 63% in 2025.
 
-![Share of each year's stocks by how often they traded, with the frequent traders a thin band](https://research.rising.sh/bvl-liquidity/coverage.svg)
+![Share of each year's stocks by how often they traded, with the rare traders now the majority](https://research.rising.sh/bvl-liquidity/coverage.svg)
 
-## How far a trade moves the price
+## A trade does not move prices further than it used to
 
 A day without trades is the plain sign of a thin market. A subtler one is how
 far a trade moves the price when it happens. In a deep market a buyer finds
@@ -44,35 +44,38 @@ the price jumps.
 
 That jump, per sol or dollar traded, is the illiquidity measure. It is
 compared here only within each stock, so a stock's size or currency does not
-matter. The chart shows how far the same trade moved prices each year, against
-the average year. Higher means a thinner market.
+matter, and it is read against the average month. The naive guess, that a
+market this quiet must be easier to move, is wrong. Trades moved prices most
+in 2002 and least in 2007, nearly seven times as far at the peak. Since then
+the measure has fallen back: the 2025 reading sits below the 1996 one.
 
-Trades moved prices most in 2001 to 2003 and least in 2007. A trade of a given size moved prices about six times as
-much in 2002 as in 2007.
+![Yearly price impact of a trade since 1996, peaking in 2002 and below the start today](https://research.rising.sh/bvl-liquidity/illiquidity.svg)
 
-![Yearly price impact of a trade since 1996, highest in 2002 and lowest in 2007](https://research.rising.sh/bvl-liquidity/illiquidity.svg)
+## The one shock the data do show
 
-## The market thinned while MSCI weighed a demotion
+There is one episode where the measure clearly moved. In 2015 and 2016 the
+index provider MSCI weighed demoting Peru from Emerging to Frontier Markets,
+two of its buckets. Frontier marks smaller, thinner markets. Funds that
+track the Emerging bucket would have had to sell Peruvian shares on a demotion.
 
-Many funds track MSCI's indexes. If MSCI moved Peru from Emerging to Frontier
-Markets, the funds that track the Emerging index would have to sell their
-Peruvian shares. MSCI opened a consultation on that move on 3 August 2015. It
-kept Peru as an Emerging Market in June 2016.
-
-During those ten months the same trade moved prices about 2.2 times as much as
-in the year before. In the year after the decision the measure returned to
-where it had been. The timing is not clean, though. The rise began in March
-2015, five months before the consultation opened, and the fall began in March
-2016, three months before the decision.
+During the ten-month review the same trade moved prices about 2.2 times as
+much as in the year before. In the year after Peru was kept, the measure
+returned to where it had been. The timing is not clean: the rise began five
+months before [MSCI opened the consultation](https://www.msci.com/market-classification)
+and the fall began three months before the decision. An early rise fits a
+market that saw the demotion coming; it also fits the end of the commodity
+boom and a weaker sol, which hit Peru at the same time.
 
 ![Monthly price impact of a trade around 2015 and 2016, higher during MSCI's review of Peru](https://research.rising.sh/bvl-liquidity/illiquidity-msci.svg)
 
-An early rise fits a market that saw the demotion coming. It also fits the
-end of the commodity boom and a weaker sol, which hit Peru at the same time.
-These data cannot tell the two apart. What they show is that the BVL's
-liquidity has two layers. Fewer stocks trade, and the stocks that remain trade
-rarely. A shock, whatever its cause, then shows up as larger price moves on
-the same amounts.
+## What thinning means here
+
+The BVL's thinness is real but narrow. Fewer stocks trade, and the ones that
+remain trade rarely; that part is a three-decade slide. What has not
+followed is a market where any trade pushes prices around: the measure that
+would show it is lower today than it was in 1996. When a real shock does
+arrive, as in the MSCI review, it shows up as a temporary jump in price
+impact, not a new level.
 
 ## Method
 
@@ -103,8 +106,9 @@ a series digit) whose name does not say fund or ETF. Foreign listings such as
   other markets.
 - **Amounts are nominal.** Peruvian inflation raises the nominal amount that
   trades for the same real value, so it pulls the illiquidity effects down by a
-  few percent a year. That does not move a one-year comparison much. A
-  thirty-year trend in the effects would be partly inflation.
+  few percent a year. A thirty-year trend in the effects would be partly
+  inflation, which is part of why the long-run comparison is read as "no
+  further", not "much less".
 - **No split factors.** A move larger than log 2 in one day is dropped as an
   unrecorded split or data error. A smaller stock dividend stays in the data as
   a loss on its ex date.
