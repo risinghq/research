@@ -1,6 +1,7 @@
 ---
 summary: Half of the journal articles Peru's universities published in 2024 appeared in journals no ranking lists, down from three quarters in 2015. On a fixed list of journals the share fell from 63% in 2021 to 51% in 2024, most of it in the last year; the 2021 rules point the same way, and the data cannot show they caused it.
 topic: peru-universities
+by: David
 status: finished
 published: 2026-12-08
 data: 2026-12-08

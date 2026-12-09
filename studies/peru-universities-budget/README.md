@@ -1,6 +1,7 @@
 ---
 summary: The money Peru's Treasury gives its public universities fell S/ 298 million for 2026, a second fall in a row. The cut did not land on pay, which grew anyway; it landed on investment, down 16%.
 topic: peru-universities
+by: David
 status: live
 published: 2026-11-21
 data: 2026-11-20

@@ -1,6 +1,7 @@
 ---
 summary: Peru's government spent 0.7% of GDP more than it collected over the year to October, the smallest gap since 2015, because revenue grew twice as fast as spending. Debt already meets the rule's 2035 goal, though borrowing in soles has grown dearer.
 topic: peru-economy
+by: David
 status: live
 published: 2026-12-07
 data: 2026-10-01

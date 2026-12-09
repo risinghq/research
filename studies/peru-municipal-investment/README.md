@@ -1,6 +1,7 @@
 ---
 summary: By the end of November Peru's municipalities had spent 59.4% of their investment budget, level with 2025 and more than at that point of any other year since at least 2012. A third had spent less than half, and December usually brings a fifth of the year's spending.
 topic: peru-economy
+by: David
 status: live
 published: 2026-12-07
 data: 2026-12-09

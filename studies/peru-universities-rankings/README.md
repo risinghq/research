@@ -1,6 +1,7 @@
 ---
 summary: César Vallejo publishes more journal articles than any other Peruvian university, and San Marcos publishes the most in the core journals the world reads. Yet no global ranking puts either first: the rankings split between the Catholic University, first in nine, and Cayetano Heredia, first in six.
 topic: peru-universities
+by: David
 status: finished
 published: 2026-11-20
 data: 2026-11-21

@@ -1,6 +1,7 @@
 ---
 summary: The sea off Peru is the warmest since weekly records began in 1981. The anchoveta season failed in May, months before that peak, and the second season has not opened. The rest of the economy kept growing.
 topic: peru-economy
+by: David
 status: live
 published: 2026-12-07
 data: 2026-12-02

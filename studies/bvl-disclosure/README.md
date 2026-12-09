@@ -1,6 +1,7 @@
 ---
 summary: Prices on Lima's stock exchange move on the day a company files news with the regulator, not in the week before. Since 2015 almost every filing comes on the day of the decision.
 topic: bvl
+by: David
 status: finished
 published: 2026-11-14
 data: 2026-11-13

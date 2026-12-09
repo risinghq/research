@@ -13,26 +13,26 @@ The Lima Stock Exchange (BVL), on the SMV's open data and the central bank's
 series:
 
 - [Fewer than half as many Peruvian stocks trade as in 1996](studies/bvl-liquidity/README.md)
-- [BVL prices move when news is filed, not before](studies/bvl-disclosure/README.md)
+- [Peruvian stock prices move when news is filed, not before](studies/bvl-disclosure/README.md)
 - [Elections move Peru's stock market more than removals of presidents](studies/bvl-politics/README.md)
-- [Three firms handle most BVL trading, as they have since 2010](studies/bvl-brokers/README.md)
-- [Peruvian issuers file results on the last legal day, and prices take weeks to absorb them](studies/bvl-earnings/README.md)
-- [In most Peruvian listed companies one holder owns more than half](studies/bvl-ownership/README.md)
+- [A few brokers carry most of Lima's trading](studies/bvl-brokers/README.md)
+- [Peruvian stock prices take weeks to absorb earnings news](studies/bvl-earnings/README.md)
+- [A widely held stock trades no more than a closely held one](studies/bvl-ownership/README.md)
 
 [docs/bvl.md](docs/bvl.md) describes the data and the `bvl` command.
 
 Peru, on the open data of MEF, the SBS, the central bank, SUNAT, SUNEDU,
 OpenAlex and NOAA:
 
-- [The budgets of Peru's public universities](studies/peru-universities-budget/README.md)
-- [How Peru's public universities spend their canon](studies/peru-universities-canon/README.md)
-- [How much Peru's universities publish](studies/peru-universities-rankings/README.md)
-- [Half of Peru's university research appears in journals SCImago does not rank, down from 60% in 2021](studies/peru-universities-journals/README.md)
+- [The government cut its funding of Peru's public universities for 2026](studies/peru-universities-budget/README.md)
+- [Peru's public universities sit on four years of unspent mining and gas money](studies/peru-universities-canon/README.md)
+- [Which Peruvian university leads in research depends on what you count](studies/peru-universities-rankings/README.md)
+- [The unranked share of Peru's university research has fallen every year since 2021](studies/peru-universities-journals/README.md)
 - [Peru's municipal savings banks nearly doubled their profits in 2026](studies/peru-microfinance-profits/README.md)
-- [Peru's private investment is growing fast, from a low base](studies/peru-private-investment/README.md)
-- [Peru's municipalities have spent 60% of their 2026 investment budget, with December still to come](studies/peru-municipal-investment/README.md)
-- [The sea off Peru is the warmest on record, and fishing and food prices show it](studies/peru-el-nino/README.md)
-- [Peru's formal jobs are growing fast, but pay has fallen behind prices](studies/peru-jobs-wages/README.md)
+- [Peru's private investment is growing faster than the economy](studies/peru-private-investment/README.md)
+- [Peru's municipalities are spending their investment budgets as fast as 2025, their fastest year](studies/peru-municipal-investment/README.md)
+- [The sea off Peru is at a record, and the fishing season failed before it peaked](studies/peru-el-nino/README.md)
+- [Peru is adding formal jobs, but their pay buys less](studies/peru-jobs-wages/README.md)
 - [Peru's inflation has spread beyond fuel and food](studies/peru-inflation/README.md)
 - [Peru's export windfall peaked before copper fell](studies/peru-external/README.md)
 - [Peru's deficit is the smallest since 2015](studies/peru-public-finances/README.md)
@@ -42,7 +42,7 @@ SBS sources.
 
 The world around Peru, on the open data of FRED, the ECB and Eurostat:
 
-- [Inflation came back in 2026, and US long rates and the dollar rose](studies/world-economy/README.md)
+- [Borrowing in dollars got dearer in 2026](studies/world-economy/README.md)
 
 Replications rebuild a published chart from its public data and rerun it as the
 data updates; [docs/replications.md](docs/replications.md) describes them. All
@@ -69,7 +69,7 @@ uv run studies/bvl-liquidity/bvl_liquidity.py
 An article's script reads `data/`, which is not committed, and rewrites its
 folder. Its README lists the fetches it needs. Each README opens with front
 matter that the research.rising.sh site reads: a one-line `summary`, the
-`topic`, a `status` of `live` or `finished`, the `published` date and the `data`
+`topic`, the author's first name in `by`, a `status` of `live` or `finished`, the `published` date and the `data`
 date the numbers run to. A replication adds the keys that name its original.
 
 A README ends with a `## Reproduce` section that names the script, its output

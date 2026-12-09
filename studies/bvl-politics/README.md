@@ -1,6 +1,7 @@
 ---
 summary: Presidential elections have moved Lima's stock market far more than the removals and resignations of presidents. The day after the 2011 runoff brought the largest fall since 1996.
 topic: bvl
+by: David
 status: finished
 published: 2026-11-16
 data: 2026-11-13

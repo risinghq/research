@@ -1,6 +1,7 @@
 ---
 summary: Peru's municipal savings banks, which lend mostly to small businesses, earned almost twice as much from January to September as a year before. Their return to shareholders is the highest for that point of the year since 2010.
 topic: peru-microfinance
+by: David
 status: finished
 published: 2026-11-21
 data: 2026-09-30

@@ -1,6 +1,7 @@
 ---
 summary: Prices rose faster than a 2% yearly pace in most months of 2026, and October was no break from that.
 topic: us-economy
+by: David
 status: live
 published: 2026-11-20
 data: 2026-10-31
