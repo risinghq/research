@@ -24,24 +24,48 @@ if TYPE_CHECKING:
 
 OUT = Path(__file__).parent
 FIRST_YEAR = 2000
+# The last full year before the pandemic, the yardstick for a normal pace.
+BASE_YEAR = "2019"
+
+
+def average(points: Sequence[replication.Point], year: str) -> float:
+    """The mean monthly change of the months of `year` with a value."""
+    valued = [p.value for p in points if p.period[:4] == year and p.value is not None]
+    return sum(valued) / len(valued)
+
+
+def against(ratio: float) -> str:
+    """A pace as a reader compares it: "under half", "about as fast as" or
+    "more than twice" a base pace, "a reversal of" it when jobs were lost."""
+    if ratio < 0:
+        return "a reversal of"
+    if ratio < 0.5:
+        return "under half"
+    if ratio < 0.9:
+        return "below"
+    if ratio <= 1.1:
+        return "about as fast as"
+    return "above" if ratio < 2 else "more than twice"
 
 
 def chart(points: Sequence[replication.Point]) -> replication.Chart:
     last = replication.latest(points)
-    assert last.value is not None
-    title = (
-        f"US employers {'added' if last.value >= 0 else 'cut'}"
-        f" {abs(last.value):,.0f} jobs in {replication.spoken(last.period)}"
-    )
+    year = last.period[:4]
+    now, base = average(points, year), average(points, BASE_YEAR)
+    months = sum(p.period[:4] == year for p in points)
+    span = f"so far in {year}" if months < 12 else f"in {year}"
+    verb = "added" if now >= 0 else "cut"
     return replication.Chart(
         name="payrolls",
         kind="columns",
-        title=f"{title}, by a first estimate" if last.preliminary else title,
+        title=f"US employers {verb} {abs(round(now, -3)):,.0f} jobs a month {span},"
+        f" {against(now / base)} the {BASE_YEAR} pace",
         subtitle="Change from the month before in jobs on payrolls outside"
         " farming, seasonally adjusted. The last two months are early estimates.",
         unit="jobs",
         decimals=0,
         source="BLS, Current Employment Statistics, series CES0000000001.",
+        references=((f"Average of {BASE_YEAR}", round(base, -3)),),
     )
 
 

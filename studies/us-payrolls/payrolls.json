@@ -1,6 +1,6 @@
 {
  "kind": "columns",
- "title": "US employers cut 6,000 jobs in November 2026, by a first estimate",
+ "title": "US employers added 71,000 jobs a month so far in 2026, under half the 2019 pace",
  "subtitle": "Change from the month before in jobs on payrolls outside farming, seasonally adjusted. The last two months are early estimates.",
  "source": "BLS, Current Employment Statistics, series CES0000000001.",
  "unit": "jobs",
@@ -1675,5 +1675,11 @@
     "y": 165000
    }
   ]
- }
+ },
+ "references": [
+  {
+   "y": 165000.0,
+   "label": "Average of 2019"
+  }
+ ]
 }
