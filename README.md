@@ -44,17 +44,17 @@ The world around Peru, on the open data of FRED, the ECB and Eurostat:
 
 - [Inflation came back in 2026, and US long rates and the dollar rose](studies/world-economy/README.md)
 
-Replications rebuild a published chart from its public data and rerun it as
-the data updates; [docs/replications.md](docs/replications.md) describes them.
-All six rebuild Axios charts, five from BLS series and one from NAHB's
-Housing Market Index:
+Replications rebuild a published chart from its public data and rerun it as the
+data updates; [docs/replications.md](docs/replications.md) describes them. All
+six rebuild Axios charts, five from BLS series and one from NAHB's Housing
+Market Index:
 
-- [Change in U.S. nonfarm payrolls](studies/us-payrolls/README.md)
-- [Change in the Consumer Price Index](studies/us-cpi/README.md)
-- [Year-over-year change in the Producer Price Index](studies/us-ppi/README.md)
-- [Change in U.S. output per hour of labor](studies/us-productivity/README.md)
-- [Ground beef price per pound](studies/us-beef-prices/README.md)
-- [U.S. homebuilder sentiment index](studies/us-homebuilder-sentiment/README.md)
+- [US job growth this year is under half its 2019 pace](studies/us-payrolls/README.md)
+- [US consumer prices rose 3.5% in the first ten months of 2026](studies/us-cpi/README.md)
+- [US producer prices rose 6.5% in the year to October, the most since 2022](studies/us-ppi/README.md)
+- [US output per hour of work grew at a 4.9% yearly pace in the third quarter](studies/us-productivity/README.md)
+- [Ground beef has risen more than 3 times as fast as prices overall since 2023](studies/us-beef-prices/README.md)
+- [US homebuilder confidence is at its lowest since April 2012](studies/us-homebuilder-sentiment/README.md)
 
 ## Rebuild an article
 
@@ -67,15 +67,15 @@ uv run studies/bvl-liquidity/bvl_liquidity.py
 ```
 
 An article's script reads `data/`, which is not committed, and rewrites its
-folder. Its README lists the fetches it needs. Each README opens with front matter that the
-research.rising.sh site reads: a one-line `summary`, the `topic`, a `status` of
-`live` or `finished`, the `published` date and the `data` date the numbers run
-to. A replication adds the keys that name its original.
+folder. Its README lists the fetches it needs. Each README opens with front
+matter that the research.rising.sh site reads: a one-line `summary`, the
+`topic`, a `status` of `live` or `finished`, the `published` date and the `data`
+date the numbers run to. A replication adds the keys that name its original.
 
 A README ends with a `## Reproduce` section that names the script, its output
-files and the commands that rerun it. The text above that section is for
-readers and names no files, commands or pipeline. The site shows the text above
-`## Reproduce`, links the article's folder for the rest, and fails its build on a
-README without the section.
+files and the commands that rerun it. The text above that section is for readers
+and names no files, commands or pipeline. The site shows the text above
+`## Reproduce`, links the article's folder for the rest, and fails its build on
+a README without the section.
 
 `mise run check` runs the lint, type checks and tests that CI runs.
