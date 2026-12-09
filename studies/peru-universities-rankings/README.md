@@ -1,5 +1,5 @@
 ---
-summary: Peru's universities nearly tripled their journal articles in a decade, and César Vallejo grew twentyfold, yet no global ranking puts it first. Rankings that count totals pick the Catholic University; rankings that weigh citations pick Cayetano Heredia.
+summary: César Vallejo publishes more journal articles than any other Peruvian university, and San Marcos publishes the most in the core journals the world reads. Yet no global ranking puts either first: the rankings split between the Catholic University, first in nine, and Cayetano Heredia, first in six.
 topic: peru-universities
 status: finished
 published: 2026-11-20
@@ -12,86 +12,58 @@ In 2015 César Vallejo, a private university, published 96 journal articles.
 In 2024 it published 1,988, more than any other university in Peru. Yet none
 of the sixteen global rankings we read puts it first in Peru.
 
-The reason is that a ranking has to decide what an article is worth, and
-whether to count totals or rates. A university can publish many articles
-that few researchers abroad read, or few articles that many do. It can be
-large or small. Each choice moves a different university to the top.
+The leaders are two others. Nine rankings put the Pontificia Universidad
+Católica (PUCP) first and six put Cayetano Heredia (UPCH) first. Neither
+leads Peru's own totals: César Vallejo publishes the most articles, and San
+Marcos the most in core journals: the international journals that cite and
+are cited by one another, a set defined by CWTS, the Leiden University centre
+behind the Leiden Ranking.
 
-The rankings split in two. Nine put the Pontificia Universidad Católica (PUCP)
-first and six put Cayetano Heredia first. Cayetano Heredia is a fraction of
-PUCP's size in staff, but from 2021 to 2024 it published nine times as many
-articles in core international journals per staff member. Rankings
-that weigh citations pick it. Rankings that count totals, reputation or web
-presence pick PUCP.
+So the answer a ranking gives depends on what it counts. Raw volume is not
+it: no ranking here orders universities by article counts alone. What
+separates the leaders is whether the ranking weighs citations and rates
+per researcher or reputation, the web and size.
 
-## Peru publishes nearly three times as much as in 2015
+## César Vallejo leads the totals
 
-Peruvian institutions published 5,417 journal articles in 2015 and 15,128 in
-2024. The articles in core journals grew faster, to 4,759.
-
-Core journals are the international journals that cite and are cited by one
-another, a set defined by CWTS, the Leiden University centre that builds the
-Leiden Ranking. They publish mostly in English. An article there is likely to
-be read by researchers abroad. Core-journal articles grew 5.7 times at public
-universities and 4.5 times at licensed private ones.
-
-![Core-journal articles a year by public, licensed private and licence-denied universities, 2015 to 2025](https://research.rising.sh/peru-universities-rankings/growth.svg)
-
-César Vallejo grew most. It published 283 articles in 2019 and 1,590 in 2021,
-and published more than any other Peruvian university in 2023 and 2024. San
-Marcos, a public university, doubled over the decade.
+Peruvian institutions, universities included, published 5,417 journal
+articles in 2015 and 15,128 in 2024, in the records of OpenAlex, an open
+catalogue of scholarly works.
+César Vallejo grew fastest: it published 283 articles in 2019 and 1,590 in
+2021, and published more than any other Peruvian university in 2023 and
+2024. San Marcos, a public university, doubled over the decade.
 
 ![Journal articles a year by the five universities with most, 2015 to 2025](https://research.rising.sh/peru-universities-rankings/articles.svg)
 
-## A tenth of César Vallejo's articles reach core journals
+But the totals hide where the articles appear. From 2021 to 2024 a tenth of
+César Vallejo's articles were in core journals, a quarter of San Marcos'
+were, and 61% of Cayetano Heredia's. Across all universities the share was
+31%. San Marcos published the most core articles, 1,951; Cayetano Heredia
+1,882; PUCP 1,688.
 
-From 2021 to 2024 San Marcos and César Vallejo each published about twice as
-many articles as PUCP. A quarter of San Marcos' were in core journals
-and a tenth of César Vallejo's. Cayetano Heredia placed 61% there. Across all
-universities the share was 31%; the chart marks that line and shows who sits
-above it.
+Ten universities hold half of the core articles, and the rest is thin: of
+the 112 universities OpenAlex records, 19 published fewer than ten core
+articles in four years. Universities in Lima hold 64% of them.
 
-![Share of journal articles in core journals, 2021 to 2024, at the 20 universities with most articles](https://research.rising.sh/peru-universities-rankings/core-share.svg)
-
-Core journals favour English and fields with an international literature, so
-a low share does not by itself mean weaker work. It means the work reaches
-that literature less. Where the rest of the articles appear, and who cites
-them, is the subject of
-[More than half of Peru's university research appears in ungraded journals](../peru-universities-journals/README.md).
-
-## Ten universities hold half the core articles
-
-Ten universities published 49.5% of the core-journal articles of Peru's
-universities from 2021 to 2024. San Marcos, Cayetano Heredia and PUCP each
-published between 1,688 and 1,951.
-
-![Core-journal articles 2021 to 2024 by the 15 universities with most](https://research.rising.sh/peru-universities-rankings/concentration.svg)
-
-The rest is thin. Of the 112 universities OpenAlex records, 19 published fewer
-than ten core articles in four years.
-
-Universities in Lima hold 64% of the core articles. Licensed private
-universities hold 62%, more than public ones. The universities SUNEDU, the
-regulator, denied a licence hold under 1%.
-
-## Per person, Cayetano Heredia leads by far
+## Per researcher, Cayetano Heredia leads
 
 Totals favour large universities. César Vallejo reports 361,748 students,
 thirteen times PUCP. Divide each university's core articles by its academic
-staff, and the order changes.
+staff, in the figures the universities give Times Higher Education (THE),
+and the order changes.
 
 ![Core-journal articles 2021 to 2024 per academic staff member at twelve universities in THE's data](https://research.rising.sh/peru-universities-rankings/per-staff.svg)
 
 Cayetano Heredia published 3.2 core articles per staff member, nine times
-PUCP. Second of the twelve universities in THE's data is Toribio
-Rodríguez de Mendoza, a public university in Amazonas, at 1.1.
+PUCP's rate and twenty times César Vallejo's. Second of the twelve
+universities in THE's data is Toribio Rodríguez de Mendoza, a public
+university in Amazonas, at 1.1.
 
-## The rankings split on totals against rates
+## The rankings split on citations against reputation
 
-So which university leads? The global rankings answer differently, and they
-are not independent votes. Several are built on the same citation databases,
-so counting the rankings a university leads counts the same articles more than
-once. What separates them is whether they reward totals or rates.
+The table shows each ranking's first place in Peru. They are not independent
+votes: several are built on the same citation databases, so a university
+that leads many rankings may simply lead the same measure many times.
 
 | Ranking | Edition | What orders it | First in Peru |
 | ------- | ------- | -------------- | ------------- |
@@ -112,30 +84,71 @@ once. What separates them is whether they reward totals or rates.
 | [THE Interdisciplinary Science Rankings](https://www.timeshighereducation.com/world-university-rankings/interdisciplinary-science-rankings) | 2027 | Funding, support and output of interdisciplinary science | UPCH |
 | [THE Sustainability Impact Ratings](https://www.timeshighereducation.com/impactrankings) | 2026 | Work toward the UN Sustainable Development Goals | PUCP, UPC |
 
-Rankings that weigh citations heavily (CWUR, U.S. News, NTU, THE) put
-Cayetano Heredia first. Rankings that count totals, reputation or the web put
-PUCP first. THE's 2027 scores show the split inside one ranking: Cayetano
-Heredia scores 63.7 on research quality against PUCP's 30.9, and PUCP scores
-higher on teaching.
+The rankings that weigh research quality and citations, CWUR, U.S. News,
+NTU and both THE research tables, put Cayetano Heredia first. The ones that
+weigh reputation, teaching, the web or whole-institution strength put PUCP
+first. The split is not perfect: GreenMetric ranks campus sustainability,
+not research, and QS weighs citations yet still puts PUCP first.
 
-When a ranking names Peru's leading research university, ask whether it
-counts totals or rates. César Vallejo shows how far apart the two can be: its
-articles grew twentyfold in a decade, and a tenth of them reach the journals
-the rest of the world reads.
+Even the table's one raw-looking total is not raw. The Leiden Ranking counts
+each co-authored article fractionally, so a paper San Marcos wrote with five
+other universities counts for a sixth, and by that count PUCP leads with
+828 publications to San Marcos' 632. Under whole counting, San Marcos' 1,951
+core articles to PUCP's 1,688 would put San Marcos first.
+
+## Who cites the articles is the deepest divide
+
+Citations are the usual test of whether research is read. But a count of
+citations depends on which citations you count, and here the gap is the
+widest of all.
+
+OpenAlex marks an article as among the world's 10% most cited for its field
+and year, counting every work that cites it. By that count César Vallejo
+leads Peru, with 23.4% of its articles in the world's top 10%. The Leiden
+Ranking builds the same measure from the same catalogue but counts only
+citations from core journals. There Cayetano Heredia and San Ignacio
+de Loyola lead, at 7.7% and 8.3%, while César Vallejo falls to 4.5%.
+
+![Share of each university's articles among the world's 10% most cited, counting every citation and counting only core citations](https://research.rising.sh/peru-universities-rankings/top10.svg)
+
+The gap comes from who does the citing. We drew samples of each university's
+articles and looked up the works that cite them. 69% of the works citing
+Cayetano Heredia's articles are in core journals; for César Vallejo it is
+9%.
+
+![Share of the works citing each university's articles that appear in core journals](https://research.rising.sh/peru-universities-rankings/citing.svg)
+
+Much of the rest are theses. Peruvian universities deposit their students'
+theses in open repositories, and OpenAlex counts a thesis as a citing work.
+Theses are 27% of the works citing César Vallejo's articles and 4% of those
+citing Cayetano Heredia's. A quarter of the works citing César Vallejo carry
+its own affiliation; at the other nine universities the share runs from 4%
+to 9%.
+
+So the question is not who leads, but what the questioner counts. César
+Vallejo shows how far the answers can run apart: the largest total output in
+the country, a tenth of it in the journals the rest of the world reads, and
+a first place in no ranking that weights quality over volume. Where the
+articles outside the core journals appear is the subject of
+[the journals article](../peru-universities-journals/README.md).
 
 ## Method
 
-- **Articles** are the journal articles OpenAlex, an open catalogue of
-  scholarly works, records for each university in SUNEDU's register.
-  Universities were matched to OpenAlex institutions by name and checked by
-  hand. SUNEDU's register lists 143 universities; OpenAlex has no record for
-  31 of them, 27 of those denied a licence.
+- **Articles** are the journal articles OpenAlex records for each university
+  in SUNEDU's register. Universities were matched to OpenAlex institutions
+  by name and checked by hand. SUNEDU, the university regulator, licenses
+  universities and lists 143; OpenAlex has no record for 31 of them, 27 of
+  those denied a licence.
 - **Core** is the flag OpenAlex carries for CWTS's core journals.
 - **Counting.** An article with authors at two universities counts for both,
-  so the universities' totals sum to more than Peru's. The group lines count
-  it once per group.
+  so the universities' totals sum to more than Peru's.
 - **Staff** is THE's 2027 student count divided by its students per staff
   member.
+- **Top 10%.** The OpenAlex share uses its own flag. The Leiden share uses
+  core publications, citations from core journals and fractional counting.
+- **Citing works.** For each of ten universities we drew three random
+  samples of 100 articles and looked up the works that cite them. The
+  whiskers span the three samples.
 - **Rankings.** Each Peru rank was read from the ranking's own page.
   Universities that share a rank or band share a place. THE lists some
   universities as reporters, which send data but are not ranked. Left out:
@@ -179,6 +192,9 @@ the rest of the world reads.
 - **Core is one definition.** It follows CWTS's rules, which favour English
   and international journals. It measures reach into that literature, not
   quality.
+- **Top 10%.** OpenAlex and Leiden also differ in field classification and
+  publication set, so the gap has more than one cause.
+- **Samples.** A few highly cited articles move a sample of 100 a lot.
 - **Years.** OpenAlex dates about a thousand back issues of San Marcos'
   journals to 2014, so the series start in 2015. OpenAlex is still adding
   2025 articles.
@@ -194,6 +210,7 @@ the rest of the world reads.
 | [`leiden.csv`](leiden.csv) | CWTS Leiden Ranking Open Edition 2026, CC0 |
 | [`ranks.csv`](ranks.csv) | Each ranking's own page: each Peru rank read, with a link to its page |
 | `output.csv`, `groups.csv`, `venues.csv`, `articles-by-year.csv` | OpenAlex, CC0, fetched 2026-11-21 by [`fetch_rankings.py`](fetch_rankings.py) |
+| `citing.csv` | OpenAlex, CC0, fetched by the journals article's `fetch_journals.py` |
 
 Times Higher Education data are used with THE's permission. QS World
 University Rankings data: Source: QS Quacquarelli Symonds
@@ -212,4 +229,3 @@ mise run install
 uv run studies/peru-universities-rankings/fetch_rankings.py
 uv run studies/peru-universities-rankings/peru_universities_rankings.py
 ```
-

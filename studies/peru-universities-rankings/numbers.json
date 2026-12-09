@@ -60,83 +60,327 @@
   "universities": {
     "UNMSM": {
       "articles": 7749,
+      "core": 1951,
       "core_pct": 25.2
     },
     "UCV": {
       "articles": 7474,
+      "core": 731,
       "core_pct": 9.8
     },
     "PUCP": {
       "articles": 3881,
+      "core": 1688,
       "core_pct": 43.5
     },
     "UPCH": {
       "articles": 3106,
+      "core": 1882,
       "core_pct": 60.6
     },
     "Científica": {
       "articles": 2524,
+      "core": 1449,
       "core_pct": 57.4
     },
     "USIL": {
       "articles": 1806,
+      "core": 943,
       "core_pct": 52.2
     },
     "UNFV": {
       "articles": 1794,
+      "core": 405,
       "core_pct": 22.6
     },
     "UNT": {
       "articles": 1717,
+      "core": 387,
       "core_pct": 22.5
     },
     "UNSA": {
       "articles": 1656,
+      "core": 741,
       "core_pct": 44.7
     },
     "UNA Puno": {
       "articles": 1624,
+      "core": 240,
       "core_pct": 14.8
     },
     "UNALM": {
       "articles": 1598,
+      "core": 691,
       "core_pct": 43.2
     },
     "UPC": {
       "articles": 1484,
+      "core": 671,
       "core_pct": 45.2
     },
     "UTP": {
       "articles": 1475,
+      "core": 546,
       "core_pct": 37.0
     },
     "USMP": {
       "articles": 1431,
+      "core": 417,
       "core_pct": 29.1
     },
     "UPeU": {
       "articles": 1358,
+      "core": 387,
       "core_pct": 28.5
     },
     "UPN": {
       "articles": 1278,
+      "core": 558,
       "core_pct": 43.7
     },
     "URP": {
       "articles": 1258,
+      "core": 317,
       "core_pct": 25.2
     },
     "Continental": {
       "articles": 1222,
+      "core": 521,
       "core_pct": 42.6
     },
     "UNSM": {
       "articles": 1221,
+      "core": 138,
       "core_pct": 11.3
     },
     "ULima": {
       "articles": 1209,
+      "core": 419,
       "core_pct": 34.7
+    }
+  },
+  "leiden": {
+    "PUCP": {
+      "p": 828.0,
+      "p_top10": 45.0,
+      "pp_top10": 5.4
+    },
+    "UNMSM": {
+      "p": 632.0,
+      "p_top10": 27.0,
+      "pp_top10": 4.3
+    },
+    "UPCH": {
+      "p": 538.0,
+      "p_top10": 42.0,
+      "pp_top10": 7.7
+    },
+    "UPC": {
+      "p": 501.0,
+      "p_top10": 13.0,
+      "pp_top10": 2.6
+    },
+    "Científica": {
+      "p": 371.0,
+      "p_top10": 19.0,
+      "pp_top10": 5.2
+    },
+    "UCV": {
+      "p": 368.0,
+      "p_top10": 17.0,
+      "pp_top10": 4.5
+    },
+    "USIL": {
+      "p": 296.0,
+      "p_top10": 25.0,
+      "pp_top10": 8.3
+    },
+    "UTP": {
+      "p": 218.0,
+      "p_top10": 8.0,
+      "pp_top10": 3.5
+    }
+  },
+  "citing": {
+    "UNMSM": {
+      "samples": 3,
+      "core": {
+        "pct": 46.9,
+        "low": 35.2,
+        "high": 51.5
+      },
+      "dissertation": {
+        "pct": 11.8,
+        "low": 9.2,
+        "high": 17.5
+      },
+      "same": {
+        "pct": 6.6,
+        "low": 5.5,
+        "high": 8.7
+      }
+    },
+    "UCV": {
+      "samples": 3,
+      "core": {
+        "pct": 8.7,
+        "low": 5.4,
+        "high": 11.8
+      },
+      "dissertation": {
+        "pct": 27.1,
+        "low": 23.3,
+        "high": 29.3
+      },
+      "same": {
+        "pct": 25.4,
+        "low": 19.7,
+        "high": 27.7
+      }
+    },
+    "PUCP": {
+      "samples": 3,
+      "core": {
+        "pct": 53.3,
+        "low": 50.1,
+        "high": 55.8
+      },
+      "dissertation": {
+        "pct": 5.6,
+        "low": 5.3,
+        "high": 6.1
+      },
+      "same": {
+        "pct": 5.9,
+        "low": 3.8,
+        "high": 9.0
+      }
+    },
+    "UPCH": {
+      "samples": 3,
+      "core": {
+        "pct": 68.6,
+        "low": 66.3,
+        "high": 71.0
+      },
+      "dissertation": {
+        "pct": 4.4,
+        "low": 4.0,
+        "high": 4.8
+      },
+      "same": {
+        "pct": 7.2,
+        "low": 4.5,
+        "high": 9.6
+      }
+    },
+    "Científica": {
+      "samples": 3,
+      "core": {
+        "pct": 56.6,
+        "low": 51.1,
+        "high": 65.6
+      },
+      "dissertation": {
+        "pct": 7.4,
+        "low": 4.4,
+        "high": 9.9
+      },
+      "same": {
+        "pct": 7.7,
+        "low": 6.4,
+        "high": 9.1
+      }
+    },
+    "USIL": {
+      "samples": 3,
+      "core": {
+        "pct": 48.4,
+        "low": 44.6,
+        "high": 54.6
+      },
+      "dissertation": {
+        "pct": 9.4,
+        "low": 7.0,
+        "high": 12.0
+      },
+      "same": {
+        "pct": 7.7,
+        "low": 5.4,
+        "high": 8.9
+      }
+    },
+    "UNFV": {
+      "samples": 3,
+      "core": {
+        "pct": 38.0,
+        "low": 24.4,
+        "high": 47.0
+      },
+      "dissertation": {
+        "pct": 17.0,
+        "low": 8.6,
+        "high": 25.9
+      },
+      "same": {
+        "pct": 4.3,
+        "low": 2.5,
+        "high": 6.7
+      }
+    },
+    "UNT": {
+      "samples": 3,
+      "core": {
+        "pct": 45.9,
+        "low": 34.1,
+        "high": 57.5
+      },
+      "dissertation": {
+        "pct": 11.2,
+        "low": 7.9,
+        "high": 16.6
+      },
+      "same": {
+        "pct": 5.2,
+        "low": 3.8,
+        "high": 6.5
+      }
+    },
+    "UNSA": {
+      "samples": 3,
+      "core": {
+        "pct": 47.4,
+        "low": 37.2,
+        "high": 53.6
+      },
+      "dissertation": {
+        "pct": 6.6,
+        "low": 4.0,
+        "high": 7.9
+      },
+      "same": {
+        "pct": 6.4,
+        "low": 5.6,
+        "high": 7.7
+      }
+    },
+    "UNA Puno": {
+      "samples": 3,
+      "core": {
+        "pct": 28.3,
+        "low": 25.8,
+        "high": 31.3
+      },
+      "dissertation": {
+        "pct": 17.1,
+        "low": 15.9,
+        "high": 18.3
+      },
+      "same": {
+        "pct": 9.2,
+        "low": 8.0,
+        "high": 10.1
+      }
     }
   },
   "venues_top5_pct": {

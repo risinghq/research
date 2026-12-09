@@ -24,7 +24,10 @@ if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
 
 OUT = Path(__file__).parent
+# The journals article's folder holds `citing.csv`.
+JOURNALS = OUT.parent / "peru-universities-journals"
 OPENALEX = "OpenAlex, fetched 2026-11-21 (CC0)"
+LEIDEN = f"{OPENALEX}; CWTS Leiden Ranking Open Edition 2026"
 REGISTER = f"{OPENALEX}; SUNEDU register (ODC-BY)"
 STAFF = "OpenAlex, fetched 2026-11-21; THE World University Rankings 2027 data, with permission"
 WINDOW = "2021 to 2024"
@@ -114,51 +117,114 @@ class Record:
         return next(c for c, u in self.universities.items() if u["short"] == short)
 
 
-def concentration_chart(record: Record) -> dict[str, object]:
-    top = record.largest(15, "core")
-    total = sum(row["core"] for row in record.output.values())
-    ten = share(sum(record.output[c]["core"] for c in top[:10]), total)
-    if abs(ten - 50) >= 2.5:
-        message = f"the title says ten universities hold half, but they hold {ten}%"
-        raise ValueError(message)
-    return bars(
-        figures.Style(
-            "Ten universities published half of Peru's university articles "
-            "in core journals",
-            f"Journal articles in core journals, {WINDOW}; the 15 universities "
-            "with most",
-            REGISTER,
-            "",
-        ),
-        {record.display(c): record.output[c]["core"] for c in top},
-        "Core articles",
-    )
-
-
-def core_share_chart(record: Record) -> dict[str, object]:
-    top = record.largest(SHOWN)
-    values = descending(
-        {
-            record.display(c): share(
-                record.output[c]["core"], record.output[c]["articles"]
+def citing_shares(
+    record: Record, rows: Sequence[Mapping[str, str]]
+) -> dict[str, dict[str, object]]:
+    """Per university, the share of works citing its sampled articles in core
+    journals, theses and by the same university: pooled over the seeds, with
+    the lowest and highest single seed."""
+    by: dict[str, list[Mapping[str, str]]] = {}
+    for row in rows:
+        by.setdefault(row["code"], []).append(row)
+    result: dict[str, dict[str, object]] = {}
+    for code, seeds in by.items():
+        entry: dict[str, object] = {"samples": len(seeds)}
+        for key in ("core", "dissertation", "same"):
+            each = [share(int(s[key]), int(s["citing"])) for s in seeds]
+            pooled = share(
+                sum(int(s[key]) for s in seeds), sum(int(s["citing"]) for s in seeds)
             )
-            for c in top
-        }
+            entry[key] = {"pct": pooled, "low": min(each), "high": max(each)}
+        result[record.short(code)] = entry
+    return result
+
+
+def citing_title(shares: Mapping[str, Mapping[str, object]]) -> str:
+    core = {name: entry["core"] for name, entry in shares.items()}
+    order = sorted(core, key=lambda n: -core[n]["pct"])  # type: ignore[index]
+    high, low = order[0], order[-1]
+    return (
+        f"Works citing {high} are {figures.times(core[high]['pct'] / core[low]['pct'])} "  # type: ignore[index]
+        f"as likely to be in core journals as those citing {low}"
     )
-    rows = record.output.values()
-    peru = share(sum(r["core"] for r in rows), sum(r["articles"] for r in rows))
-    above = sum(v > peru for v in values.values())
-    return bars(
+
+
+def citing_chart(
+    record: Record, shares: Mapping[str, Mapping[str, object]]
+) -> dict[str, object]:
+    core = {name: entry["core"] for name, entry in shares.items()}
+    order = sorted(core, key=lambda n: -core[n]["pct"])  # type: ignore[index]
+    points = [
+        {
+            "x": record.display(record.code(name)),
+            "y": core[name]["pct"],  # type: ignore[index]
+            "low": core[name]["low"],  # type: ignore[index]
+            "high": core[name]["high"],  # type: ignore[index]
+        }
+        for name in order
+    ]
+    return figures.chart(
+        "bars",
         figures.Style(
-            f"{above} of the {SHOWN} universities with most articles placed a "
-            "larger share than average in core journals",
-            f"Share of journal articles in core journals, {WINDOW}",
+            citing_title(shares),
+            "Share of the works citing each university's articles that appear in "
+            "core journals, the international journals that cite one another; "
+            "three random samples of 100 articles each, 2021 to 2024; whiskers "
+            "span the samples",
             OPENALEX,
             "%",
         ),
-        values,
-        "Share in core journals",
-        {"Average, all universities": peru},
+        figures.Axis("category"),
+        [{"label": "Share of citing works", "points": points}],
+    )
+
+
+def top10_title(record: Record, leiden: Mapping[str, Mapping[str, str]]) -> str:
+    output = {name: record.output[record.code(name)] for name in leiden}
+    lead = max(output, key=lambda n: share(output[n]["top10"], output[n]["articles"]))
+    core_lead = max(leiden, key=lambda n: float(leiden[n]["pp_top10"]))
+    if core_lead == lead:
+        message = "the title says the leader changes when only core citations count"
+        raise ValueError(message)
+    return (
+        f"{record.display(record.code(lead))} leads Peru in highly cited "
+        "articles until only citations from core journals count"
+    )
+
+
+def top10_chart(
+    record: Record, leiden: Mapping[str, Mapping[str, str]]
+) -> dict[str, object]:
+    output = {name: record.output[record.code(name)] for name in leiden}
+    every = descending(
+        {name: share(row["top10"], row["articles"]) for name, row in output.items()}
+    )
+    core = [
+        {"x": record.display(record.code(name)), "y": float(row["pp_top10"])}
+        for name, row in leiden.items()
+    ]
+    return figures.chart(
+        "bars",
+        figures.Style(
+            top10_title(record, leiden),
+            f"Share of articles among the world's 10% most cited in their field, "
+            f"{WINDOW}; OpenAlex counts every citing work, the Leiden Ranking only "
+            "citations from core journals and fractional authorship",
+            LEIDEN,
+            "%",
+            1,
+        ),
+        figures.Axis("category"),
+        [
+            {
+                "label": "Every citation (OpenAlex)",
+                "points": [
+                    {"x": record.display(record.code(k)), "y": v}
+                    for k, v in every.items()
+                ],
+            }
+        ],
+        compare={"label": "Core citations only (Leiden)", "points": core},
     )
 
 
@@ -206,35 +272,6 @@ def staff_chart(record: Record, values: Mapping[str, float]) -> dict[str, object
         ),
         {names[short]: v for short, v in values.items()},
         "Core articles per staff",
-    )
-
-
-def growth_chart(rows: Sequence[Mapping[str, str]]) -> dict[str, object]:
-    core = {(row["group"], row["year"]): int(row["core"]) for row in rows}
-    public = core["public", LAST] / core["public", FIRST]
-    series = [
-        {
-            "label": name,
-            "points": [
-                {"x": row["year"], "y": int(row["core"])}
-                for row in rows
-                if row["group"] == key
-            ],
-        }
-        for key, name in GROUPS.items()
-    ]
-    return figures.chart(
-        "line",
-        figures.Style(
-            f"Public universities published {figures.times(public)} as many "
-            f"core-journal articles in {LAST} as in {FIRST}",
-            "Core-journal articles with an author at a university of the group; "
-            "2025 still filling",
-            REGISTER,
-            "articles",
-        ),
-        figures.Axis("year"),
-        series,
     )
 
 
@@ -314,16 +351,21 @@ def summary(record: Record, groups: Sequence[Mapping[str, str]]) -> dict[str, ob
     }
 
 
-def run(out: Path) -> dict[str, object]:
-    record = Record(OUT)
-    groups = read_csv(OUT / "groups.csv")
-    staff = per_staff(record, read_csv(OUT / "staff.csv"))
+def run(tables: Path, out: Path) -> dict[str, object]:
+    """Chart the tables in `tables` and write the figures to `out`. `tables`
+    is this article's folder; the journals article's folder sits beside it."""
+    record = Record(tables)
+    groups = read_csv(tables / "groups.csv")
+    staff = per_staff(record, read_csv(tables / "staff.csv"))
+    leiden = {row.pop("university"): row for row in read_csv(tables / "leiden.csv")}
+    citing = citing_shares(
+        record, read_csv(tables.parent / "peru-universities-journals" / "citing.csv")
+    )
     charts = {
-        "growth": growth_chart(groups),
-        "articles": followed_chart(record, read_csv(OUT / "articles-by-year.csv")),
-        "concentration": concentration_chart(record),
-        "core-share": core_share_chart(record),
+        "articles": followed_chart(record, read_csv(tables / "articles-by-year.csv")),
         "per-staff": staff_chart(record, staff),
+        "top10": top10_chart(record, leiden),
+        "citing": citing_chart(record, citing),
     }
     for name, value in charts.items():
         figures.write(out, name, value)
@@ -331,15 +373,20 @@ def run(out: Path) -> dict[str, object]:
         "universities": {
             record.short(c): {
                 "articles": record.output[c]["articles"],
+                "core": record.output[c]["core"],
                 "core_pct": share(
                     record.output[c]["core"], record.output[c]["articles"]
                 ),
             }
             for c in record.largest(SHOWN)
         },
-        "venues_top5_pct": venues_shares(record, read_csv(OUT / "venues.csv")),
+        "leiden": {
+            n: {k: float(v) for k, v in row.items()} for n, row in leiden.items()
+        },
+        "citing": citing,
+        "venues_top5_pct": venues_shares(record, read_csv(tables / "venues.csv")),
         "core_per_staff": staff,
-        "leaders": leaders(read_csv(OUT / "ranks.csv")),
+        "leaders": leaders(read_csv(tables / "ranks.csv")),
     }
     text = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
     (out / "numbers.json").write_text(text, encoding="utf-8")
@@ -350,7 +397,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Measure Peru's university research.")
     parser.add_argument("--out", type=Path, default=OUT)
     args = parser.parse_args(argv)
-    run(args.out)
+    run(OUT, args.out)
     sys.stdout.write(f"wrote {args.out}\n")
 
 
