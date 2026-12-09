@@ -1,7 +1,5 @@
 ---
-summary:
-  US employers added 71,000 jobs a month so far in 2026, and later revisions cut
-  the strong October report.
+summary: US employers added 71,000 jobs a month so far in 2026, and later revisions cut the strong October report.
 topic: us-economy
 status: live
 published: 2026-11-20
