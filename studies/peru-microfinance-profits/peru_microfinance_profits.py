@@ -200,6 +200,8 @@ def profits_title(table: Table) -> str:
 
 
 def profits_chart(table: Table) -> dict[str, object]:
+    subject = "cajas_municipales"
+    keys = [subject, *(k for k in sbs.SYSTEMS if k != subject)]
     return figures.chart(
         "line",
         figures.Style(
@@ -222,9 +224,37 @@ def profits_chart(table: Table) -> dict[str, object]:
                     for y in range(FIRST, LAST + 1)
                 ],
             }
-            for key, system in sbs.SYSTEMS.items()
+            | ({"context": True} if key != subject else {})
+            for key in keys
+            for system in [sbs.SYSTEMS[key]]
+        ],
+        marks=[
+            {
+                "x": str(LAST),
+                "label": "Financiera Efectiva, a third of the "
+                "financieras' profit, stops reporting",
+            }
         ],
     )
+
+
+def roe_title(cajas: Mapping[str, Mapping[str, object]]) -> str:
+    return (
+        f"Returns rose at {len(rising(cajas, 'roe'))} of the "
+        f"{len(cajas)} municipal savings banks"
+    )
+
+
+def arrears_title(cajas: Mapping[str, Mapping[str, object]]) -> str:
+    return (
+        f"Overdue loans fell at {len(falling(cajas, 'arrears'))} of "
+        f"the {len(cajas)} municipal savings banks"
+    )
+
+
+def firm_label(name: str) -> str:
+    """The name a newcomer knows a caja by: its city."""
+    return name.removeprefix("CMAC ").removeprefix("CMCP ")
 
 
 def firms_chart(
@@ -244,12 +274,15 @@ def firms_chart(
         [
             {
                 "label": f"September {LAST}",
-                "points": [{"x": n, "y": now[n]} for n in shown],
+                "points": [{"x": firm_label(n), "y": now[n]} for n in shown],
             }
         ],
         compare={
             "label": f"September {LAST - 1}",
-            "points": [{"x": n, "y": firms[n][f"{field}_{LAST - 1}"]} for n in shown],
+            "points": [
+                {"x": firm_label(n), "y": firms[n][f"{field}_{LAST - 1}"]}
+                for n in shown
+            ],
         },
     )
 
@@ -257,14 +290,14 @@ def firms_chart(
 def run(out: Path) -> dict[str, object]:
     table = Table(read_csv(OUT / "entities.csv"))
     firms = compared(table)
+    cajas = {n: f for n, f in firms.items() if f["system"] == "cajas_municipales"}
     charts = {
         "profits": profits_chart(table),
         "roe": firms_chart(
-            firms,
+            cajas,
             "roe",
             figures.Style(
-                f"Returns rose at {len(rising(firms, 'roe'))} of {len(firms)} "
-                "microfinance firms",
+                roe_title(cajas),
                 f"Net profit over average equity, annualised, September {LAST}; "
                 f"the tick marks September {LAST - 1}",
                 SOURCE,
@@ -273,11 +306,10 @@ def run(out: Path) -> dict[str, object]:
             ),
         ),
         "arrears": firms_chart(
-            firms,
+            cajas,
             "arrears",
             figures.Style(
-                f"Overdue loans fell at {len(falling(firms, 'arrears'))} of "
-                f"{len(firms)} microfinance firms",
+                arrears_title(cajas),
                 f"Loans past due or in court collection over direct loans, "
                 f"September {LAST}; the tick marks September {LAST - 1}",
                 SOURCE,
@@ -307,11 +339,21 @@ def run(out: Path) -> dict[str, object]:
                 str(y): table.value(key, y, TOTAL, "arrears") for y in (LAST - 1, LAST)
             },
             "firms": len(members),
+            "profit_millions_same_firms": {
+                str(y): millions(
+                    sum(
+                        v
+                        for f in members.values()
+                        if isinstance((v := f[f"net_profit_{y}"]), float)
+                    )
+                )
+                for y in (LAST - 1, LAST)
+            },
             "profit_up": rising(members, "net_profit"),
             "roe_up": rising(members, "roe"),
             "arrears_up": rising(members, "arrears"),
         }
-    cajas = table.firms("cajas_municipales", LAST, "roe")
+    cajas_roe = table.firms("cajas_municipales", LAST, "roe")
     result = {
         "month": f"{LAST}-{MONTH:02d}",
         "read": READ.isoformat(),
@@ -321,7 +363,7 @@ def run(out: Path) -> dict[str, object]:
         # Firms with a profit in one of the two years only.
         "gone": changed(table, firms, LAST - 1),
         "new": changed(table, firms, LAST),
-        "cajas_by_roe": sorted(cajas, key=lambda n: -cajas[n])[:TOP_CAJAS],
+        "cajas_by_roe": sorted(cajas_roe, key=lambda n: -cajas_roe[n])[:TOP_CAJAS],
         "by_firm": firms,
     }
     text = json.dumps(result, indent=2, ensure_ascii=False) + "\n"

@@ -153,7 +153,8 @@
      "x": "2026",
      "y": 17.6888
     }
-   ]
+   ],
+   "context": true
   },
   {
    "label": "Empresas financieras",
@@ -226,7 +227,8 @@
      "x": "2026",
      "y": 158.484
     }
-   ]
+   ],
+   "context": true
   },
   {
    "label": "Empresas de crédito",
@@ -299,7 +301,14 @@
      "x": "2026",
      "y": 91.0092
     }
-   ]
+   ],
+   "context": true
+  }
+ ],
+ "marks": [
+  {
+   "x": "2026",
+   "label": "Financiera Efectiva, a third of the financieras' profit, stops reporting"
   }
  ]
 }

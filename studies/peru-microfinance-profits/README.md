@@ -9,69 +9,70 @@ data: 2026-09-30
 # Peru's municipal savings banks nearly doubled their profits in 2026
 
 From January to September 2026, the eleven savings banks owned by Peru's
-municipalities, the cajas municipales, earned S/ 1,124.5 million. In the same
-months of 2019, their best year before 2025, they earned S/ 304.7 million.
-2025 was already a record, and 2026 is 93.1% above it.
+municipalities, the cajas municipales, earned S/ 1,124.5 million, 93% more
+than in the same months of 2025. In those months of 2019, their best year
+before this run, they earned S/ 304.7 million.
 
 They did not just grow. Return on equity, the profit a firm earns on its
 owners' money, reached 24.1% for the system, the highest of any September
-since 2010. The previous high was 16.3%, in 2012. All eleven cajas earned
+since 2010; the previous high was 16.3%, in 2012. All eleven cajas earned
 more than a year before, and ten raised their return.
-
-The SBS, which supervises banks, insurers and pension funds, oversees three
-other kinds of microfinance firm: the cajas rurales, the empresas financieras
-and the empresas de crédito. Most of them earned more too. Of the 26 firms
-that reported in both Septembers, 24 did.
 
 ## The cajas municipales lead the rise
 
-![Microfinance profits, January to September](https://research.rising.sh/peru-microfinance-profits/profits.svg)
-
 Each point is January to September of its year, in current soles. The
 pandemic shows as the drop of 2020 and 2021: the cajas municipales lost
-S/ 14.6 million in 2021, and the financieras lost money in both years.
+S/ 14.6 million in 2021, and the finance companies lost money in both years.
 
-The other systems moved less. The cajas rurales earned S/ 17.7 million, up
-from S/ 7.9 million, after losing money in nine of the eleven Septembers from
-2014 to 2024.
+![Microfinance profits, January to September](https://research.rising.sh/peru-microfinance-profits/profits.svg)
 
-The empresas de crédito earned 52.4% more. The empresas financieras are the
-exception, with 16.3% less. The chart shows each system's level. Only two
-firms earned less than a year before, InFinance XP and Vívela.
+Part of the doubling is a climb from a low base: after earning S/ 254 million
+in 2022, the cajas fell to S/ 111.9 million in 2023 and recovered to
+S/ 230.4 million in 2024. Even so, 2026 is nearly four times 2019.
 
-## Returns rose at 22 of 26 firms
+## Returns are the highest since 2010
 
-![Return on equity by firm](https://research.rising.sh/peru-microfinance-profits/roe.svg)
+The supervisor computes return on equity as the last twelve months' profit
+over average equity. The tick marks September 2025. Ten of the eleven cajas
+had a higher return than a year before.
 
-The SBS computes return on equity as the last twelve months' profit over
-average equity. The red tick marks September 2025. 22 of the 26 firms had a
-higher return than a year before.
+![Return on equity by caja](https://research.rising.sh/peru-microfinance-profits/roe.svg)
 
-The five cajas municipales with the highest return are CMCP Lima, Piura,
-Huancayo, Cusco and Arequipa. CMCP Lima leads at 30.6%, yet it is the smallest
-of the five: it earned S/ 20.3 million and ranks seventh of eleven by profit.
+Lima leads at 30.6%, followed by Piura, Huancayo, Cusco and Arequipa.
 
-The highest return in each other system is Financiera Qapaq's, 36.8%, among
-the financieras; Santander Consumo's, 26.7%, among the empresas de crédito;
-and CRAC Incasur's, 7.9%, among the cajas rurales.
+## Fewer borrowers are in arrears
 
-The twelve-month window can mislead. InFinance XP lost S/ 3.8 million from
-January to September 2026, yet shows a return of 0.93%: its profit from
-October to December 2025 outweighs this year's loss.
+A lender's profit depends on borrowers paying. The supervisor's arrears
+ratio is the share of loans past due or in court collection. It fell at
+eight of the eleven cajas; it rose at Del Santa, Maynas and Paita.
 
-## Fewer loans are in arrears
-
-![Loans in arrears by firm](https://research.rising.sh/peru-microfinance-profits/arrears.svg)
-
-A lender's profit depends on borrowers paying. The SBS's arrears ratio, its
-"morosidad", is the share of loans past due or in court collection. It fell
-at 23 of the 26 firms: eight cajas municipales and every caja rural,
-financiera and empresa de crédito. It rose at three cajas municipales, Del
-Santa, Maynas and Paita.
+![Loans in arrears by caja](https://research.rising.sh/peru-microfinance-profits/arrears.svg)
 
 Fewer bad loans fit higher profits, since a lender that sets aside less for
 losses keeps more. These data show the two moving together; they do not
 measure provisions, so they cannot say how much of the profit came from it.
+
+## The other systems earned more too
+
+The state supervisor, the SBS, watches three other kinds of small-business
+lender: the cajas rurales, savings banks for the countryside; the empresas
+financieras, finance companies; and the empresas de crédito, credit
+companies. All three did better than a year before. The cajas rurales earned
+S/ 17.7 million after losing money in nine of the eleven Septembers from
+2014 to 2024, and the empresas de crédito earned 52% more.
+
+The financieras' total looks like a fall, 16% less, and it is not. Financiera
+Efectiva, a third of the system's profit, stopped reporting this year. The
+six financieras that still report earned S/ 158.5 million, 30% more than the
+same firms a year before, and five of the six earned more.
+
+## What a record September means
+
+Small-business lending is earning real money again, not merely recovering
+from the pandemic: the cajas municipales make nearly four times their best
+pre-pandemic September, on the highest return since 2010, while fewer of
+their loans go unpaid. Whether it lasts is a question of arrears, which fell
+at most firms but rose at three.
 
 ## Limits
 
@@ -80,7 +81,8 @@ measure provisions, so they cannot say how much of the profit came from it.
   profit is in December's workbooks, which are not read here.
 - **Firms that stopped reporting.** CRAC del Centro reports zero in every
   column of September 2026, the SBS's mark for a firm that stopped reporting,
-  and Financiera Efectiva is absent from 2026. Neither counts among the 26.
+  and Financiera Efectiva is absent from 2026. Neither counts among the 26
+  firms that reported in both Septembers.
   The EDPYME Solidaridad has no profit column after 2016 and zero indicators
   from 2017, so it is absent from those years.
 - **Firms change.** The SBS approved Financiera Oh!'s new name, InFinance XP,

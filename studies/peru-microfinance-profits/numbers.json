@@ -17,6 +17,10 @@
         "2026": 5.0
       },
       "firms": 11,
+      "profit_millions_same_firms": {
+        "2025": 582.21,
+        "2026": 1124.53
+      },
       "profit_up": [
         "CMAC Arequipa",
         "CMAC Cusco",
@@ -63,6 +67,10 @@
         "2026": 5.78
       },
       "firms": 4,
+      "profit_millions_same_firms": {
+        "2025": 10.0663,
+        "2026": 17.6888
+      },
       "profit_up": [
         "CRAC Cencosud Scotia",
         "CRAC Incasur",
@@ -92,6 +100,10 @@
         "2026": 4.7
       },
       "firms": 6,
+      "profit_millions_same_firms": {
+        "2025": 122.003,
+        "2026": 158.484
+      },
       "profit_up": [
         "Financiera Confianza",
         "Financiera Proempresa",
@@ -122,6 +134,10 @@
         "2026": 3.79
       },
       "firms": 5,
+      "profit_millions_same_firms": {
+        "2025": 59.7143,
+        "2026": 91.0092
+      },
       "profit_up": [
         "Alternativa",
         "Santander Consumo",
