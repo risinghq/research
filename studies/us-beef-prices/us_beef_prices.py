@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import bls
+import figures
 import replication
 
 
@@ -26,33 +27,85 @@ OUT = Path(__file__).parent
 FIRST_YEAR = 1984
 
 
-def chart(points: Sequence[replication.Point], base: str) -> replication.Chart:
-    """The chart, its title comparing the latest price with the `base` month's."""
-    last = replication.latest(points)
-    then = {point.period: point.value for point in points}[base]
-    assert last.value is not None
+def moved_with(
+    points: Sequence[replication.Point],
+    prices: Sequence[replication.Point],
+    base: str,
+    start: float,
+) -> list[replication.Point]:
+    """What `start`, a price in the `base` month, would cost in each month of
+    `points` had it moved with the index `prices`."""
+    index = {point.period: point.value for point in prices}
+    then = index[base]
     assert then is not None
-    change = last.value / then - 1
+    moved = []
+    for point in points:
+        value = index.get(point.period)
+        price = None if value is None else round(start * value / then, 3)
+        moved.append(replication.Point(point.period, price))
+    return moved
+
+
+def pace(beef_rise: float, prices_rise: float) -> str:
+    """How fast the price rose against prices overall, as a title phrase."""
+    if beef_rise <= prices_rise:
+        return "no faster than"
+    ratio = beef_rise / prices_rise
+    if prices_rise <= 0 or ratio < 1.5:
+        return "faster than"
+    return f"{figures.times(ratio)} as fast as"
+
+
+def chart(
+    points: Sequence[replication.Point],
+    prices: Sequence[replication.Point],
+    base: str,
+) -> replication.Chart:
+    """The chart, its title comparing the rise in the price since the `base`
+    month with the rise in the index `prices` of all consumer prices."""
+    beef = {point.period: point.value for point in points}
+    index = {point.period: point.value for point in prices}
+    last = [
+        point
+        for point in points
+        if point.value is not None and index.get(point.period) is not None
+    ][-1]
+    start, then = beef[base], index[base]
+    assert last.value is not None
+    assert start is not None
+    assert then is not None
+    now = index[last.period]
+    assert now is not None
     return replication.Chart(
         name="beef",
         kind="line",
-        title=f"A pound of ground beef cost {abs(change):.0%}"
-        f" {'more' if change >= 0 else 'less'} in {replication.spoken(last.period)}"
-        f" than in {replication.spoken(base)}",
-        subtitle="Average US price in dollars of a pound of 100% ground beef, monthly",
+        title=f"Ground beef has risen {pace(last.value / start - 1, now / then - 1)}"
+        f" prices overall since {replication.spoken(base)}",
+        subtitle="Average US price in dollars of a pound of 100% ground beef,"
+        " monthly, not seasonally adjusted. The grey line moves"
+        f" {replication.spoken(base)}'s price with the consumer price index for"
+        " all items.",
         unit="$",
         decimals=2,
-        source="BLS, Average Price Data, series APU0000703112.",
-        references=((replication.spoken(base), then),),
+        source="BLS, Average Price Data, series APU0000703112; Consumer Price"
+        " Index, series CUUR0000SA0.",
+        references=((f"Price in {replication.spoken(base)}", start),),
+        context=(
+            (
+                "If it had risen with all prices",
+                moved_with(points, prices, base, start),
+            ),
+        ),
     )
 
 
 def run(client: bls.BlsClient, out: Path, today: date) -> dict[str, object]:
-    found = client.series([bls.GROUND_BEEF], FIRST_YEAR, today.year)
+    found = client.series([bls.GROUND_BEEF, bls.CPI_UNADJUSTED], FIRST_YEAR, today.year)
     points = replication.levels(found[bls.GROUND_BEEF])
+    prices = replication.levels(found[bls.CPI_UNADJUSTED])
     original = replication.read_original(OUT)
     return replication.publish(
-        out, chart(points, min(original.values)), points, original
+        out, chart(points, prices, min(original.values)), points, original
     )
 
 
