@@ -1,7 +1,7 @@
 {
  "kind": "columns",
- "title": "Public universities' opening budget from ordinary resources fell from S/ 5,096 million in 2024 to S/ 4,699 million in 2026",
- "subtitle": "Opening budget (PIA) funded by the Treasury, all public universities, current soles",
+ "title": "Treasury money for public universities is 8% below its 2024 peak",
+ "subtitle": "Opening budget funded by the Treasury (ordinary resources), all public universities, millions of current soles",
  "source": "MEF, Datos Abiertos: Comparación de Presupuesto y Ejecución de Gasto",
  "unit": "million soles",
  "decimals": 0,
@@ -10,7 +10,7 @@
  },
  "series": [
   {
-   "label": "Ordinary resources",
+   "label": "Treasury",
    "points": [
     {
      "x": "2012",

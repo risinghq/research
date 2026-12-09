@@ -86,7 +86,7 @@ The BCRP steers inflation with its policy rate, the rate at which banks lend
 to each other overnight. A higher rate makes credit dearer and slows
 spending.
 
-![BCRP's policy rate](https://research.rising.sh/peru-inflation/policy-rate.svg)
+![The central bank's policy rate](https://research.rising.sh/peru-inflation/policy-rate.svg)
 
 The BCRP cut its rate from 7.75% in 2023 to 4.25% in September 2025 and held
 it there for fourteen months. On 13 November 2026 it raised it to 4.50%.

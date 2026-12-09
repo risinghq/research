@@ -37,6 +37,14 @@ def test_a_period_reads_as_words_in_a_title() -> None:
     assert figures.day_label("2026-01-05", year=False) == "5 January"
 
 
+@pytest.mark.parametrize(
+    ("ratio", "expected"),
+    [(5.0, "5 times"), (7.7, "nearly 8 times"), (5.4, "more than 5 times")],
+)
+def test_a_ratio_reads_as_a_whole_multiple(ratio: float, expected: str) -> None:
+    assert figures.times(ratio) == expected
+
+
 def test_a_line_chart_writes_gaps_as_null_and_snaps_marks_to_the_axis(
     tmp_path: Path,
 ) -> None:

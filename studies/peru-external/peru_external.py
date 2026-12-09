@@ -8,6 +8,7 @@ and the terms of trade about six weeks after a month ends.
 """
 
 import argparse
+import calendar
 import json
 import sys
 
@@ -155,92 +156,67 @@ def copper_title(copper: Daily) -> str:
     """The latest price against the year's peak."""
     day, now = copper[-1]
     peak_day, peak = year_peak(copper)
-    title = f"Copper traded at ${now:.2f} a pound on {figures.day_label(day)}"
     if peak <= now:
-        return f"{title}, its highest in {day.year}"
-    return (
-        f"{title}, {(1 - now / peak) * 100:.1f}% below its peak of ${peak:.2f} on "
-        f"{figures.day_label(peak_day, year=False)}"
-    )
+        return f"Copper is at its highest of {day.year}"
+    month = calendar.month_name[peak_day.month]
+    return f"Copper has fallen {(1 - now / peak) * 100:.1f}% since its {month} peak"
 
 
 def positions_title(positions: Daily) -> str:
     """The latest net position against the year's largest."""
     day, now = positions[-1]
-    peak_day, peak = year_peak(positions)
-    on = figures.day_label(day, year=False)
+    _, peak = year_peak(positions)
+    if now < 0:
+        return "Speculators now bet on lower copper prices"
     if peak <= now:
-        return f"Speculators held {now:,.0f} net long copper futures on {on}, their most in {day.year}"
-    to = f"{now:,.0f} on {on}" if now >= 0 else f"a net short of {-now:,.0f} on {on}"
-    return (
-        f"Speculators cut their net long copper futures from {peak:,.0f} on "
-        f"{figures.day_label(peak_day, year=False)} to {to}"
-    )
+        return (
+            f"Speculators' bets on higher copper prices are the largest of {day.year}"
+        )
+    return f"Speculators have dropped {(1 - now / peak) * 100:.0f}% of their bets on higher copper prices"
 
 
 def terms_title(terms: Values) -> str:
-    month, now = terms[-1]
+    _, now = terms[-1]
     peak_month, peak = max(terms, key=lambda v: v[1])
     if peak <= now:
         return (
-            f"Peru's terms of trade reached {now:.1f} in {figures.month_label(month)}, "
-            f"their highest since at least {terms[0][0][:4]}"
+            "Peru's export prices are the highest against its import prices on record"
         )
     return (
-        f"Peru's terms of trade were {now:.1f} in {figures.month_label(month)}, "
-        f"down from a peak of {peak:.1f} in {figures.month_label(peak_month)}"
+        f"Peru's export prices have lost {(1 - now / peak) * 100:.0f}% against its "
+        f"import prices since {figures.month_label(peak_month)}"
     )
 
 
 def current_title(current: Values) -> str:
     """The latest four-quarter balance against the largest of the last two
     years."""
-    quarter, now = current[-1]
-    noun = "surplus" if now >= 0 else "deficit"
-    title = (
-        f"Peru's current account {noun} was {abs(now):.2f}% of GDP in the four "
-        f"quarters to {figures.quarter_label(quarter)}"
-    )
-    peak_quarter, peak = max(current[-8:], key=lambda v: v[1])
-    if now >= 0 and peak > now:
-        return (
-            f"{title}, down from {peak:.2f}% in {figures.quarter_label(peak_quarter)}"
-        )
-    return title
+    _, now = current[-1]
+    if now < 0:
+        return f"Peru spends more abroad than it earns, {-now:.1f}% of GDP"
+    _, peak = max(current[-8:], key=lambda v: v[1])
+    verb = "has narrowed to" if peak > now else "is"
+    return f"Peru's surplus with the rest of the world {verb} {now:.2f}% of GDP"
 
 
 def reserves_title(reserves: Values) -> str:
-    month, now = reserves[-1]
-    peak_month, peak = max(reserves, key=lambda v: v[1])
-    title = (
-        f"BCRP's net international reserves were ${now:.1f} billion at the end of "
-        f"{figures.month_label(month)}"
-    )
-    if peak <= now:
-        return f"{title}, their most since at least {reserves[0][0][:4]}"
-    return f"{title}, after a high of ${peak:.1f} billion in {figures.month_label(peak_month)}"
+    _, now = reserves[-1]
+    _, peak = max(reserves, key=lambda v: v[1])
+    if now >= peak * 0.98:
+        return f"Peru's central bank holds a near-record ${now:.0f} billion in reserves"
+    return f"Peru's central bank reserves are {(1 - now / peak) * 100:.0f}% below their high"
 
 
 def position_title(net: Values) -> str:
     """The latest net position against the first quarter `net` holds."""
-    start_quarter, start = net[0]
-    quarter, now = net[-1]
-    side = (
-        "liabilities exceeded its assets"
-        if now < 0
-        else "assets exceeded its liabilities"
-    )
-    title = (
-        f"Peru's external {side} by {abs(now):.1f}% of GDP in "
-        f"{figures.quarter_label(quarter)}"
-    )
-    if (now < 0) != (start < 0) or abs(now) == abs(start):
-        return title
-    way = "down" if abs(now) < abs(start) else "up"
-    return (
-        f"{title}, {way} from {abs(start):.1f}% in "
-        f"{figures.quarter_label(start_quarter)}"
-    )
+    _, start = net[0]
+    _, now = net[-1]
+    if now >= 0:
+        return f"Peru owns more abroad than it owes, by {now:.0f}% of GDP"
+    way = "fallen" if -now < -start else "risen"
+    if start >= 0 or now == start:
+        return f"Peru owes the rest of the world a net {-now:.0f}% of GDP"
+    return f"Peru's net debt to the rest of the world has {way} to {-now:.0f}% of GDP"
 
 
 def date_readme(out: Path, month: str) -> None:
@@ -281,9 +257,9 @@ def run(
         quarterly(CURRENT), quarterly(EXPORTS), quarterly(EXPORTS_GDP)
     )
     position = {
+        "Net position": quarterly(NET_GDP),
         "Assets": quarterly(ASSETS_GDP),
         "Liabilities": quarterly(LIABILITIES_GDP),
-        "Net position": quarterly(NET_GDP),
     }
     reserves_gdp = quarterly(RESERVES_GDP)
     copper_peak = year_peak(copper)
@@ -310,8 +286,8 @@ def run(
             "line",
             figures.Style(
                 positions_title(positions),
-                "Non-commercial traders' long less short COMEX copper futures, "
-                "contracts, weekly",
+                "Contracts betting on a rise less those betting on a fall, held by "
+                "traders outside the copper trade, New York futures, weekly",
                 CFTC_SOURCE,
                 "contracts",
             ),

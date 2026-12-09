@@ -151,12 +151,11 @@ def test_a_fetch_and_run_count_municipalities_by_project_spending(
         for name in ("execution", "bands", "largest")
     }
     assert titles == {
-        "execution": "Local governments had spent 51.4% of their investment "
-        "budget by the end of November 2026, below the 60.0% of 2025",
-        "bands": "1 of 2 municipalities had spent less than half of their "
-        "investment budget by the end of November 2026, against 0 of 1 in 2025",
-        "largest": "Of the 2 largest municipal investment budgets of 2026, Huari "
-        "province, Ancash, had spent the most by the end of November, 75.0%, "
-        "and San Juan de Cutervo, Cajamarca, the least, 30.0%",
+        "execution": "Local governments have spent less of their budget by "
+        "November than in 2025",
+        "bands": "1 municipalities have spent less than half their budget, more "
+        "than in 2025",
+        "largest": "Huari province, Ancash, has spent the most of the 2 largest "
+        "municipal budgets",
     }
     assert "data: 2026-12-07" in (tmp_path / "README.md").read_text("utf-8")

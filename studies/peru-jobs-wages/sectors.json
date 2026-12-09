@@ -1,9 +1,9 @@
 {
  "kind": "bars",
- "title": "Farming had 18.3% more payroll jobs in August 2026 than a year before, the fastest growth of any sector",
- "subtitle": "Payroll jobs by sector, change from a year before to August 2026, thousands",
+ "title": "Farming added payroll jobs fastest, 18% in a year",
+ "subtitle": "Payroll jobs by sector, percent change from a year before to August 2026",
  "source": "SUNAT, Planilla Electrónica, cuadro C7",
- "unit": "thousand",
+ "unit": "%",
  "decimals": 1,
  "x": {
   "kind": "category"
@@ -14,31 +14,31 @@
    "points": [
     {
      "x": "Farming",
-     "y": 87.662
-    },
-    {
-     "x": "Fishing",
-     "y": -1.176
+     "y": 18.3
     },
     {
      "x": "Mining and hydrocarbons",
-     "y": 15.773
-    },
-    {
-     "x": "Manufacturing",
-     "y": 12.803
-    },
-    {
-     "x": "Construction",
-     "y": 19.791
+     "y": 11.5
     },
     {
      "x": "Trade",
-     "y": 51.284
+     "y": 6.8
+    },
+    {
+     "x": "Construction",
+     "y": 6.5
     },
     {
      "x": "Services, public jobs included",
-     "y": 116.469
+     "y": 3.3
+    },
+    {
+     "x": "Manufacturing",
+     "y": 2.1
+    },
+    {
+     "x": "Fishing",
+     "y": -6.9
     }
    ]
   }

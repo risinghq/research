@@ -139,8 +139,8 @@ def fetch(client: mef.MefClient, out: Path) -> None:
     )
     write_csv(
         out / "universities.csv",
-        ["pliego", "mef_name", "name"],
-        [[c, n, short_name(n)] for c, n in sorted(names.items())],
+        ["pliego", "mef_name"],
+        sorted(names.items()),
     )
 
 
@@ -154,18 +154,6 @@ def write_csv(path: Path, header: Sequence[str], rows: Iterable[Sequence[str]]) 
 def read_csv(path: Path) -> list[dict[str, str]]:
     with path.open(encoding="utf-8", newline="") as file:
         return list(csv.DictReader(file))
-
-
-SMALL_WORDS = {"de", "del", "la", "y", "el", "los", "las"}
-
-
-def short_name(mef_name: str) -> str:
-    """MEF's upper-case pliego name as a label: `U.N. MAYOR DE SAN MARCOS` reads
-    `UN Mayor de San Marcos`."""
-    words = mef_name.replace("U. N.", "U.N.").split()
-    rest = words[1:] if words[0] == "U.N." else words
-    shown = [w.lower() if w.lower() in SMALL_WORDS else w.capitalize() for w in rest]
-    return " ".join(["UN", *shown] if words[0] == "U.N." else shown)
 
 
 class Table:
@@ -199,19 +187,20 @@ def share(part: float, whole: float) -> float:
     return round(100 * part / whole, 1) if whole else 0.0
 
 
-def percent(value: float) -> str:
-    return f"{value:g}%"
-
-
-def soles(value: float) -> str:
-    return f"S/ {value / 1e6:,.0f} million"
-
-
 def years(last: int) -> list[str]:
     return [str(y) for y in range(FIRST, last + 1)]
 
 
-def unmsm_chart(table: Table, last: int, month: str) -> dict[str, object]:
+def grew(before: float, after: float) -> str:
+    ratio = after / before
+    if ratio >= 2:
+        return "more than doubled"
+    if ratio >= 1.85:
+        return "nearly doubled"
+    return f"{'grown' if ratio >= 1 else 'shrunk'} {abs(ratio - 1):.0%}"
+
+
+def san_marcos_chart(table: Table, last: int, month: str) -> dict[str, object]:
     def line(label: str, money: str) -> dict[str, object]:
         points: list[dict[str, object]] = []
         for year in years(last):
@@ -229,10 +218,10 @@ def unmsm_chart(table: Table, last: int, month: str) -> dict[str, object]:
     return figures.chart(
         "line",
         figures.Style(
-            f"San Marcos' opening budget grew from {soles(first)} in {FIRST} "
-            f"to {soles(now)} in {last}",
-            f"Opening budget (PIA), budget after the year's changes (PIM) and "
-            f"spending accrued (devengado), current soles; {last} to {month}",
+            f"San Marcos' opening budget has {grew(first, now)} since {FIRST}",
+            "Budget approved at the start of the year, budget after the year's "
+            f"changes, and spending, millions of current soles; spending through "
+            f"{month}",
             SOURCE,
             UNIT,
         ),
@@ -258,14 +247,20 @@ def execution_chart(
     shown = largest(table, year, SHOWN, **match)
     shown.sort(key=lambda c: -share(spent.get(c, 0.0), pim[c]))
     shares = [share(spent.get(c, 0.0), pim[c]) for c in shown]
+    overall = share(
+        table.total("devengado", year=year, **match),
+        table.total("pim", year=year, **match),
+    )
+    above = sum(s > overall for s in shares)
     what = "investment budget" if match else "budget"
+    on = " on investment" if match else ""
     return figures.chart(
         "bars",
         figures.Style(
-            f"The {SHOWN} largest public universities spent from "
-            f"{percent(shares[-1])} to {percent(shares[0])} of their {year} {what}s",
-            f"Spending accrued in {year} as a share of the {what} after the "
-            f"year's changes; the {SHOWN} public universities with the largest",
+            f"{above} of the {SHOWN} largest public universities spent above "
+            f"the average{on} in {year}",
+            f"Spending in {year} as a share of the {what} after the year's "
+            f"changes; the {SHOWN} public universities with the largest",
             SOURCE,
             "%",
         ),
@@ -278,40 +273,50 @@ def execution_chart(
                 ],
             }
         ],
+        references={"Average, all public universities": overall},
     )
+
+
+# MEF's funding rubros in plain words. The other rubros (donations,
+# transfers, canon, credit) are a few percent of San Marcos' budget together,
+# so they share one line.
+FUNDING = {
+    ORDINARY: "Treasury",
+    "RECURSOS DIRECTAMENTE RECAUDADOS": "Fees and services it charges",
+}
 
 
 def funding_chart(table: Table, last: int) -> dict[str, object]:
-    found = table.by("rubro", "pim", pliego=UNMSM)
-    rubros = sorted(found, key=lambda r: -found[r])
-    ordinary = share(
-        table.total("pim", year=str(last), pliego=UNMSM, rubro=ORDINARY),
-        table.total("pim", year=str(last), pliego=UNMSM),
+    def funded(year: str, rubro: str | None) -> float:
+        if rubro:
+            return table.total("pim", year=year, pliego=UNMSM, rubro=rubro)
+        whole = table.total("pim", year=year, pliego=UNMSM)
+        return whole - sum(funded(year, r) for r in FUNDING)
+
+    treasury = share(
+        funded(str(last), ORDINARY), table.total("pim", year=str(last), pliego=UNMSM)
     )
+    labels: dict[str | None, str] = {}
+    labels.update(FUNDING)
+    labels[None] = "Donations and other"
     return figures.chart(
         "line",
         figures.Style(
-            f"The Treasury's ordinary resources fund {percent(ordinary)} of "
-            f"San Marcos' {last} budget",
-            "Budget after the year's changes (PIM) by funding source, current soles",
+            f"The Treasury pays for {treasury:.0f}% of San Marcos' {last} budget",
+            "Budget after the year's changes by who pays for it, millions of "
+            "current soles",
             SOURCE,
             UNIT,
         ),
         figures.Axis("year"),
         [
             {
-                "label": rubro.capitalize(),
+                "label": label,
                 "points": [
-                    {
-                        "x": y,
-                        "y": millions(
-                            table.total("pim", year=y, pliego=UNMSM, rubro=rubro)
-                        ),
-                    }
-                    for y in years(last)
+                    {"x": y, "y": millions(funded(y, rubro))} for y in years(last)
                 ],
             }
-            for rubro in rubros
+            for rubro, label in labels.items()
         ],
     )
 
@@ -321,22 +326,25 @@ def ordinary_chart(table: Table, last: int) -> dict[str, object]:
     peak = max(pia, key=lambda y: pia[y])
     now = pia[str(last)]
     if peak == str(last):
-        title = f"reached a high of {soles(now)} in {last}"
+        title = f"Treasury money for public universities is the most since {FIRST}"
     else:
-        title = f"fell from {soles(pia[peak])} in {peak} to {soles(now)} in {last}"
+        cut = 1 - now / pia[peak]
+        title = (
+            f"Treasury money for public universities is {cut:.0%} below its {peak} peak"
+        )
     return figures.chart(
         "columns",
         figures.Style(
-            f"Public universities' opening budget from ordinary resources {title}",
-            "Opening budget (PIA) funded by the Treasury, all public "
-            "universities, current soles",
+            title,
+            "Opening budget funded by the Treasury (ordinary resources), all "
+            "public universities, millions of current soles",
             SOURCE,
             UNIT,
         ),
         figures.Axis("year"),
         [
             {
-                "label": "Ordinary resources",
+                "label": "Treasury",
                 "points": [{"x": y, "y": millions(pia[y])} for y in years(last)],
             }
         ],
@@ -409,19 +417,21 @@ def pace_chart(
         series.append({"label": year, "points": points})
     closed = last_month - 1
     before, now = pace_pct(table, monthly, closed).values()
+    if abs(now - before) < 1:
+        pace = "at the same pace as"
+    else:
+        pace = "faster than" if now > before else "slower than"
     return figures.chart(
         "line",
         figures.Style(
-            f"By the end of {calendar.month_name[closed]}, San Marcos had spent "
-            f"{percent(now)} of its {DAILY[-1]} budget, against {percent(before)} "
-            f"in {DAILY[0]}",
-            "Spending accrued since January as a share of the year's budget "
-            "after changes (PIM)",
+            f"San Marcos is spending its {DAILY[-1]} budget {pace} in {DAILY[0]}",
+            "Spending since January as a share of the year's budget after "
+            f"changes; {calendar.month_name[last_month]} {DAILY[-1]} is partial",
             SOURCE,
             "%",
         ),
         figures.Axis("category"),
-        series,
+        series[::-1],
     )
 
 
@@ -437,13 +447,16 @@ def last_month(monthly: Sequence[Mapping[str, str]]) -> int:
 def run(out: Path) -> dict[str, object]:
     table = Table(read_csv(OUT / "budget.csv"))
     monthly = read_csv(OUT / "monthly.csv")
-    names = {r["pliego"]: r["name"] for r in read_csv(OUT / "universities.csv")}
+    names = {
+        r["pliego"]: mef.university_name(r["mef_name"])
+        for r in read_csv(OUT / "universities.csv")
+    }
     last = DAILY[-1]
     closed = str(last - 1)
     month = last_month(monthly)
     through = f"{MONTHS[month - 1]} {last}"
     charts = {
-        "unmsm": unmsm_chart(table, last, through),
+        "san-marcos": san_marcos_chart(table, last, through),
         "execution": execution_chart(table, names, closed),
         "investment": execution_chart(table, names, closed, generica=CAPITAL),
         "funding": funding_chart(table, last),

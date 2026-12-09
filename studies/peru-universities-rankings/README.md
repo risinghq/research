@@ -48,7 +48,8 @@ Marcos, a public university, doubled over the decade, from 916 to 1,837.
 From 2021 to 2024 San Marcos and César Vallejo each published about 7,500
 articles, twice PUCP's 3,881. A quarter of San Marcos' were in core journals
 and a tenth of César Vallejo's. Cayetano Heredia, with 3,106 articles, placed
-61% there.
+61% there. Across all universities the share was 31%; the chart marks it, and
+11 of the 20 largest sit above it.
 
 ![Share of journal articles in core journals, 2021 to 2024, at the 20 universities with most articles](https://research.rising.sh/peru-universities-rankings/core-share.svg)
 

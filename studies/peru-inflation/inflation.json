@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Lima's inflation was 6.27% in November 2026, the most since June 2023",
+ "title": "Lima's inflation is the highest since June 2023",
  "subtitle": "Lima's consumer prices, percent change on the same month a year before",
  "source": "BCRP, BCRPData, from INEI's Lima consumer price index",
  "unit": "%",
@@ -1169,7 +1169,7 @@
   {
    "from": 1.0,
    "to": 3.0,
-   "label": "BCRP target range"
+   "label": "Central bank target"
   }
  ]
 }

@@ -111,6 +111,11 @@ def since(values: Sequence[tuple[str, float]], first: str) -> Values:
     return [(x, y) for x, y in values if x >= first]
 
 
+def lead(series: Mapping[str, Values], label: str) -> dict[str, Values]:
+    """The series with `label` first, so the chart draws it in the subject colour."""
+    return {label: series[label]} | {k: v for k, v in series.items() if k != label}
+
+
 def moved(change: float, up: str = "rose", down: str = "fell", n: int = 1) -> str:
     return f"{up if change >= 0 else down} {abs(change):.{n}f}%"
 
@@ -121,64 +126,50 @@ def sea_title(coast: Values) -> str:
         ((x, y) for x, y in coast if x < day[:4]), key=lambda t: t[1], default=None
     )
     warmer = "warmer" if value >= 0 else "cooler"
-    head = (
-        f"The sea off Peru's coast was {abs(value):.1f}°C {warmer} than usual in "
-        f"the week of {figures.day_label(day)}"
-    )
+    head = f"The sea off Peru is {abs(value):.1f}°C {warmer} than usual"
     if record is None:
         return head
     side = "above" if value > record[1] else "below"
-    return (
-        f"{head}, {side} the {record[1]:.1f}°C peak of "
-        f"{figures.month_label(record[0][:7])}"
-    )
+    return f"{head}, {side} the peak of {record[0][:4]}"
 
 
 def gdp_title(gdp: Mapping[str, Values]) -> str:
     month, primary = gdp["Primary sectors"][-1]
     rest = dict(gdp["Non-primary sectors"])[month]
-    return (
-        f"Peru's primary sectors {moved(primary, 'grew', 'shrank')} in the year "
-        f"to {figures.month_label(month)}, and the rest of the economy "
-        f"{moved(rest, 'grew', 'shrank')}"
-    )
+    if (primary >= 0) != (rest >= 0):
+        verb, other = ("grew", "shrank") if primary >= 0 else ("shrank", "grew")
+        return f"Farming, fishing and mining {verb} while the rest of Peru's economy {other}"
+    return f"Farming, fishing and mining {moved(primary, 'grew', 'shrank')} in a year"
 
 
 def fishing_title(fishing: Values) -> str:
     month, value = fishing[-1]
     worst_month, worst = min(since(fishing, f"{month[:4]}-01"), key=lambda t: t[1])
-    head = (
-        f"Fishing output {moved(worst)} in the year to "
-        f"{figures.month_label(worst_month)}"
-    )
-    if worst_month == month:
-        return head
-    return f"{head}, and {moved(value)} in the year to {figures.month_label(month)}"
+    if worst_month == month or worst >= 0:
+        return f"Fishing output {moved(value, n=0)} in a year"
+    if value >= 0:
+        return (
+            f"Fishing has recovered from a {abs(worst):.0f}% fall in "
+            f"{figures.month_label(worst_month)}"
+        )
+    return f"Fishing output is still {abs(value):.0f}% below a year before"
 
 
 def prices_title(prices: Mapping[str, Values]) -> str:
     month, food = prices["Food and drink"][-1]
     everything = dict(prices["All items"])[month]
-    return (
-        f"Food and drink prices in Lima {moved(food, n=2)} in the year to "
-        f"{figures.month_label(month)}, against {everything:.2f}% for all items"
-    )
+    if food > everything:
+        return "Food prices in Lima are rising faster than prices overall"
+    return f"Food prices in Lima {moved(food)} in a year"
 
 
 def jobs_title(change: Values) -> str:
     month, value = change[-1]
     low_month, low = min(change, key=lambda t: t[1])
+    if value >= 0 and low < 0 and low_month != month:
+        return f"Farms are adding jobs again after the losses of {low_month[:4]}"
     more = "more" if value >= 0 else "fewer"
-    head = (
-        f"Farms declared {abs(round(value, -2)):,.0f} {more} jobs in "
-        f"{figures.month_label(month)} than a year before"
-    )
-    if low >= 0 or low_month == month:
-        return head
-    return (
-        f"{head}, after {abs(round(low, -2)):,.0f} fewer in "
-        f"{figures.month_label(low_month)}"
-    )
+    return f"Farms declared {abs(round(value, -2)):,.0f} {more} jobs than a year before"
 
 
 def sea_chart(
@@ -271,21 +262,21 @@ def run(client: bcrp.BcrpClient, http: httpx2.Client, out: Path) -> dict[str, ob
             gdp_title(gdp),
             "Peru's real GDP by kind of sector, percent change on the same month "
             "a year before",
-            {k: since(v, "2015-01") for k, v in gdp.items()},
+            {k: since(v, "2015-01") for k, v in lead(gdp, "Primary sectors").items()},
             "2022-01",
         ),
         "primary": growth_chart(
             fishing_title(primary["Fishing"]),
             "Real output of Peru's primary sectors, percent change on the same "
             "month a year before",
-            {k: since(v, "2015-01") for k, v in primary.items()},
+            {k: since(v, "2015-01") for k, v in lead(primary, "Fishing").items()},
             "2022-01",
         ),
         "farm-jobs": jobs_chart(farm),
         "prices": growth_chart(
             prices_title(prices),
             "Consumer prices in Lima, percent change on the same month a year before",
-            {k: since(v, "2015-01") for k, v in prices.items()},
+            {k: since(v, "2015-01") for k, v in lead(prices, "Food and drink").items()},
             "2022-01",
         ),
     }

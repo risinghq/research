@@ -143,326 +143,326 @@
     "2025": 75.1
   },
   "execution_pct": {
-    "UN Mayor de San Marcos": 94.7,
-    "UN de San Agustin": 94.6,
-    "UN de San Antonio Abad del Cusco": 81.6,
-    "UN de Ingenieria": 91.3,
-    "UN del Altiplano": 97.1,
-    "UN de Trujillo": 92.1,
-    "UN Federico Villarreal": 85.6,
-    "UN de Piura": 95.9,
-    "UN San Luis Gonzaga de Ica": 97.8,
-    "UN Agraria la Molina": 93.3,
-    "UN de Educacion Enrique Guzman y Valle": 88.0,
-    "UN Pedro Ruiz Gallo": 89.6,
-    "UN Jorge Basadre Grohmann": 76.7,
-    "UN del Centro del Peru": 97.5,
-    "UN San Cristobal de Huamanga": 86.3,
-    "UN Santiago Antunez de Mayolo": 77.2,
-    "UN Toribio Rodriguez de Mendoza de Amazonas": 99.9,
-    "UN de Cajamarca": 94.8,
-    "UN del Callao": 89.0,
-    "UN de la Amazonia Peruana": 93.6,
-    "UN Jose Faustino Sanchez Carrion": 95.1,
-    "UN Hermilio Valdizan": 100.0,
-    "UN Daniel Alcides Carrion": 93.8,
-    "UN de Tumbes": 93.8,
-    "UN de Huancavelica": 93.4,
-    "UN del Santa": 80.5,
-    "UN Agraria de la Selva": 99.1,
-    "UN de San Martin": 86.2,
-    "UN Intercultural de Quillabamba": 51.7,
-    "UN Micaela Bastidas de Apurimac": 92.6,
-    "UN de Frontera": 97.2,
-    "UN de Moquegua": 79.7,
-    "UN de Jaen": 92.1,
-    "UN de Ucayali": 93.2,
-    "UN Autonoma de Tayacaja Daniel Hernandez Morillo": 48.7,
-    "UN Jose Maria Arguedas": 92.0,
-    "UN Amazonica de Madre de Dios": 97.8,
-    "UN de Barranca": 96.4,
-    "UN Autónoma Altoandina de Tarma": 93.9,
-    "UN de Cañete": 65.8,
-    "UN de Juliaca": 94.7,
-    "UN de Arte Diego Quispe Tito del Cusco": 38.2,
-    "UN Intercultural de la Selva Central Juan Santos Atahualpa": 78.9,
-    "UN Intercultural de la Amazonia": 92.5,
-    "UN Autonoma de Chota": 91.7,
-    "UN Tecnologica de Lima Sur": 97.8,
-    "UN Autonoma de Alto Amazonas": 77.4,
-    "UN Intercultural Fabiola Salazar Leguia de Bagua": 92.5,
-    "UN Autónoma de Huanta": 92.5,
-    "UN de Música": 96.1,
-    "UN Ciro Alegria": 63.3,
-    "UN Daniel Alomia Robles": 99.1,
-    "UN Tecnologica de San Juan de Lurigancho": 96.9,
-    "UN Tecnologica de Frontera San Ignacio de Loyola": 100.0,
-    "UN de Cutervo": 87.2,
-    "UN del Vraem": 100.0,
-    "UN Autonoma del Distrito de San Marcos": 98.1,
-    "UN Autonoma de Chupaca": 78.9,
-    "UN de Sechura": 81.6,
-    "UN Tecnologica de Chincha": 75.4,
-    "UN Fronteriza Autonoma de Yunguyo": 94.5,
-    "UN de Carabaya": 99.1,
-    "UN Intercultural Aimara de Ilave": 90.1,
-    "UN de Desaguadero": 99.5,
-    "UN de Huancabamba": 87.4
+    "San Marcos": 94.7,
+    "San Agustin": 94.6,
+    "San Antonio Abad del Cusco": 81.6,
+    "Ingenieria": 91.3,
+    "Altiplano": 97.1,
+    "Trujillo": 92.1,
+    "Federico Villarreal": 85.6,
+    "Piura": 95.9,
+    "San Luis Gonzaga de Ica": 97.8,
+    "Agraria la Molina": 93.3,
+    "Educacion Enrique Guzman y Valle": 88.0,
+    "Pedro Ruiz Gallo": 89.6,
+    "Jorge Basadre Grohmann": 76.7,
+    "Centro del Peru": 97.5,
+    "San Cristobal de Huamanga": 86.3,
+    "Santiago Antunez de Mayolo": 77.2,
+    "Toribio Rodriguez de Mendoza de Amazonas": 99.9,
+    "Cajamarca": 94.8,
+    "Callao": 89.0,
+    "Amazonia Peruana": 93.6,
+    "Jose Faustino Sanchez Carrion": 95.1,
+    "Hermilio Valdizan": 100.0,
+    "Daniel Alcides Carrion": 93.8,
+    "Tumbes": 93.8,
+    "Huancavelica": 93.4,
+    "Santa": 80.5,
+    "Agraria de la Selva": 99.1,
+    "San Martin": 86.2,
+    "Intercultural de Quillabamba": 51.7,
+    "Micaela Bastidas de Apurimac": 92.6,
+    "Frontera": 97.2,
+    "Moquegua": 79.7,
+    "Jaen": 92.1,
+    "Ucayali": 93.2,
+    "Autonoma de Tayacaja Daniel Hernandez Morillo": 48.7,
+    "Jose Maria Arguedas": 92.0,
+    "Amazonica de Madre de Dios": 97.8,
+    "Barranca": 96.4,
+    "Autónoma Altoandina de Tarma": 93.9,
+    "Cañete": 65.8,
+    "Juliaca": 94.7,
+    "Arte Diego Quispe Tito del Cusco": 38.2,
+    "Intercultural de la Selva Central Juan Santos Atahualpa": 78.9,
+    "Intercultural de la Amazonia": 92.5,
+    "Autonoma de Chota": 91.7,
+    "Tecnologica de Lima Sur": 97.8,
+    "Autonoma de Alto Amazonas": 77.4,
+    "Intercultural Fabiola Salazar Leguia de Bagua": 92.5,
+    "Autónoma de Huanta": 92.5,
+    "Música": 96.1,
+    "Ciro Alegria": 63.3,
+    "Daniel Alomia Robles": 99.1,
+    "Tecnologica de San Juan de Lurigancho": 96.9,
+    "Tecnologica de Frontera San Ignacio de Loyola": 100.0,
+    "Cutervo": 87.2,
+    "Vraem": 100.0,
+    "Autonoma del Distrito de San Marcos": 98.1,
+    "Autonoma de Chupaca": 78.9,
+    "Sechura": 81.6,
+    "Tecnologica de Chincha": 75.4,
+    "Fronteriza Autonoma de Yunguyo": 94.5,
+    "Carabaya": 99.1,
+    "Intercultural Aimara de Ilave": 90.1,
+    "Desaguadero": 99.5,
+    "Huancabamba": 87.4
   },
   "capital_execution_pct": {
-    "UN de San Antonio Abad del Cusco": {
+    "San Antonio Abad del Cusco": {
       "pim": 139939128,
       "pct": 56.4
     },
-    "UN Mayor de San Marcos": {
+    "San Marcos": {
       "pim": 98962644,
       "pct": 76.7
     },
-    "UN Toribio Rodriguez de Mendoza de Amazonas": {
+    "Toribio Rodriguez de Mendoza de Amazonas": {
       "pim": 97403983,
       "pct": 100.0
     },
-    "UN de San Agustin": {
+    "San Agustin": {
       "pim": 95224518,
       "pct": 77.0
     },
-    "UN Agraria la Molina": {
+    "Agraria la Molina": {
       "pim": 92309437,
       "pct": 90.5
     },
-    "UN del Altiplano": {
+    "Altiplano": {
       "pim": 78910762,
       "pct": 98.9
     },
-    "UN Santiago Antunez de Mayolo": {
+    "Santiago Antunez de Mayolo": {
       "pim": 76117176,
       "pct": 58.7
     },
-    "UN Jorge Basadre Grohmann": {
+    "Jorge Basadre Grohmann": {
       "pim": 74804595,
       "pct": 44.9
     },
-    "UN de Ingenieria": {
+    "Ingenieria": {
       "pim": 70088213,
       "pct": 66.2
     },
-    "UN Intercultural de Quillabamba": {
+    "Intercultural de Quillabamba": {
       "pim": 70021109,
       "pct": 44.9
     },
-    "UN San Cristobal de Huamanga": {
+    "San Cristobal de Huamanga": {
       "pim": 54845933,
       "pct": 65.5
     },
-    "UN Pedro Ruiz Gallo": {
+    "Pedro Ruiz Gallo": {
       "pim": 53809031,
       "pct": 75.3
     },
-    "UN del Santa": {
+    "Santa": {
       "pim": 52372611,
       "pct": 71.6
     },
-    "UN de Piura": {
+    "Piura": {
       "pim": 51679841,
       "pct": 90.5
     },
-    "UN Autonoma de Tayacaja Daniel Hernandez Morillo": {
+    "Autonoma de Tayacaja Daniel Hernandez Morillo": {
       "pim": 50329738,
       "pct": 32.7
     },
-    "UN San Luis Gonzaga de Ica": {
+    "San Luis Gonzaga de Ica": {
       "pim": 47440613,
       "pct": 96.7
     },
-    "UN Micaela Bastidas de Apurimac": {
+    "Micaela Bastidas de Apurimac": {
       "pim": 46926452,
       "pct": 87.0
     },
-    "UN de Moquegua": {
+    "Moquegua": {
       "pim": 46570434,
       "pct": 68.3
     },
-    "UN de Jaen": {
+    "Jaen": {
       "pim": 45167248,
       "pct": 96.6
     },
-    "UN de Frontera": {
+    "Frontera": {
       "pim": 43287834,
       "pct": 96.2
     },
-    "UN Agraria de la Selva": {
+    "Agraria de la Selva": {
       "pim": 40795639,
       "pct": 99.2
     },
-    "UN Autónoma Altoandina de Tarma": {
+    "Autónoma Altoandina de Tarma": {
       "pim": 40327813,
       "pct": 97.1
     },
-    "UN de Cajamarca": {
+    "Cajamarca": {
       "pim": 33186336,
       "pct": 76.0
     },
-    "UN Hermilio Valdizan": {
+    "Hermilio Valdizan": {
       "pim": 32905918,
       "pct": 100.0
     },
-    "UN de Trujillo": {
+    "Trujillo": {
       "pim": 32903051,
       "pct": 72.3
     },
-    "UN Jose Maria Arguedas": {
+    "Jose Maria Arguedas": {
       "pim": 31221859,
       "pct": 93.6
     },
-    "UN de Huancavelica": {
+    "Huancavelica": {
       "pim": 30719572,
       "pct": 94.1
     },
-    "UN de Educacion Enrique Guzman y Valle": {
+    "Educacion Enrique Guzman y Valle": {
       "pim": 29932474,
       "pct": 75.2
     },
-    "UN de Arte Diego Quispe Tito del Cusco": {
+    "Arte Diego Quispe Tito del Cusco": {
       "pim": 29817517,
       "pct": 4.2
     },
-    "UN Jose Faustino Sanchez Carrion": {
+    "Jose Faustino Sanchez Carrion": {
       "pim": 29018000,
       "pct": 91.8
     },
-    "UN de Barranca": {
+    "Barranca": {
       "pim": 27330775,
       "pct": 96.0
     },
-    "UN Daniel Alcides Carrion": {
+    "Daniel Alcides Carrion": {
       "pim": 27009555,
       "pct": 75.8
     },
-    "UN de Tumbes": {
+    "Tumbes": {
       "pim": 25694831,
       "pct": 84.6
     },
-    "UN Federico Villarreal": {
+    "Federico Villarreal": {
       "pim": 25539196,
       "pct": 44.7
     },
-    "UN de Cañete": {
+    "Cañete": {
       "pim": 24609736,
       "pct": 30.9
     },
-    "UN Amazonica de Madre de Dios": {
+    "Amazonica de Madre de Dios": {
       "pim": 24170289,
       "pct": 96.3
     },
-    "UN del Callao": {
+    "Callao": {
       "pim": 22814374,
       "pct": 95.0
     },
-    "UN del Centro del Peru": {
+    "Centro del Peru": {
       "pim": 20290758,
       "pct": 82.5
     },
-    "UN de Juliaca": {
+    "Juliaca": {
       "pim": 18675881,
       "pct": 91.7
     },
-    "UN Intercultural de la Amazonia": {
+    "Intercultural de la Amazonia": {
       "pim": 17261111,
       "pct": 81.8
     },
-    "UN Intercultural de la Selva Central Juan Santos Atahualpa": {
+    "Intercultural de la Selva Central Juan Santos Atahualpa": {
       "pim": 17019401,
       "pct": 64.1
     },
-    "UN de San Martin": {
+    "San Martin": {
       "pim": 16733950,
       "pct": 51.4
     },
-    "UN Autonoma de Chota": {
+    "Autonoma de Chota": {
       "pim": 15988707,
       "pct": 84.8
     },
-    "UN de Ucayali": {
+    "Ucayali": {
       "pim": 15526877,
       "pct": 73.2
     },
-    "UN de la Amazonia Peruana": {
+    "Amazonia Peruana": {
       "pim": 15160416,
       "pct": 50.6
     },
-    "UN Autónoma de Huanta": {
+    "Autónoma de Huanta": {
       "pim": 14125269,
       "pct": 87.2
     },
-    "UN Autonoma de Alto Amazonas": {
+    "Autonoma de Alto Amazonas": {
       "pim": 13580389,
       "pct": 61.7
     },
-    "UN Ciro Alegria": {
+    "Ciro Alegria": {
       "pim": 9901210,
       "pct": 21.7
     },
-    "UN Intercultural Fabiola Salazar Leguia de Bagua": {
+    "Intercultural Fabiola Salazar Leguia de Bagua": {
       "pim": 9519661,
       "pct": 77.1
     },
-    "UN Tecnologica de Lima Sur": {
+    "Tecnologica de Lima Sur": {
       "pim": 8166812,
       "pct": 93.5
     },
-    "UN de Música": {
+    "Música": {
       "pim": 1984689,
       "pct": 89.9
     },
-    "UN Tecnologica de San Juan de Lurigancho": {
+    "Tecnologica de San Juan de Lurigancho": {
       "pim": 979142,
       "pct": 91.7
     },
-    "UN Tecnologica de Frontera San Ignacio de Loyola": {
+    "Tecnologica de Frontera San Ignacio de Loyola": {
       "pim": 629577,
       "pct": 100.0
     },
-    "UN Daniel Alomia Robles": {
+    "Daniel Alomia Robles": {
       "pim": 583120,
       "pct": 91.8
     },
-    "UN de Cutervo": {
+    "Cutervo": {
       "pim": 261705,
       "pct": 99.7
     },
-    "UN de Carabaya": {
+    "Carabaya": {
       "pim": 242964,
       "pct": 99.1
     },
-    "UN Fronteriza Autonoma de Yunguyo": {
+    "Fronteriza Autonoma de Yunguyo": {
       "pim": 228701,
       "pct": 99.9
     },
-    "UN Autonoma del Distrito de San Marcos": {
+    "Autonoma del Distrito de San Marcos": {
       "pim": 191903,
       "pct": 100.0
     },
-    "UN del Vraem": {
+    "Vraem": {
       "pim": 190627,
       "pct": 100.0
     },
-    "UN de Sechura": {
+    "Sechura": {
       "pim": 176223,
       "pct": 100.0
     },
-    "UN Autonoma de Chupaca": {
+    "Autonoma de Chupaca": {
       "pim": 128499,
       "pct": 100.0
     },
-    "UN Tecnologica de Chincha": {
+    "Tecnologica de Chincha": {
       "pim": 115433,
       "pct": 100.0
     },
-    "UN Intercultural Aimara de Ilave": {
+    "Intercultural Aimara de Ilave": {
       "pim": 113327,
       "pct": 98.8
     },
-    "UN de Desaguadero": {
+    "Desaguadero": {
       "pim": 86681,
       "pct": 99.6
     }

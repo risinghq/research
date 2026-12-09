@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "The Treasury's ordinary resources fund 63.4% of San Marcos' 2026 budget",
- "subtitle": "Budget after the year's changes (PIM) by funding source, current soles",
+ "title": "The Treasury pays for 63% of San Marcos' 2026 budget",
+ "subtitle": "Budget after the year's changes by who pays for it, millions of current soles",
  "source": "MEF, Datos Abiertos: Comparación de Presupuesto y Ejecución de Gasto",
  "unit": "million soles",
  "decimals": 0,
@@ -10,7 +10,7 @@
  },
  "series": [
   {
-   "label": "Recursos ordinarios",
+   "label": "Treasury",
    "points": [
     {
      "x": "2012",
@@ -75,7 +75,7 @@
    ]
   },
   {
-   "label": "Recursos directamente recaudados",
+   "label": "Fees and services it charges",
    "points": [
     {
      "x": "2012",
@@ -140,197 +140,67 @@
    ]
   },
   {
-   "label": "Donaciones y transferencias",
+   "label": "Donations and other",
    "points": [
     {
      "x": "2012",
-     "y": 1.15359
+     "y": 1.30806
     },
     {
      "x": "2013",
-     "y": 1.02955
+     "y": 1.20947
     },
     {
      "x": "2014",
-     "y": 3.97635
+     "y": 4.06891
     },
     {
      "x": "2015",
-     "y": 4.80514
+     "y": 4.96622
     },
     {
      "x": "2016",
-     "y": 9.6531
+     "y": 9.78662
     },
     {
      "x": "2017",
-     "y": 8.88442
+     "y": 8.98285
     },
     {
      "x": "2018",
-     "y": 15.1875
+     "y": 15.2977
     },
     {
      "x": "2019",
-     "y": 12.5344
+     "y": 12.6716
     },
     {
      "x": "2020",
-     "y": 14.4547
+     "y": 16.3763
     },
     {
      "x": "2021",
-     "y": 16.2529
+     "y": 37.022
     },
     {
      "x": "2022",
-     "y": 21.7052
+     "y": 22.2534
     },
     {
      "x": "2023",
-     "y": 17.7176
+     "y": 18.1686
     },
     {
      "x": "2024",
-     "y": 59.2371
+     "y": 59.6848
     },
     {
      "x": "2025",
-     "y": 53.4142
+     "y": 53.6666
     },
     {
      "x": "2026",
-     "y": 37.4841
-    }
-   ]
-  },
-  {
-   "label": "Recursos por operaciones oficiales de credito",
-   "points": [
-    {
-     "x": "2012",
-     "y": 0.0
-    },
-    {
-     "x": "2013",
-     "y": 0.0
-    },
-    {
-     "x": "2014",
-     "y": 0.0
-    },
-    {
-     "x": "2015",
-     "y": 0.0
-    },
-    {
-     "x": "2016",
-     "y": 0.0
-    },
-    {
-     "x": "2017",
-     "y": 0.0
-    },
-    {
-     "x": "2018",
-     "y": 0.0
-    },
-    {
-     "x": "2019",
-     "y": 0.0
-    },
-    {
-     "x": "2020",
-     "y": 1.6615
-    },
-    {
-     "x": "2021",
-     "y": 20.183
-    },
-    {
-     "x": "2022",
-     "y": 0.0
-    },
-    {
-     "x": "2023",
-     "y": 0.0
-    },
-    {
-     "x": "2024",
-     "y": 0.0
-    },
-    {
-     "x": "2025",
-     "y": 0.0
-    },
-    {
-     "x": "2026",
-     "y": 0.0
-    }
-   ]
-  },
-  {
-   "label": "Canon y sobrecanon, regalias, renta de aduanas y participaciones",
-   "points": [
-    {
-     "x": "2012",
-     "y": 0.154471
-    },
-    {
-     "x": "2013",
-     "y": 0.179916
-    },
-    {
-     "x": "2014",
-     "y": 0.092567
-    },
-    {
-     "x": "2015",
-     "y": 0.161077
-    },
-    {
-     "x": "2016",
-     "y": 0.133517
-    },
-    {
-     "x": "2017",
-     "y": 0.098433
-    },
-    {
-     "x": "2018",
-     "y": 0.110153
-    },
-    {
-     "x": "2019",
-     "y": 0.137121
-    },
-    {
-     "x": "2020",
-     "y": 0.260053
-    },
-    {
-     "x": "2021",
-     "y": 0.586107
-    },
-    {
-     "x": "2022",
-     "y": 0.548222
-    },
-    {
-     "x": "2023",
-     "y": 0.451016
-    },
-    {
-     "x": "2024",
-     "y": 0.447749
-    },
-    {
-     "x": "2025",
-     "y": 0.252362
-    },
-    {
-     "x": "2026",
-     "y": 0.377258
+     "y": 37.8613
     }
    ]
   }

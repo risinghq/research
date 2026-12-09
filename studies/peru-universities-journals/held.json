@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "On SJR's 2024 list, the share outside SJR rose to 65.7% in 2019 and fell to 51.4% in 2024",
- "subtitle": "Share of journal articles by a Peruvian university in journals SJR does not list",
+ "title": "Against today's ranking, the share in unranked journals stayed above 59% until 2021, then fell",
+ "subtitle": "Share of journal articles by a Peruvian university in journals that SCImago's ranking (SJR) does not list, with each journal judged by one year's list in every year",
  "source": "OpenAlex, fetched 2026-12-08 (CC0); SCImago Journal Rank",
  "unit": "%",
  "decimals": 0,
@@ -10,53 +10,52 @@
  },
  "series": [
   {
-   "label": "Each year's list",
+   "label": "2024 ranking held fixed",
    "points": [
     {
      "x": "2015",
-     "y": 74.9
+     "y": 59.0
     },
     {
      "x": "2016",
-     "y": 74.3
+     "y": 64.6
     },
     {
      "x": "2017",
-     "y": 70.7
+     "y": 63.2
     },
     {
      "x": "2018",
-     "y": 69.2
+     "y": 62.5
     },
     {
      "x": "2019",
-     "y": 67.4
+     "y": 65.7
     },
     {
      "x": "2020",
-     "y": 59.8
+     "y": 59.5
     },
     {
      "x": "2021",
-     "y": 62.6
+     "y": 62.8
     },
     {
      "x": "2022",
-     "y": 59.3
+     "y": 60.0
     },
     {
      "x": "2023",
-     "y": 55.5
+     "y": 57.5
     },
     {
      "x": "2024",
      "y": 51.4
     }
-   ],
-   "context": true
+   ]
   },
   {
-   "label": "2015 list, every year",
+   "label": "2015 ranking held fixed",
    "points": [
     {
      "x": "2015",
@@ -102,49 +101,50 @@
    "context": true
   },
   {
-   "label": "2024 list, every year",
+   "label": "Each year's own ranking",
    "points": [
     {
      "x": "2015",
-     "y": 59.0
+     "y": 74.9
     },
     {
      "x": "2016",
-     "y": 64.6
+     "y": 74.3
     },
     {
      "x": "2017",
-     "y": 63.2
+     "y": 70.7
     },
     {
      "x": "2018",
-     "y": 62.5
+     "y": 69.2
     },
     {
      "x": "2019",
-     "y": 65.7
+     "y": 67.4
     },
     {
      "x": "2020",
-     "y": 59.5
+     "y": 59.8
     },
     {
      "x": "2021",
-     "y": 62.8
+     "y": 62.6
     },
     {
      "x": "2022",
-     "y": 60.0
+     "y": 59.3
     },
     {
      "x": "2023",
-     "y": 57.5
+     "y": 55.5
     },
     {
      "x": "2024",
      "y": 51.4
     }
-   ]
+   ],
+   "context": true
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "Firms have expected inflation above BCRP's 3% ceiling since July 2026",
- "subtitle": "Inflation firms expect over the next twelve months, percent, BCRP's monthly survey",
+ "title": "Firms have expected inflation above the central bank's 3% ceiling since July 2026",
+ "subtitle": "Inflation firms expect over the next twelve months, percent, the central bank's monthly survey",
  "source": "BCRP, BCRPData",
  "unit": "%",
  "decimals": 2,
@@ -588,7 +588,7 @@
   {
    "from": 1.0,
    "to": 3.0,
-   "label": "BCRP target range"
+   "label": "Central bank target"
   }
  ]
 }

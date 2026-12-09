@@ -1,7 +1,7 @@
 {
  "kind": "bars",
- "title": "The 20 largest public universities spent from 32.7% to 100% of their 2025 investment budgets",
- "subtitle": "Spending accrued in 2025 as a share of the investment budget after the year's changes; the 20 public universities with the largest",
+ "title": "11 of the 20 largest public universities spent above the average on investment in 2025",
+ "subtitle": "Spending in 2025 as a share of the investment budget after the year's changes; the 20 public universities with the largest",
  "source": "MEF, Datos Abiertos: Comparación de Presupuesto y Ejecución de Gasto",
  "unit": "%",
  "decimals": 0,
@@ -13,86 +13,92 @@
    "label": "Share spent",
    "points": [
     {
-     "x": "UN Toribio Rodriguez de Mendoza de Amazonas",
+     "x": "Toribio Rodriguez de Mendoza de Amazonas",
      "y": 100.0
     },
     {
-     "x": "UN del Altiplano",
+     "x": "Altiplano",
      "y": 98.9
     },
     {
-     "x": "UN San Luis Gonzaga de Ica",
+     "x": "San Luis Gonzaga de Ica",
      "y": 96.7
     },
     {
-     "x": "UN de Jaen",
+     "x": "Jaen",
      "y": 96.6
     },
     {
-     "x": "UN de Frontera",
+     "x": "Frontera",
      "y": 96.2
     },
     {
-     "x": "UN Agraria la Molina",
+     "x": "Agraria la Molina",
      "y": 90.5
     },
     {
-     "x": "UN de Piura",
+     "x": "Piura",
      "y": 90.5
     },
     {
-     "x": "UN Micaela Bastidas de Apurimac",
+     "x": "Micaela Bastidas de Apurimac",
      "y": 87.0
     },
     {
-     "x": "UN de San Agustin",
+     "x": "San Agustin",
      "y": 77.0
     },
     {
-     "x": "UN Mayor de San Marcos",
+     "x": "San Marcos",
      "y": 76.7
     },
     {
-     "x": "UN Pedro Ruiz Gallo",
+     "x": "Pedro Ruiz Gallo",
      "y": 75.3
     },
     {
-     "x": "UN del Santa",
+     "x": "Santa",
      "y": 71.6
     },
     {
-     "x": "UN de Moquegua",
+     "x": "Moquegua",
      "y": 68.3
     },
     {
-     "x": "UN de Ingenieria",
+     "x": "Ingenieria",
      "y": 66.2
     },
     {
-     "x": "UN San Cristobal de Huamanga",
+     "x": "San Cristobal de Huamanga",
      "y": 65.5
     },
     {
-     "x": "UN Santiago Antunez de Mayolo",
+     "x": "Santiago Antunez de Mayolo",
      "y": 58.7
     },
     {
-     "x": "UN de San Antonio Abad del Cusco",
+     "x": "San Antonio Abad del Cusco",
      "y": 56.4
     },
     {
-     "x": "UN Jorge Basadre Grohmann",
+     "x": "Jorge Basadre Grohmann",
      "y": 44.9
     },
     {
-     "x": "UN Intercultural de Quillabamba",
+     "x": "Intercultural de Quillabamba",
      "y": 44.9
     },
     {
-     "x": "UN Autonoma de Tayacaja Daniel Hernandez Morillo",
+     "x": "Autonoma de Tayacaja Daniel Hernandez Morillo",
      "y": 32.7
     }
    ]
+  }
+ ],
+ "references": [
+  {
+   "y": 75.1,
+   "label": "Average, all public universities"
   }
  ]
 }

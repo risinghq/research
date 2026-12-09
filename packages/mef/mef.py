@@ -206,6 +206,27 @@ def revenue_file(year: int) -> str:
     return f"{year}-Ingreso-Diario.zip"
 
 
+SMALL_WORDS = {"de", "del", "la", "y", "el", "los", "las"}
+# Names a reader knows that the rule below would not give.
+KNOWN_NAMES = {"MAYOR DE SAN MARCOS": "San Marcos"}
+
+
+def university_name(pliego_name: str) -> str:
+    """A public university's pliego name as a reader would say it, without
+    the `U.N.` (Universidad Nacional) prefix or a leading article:
+    `U.N. DE SAN ANTONIO ABAD DEL CUSCO` reads `San Antonio Abad del Cusco`."""
+    words = pliego_name.replace("U. N.", "U.N.").split()
+    if words[0] == "U.N.":
+        words = words[1:]
+    rest = " ".join(words)
+    if rest in KNOWN_NAMES:
+        return KNOWN_NAMES[rest]
+    while words and words[0].lower() in SMALL_WORDS:
+        words = words[1:]
+    shown = [w.lower() if w.lower() in SMALL_WORDS else w.capitalize() for w in words]
+    return " ".join(shown)
+
+
 def monthly(row: dict[str, str]) -> dict[str, float]:
     """A daily file row's stages, `MONTO_PIA` read as PIA."""
     return {stage: amount(row[f"MONTO_{stage}"]) for stage in STAGES}

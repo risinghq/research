@@ -1,6 +1,6 @@
 {
  "kind": "columns",
- "title": "December took 18.7% of local governments' investment spending in 2025, and between 16.8% and 29.7% each year from 2012 to 2025",
+ "title": "December alone takes 19% of local governments' yearly investment spending",
  "subtitle": "Spending accrued on projects in December as a share of the year's, all local governments",
  "source": "MEF, Datos Abiertos and Consulta Amigable",
  "unit": "%",
@@ -69,6 +69,12 @@
      "y": 18.7
     }
    ]
+  }
+ ],
+ "references": [
+  {
+   "y": 8.33333,
+   "label": "An even month"
   }
  ]
 }

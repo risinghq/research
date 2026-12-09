@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Local governments had spent 24.5% of their 2026 investment budget by the end of June and 59.5% by the end of November",
+ "title": "Local governments spent only 24.5% of their 2026 investment budget in the first half",
  "subtitle": "Spending accrued on projects since January as a share of the year's budget after changes (PIM), all local governments",
  "source": "MEF, Datos Abiertos and Consulta Amigable",
  "unit": "%",
@@ -10,55 +10,55 @@
  },
  "series": [
   {
-   "label": "2024",
+   "label": "2026",
    "points": [
     {
      "x": "Jan",
-     "y": 1.4
+     "y": 2.1
     },
     {
      "x": "Feb",
-     "y": 5.3
+     "y": 5.6
     },
     {
      "x": "Mar",
-     "y": 10.0
+     "y": 10.3
     },
     {
      "x": "Apr",
-     "y": 15.0
+     "y": 14.7
     },
     {
      "x": "May",
-     "y": 22.1
+     "y": 19.4
     },
     {
      "x": "Jun",
-     "y": 26.7
+     "y": 24.5
     },
     {
      "x": "Jul",
-     "y": 32.1
+     "y": 30.7
     },
     {
      "x": "Aug",
-     "y": 37.8
+     "y": 37.6
     },
     {
      "x": "Sep",
-     "y": 43.2
+     "y": 44.3
     },
     {
      "x": "Oct",
-     "y": 48.8
+     "y": 51.5
     },
     {
      "x": "Nov",
-     "y": 54.6
+     "y": 59.5
     },
     {
      "x": "Dec",
-     "y": 66.4
+     "y": null
     }
    ]
   },
@@ -116,55 +116,55 @@
    ]
   },
   {
-   "label": "2026",
+   "label": "2024",
    "points": [
     {
      "x": "Jan",
-     "y": 2.1
+     "y": 1.4
     },
     {
      "x": "Feb",
-     "y": 5.6
+     "y": 5.3
     },
     {
      "x": "Mar",
-     "y": 10.3
+     "y": 10.0
     },
     {
      "x": "Apr",
-     "y": 14.7
+     "y": 15.0
     },
     {
      "x": "May",
-     "y": 19.4
+     "y": 22.1
     },
     {
      "x": "Jun",
-     "y": 24.5
+     "y": 26.7
     },
     {
      "x": "Jul",
-     "y": 30.7
+     "y": 32.1
     },
     {
      "x": "Aug",
-     "y": 37.6
+     "y": 37.8
     },
     {
      "x": "Sep",
-     "y": 44.3
+     "y": 43.2
     },
     {
      "x": "Oct",
-     "y": 51.5
+     "y": 48.8
     },
     {
      "x": "Nov",
-     "y": 59.5
+     "y": 54.6
     },
     {
      "x": "Dec",
-     "y": null
+     "y": 66.4
     }
    ]
   }

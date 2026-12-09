@@ -1,6 +1,6 @@
 {
  "kind": "columns",
- "title": "625 of 1,892 municipalities had spent less than half of their investment budget by the end of November 2026, against 770 of 1,891 in 2025",
+ "title": "625 municipalities have spent less than half their budget, fewer than in 2025",
  "subtitle": "Municipalities by spending accrued on projects through Nov as a share of the year's budget after changes (PIM)",
  "source": "MEF, Datos Abiertos and Consulta Amigable",
  "unit": "municipalities",
@@ -9,51 +9,6 @@
   "kind": "category"
  },
  "series": [
-  {
-   "label": "2025",
-   "points": [
-    {
-     "x": "0-10%",
-     "y": 30
-    },
-    {
-     "x": "10-20%",
-     "y": 74
-    },
-    {
-     "x": "20-30%",
-     "y": 142
-    },
-    {
-     "x": "30-40%",
-     "y": 220
-    },
-    {
-     "x": "40-50%",
-     "y": 304
-    },
-    {
-     "x": "50-60%",
-     "y": 346
-    },
-    {
-     "x": "60-70%",
-     "y": 304
-    },
-    {
-     "x": "70-80%",
-     "y": 255
-    },
-    {
-     "x": "80-90%",
-     "y": 155
-    },
-    {
-     "x": "90-100%",
-     "y": 61
-    }
-   ]
-  },
   {
    "label": "2026",
    "points": [
@@ -96,6 +51,51 @@
     {
      "x": "90-100%",
      "y": 84
+    }
+   ]
+  },
+  {
+   "label": "2025",
+   "points": [
+    {
+     "x": "0-10%",
+     "y": 30
+    },
+    {
+     "x": "10-20%",
+     "y": 74
+    },
+    {
+     "x": "20-30%",
+     "y": 142
+    },
+    {
+     "x": "30-40%",
+     "y": 220
+    },
+    {
+     "x": "40-50%",
+     "y": 304
+    },
+    {
+     "x": "50-60%",
+     "y": 346
+    },
+    {
+     "x": "60-70%",
+     "y": 304
+    },
+    {
+     "x": "70-80%",
+     "y": 255
+    },
+    {
+     "x": "80-90%",
+     "y": 155
+    },
+    {
+     "x": "90-100%",
+     "y": 61
     }
    ]
   }

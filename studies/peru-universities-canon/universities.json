@@ -1,6 +1,6 @@
 {
  "kind": "bars",
- "title": "Of the 20 largest university canon budgets of 2025, UN San Luis Gonzaga de Ica spent the most, 97.4%, and UN de Arte Diego Quispe Tito del Cusco the least, 3.4%",
+ "title": "12 of the 20 universities with the largest canon budgets spent above the average in 2025",
  "subtitle": "Canon and royalty spending accrued in 2025 as a share of the budget after the year's changes; the 20 universities with the largest canon budgets",
  "source": "MEF, Datos Abiertos: Comparación de Presupuesto y Ejecución de Gasto",
  "unit": "%",
@@ -13,86 +13,92 @@
    "label": "Share spent",
    "points": [
     {
-     "x": "UN San Luis Gonzaga de Ica",
+     "x": "San Luis Gonzaga de Ica",
      "y": 97.4
     },
     {
-     "x": "UN de Frontera",
+     "x": "Frontera",
      "y": 95.7
     },
     {
-     "x": "UN del Callao",
+     "x": "Callao",
      "y": 94.5
     },
     {
-     "x": "UN de Barranca",
+     "x": "Barranca",
      "y": 94.4
     },
     {
-     "x": "UN Jose Maria Arguedas",
+     "x": "Jose Maria Arguedas",
      "y": 90.5
     },
     {
-     "x": "UN de Piura",
+     "x": "Piura",
      "y": 89.7
     },
     {
-     "x": "UN Jose Faustino Sanchez Carrion",
+     "x": "Jose Faustino Sanchez Carrion",
      "y": 84.7
     },
     {
-     "x": "UN Micaela Bastidas de Apurimac",
+     "x": "Micaela Bastidas de Apurimac",
      "y": 82.0
     },
     {
-     "x": "UN de San Agustin",
+     "x": "San Agustin",
      "y": 78.1
     },
     {
-     "x": "UN Daniel Alcides Carrion",
+     "x": "Daniel Alcides Carrion",
      "y": 76.4
     },
     {
-     "x": "UN del Santa",
+     "x": "Santa",
      "y": 74.5
     },
     {
-     "x": "UN de Moquegua",
+     "x": "Moquegua",
      "y": 67.9
     },
     {
-     "x": "UN de Trujillo",
+     "x": "Trujillo",
      "y": 65.0
     },
     {
-     "x": "UN Santiago Antunez de Mayolo",
+     "x": "Santiago Antunez de Mayolo",
      "y": 61.7
     },
     {
-     "x": "UN de San Antonio Abad del Cusco",
+     "x": "San Antonio Abad del Cusco",
      "y": 60.1
     },
     {
-     "x": "UN San Cristobal de Huamanga",
+     "x": "San Cristobal de Huamanga",
      "y": 53.6
     },
     {
-     "x": "UN Jorge Basadre Grohmann",
+     "x": "Jorge Basadre Grohmann",
      "y": 46.3
     },
     {
-     "x": "UN Intercultural de Quillabamba",
+     "x": "Intercultural de Quillabamba",
      "y": 42.2
     },
     {
-     "x": "UN de Cañete",
+     "x": "Cañete",
      "y": 27.5
     },
     {
-     "x": "UN de Arte Diego Quispe Tito del Cusco",
+     "x": "Arte Diego Quispe Tito del Cusco",
      "y": 3.4
     }
    ]
+  }
+ ],
+ "references": [
+  {
+   "y": 66.2,
+   "label": "Average, all public universities"
   }
  ]
 }
