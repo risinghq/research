@@ -1,8 +1,8 @@
 {
  "kind": "columns",
- "title": "129 of 193 share classes have less than 10% of their shares outside the listed holders",
+ "title": "Most share classes have less than 10% of their shares outside the main holders",
  "subtitle": "Share classes in each band of free float, 100 less the listed stakes",
- "source": "SMV open data API, register of holders, and BVL quotes; register of 2026-12-08.",
+ "source": "SMV open data API, register of holders, and BVL quotes; register of 2026-12-09.",
  "unit": "classes",
  "decimals": 0,
  "x": {
@@ -10,7 +10,7 @@
  },
  "series": [
   {
-   "label": "129 of 193 share classes have less than 10% of their shares outside the listed holders",
+   "label": "Most share classes have less than 10% of their shares outside the main holders",
    "points": [
     {
      "x": "0-10%",

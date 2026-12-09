@@ -39,7 +39,13 @@ def test_a_period_reads_as_words_in_a_title() -> None:
 
 @pytest.mark.parametrize(
     ("ratio", "expected"),
-    [(5.0, "5 times"), (7.7, "nearly 8 times"), (5.4, "more than 5 times")],
+    [
+        (5.0, "5 times"),
+        (7.7, "nearly 8 times"),
+        (5.4, "more than 5 times"),
+        (2.2, "more than twice"),
+        (1.98, "twice"),
+    ],
 )
 def test_a_ratio_reads_as_a_whole_multiple(ratio: float, expected: str) -> None:
     assert figures.times(ratio) == expected

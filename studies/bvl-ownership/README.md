@@ -3,7 +3,7 @@ summary: In most companies on Lima's stock exchange, less than a tenth of the sh
 topic: bvl
 status: finished
 published: 2026-11-18
-data: 2026-12-08
+data: 2026-12-09
 ---
 
 # In most Peruvian listed companies one holder owns more than half
@@ -26,7 +26,7 @@ Free float is the part of a class that the register's large holders do not
 own: 100% less their listed stakes. The median class has 2.86%, and 23 classes
 have none.
 
-![129 of 193 share classes have less than 10% of their shares outside the listed holders](https://research.rising.sh/bvl-ownership/free-float.svg)
+![Share classes by band of free float, with the tallest bar under 10%](https://research.rising.sh/bvl-ownership/free-float.svg)
 
 In 71.5% of classes one holder owns more than half. That holder is usually
 another company: a company is the largest holder in 164
@@ -35,7 +35,7 @@ Ferreycorp. In 34.2% of all classes
 the majority holder is foreign. Of the 159 foreign holdings, the most common
 nationalities are Panama (36), Chile (19) and the United States (18).
 
-![The largest holder is a company in 164 of the 193 share classes](https://research.rising.sh/bvl-ownership/largest-holder.svg)
+![Share classes by the kind of their largest holder, with companies far ahead](https://research.rising.sh/bvl-ownership/largest-holder.svg)
 
 ## Size, not float, predicts trading
 
@@ -47,7 +47,7 @@ correlation runs from −1 to 1, and 0 means no relation. For float it is 0.08,
 which cannot be told from zero. For the issuer's size, measured by its
 assets, it is 0.57.
 
-![Size tracks how often a class trades (rank correlation 0.57) more than free float does (0.08)](https://research.rising.sh/bvl-ownership/float-trading.svg)
+![Each share class's trading days against its free float, sized by company assets, with the large points trading most](https://research.rising.sh/bvl-ownership/float-trading.svg)
 
 Size hides the effect of float. Larger issuers trade more and have more
 concentrated registers: banks, utilities and mines held by a parent. Size and

@@ -27,18 +27,7 @@ with one firm scores 10,000. Ten equal firms score 1,000. Since 2010 the BVL
 has scored between 1,325 (2010) and 2,628 (2018), roughly the score of four to
 eight equal firms.
 
-![BVL brokerage concentration has no trend: the yearly HHI has moved between 1,325 and 2,628 since 2010](https://research.rising.sh/bvl-brokers/hhi.svg)
-
-A typical day is more concentrated than the year. Since 2019 the median day
-scores higher: 2,733 against 1,674 for the year in 2019, and 2,063 against
-1,404 in 2026. The firms that carry a day's trading change from day to day, so
-over a year the shares spread wider.
-
-The three largest firms' combined share moves less than the leader's alone.
-
-![The three largest firms have handled between 53.5% and 71.8% of each year's amount since 2010](https://research.rising.sh/bvl-brokers/top-shares.svg)
-
-![BVL brokerage concentration has no trend: the yearly HHI has moved between 1,325 and 2,628 since 2010](https://research.rising.sh/bvl-brokers/hhi.svg)
+![Yearly concentration index since 2010, rising and falling between the lines for four and eight equal firms](https://research.rising.sh/bvl-brokers/hhi.svg)
 
 Since 2019 the median day is more concentrated than the year: 2,733 against
 1,674 in 2019, and 2,063 against 1,404 in 2026. If every day had the same
@@ -47,7 +36,7 @@ day to day, so the year's shares spread wider than a typical day's.
 
 The largest firm's share moves more than the top three's together.
 
-![The three largest firms have handled between 53.5% and 71.8% of each year's amount since 2010](https://research.rising.sh/bvl-brokers/top-shares.svg)
+![The three largest firms' yearly share since 2010, above a line at half, with the largest firm's share below it](https://research.rising.sh/bvl-brokers/top-shares.svg)
 
 ## Credicorp Capital leads most years
 
@@ -58,14 +47,14 @@ come from a few large trades; the data do not identify them. A newer rival is
 Grupo Coril. It first entered the top five in 2022, with 7.9%, and was second
 in 2023 (17.5%), 2025 (16.7%) and 2026 (15.8%).
 
-![Credicorp Capital SAB led BVL brokerage in 13 of the 17 years since 2010](https://research.rising.sh/bvl-brokers/leaders.svg)
+![Yearly share of the leading firms since 2010, with Credicorp Capital on top in most years](https://research.rising.sh/bvl-brokers/leaders.svg)
 
 ## Fewer firms trade than in 2016
 
 The firms with any trading rose from 21 in 2010 to 26 in 2016, then fell to
 19 in 2024 and again in 2026, which runs to 13 November.
 
-![The firms trading on the BVL went from 26 in 2016 to 19 in 2026](https://research.rising.sh/bvl-brokers/firms.svg)
+![Brokerage firms with any trading each year since 2010, peaking in 2016](https://research.rising.sh/bvl-brokers/firms.svg)
 
 Fewer firms have not made the market more concentrated. The top three's share
 was 56.4% in 2010 and 53.5% in 2026. The same few

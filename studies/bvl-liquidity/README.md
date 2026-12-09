@@ -24,7 +24,7 @@ about twice as much as the year before.
 A stock counts here if it traded at least once in the year. That number fell
 by more than half in thirty years. It reached its low, 93, in 2023.
 
-![The local stocks that traded fell from 239 in 1996 to 100 in 2025](https://research.rising.sh/bvl-liquidity/active-stocks.svg)
+![Local stocks that traded each year since 1996, falling over the period](https://research.rising.sh/bvl-liquidity/active-stocks.svg)
 
 ## Most of the rest trade on a few days
 
@@ -33,7 +33,7 @@ In every year since 2000 the median stock traded on fewer than a third of
 market days. In 2020 it traded on one day in twenty. The stocks that trade
 nearly every day, like Banco de Crédito, are a small group.
 
-![Each year only 6% to 27% of active stocks traded on 80% or more of market days](https://research.rising.sh/bvl-liquidity/coverage.svg)
+![Share of each year's stocks by how often they traded, with the frequent traders a thin band](https://research.rising.sh/bvl-liquidity/coverage.svg)
 
 ## How far a trade moves the price
 
@@ -50,7 +50,7 @@ the average year. Higher means a thinner market.
 Trades moved prices most in 2001 to 2003 and least in 2007. A trade of a given size moved prices about six times as
 much in 2002 as in 2007.
 
-![Trading moved BVL prices most in 2002 and least in 2007](https://research.rising.sh/bvl-liquidity/illiquidity.svg)
+![Yearly price impact of a trade since 1996, highest in 2002 and lowest in 2007](https://research.rising.sh/bvl-liquidity/illiquidity.svg)
 
 ## The market thinned while MSCI weighed a demotion
 
@@ -65,7 +65,7 @@ where it had been. The timing is not clean, though. The rise began in March
 2015, five months before the consultation opened, and the fall began in March
 2016, three months before the decision.
 
-![During MSCI's 2015-16 review the same amount traded moved prices 2.2 times as much as in the year before](https://research.rising.sh/bvl-liquidity/illiquidity-msci.svg)
+![Monthly price impact of a trade around 2015 and 2016, higher during MSCI's review of Peru](https://research.rising.sh/bvl-liquidity/illiquidity-msci.svg)
 
 An early rise fits a market that saw the demotion coming. It also fits the
 end of the commodity boom and a weaker sol, which hit Peru at the same time.

@@ -1,7 +1,7 @@
 {
  "kind": "bars",
- "title": "The largest day-0 moves net of copper followed the 2011 runoff, 2016 first round and 2021 runoff",
- "subtitle": "Abnormal log return on the first session after the news, with whiskers at ±1.96 residual sd",
+ "title": "The three largest one-day moves net of copper all came after elections",
+ "subtitle": "Percent move of the index on the first session after the news that copper does not explain. Whiskers span 95% of ordinary days.",
  "source": "SMV API (BVL index levels), BCRP API (sol per dollar, copper).",
  "unit": "%",
  "decimals": 2,
@@ -10,7 +10,7 @@
  },
  "series": [
   {
-   "label": "The largest day-0 moves net of copper followed the 2011 runoff, 2016 first round and 2021 runoff",
+   "label": "The three largest one-day moves net of copper all came after elections",
    "points": [
     {
      "x": "1. 2011 first round",

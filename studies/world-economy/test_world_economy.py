@@ -63,10 +63,9 @@ def test_a_run_charts_inflation_yields_and_the_dollar(tmp_path: Path) -> None:
         for name in ("inflation", "yields", "dollar")
     }
     assert titles == {
-        "inflation": "US inflation peaked at 2.0% in September 2026 and euro area "
-        "inflation at 2.1% in September 2026",
-        "yields": "The US 30-year yield rose from 50.00% at the end of 2025 "
-        "to 100.00% on 4 December",
+        "inflation": "Inflation in the US and the euro area peaked no higher than "
+        "2.1% in 2026",
+        "yields": "The US 30-year yield rose 50.00 points in 2026",
         "dollar": "The dollar gained 100.0% against 26 currencies in 2026",
     }
     for name in ("inflation", "yields"):

@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "Since mid-2014 the median issuer has filed 30 days after a quarter ends and 45 after the fourth",
- "subtitle": "Median days from the end of the fiscal quarter to the filing, individual statements",
+ "title": "Since the 2014 rule the typical company has filed 30 days after a quarter, the last day allowed",
+ "subtitle": "Median days from the end of the quarter to the filing, individual statements. The fourth quarter's limit is 45 days.",
  "source": "SMV open data API, quarterly statements.",
  "unit": "days",
  "decimals": 0,
@@ -411,6 +411,16 @@
   {
    "x": "2014-Q3",
    "label": "SMV 013-2014 in force"
+  }
+ ],
+ "references": [
+  {
+   "y": 30.0,
+   "label": "Limit"
+  },
+  {
+   "y": 45.0,
+   "label": "Limit, fourth quarter"
   }
  ]
 }

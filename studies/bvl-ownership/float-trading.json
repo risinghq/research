@@ -1,8 +1,8 @@
 {
  "kind": "scatter",
- "title": "Size tracks how often a class trades (rank correlation 0.57) more than free float does (0.08)",
- "subtitle": "Percent of market days in the last 12 months; point area is total assets",
- "source": "SMV open data API, register of holders, and BVL quotes; register of 2026-12-08.",
+ "title": "How often a share class trades follows the company's size, not its free float",
+ "subtitle": "Percent of market days with a trade in the last 12 months, against free float: 100 less the listed stakes. Point area is total assets.",
+ "source": "SMV open data API, register of holders, and BVL quotes; register of 2026-12-09.",
  "unit": "%",
  "decimals": 0,
  "x": {
@@ -13,7 +13,7 @@
  },
  "series": [
   {
-   "label": "Size tracks how often a class trades (rank correlation 0.57) more than free float does (0.08)",
+   "label": "How often a share class trades follows the company's size, not its free float",
    "points": [
     {
      "x": 0.7,

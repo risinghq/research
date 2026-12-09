@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "Already on day -10, 45% of stocks with a filing trade, against 39% on placebo days",
- "subtitle": "Percent of events with a trade",
+ "title": "Stocks with a filing already trade more often than usual 10 days before it",
+ "subtitle": "Percent of events with a trade on the day",
  "source": "SMV open data API (mvnet.smv.gob.pe), BVL daily quotes, SMV material-event filings from 2010.",
  "unit": "%",
  "decimals": 1,

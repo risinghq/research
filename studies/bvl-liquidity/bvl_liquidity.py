@@ -127,9 +127,9 @@ def run(db: Path, out: Path) -> dict[str, object]:
         "active-stocks",
         {"Local stocks that traded": complete["stocks"]},
         figures.Style(
-            f"The local stocks that traded fell from {stocks.iloc[0]} in "
-            f"{stocks.index[0]} to {stocks.iloc[-1]} in {stocks.index[-1]}",
-            "Stocks",
+            f"The number of Peruvian stocks that trade has fallen by "
+            f"{1 - stocks.iloc[-1] / stocks.iloc[0]:.0%} since {stocks.index[0]}",
+            "Local stocks that traded at least once in the year",
             SOURCE,
             unit="stocks",
         ),
@@ -143,10 +143,10 @@ def run(db: Path, out: Path) -> dict[str, object]:
             "Traded on under 20% of days": complete["rare_share"] * 100,
         },
         figures.Style(
-            f"Each year only {often.min():.0%} to {often.max():.0%} of active "
-            f"stocks traded on 80% or more of market days",
-            "Percent of active stocks. Coverage counts the days between a stock's"
-            " first and last trade.",
+            f"In no year did more than {often.max():.0%} of stocks trade on four "
+            "market days in five",
+            "Percent of the stocks that traded in the year, by the share of market"
+            " days they traded on, counted between a stock's first and last trade",
             SOURCE,
             unit="%",
             decimals=1,
@@ -154,9 +154,11 @@ def run(db: Path, out: Path) -> dict[str, object]:
         year,
     )
     illiquidity = (
-        "Log illiquidity against the mean month. Higher means the same amount"
-        " traded moves the price more."
+        "How far a trade of a given size moves a stock's price, against the"
+        " average month, on a log scale: 0.7 means twice as far. Higher means a"
+        " thinner market."
     )
+    swing = figures.times(float(np.exp(yearly.max() - yearly.min())))
     figures.lines(
         out,
         "illiquidity",
@@ -165,7 +167,7 @@ def run(db: Path, out: Path) -> dict[str, object]:
             "12-month mean": monthly.rolling(12, min_periods=6).mean(),
         },
         figures.Style(
-            f"Trading moved BVL prices most in {yearly.idxmax()} and least in "
+            f"A trade moved Lima prices {swing} as far in {yearly.idxmax()} as in "
             f"{yearly.idxmin()}",
             illiquidity,
             SOURCE,
@@ -181,8 +183,8 @@ def run(db: Path, out: Path) -> dict[str, object]:
         "illiquidity-msci",
         {"Monthly": window},
         figures.Style(
-            f"During MSCI's 2015-16 review the same amount traded moved prices "
-            f"{review:.1f} times as much as in the year before",
+            f"While MSCI weighed demoting Peru, a trade moved Lima prices "
+            f"{figures.times(float(review))} as far as the year before",
             illiquidity,
             SOURCE,
             decimals=2,

@@ -312,9 +312,19 @@ def gap_title(same_day: pd.Series) -> str:
     if not len(later):
         return "Share of filings made on the day of the decision, by year"
     return (
-        f"Since {later[0]} at least {same_day[later].min():.0%} of filings are made"
-        " on the day of the decision"
+        f"Since {later[0]} at least nine in ten filings come on the day of the decision"
     )
+
+
+def day_after(offset: int) -> str:
+    """A day relative to a filing in words: 1 reads "the day after a filing"."""
+    if offset == 0:
+        return "on the day of a filing"
+    if offset == 1:
+        return "the day after a filing"
+    if offset > 1:
+        return f"{offset} days after a filing"
+    return f"{-offset} days before a filing"
 
 
 def _figures(
@@ -343,10 +353,10 @@ def _figures(
         "abs-return-profile",
         {"Filing": moves, "Placebo day": still},
         figures.Style(
-            f"A filing's abnormal move peaks on day {peak}, at {moves[peak]:.2f}%"
-            f" against {still[peak]:.2f}% on placebo days",
-            "Mean absolute abnormal return. Day 0 is the first market day on or"
-            " after the filing date.",
+            f"{day_after(peak).capitalize()}, stocks move"
+            f" {moves[peak] / still[peak] - 1:.0%} more than on an ordinary day",
+            "Average size of the price move net of the market, up or down. Day 0"
+            " is the first market day on or after the filing date.",
             source,
             unit="%",
             decimals=2,
@@ -355,15 +365,17 @@ def _figures(
     )
     traded = pd.Series(np.nanmean(event_traded, axis=0) * 100, offsets)
     idle = pd.Series(np.nanmean(placebo_traded, axis=0) * 100, offsets)
+    if traded[offsets[0]] <= idle[offsets[0]]:
+        message = "the traded-profile title says filing stocks trade more early on"
+        raise ValueError(message)
     figures.lines(
         out,
         "traded-profile",
         {"Filing": traded, "Placebo day": idle},
         figures.Style(
-            f"Already on day {offsets[0]}, {traded[offsets[0]]:.0f}% of stocks"
-            f" with a filing trade, against {idle[offsets[0]]:.0f}% on placebo"
-            " days",
-            "Percent of events with a trade",
+            f"Stocks with a filing already trade more often than usual "
+            f"{-offsets[0]} days before it",
+            "Percent of events with a trade on the day",
             source,
             unit="%",
             decimals=1,

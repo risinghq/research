@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Since 2015 at least 91% of filings are made on the day of the decision",
+ "title": "Since 2015 at least nine in ten filings come on the day of the decision",
  "subtitle": "Percent of events by the gap from the agreement date to the filing date",
  "source": "SMV open data API (mvnet.smv.gob.pe), BVL daily quotes, SMV material-event filings from 2010.",
  "unit": "%",

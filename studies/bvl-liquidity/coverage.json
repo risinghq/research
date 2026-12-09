@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "Each year only 6% to 27% of active stocks traded on 80% or more of market days",
- "subtitle": "Percent of active stocks. Coverage counts the days between a stock's first and last trade.",
+ "title": "In no year did more than 27% of stocks trade on four market days in five",
+ "subtitle": "Percent of the stocks that traded in the year, by the share of market days they traded on, counted between a stock's first and last trade",
  "source": "SMV open data API (mvnet.smv.gob.pe), BVL daily quotes.",
  "unit": "%",
  "decimals": 1,

@@ -1,7 +1,7 @@
 {
  "kind": "bars",
- "title": "Over days 0 to +5 the index fell 13.0% net of copper after the 2021 runoff, the largest move of the week",
- "subtitle": "Cumulative abnormal log return from the first session after the news, with whiskers at ±1.96 sd of a 6-day sum",
+ "title": "Peru's stock index fell 13.0% net of copper in the week after the 2021 runoff, more than after any other event",
+ "subtitle": "Percent move over the first six sessions after the news that copper does not explain. Whiskers span 95% of ordinary weeks.",
  "source": "SMV API (BVL index levels), BCRP API (sol per dollar, copper).",
  "unit": "%",
  "decimals": 2,
@@ -10,7 +10,7 @@
  },
  "series": [
   {
-   "label": "Over days 0 to +5 the index fell 13.0% net of copper after the 2021 runoff, the largest move of the week",
+   "label": "Peru's stock index fell 13.0% net of copper in the week after the 2021 runoff, more than after any other event",
    "points": [
     {
      "x": "1. 2011 first round",

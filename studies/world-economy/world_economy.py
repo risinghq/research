@@ -162,10 +162,13 @@ def date_readme(out: Path, day: str) -> None:
 def inflation_chart(headline: Mapping[str, Values], year: int) -> dict[str, object]:
     us, ea = (known(since(v, f"{year}-01")) for v in headline.values())
     us_peak, ea_peak = max(us, key=lambda t: t[1]), max(ea, key=lambda t: t[1])
+    lower, higher = sorted((us_peak[1], ea_peak[1]))
     title = (
-        f"US inflation peaked at {us_peak[1]:.1f}% in {figures.month_label(us_peak[0])} "
-        f"and euro area inflation at {ea_peak[1]:.1f}% in "
-        f"{figures.month_label(ea_peak[0])}"
+        f"Inflation in the US and the euro area both rose to "
+        f"{figures.times(lower / TARGET)} the 2% target in {year}"
+        if lower >= 1.5 * TARGET
+        else f"Inflation in the US and the euro area peaked no higher than "
+        f"{higher:.1f}% in {year}"
     )
     return figures.chart(
         "line",
@@ -189,9 +192,10 @@ def yields_chart(yields: Mapping[str, Values], year: int) -> dict[str, object]:
     area's in grey for scale."""
     us = yields["United States"]
     start = on_or_before(us, f"{year - 1}-12-31")
+    change = us[-1][1] - start
     title = (
-        f"The US 30-year yield rose from {start:.2f}% at the end of {year - 1} "
-        f"to {us[-1][1]:.2f}% on {figures.day_label(us[-1][0], year=False)}"
+        f"The US 30-year yield {'rose' if change >= 0 else 'fell'} "
+        f"{abs(change):.2f} points in {year}"
     )
     return figures.chart(
         "line",

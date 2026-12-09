@@ -22,6 +22,8 @@ from bvl import store, study
 # A year enters the figures once the firms' bought amount, and every later
 # year's, reaches this share of the quotes' traded amount.
 COVERAGE = 0.9
+SUFFIXES = {"SAB", "S.A.B.", "SIV"}
+ACRONYMS = {"BBVA", "BNB", "BTG", "CA", "GPI", "MGS"}
 
 
 def amounts(db: Path) -> pd.DataFrame:
@@ -58,6 +60,20 @@ def latest_names(rows: pd.DataFrame) -> pd.Series:
     The API gives a code the same name on every day, today's.
     """
     return rows.groupby("broker")["name"].last()
+
+
+def firm_name(name: str) -> str:
+    """A firm's API name as a reader writes it: `SEMINARIO y CIA. SAB` reads
+    `Seminario y Cia.`, without the SAB or SIV (brokerage firm) suffix."""
+    words = [word for word in name.split() if word.upper() not in SUFFIXES]
+    return " ".join(
+        word
+        if word in ACRONYMS
+        else word.lower()
+        if word.lower() in {"y", "de", "del"}
+        else word.capitalize()
+        for word in words
+    )
 
 
 def hhi(shares: pd.Series) -> float:
@@ -112,46 +128,51 @@ def run(db: Path, out: Path) -> dict[str, object]:
     last_year = int(shares.index.max())
     year = figures.Axis("year")
     leader = shown["leader"].iloc[-1]
-    leader_name = names[leader].title().replace("Sab", "SAB")
     led = int((shown["leader"] == leader).sum())
     firms_peak = int(shown.index[int(np.argmax(shown["firms"].to_numpy()))])
+    if shown["top3"].min() <= 0.5:
+        message = "the top-shares title says the top three always held over half"
+        raise ValueError(message)
 
     figures.lines(
         out,
         "hhi",
         {"Yearly shares": shown["hhi"], "Median day": shown["daily_hhi"]},
         figures.Style(
-            f"BVL brokerage concentration has no trend: the yearly HHI has moved "
-            f"between {shown['hhi'].min():,.0f} and {shown['hhi'].max():,.0f} "
-            f"since {first}",
-            f"Herfindahl-Hirschman index, 0 to 10,000. {last_year} is partial.",
+            f"Brokerage on the Lima exchange has grown neither more nor less "
+            f"concentrated since {first}",
+            "Herfindahl-Hirschman index: the sum of squared market shares, from "
+            f"near 0 (many small firms) to 10,000 (one firm). {last_year} is "
+            "partial.",
             source,
         ),
         year,
+        references={"Four equal firms": 2500, "Eight equal firms": 1250},
     )
     figures.lines(
         out,
         "top-shares",
-        {"Largest firm": shown["top1"] * 100, "Three largest": shown["top3"] * 100},
+        {"Three largest": shown["top3"] * 100, "Largest firm": shown["top1"] * 100},
         figures.Style(
-            f"The three largest firms have handled between "
-            f"{shown['top3'].min():.1%} and {shown['top3'].max():.1%} of each "
-            f"year's amount since {first}",
-            "Percent of bought plus sold, by each year's ranking",
+            "The three largest brokerage firms have handled over half of Lima's "
+            f"trading every year since {first}",
+            "Percent of the amount bought plus sold, by each year's ranking",
             source,
             unit="%",
             decimals=1,
         ),
         year,
+        references={"Half": 50},
     )
     figures.lines(
         out,
         "firms",
         {"Firms": shown["firms"]},
         figures.Style(
-            f"The firms trading on the BVL went from {shown['firms'][firms_peak]} "
-            f"in {firms_peak} to {shown['firms'].iloc[-1]} in {last_year}",
-            "Firms per year",
+            f"The Lima exchange has "
+            f"{shown['firms'][firms_peak] - shown['firms'].iloc[-1]} fewer "
+            f"brokerage firms trading than in {firms_peak}",
+            "Brokerage firms with any trading in the year",
             source,
         ),
         year,
@@ -160,10 +181,10 @@ def run(db: Path, out: Path) -> dict[str, object]:
     figures.lines(
         out,
         "leaders",
-        {f"{names[code]} ({code})": shares[code] * 100 for code in leaders.index},
+        {firm_name(names[code]): shares[code] * 100 for code in leaders.index},
         figures.Style(
-            f"{leader_name} led BVL brokerage in {led} of the {len(shown)} years "
-            f"since {first}",
+            f"{firm_name(names[leader])} led brokerage on the Lima exchange in "
+            f"{led} of the {len(shown)} years since {first}",
             "Percent of bought plus sold",
             source,
             unit="%",

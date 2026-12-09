@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Credicorp Capital SAB led BVL brokerage in 13 of the 17 years since 2010",
+ "title": "Credicorp Capital led brokerage on the Lima exchange in 13 of the 17 years since 2010",
  "subtitle": "Percent of bought plus sold",
  "source": "SMV open data API (mvnet.smv.gob.pe), amounts traded by each SAB.",
  "unit": "%",
@@ -10,7 +10,7 @@
  },
  "series": [
   {
-   "label": "CREDICORP CAPITAL SAB (CRE)",
+   "label": "Credicorp Capital",
    "points": [
     {
      "x": "2010",
@@ -83,7 +83,7 @@
    ]
   },
   {
-   "label": "GRUPO CORIL SAB (GCO)",
+   "label": "Grupo Coril",
    "points": [
     {
      "x": "2010",
@@ -156,7 +156,7 @@
    ]
   },
   {
-   "label": "SEMINARIO y CIA. SAB (S&S)",
+   "label": "Seminario y Cia.",
    "points": [
     {
      "x": "2010",

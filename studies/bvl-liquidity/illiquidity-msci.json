@@ -1,7 +1,7 @@
 {
  "kind": "line",
- "title": "During MSCI's 2015-16 review the same amount traded moved prices 2.2 times as much as in the year before",
- "subtitle": "Log illiquidity against the mean month. Higher means the same amount traded moves the price more.",
+ "title": "While MSCI weighed demoting Peru, a trade moved Lima prices more than twice as far as the year before",
+ "subtitle": "How far a trade of a given size moves a stock's price, against the average month, on a log scale: 0.7 means twice as far. Higher means a thinner market.",
  "source": "SMV open data API (mvnet.smv.gob.pe), BVL daily quotes.",
  "unit": "",
  "decimals": 2,

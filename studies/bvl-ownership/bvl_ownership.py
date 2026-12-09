@@ -273,7 +273,14 @@ def run(db: Path, out: Path) -> dict[str, object]:
             amihud, "free_float", "amihud", rng, control="assets"
         ),
     }
+    float_test = tests["free_float_coverage"]
+    if not float_test["low"] < 0 < float_test["high"]:
+        raise ValueError("the float-trading title says float does not matter")
+    if tests["assets_coverage"]["low"] <= 0:
+        raise ValueError("the float-trading title says size matters")
     thin = int((frame["free_float"] < 10).sum())
+    if thin * 2 <= len(frame):
+        raise ValueError("the free-float title says most classes are thin")
     kinds = frame.groupby("largest_kind").size().reindex(KINDS, fill_value=0)
 
     edges = range(0, 101, 10)
@@ -285,8 +292,8 @@ def run(db: Path, out: Path) -> dict[str, object]:
             [f"{a}-{a + 10}%" for a in edges[:-1]]
         ),
         figures.Style(
-            f"{thin} of {len(frame)} share classes have less than 10% of their"
-            " shares outside the listed holders",
+            "Most share classes have less than 10% of their shares outside the"
+            " main holders",
             "Share classes in each band of free float, 100 less the listed stakes",
             source,
             unit="classes",
@@ -298,8 +305,8 @@ def run(db: Path, out: Path) -> dict[str, object]:
         "largest-holder",
         kinds.rename(index=str.capitalize),
         figures.Style(
-            f"The largest holder is a {kinds.idxmax()} in {kinds.max()} of the"
-            f" {kinds.sum()} share classes",
+            f"In {kinds.max() / kinds.sum():.0%} of share classes the largest"
+            f" holder is a {kinds.idxmax()}",
             "Share classes",
             source,
             unit="classes",
@@ -311,10 +318,10 @@ def run(db: Path, out: Path) -> dict[str, object]:
         sample.set_index("ticker")["free_float"],
         sample.set_index("ticker")["coverage"] * 100,
         figures.Style(
-            "Size tracks how often a class trades (rank correlation"
-            f" {tests['assets_coverage']['rho']:.2f}) more than free float does"
-            f" ({tests['free_float_coverage']['rho']:.2f})",
-            "Percent of market days in the last 12 months; point area is total assets",
+            "How often a share class trades follows the company's size, not its"
+            " free float",
+            "Percent of market days with a trade in the last 12 months, against free"
+            " float: 100 less the listed stakes. Point area is total assets.",
             source,
             unit="%",
         ),

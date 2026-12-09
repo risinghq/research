@@ -30,3 +30,17 @@ def test_concentration_weights_a_year_by_amount_and_a_day_equally() -> None:
     assert year["days"] == 2
     assert year["top1"] == pytest.approx(0.7)
     assert year["top3"] == pytest.approx(1.0)
+
+
+@pytest.mark.parametrize(
+    ("api", "reader"),
+    [
+        ("SEMINARIO y CIA. SAB", "Seminario y Cia."),
+        ("CREDICORP CAPITAL SAB", "Credicorp Capital"),
+        ("BBVA ASSET MANAGEMENT DE PERU SAB", "BBVA Asset Management de Peru"),
+        ("ARGENTA S.A.B.", "Argenta"),
+        ("SAB SURA", "Sura"),
+    ],
+)
+def test_a_firm_reads_without_its_suffix_or_capitals(api: str, reader: str) -> None:
+    assert brokers.firm_name(api) == reader
