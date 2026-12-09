@@ -1,7 +1,7 @@
 {
  "kind": "columns",
- "title": "Output per hour of work grew at a 4.9% yearly pace in the third quarter of 2026, the fastest since the third quarter of 2020",
- "subtitle": "Percent change from the quarter before in what US businesses outside farming produce per hour worked, as if it lasted a year",
+ "title": "Output per hour of work grew at a 4.9% yearly pace in the third quarter of 2026",
+ "subtitle": "Percent change from the quarter before in what US businesses outside farming produce per hour worked, scaled as if it lasted a year",
  "source": "BLS, Productivity and Costs, series PRS85006092.",
  "unit": "%",
  "decimals": 1,
@@ -591,5 +591,11 @@
     "y": 3.6
    }
   ]
- }
+ },
+ "references": [
+  {
+   "y": 2.07944,
+   "label": "Average since 2000"
+  }
+ ]
 }

@@ -29,21 +29,18 @@ FIRST_YEAR = 2000
 def chart(points: Sequence[replication.Point]) -> replication.Chart:
     last = replication.latest(points)
     assert last.value is not None
-    high = last.value >= 0
-    title = (
-        f"Output per hour of work {'grew' if high else 'fell'} at a"
-        f" {abs(last.value):.1f}% yearly pace in {replication.spoken(last.period)}"
-    )
-    record = replication.since(points, "fastest" if high else "steepest", high=high)
+    valued = [p.value for p in points if p.value is not None]
     return replication.Chart(
         name="productivity",
         kind="columns",
-        title=f"{title}, {record}" if record else title,
+        title=f"Output per hour of work {'grew' if last.value >= 0 else 'fell'} at a"
+        f" {abs(last.value):.1f}% yearly pace in {replication.spoken(last.period)}",
         subtitle="Percent change from the quarter before in what US businesses"
-        " outside farming produce per hour worked, as if it lasted a year",
+        " outside farming produce per hour worked, scaled as if it lasted a year",
         unit="%",
         decimals=1,
         source="BLS, Productivity and Costs, series PRS85006092.",
+        references=((f"Average since {FIRST_YEAR}", sum(valued) / len(valued)),),
     )
 
 
