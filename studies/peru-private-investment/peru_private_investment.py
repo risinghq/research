@@ -26,6 +26,13 @@ PRIVATE = "PN02522AQ"
 PUBLIC = "PN02523AQ"
 # Gross fixed private investment, percent of nominal GDP, quarterly.
 PRIVATE_SHARE = "PN02556AQ"
+# Levels in current soles and in 2007 soles: private investment, GDP and
+# exports, to measure the nominal growth the share is drawn against.
+PRIVATE_NOMINAL = "PN02545AQ"
+GDP_NOMINAL = "PN02550AQ"
+GDP_REAL = "PN02538AQ"
+EXPORTS_NOMINAL = "PN02548AQ"
+EXPORTS_REAL = "PN02536AQ"
 # The survey's investment index by sector, for the next three and the next
 # twelve months; BCRPData has no total.
 SECTORS = {
@@ -79,10 +86,25 @@ def share_title(mean: Sequence[tuple[str, float]]) -> str:
     peak_quarter, _ = max(mean, key=lambda t: t[1])
     if peak_quarter == quarter:
         return f"Private investment is the largest share of Peru's economy since at least {mean[0][0][:4]}"
+    recent_quarter, _ = recent_peak(mean)
     return (
         f"Private investment is {value:.1f}% of Peru's economy, "
-        f"below its {peak_quarter[:4]} peak"
+        f"still under its {recent_quarter[:4]} share"
     )
+
+
+def recent_peak(mean: Sequence[tuple[str, float]]) -> tuple[str, float]:
+    """The mean's highest point since the pandemic's rebound."""
+    return max((t for t in mean if t[0] >= "2020"), key=lambda t: t[1])
+
+
+def share_marks(mean: Sequence[tuple[str, float]]) -> list[dict[str, str]]:
+    peak_quarter, _ = max(mean, key=lambda t: t[1])
+    recent_quarter, _ = recent_peak(mean)
+    marks = [{"x": peak_quarter, "label": f"Peak of {peak_quarter[:4]}"}]
+    if recent_quarter != peak_quarter:
+        marks.append({"x": recent_quarter, "label": f"{recent_quarter[:4]} peak"})
+    return marks
 
 
 def growth_chart(private: Sequence[tuple[str, float]]) -> dict[str, object]:
@@ -126,39 +148,66 @@ def share_chart(share: Sequence[tuple[str, float]]) -> dict[str, object]:
         ),
         figures.Axis("quarter"),
         [{"label": "Share of GDP", "points": points(mean)}],
+        marks=share_marks(mean),
     )
 
 
-def weakest(sectors: Mapping[str, Sequence[tuple[str, float]]]) -> str:
-    return min(sectors, key=lambda code: sectors[code][-1][1])
+def yearly(
+    sectors_12m: Mapping[str, Sequence[tuple[str, float]]],
+) -> dict[str, Sequence[tuple[str, float]]]:
+    """The twelve-month series keyed by sector name, as the three-month are."""
+    return {name: sectors_12m[code] for code, name in SECTORS_12M.items()}
 
 
-def expectations_title(sectors: Mapping[str, Sequence[tuple[str, float]]]) -> str:
-    below = [code for code, values in sectors.items() if values[-1][1] < 50]
+def plans_title(
+    sectors: Mapping[str, Sequence[tuple[str, float]]],
+    sectors_12m: Mapping[str, Sequence[tuple[str, float]]],
+) -> str:
+    twelve = yearly(sectors_12m)
+    later = [
+        code for code in sectors if twelve[SECTORS[code]][-1][1] > sectors[code][-1][1]
+    ]
+    if len(later) == len(sectors):
+        return "Firms in every sector plan to invest more next year than next quarter"
+    if len(later) > len(sectors) // 2:
+        return (
+            f"Firms in {len(later)} of {len(sectors)} sectors plan to invest "
+            "more next year than next quarter"
+        )
+    below = [code for code in sectors if sectors[code][-1][1] < 50]
     if not below:
-        return "No sector's firms plan to invest less"
-    if len(below) == 1:
-        return f"{SECTORS[below[0]]} is the only sector whose firms plan to invest less"
-    return f"Firms in {len(below)} of {len(sectors)} sectors plan to invest less"
+        return "No sector's firms plan to invest less next quarter"
+    return f"Firms in {len(below)} of {len(sectors)} sectors plan to invest less next quarter"
 
 
 def expectations_chart(
     sectors: Mapping[str, Sequence[tuple[str, float]]],
+    sectors_12m: Mapping[str, Sequence[tuple[str, float]]],
 ) -> dict[str, object]:
-    first = weakest(sectors)
-    ordered = [first, *(code for code in sectors if code != first)]
+    """Each sector's three-month and twelve-month plan at the latest month."""
+    ordered = sorted(sectors, key=lambda code: sectors[code][-1][1])
+    month = figures.month_label(sectors[ordered[0]][-1][0])
+    twelve = yearly(sectors_12m)
+    shown = [
+        {"x": SECTORS[code], "y": figures.y_value(sectors[code][-1][1])}
+        for code in ordered
+    ]
+    ahead = [
+        {"x": name, "y": figures.y_value(twelve[name][-1][1])}
+        for name in (SECTORS[code] for code in ordered)
+    ]
     return figures.chart(
-        "line",
+        "bars",
         figures.Style(
-            expectations_title(sectors),
-            "Firms' investment plans for the next three months, index of the "
-            "central bank's monthly business survey by sector; above 50, more "
-            "firms expect to invest more than less",
+            plans_title(sectors, sectors_12m),
+            f"Firms' investment plans, index of the central bank's monthly "
+            f"business survey, {month}; above 50, more firms expect to invest "
+            "more than less",
             SOURCE,
         ),
-        figures.Axis("month"),
-        [{"label": SECTORS[code], "points": points(sectors[code])} for code in ordered],
-        view="2022-01",
+        figures.Axis("category"),
+        [{"label": "Next three months", "points": shown}],
+        compare={"label": "Next twelve months", "points": ahead},
         references={"As many more as less": 50},
     )
 
@@ -242,6 +291,11 @@ def highest_since(values: Sequence[tuple[str, float]], quarter: str) -> list[str
     return [x for x, y in values if x >= "2010" and y > level]
 
 
+def year_change(values: Sequence[tuple[str, float]]) -> float:
+    """A quarterly series' percent change on the same quarter a year before."""
+    return (values[-1][1] / values[-5][1] - 1) * 100
+
+
 def date_readme(out: Path, month: str) -> None:
     """Set the README's `data` line to the last day of `month`, the newest
     period any chart shows."""
@@ -264,10 +318,19 @@ def run(client: bcrp.BcrpClient, out: Path) -> dict[str, object]:
     confidence = {
         code: client.periods(code, "2002-1", "2030-12") for code in CONFIDENCE
     }
+    nominal = {
+        "private_investment": client.periods(PRIVATE_NOMINAL, "2000-1", last),
+        "gdp": client.periods(GDP_NOMINAL, "2000-1", last),
+        "exports": client.periods(EXPORTS_NOMINAL, "2000-1", last),
+    }
+    real = {
+        "gdp": client.periods(GDP_REAL, "2000-1", last),
+        "exports": client.periods(EXPORTS_REAL, "2000-1", last),
+    }
     charts = {
         "growth": growth_chart(private),
         "share": share_chart(share),
-        "expectations": expectations_chart(sectors),
+        "expectations": expectations_chart(sectors, sectors_12m),
         "confidence": confidence_chart(
             shared(confidence), confidence_title(confidence["PD38045AM"])
         ),
@@ -288,6 +351,18 @@ def run(client: bcrp.BcrpClient, out: Path) -> dict[str, object]:
         "share_of_gdp_pct_4q_mean_peak": max(
             ((x, round(y, 2)) for x, y in trailing_mean(share, 4)), key=lambda t: t[1]
         ),
+        "share_of_gdp_pct_4q_mean_recent_peak": (lambda t: (t[0], round(t[1], 2)))(
+            recent_peak(trailing_mean(share, 4))
+        ),
+        "share_quarterly_pct": {x: round(y, 2) for x, y in (share[-5], share[-1])},
+        "nominal_growth_pct": {
+            name: {values[-1][0]: round(year_change(values), 2)}
+            for name, values in nominal.items()
+        },
+        "real_growth_pct": {
+            name: {values[-1][0]: round(year_change(values), 2)}
+            for name, values in real.items()
+        },
         "expectations_latest": {
             SECTORS[code]: [values[-1][0], round(values[-1][1], 1)]
             for code, values in sectors.items()

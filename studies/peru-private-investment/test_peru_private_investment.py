@@ -11,9 +11,27 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
-QUARTERS = [("T4.25", "12"), ("T1.26", "11"), ("T2.26", "17.8"), ("T3.26", "13.6")]
+QUARTERS = [
+    ("T4.24", "5"),
+    ("T4.25", "12"),
+    ("T1.26", "11"),
+    ("T2.26", "17.8"),
+    ("T3.26", "13.6"),
+]
+SHARE = [
+    ("T4.12", "20"),
+    ("T1.13", "20.5"),
+    ("T2.13", "21"),
+    ("T3.13", "20.5"),
+    ("T3.25", "17"),
+    ("T4.25", "15"),
+    ("T1.26", "15.5"),
+    ("T2.26", "16"),
+    ("T3.26", "16.95"),
+]
 MONTHS = [("Jul.2026", "55"), ("Oct.2026", "50")]
 ANSWERS = {
+    study.PRIVATE_SHARE: SHARE,
     # The economy at three months: as high in 2017 as at July 2026's peak.
     "PD38045AM": [
         ("Nov.2017", "63"),
@@ -29,6 +47,12 @@ ANSWERS = {
         ("Ago.2026", "70"),
         ("Oct.2026", "63"),
     ],
+    # Twelve-month plans above three-month ones, so firms plan later.
+    "PD41405AM": [("Oct.2026", "67")],
+    "PD41413AM": [("Oct.2026", "59")],
+    "PD41421AM": [("Oct.2026", "69")],
+    "PD41429AM": [("Oct.2026", "66")],
+    "PD41437AM": [("Oct.2026", "67")],
 }
 
 
@@ -63,17 +87,24 @@ def test_a_run_charts_confidence_on_the_months_both_series_have(
             "peak_last_as_high": None,
         },
     }
-    assert numbers["expectations_12m_latest"]["Services"] == ["2026-10", 50.0]
+    assert numbers["expectations_12m_latest"]["Services"] == ["2026-10", 67.0]
+    assert numbers["share_of_gdp_pct_4q_mean_recent_peak"] == ["2025-Q3", 19.75]
+    assert numbers["share_quarterly_pct"] == {"2025-Q3": 17.0, "2026-Q3": 16.95}
+    assert numbers["nominal_growth_pct"]["gdp"] == {"2026-Q3": 172.0}
+    assert numbers["real_growth_pct"]["exports"] == {"2026-Q3": 172.0}
     titles = {
         name: json.loads((tmp_path / f"{name}.json").read_text("utf-8"))["title"]
         for name in ("growth", "share", "expectations", "confidence")
     }
     assert titles == {
         "growth": "Private investment has grown 10% or more for 4 quarters in a row",
-        "share": "Private investment is the largest share of Peru's economy "
-        "since at least 2026",
-        "expectations": "No sector's firms plan to invest less",
+        "share": "Private investment is 15.9% of Peru's economy, "
+        "still under its 2025 share",
+        "expectations": "Firms in every sector plan to invest more next year than next quarter",
         "confidence": "Firms have grown less hopeful about Peru's economy since "
         "July 2026",
     }
+    plans = json.loads((tmp_path / "expectations.json").read_text("utf-8"))
+    assert plans["kind"] == "bars"
+    assert plans["compare"]["label"] == "Next twelve months"
     assert "data: 2026-10-31" in (tmp_path / "README.md").read_text("utf-8")

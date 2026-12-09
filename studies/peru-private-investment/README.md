@@ -1,88 +1,76 @@
 ---
-summary: Private investment in Peru has grown more than 10% a year for five quarters in a row, yet it is still a smaller share of the economy than in 2019. Firms have grown less sure the run will last.
+summary: Private investment in Peru has grown more than 10% a year for five quarters, and its share of the economy is only now climbing back from a slide that began in 2022.
 topic: peru-economy
 status: live
 published: 2026-11-21
 data: 2026-10-31
 ---
 
-# Peru's private investment is growing fast, from a low base
+# Peru's private investment is growing faster than the economy
 
-In the third quarter of 2026, Peru's firms and households spent 13.6% more on
-buildings, machinery and equipment than a year before, after inflation. In the
-second quarter they spent 17.8% more. Since 2010 only the quarters of 2010
-and the 2021 rebound from the pandemic grew faster than that. Private
-investment has now grown 10% or more for five straight quarters.
+In the third quarter of 2026, Peru's firms and households spent 61.6 billion
+soles on buildings, machinery and equipment: 15% more in current soles than a
+year before, or 13.6% more after prices. It was the fifth straight quarter of
+growth above 10%, a pace only the 2010 boom and the 2021 rebound from the
+pandemic have matched since 2010.
 
-That sounds like a boom, but growth compares each quarter with a weak year
-before it. Measured against the size of the economy, private investment is
-still small: 16.9% of GDP over the last four quarters, under the 17.6% of
-2019 and far under the 20.9% of 2013. And firms have grown less sure that the
-run will last.
+Measured against the whole economy, though, the boom looks smaller. Private
+investment was 18% of gross domestic product (GDP) in the third quarter, up
+from 17.3% a year earlier but still below the fifth of the economy it held in
+2013 and again in 2022.
 
-## Five quarters of fast growth
+## Five quarters of growth above 10%
 
 The central bank (BCRP) measures private investment each quarter in the
-national accounts. Each bar is its real change on the same quarter a year
-before.
+national accounts. Each bar is the change on the same quarter a year before,
+at constant prices.
 
 ![Private investment growth in Peru](https://research.rising.sh/peru-private-investment/growth.svg)
 
-The state is not doing the same. Public investment fell 0.2% in the first
-quarter of 2026 and 2.5% in the second, and grew 4.2% in the third.
+The run is not a rebound from a weak year. Investment already grew between 9%
+and 11% through 2025, so the quarters of 2026 build on an economy that was
+growing.
 
-## Still under its 2013 share of the economy
+## The share is recovering, still under its 2022 level
 
-To see the level, divide investment by GDP. That share fell from 20.9% in the
-year to September 2013 to 16.6% in 2025. The chart shows a rebound in 2021.
-Five quarters of fast growth have lifted it only to 16.9%.
+Divide investment by GDP and the picture slows down. The share peaked at
+20.9% in 2013, returned briefly above 20% in 2022, and fell from there to
+16.5% early in 2026. It has risen for two quarters.
+
+Why did five quarters of fast growth move the share so little? The growth
+rate is measured after prices; the share is measured in current soles, and
+the economy in current soles grew 10.6% over the year to the third quarter.
+Exports explain much of that: their value in soles rose 21% while their
+volume grew 0.7%, so the prices of the metals Peru sells abroad swelled the
+economy that investment is compared with.
 
 ![Private investment as a share of GDP](https://research.rising.sh/peru-private-investment/share.svg)
 
-## Firms' optimism peaked in July
+## Firms plan to invest more next year than next quarter
 
 Each month the BCRP asks firms whether they expect the economy to be better,
 the same or worse. An index above 50 means more firms expect it to improve
-than to worsen.
+than to worsen. Both its indices peaked in July 2026, at their highest since
+November 2017, and have slipped since: the three-month index read 49.5 in
+October.
 
 ![What Peru's firms expect of the economy](https://research.rising.sh/peru-private-investment/confidence.svg)
 
-| Month | Next three months | Next twelve months |
-| ----- | ----------------- | ------------------ |
-| October 2019 | 47.0 | 57.4 |
-| October 2025 | 55.9 | 61.0 |
-| April 2026 | 44.6 | 51.2 |
-| July 2026 | 62.3 | 72.1 |
-| October 2026 | 49.5 | 63.1 |
+The same survey asks firms whether they plan to invest more, the same or
+less. For the next three months, construction is the only sector under 50.
+For the next twelve, every sector is above 50, construction most of all:
+firms mean to invest more next year than next quarter.
 
-Both indices peaked in July 2026, at their highest since November 2017. By
-October the three-month index was 49.5, under 50 for the third time in 2026,
-after April and May. The twelve-month index stayed above 50 in every month
-since November 2025. Firms doubt the next quarter more than the next year.
+![Firms' investment plans by sector](https://research.rising.sh/peru-private-investment/expectations.svg)
 
-## Construction plans to invest less
+## What the boom has still to do
 
-The same survey asks firms whether they expect to invest more, the same or
-less, again on a scale where 50 is balance. The chart shows the plans for the
-next three months by sector.
-
-![Firms' investment plans for the next three months](https://research.rising.sh/peru-private-investment/expectations.svg)
-
-| Sector | 3 months, July 2026 | 3 months, October 2026 | 12 months, July 2026 | 12 months, October 2026 |
-| ------ | ------------------- | ---------------------- | -------------------- | ----------------------- |
-| Mining and hydrocarbons | 50.0 | 58.7 | 63.9 | 67.4 |
-| Manufacturing | 57.1 | 54.1 | 61.9 | 59.1 |
-| Construction | 53.6 | 47.4 | 53.8 | 69.4 |
-| Commerce | 62.1 | 56.3 | 71.4 | 66.9 |
-| Services | 62.7 | 55.7 | 72.0 | 67.3 |
-
-Over three months, four sectors fell from July to October and mining rose.
-Construction is the only sector below 50. Over twelve months every sector is
-above 50, and construction rose most, from 53.8 to 69.4.
-
-So firms still mean to invest, but later. The fast growth of 2025 and 2026
-made up ground lost since 2013, and the plans point to more of it in the
-coming year, not the coming quarter.
+Five quarters of growth at this pace have lifted investment's share of the
+economy only half a point off its early-2026 low. Reaching 2013's fifth of
+GDP would take years at that rate. The survey says firms intend the run to continue, since every
+sector expects to invest more in the coming year, but it also says the
+near-term push has cooled: plans for the next quarter fell from July to
+October in four of five sectors.
 
 ## Method
 
@@ -91,6 +79,8 @@ All series come from BCRPData:
 - **Private investment:** gross fixed private investment, real change on a
   year before, `PN02522AQ`. Public investment, `PN02523AQ`.
 - **Share of GDP:** private investment over nominal GDP, `PN02556AQ`.
+- **Nominal and real levels:** private investment `PN02545AQ`, GDP
+  `PN02550AQ` and `PN02538AQ`, exports `PN02548AQ` and `PN02536AQ`.
 - **Expectations of the economy:** next three months `PD38045AM`, next twelve
   `PD37981AM`.
 - **Investment plans by sector:** next three months `PD41404AM`, `PD41412AM`,
@@ -109,6 +99,9 @@ All series come from BCRPData:
   large one, so this article does not chart a total.
 - **Share of GDP.** The chart averages four quarterly shares, which differs
   slightly from the share of yearly totals.
+- **Two measures.** The growth rate is real and the share is nominal, so the
+  two can move differently when investment prices and GDP prices diverge, as
+  they did in 2026.
 
 ## Reproduce
 

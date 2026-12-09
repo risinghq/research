@@ -1791,7 +1791,7 @@
  "view": "2019-10",
  "references": [
   {
-   "y": 50,
+   "y": 50.0,
    "label": "As many better as worse"
   }
  ]

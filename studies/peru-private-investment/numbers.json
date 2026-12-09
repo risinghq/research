@@ -36,6 +36,33 @@
     "2013-Q3",
     20.94
   ],
+  "share_of_gdp_pct_4q_mean_recent_peak": [
+    "2022-Q2",
+    20.2
+  ],
+  "share_quarterly_pct": {
+    "2025-Q3": 17.26,
+    "2026-Q3": 17.97
+  },
+  "nominal_growth_pct": {
+    "private_investment": {
+      "2026-Q3": 15.13
+    },
+    "gdp": {
+      "2026-Q3": 10.63
+    },
+    "exports": {
+      "2026-Q3": 20.58
+    }
+  },
+  "real_growth_pct": {
+    "gdp": {
+      "2026-Q3": 3.13
+    },
+    "exports": {
+      "2026-Q3": 0.72
+    }
+  },
   "expectations_latest": {
     "Mining and hydrocarbons": [
       "2026-10",

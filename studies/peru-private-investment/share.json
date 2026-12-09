@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Private investment is 16.9% of Peru's economy, below its 2013 peak",
+ "title": "Private investment is 16.9% of Peru's economy, still under its 2022 share",
  "subtitle": "Gross fixed private investment over nominal GDP, mean of the last four quarters",
  "source": "BCRP, BCRPData",
  "unit": "%",
@@ -589,6 +589,16 @@
      "y": 16.8727
     }
    ]
+  }
+ ],
+ "marks": [
+  {
+   "x": "2013-Q3",
+   "label": "Peak of 2013"
+  },
+  {
+   "x": "2022-Q2",
+   "label": "2022 peak"
   }
  ]
 }
