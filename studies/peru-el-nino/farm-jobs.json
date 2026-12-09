@@ -1,6 +1,6 @@
 {
  "kind": "columns",
- "title": "Farms are adding jobs again after the losses of 2024",
+ "title": "Farm jobs fell in 11 of the 12 months after the 2023 coastal El Niño peaked",
  "subtitle": "Farm jobs in Peru declared by employers, change on the same month a year before, thousands",
  "source": "SUNAT, Planilla Electrónica, cuadro C7",
  "unit": "thousand",
@@ -381,6 +381,12 @@
      "y": 87.662
     }
    ]
+  }
+ ],
+ "marks": [
+  {
+   "x": "2023-07",
+   "label": "2023 coastal El Niño peaks"
   }
  ]
 }

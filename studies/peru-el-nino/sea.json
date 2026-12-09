@@ -18933,5 +18933,11 @@
    "x": "2023-07-19",
    "label": "2023, +3.5°C"
   }
+ ],
+ "references": [
+  {
+   "y": 4.5,
+   "label": "Coast's record before 2026"
+  }
  ]
 }
