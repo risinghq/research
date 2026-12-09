@@ -1,5 +1,5 @@
 ---
-summary: The monthly change in the U.S. Consumer Price Index, rebuilt from the BLS series behind an Axios chart and rerun after every CPI release.
+summary: The monthly change in U.S. consumer prices, updated after every consumer price report.
 topic: us-economy
 status: live
 published: 2026-11-20
@@ -11,7 +11,7 @@ outlet: Axios
 posted: 2026-11-10
 ---
 
-# Change in the Consumer Price Index
+# How fast are U.S. consumer prices rising?
 
 On 2026-11-10 Axios charted the monthly change in the U.S. Consumer Price Index
 from January to October 2026, the day the Bureau of Labor Statistics (BLS)

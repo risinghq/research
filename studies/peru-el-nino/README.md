@@ -1,12 +1,12 @@
 ---
-summary: The sea off Peru's coast was 6.4°C warmer than usual in the week of 2 December 2026, the largest gap in NOAA's weekly record since 1981. Fishing output fell 72.9% on a year before in May and the primary sectors shrank, while the rest of the economy grew between 4% and 5%. Food prices in Lima rose 7.37% in the year to November.
+summary: The sea off Peru is warmer than at any time since weekly records began in 1981. Fishing has collapsed, and food prices in Lima are rising faster than other prices.
 topic: peru-economy
 status: live
 published: 2026-12-07
 data: 2026-12-02
 ---
 
-# The sea off Peru is the warmest on record, and fishing and food prices show it
+# Record-warm seas off Peru cut the catch and raised food prices
 
 In the week of 2 December 2026, the sea off Peru's coast was 6.4°C warmer
 than its mean for that week. NOAA has measured it weekly since 1981, and

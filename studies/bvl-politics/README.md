@@ -1,5 +1,5 @@
 ---
-summary: Elections moved the Peru General index far more than removals and resignations did. The 2011 runoff is the largest daily fall since 1996, and the 2021 runoff kept falling for a week.
+summary: Presidential elections have moved Lima's stock market far more than the removals and resignations of presidents. The day after the 2011 runoff brought the largest fall since 1996.
 topic: bvl
 status: finished
 published: 2026-11-16

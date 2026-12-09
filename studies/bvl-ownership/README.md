@@ -1,5 +1,5 @@
 ---
-summary: Most BVL share classes have less than 10% of their shares outside the large holders, and a company holds the largest stake in most. Free float goes with more trading only once issuer size is held fixed.
+summary: In most companies on Lima's stock exchange, less than a tenth of the shares are in public hands. Shares that are more widely held trade more, but only once company size is taken into account.
 topic: bvl
 status: finished
 published: 2026-11-18

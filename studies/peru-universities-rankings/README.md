@@ -1,5 +1,5 @@
 ---
-summary: Peru's universities nearly tripled their journal articles from 2015 to 2024, and César Vallejo grew twentyfold, yet no global ranking puts it first in Peru. Rankings that reward totals pick PUCP; rankings that reward citations pick Cayetano Heredia, which publishes 3.2 core articles per staff member, twenty times César Vallejo.
+summary: Peru's universities nearly tripled their journal articles in a decade, and César Vallejo grew twentyfold, yet no global ranking puts it first. Rankings that count totals pick the Catholic University; rankings that weigh citations pick Cayetano Heredia.
 topic: peru-universities
 status: finished
 published: 2026-11-20

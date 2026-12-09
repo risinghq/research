@@ -1,5 +1,5 @@
 ---
-summary: The average U.S. price of a pound of ground beef, rebuilt from the BLS series behind an Axios chart and rerun after every CPI release.
+summary: The average U.S. price of a pound of ground beef, updated after every consumer price report.
 topic: us-economy
 status: live
 published: 2026-11-20
@@ -11,7 +11,7 @@ outlet: Axios
 posted: 2026-11-07
 ---
 
-# Ground beef price per pound
+# How much does a pound of ground beef cost in the U.S.?
 
 On 2026-11-07 Axios charted the average U.S. price of a pound of ground beef
 from January 2023 to September 2026. The chart below rebuilds it from the

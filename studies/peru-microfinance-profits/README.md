@@ -1,5 +1,5 @@
 ---
-summary: Peru's cajas municipales earned S/ 1,124.5 million from January to September 2026, 93% more than a year before and almost four times their best year before 2025. Their return on equity, 24.1%, is the highest of any September since 2010.
+summary: Peru's municipal savings banks, which lend mostly to small businesses, earned almost twice as much from January to September as a year before. Their return to shareholders is the highest for that point of the year since 2010.
 topic: peru-microfinance
 status: finished
 published: 2026-11-21

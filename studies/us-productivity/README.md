@@ -1,5 +1,5 @@
 ---
-summary: The quarterly change in U.S. labor productivity, rebuilt from the BLS series behind an Axios chart and rerun after every productivity release.
+summary: The quarterly change in how much U.S. workers produce per hour, updated after every productivity release.
 topic: us-economy
 status: live
 published: 2026-11-20
@@ -11,7 +11,7 @@ outlet: Axios
 posted: 2026-11-05
 ---
 
-# Change in U.S. output per hour of labor
+# Is U.S. output per hour of work growing?
 
 On 2026-11-05 Axios charted the quarterly change in U.S. labor productivity
 from the third quarter of 2024 to the third quarter of 2026, the day the

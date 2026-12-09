@@ -1,12 +1,12 @@
 ---
-summary: Peru had 6.56 million formal jobs in September 2026, 242,000 more than a year before. Formal pay rose 3.1% on a year before in the third quarter, less than Lima's prices, so pay after prices fell 1.2%. Lima's unemployment rate fell to 4.36%, the lowest since at least 2015.
+summary: Peru had 242,000 more formal jobs in September than a year before. Formal pay rose more slowly than Lima's prices, so what a wage buys fell about 1%.
 topic: peru-economy
 status: live
 published: 2026-12-07
 data: 2026-09-01
 ---
 
-# Peru's formal jobs are growing fast, but pay has fallen behind prices
+# Peru is adding formal jobs, but their pay buys less
 
 In September 2026, 6.56 million people in Peru were on a formal payroll,
 242,000 more than a year before. Formal jobs grew 3.8% that month and 4.8% in

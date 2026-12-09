@@ -1,5 +1,5 @@
 ---
-summary: Peru's private investment grew more than 10% a year for five straight quarters to September 2026, from a low base; firms' outlook for the economy peaked in July and fell back by October, and construction's three-month plans turned negative.
+summary: Private investment in Peru has grown more than 10% a year for five quarters in a row, yet it is still a smaller share of the economy than in 2019. Firms have grown less sure the run will last.
 topic: peru-economy
 status: live
 published: 2026-11-21
