@@ -9,6 +9,7 @@
   "since_rule": {
     "statements": 9672,
     "median_lag": 30.0,
+    "median_vs_due": -2.0,
     "on_due_day": 0.3134,
     "late": 0.0668,
     "late_over_30_days": 0.0267
@@ -17,6 +18,7 @@
     "traded share": {
       "statements": 5298,
       "median_lag": 30.0,
+      "median_vs_due": -1.0,
       "on_due_day": 0.3569,
       "late": 0.073,
       "late_over_30_days": 0.0306
@@ -24,6 +26,7 @@
     "no traded share": {
       "statements": 4374,
       "median_lag": 30.0,
+      "median_vs_due": -4.0,
       "on_due_day": 0.2606,
       "late": 0.0592,
       "late_over_30_days": 0.0219
@@ -750,11 +753,11 @@
     "9": 0.001,
     "10": 0.0022
   },
-  "events": 5035,
+  "events": 5036,
   "event_issuers": 120,
   "event_tickers": 142,
   "first_event": "2003-04-23",
-  "last_event": "2026-11-02",
+  "last_event": "2026-11-18",
   "windows": {
     "pre": [
       -5,
@@ -772,81 +775,81 @@
   "reaction": {
     "overall": {
       "terciles": {
-        "good": 1678,
+        "good": 1679,
         "bad": 1679,
         "pre": {
           "good": -0.00512,
           "bad": -0.00763,
-          "difference": 0.00251,
-          "low": -0.00109,
-          "high": 0.00662
+          "difference": 0.0025,
+          "low": -0.0015,
+          "high": 0.00645
         },
         "reaction": {
-          "good": 0.00903,
+          "good": 0.00905,
           "bad": -0.01245,
-          "difference": 0.02147,
-          "low": 0.01741,
-          "high": 0.02585
+          "difference": 0.0215,
+          "low": 0.01798,
+          "high": 0.02549
         },
         "drift": {
-          "good": -0.03962,
-          "bad": -0.078,
-          "difference": 0.03837,
-          "low": 0.02151,
-          "high": 0.05377
+          "good": -0.03967,
+          "bad": -0.07811,
+          "difference": 0.03844,
+          "low": 0.02335,
+          "high": 0.05563
         }
       },
       "sign": {
-        "good": 2865,
+        "good": 2866,
         "bad": 2164,
         "pre": {
-          "good": -0.00635,
+          "good": -0.00634,
           "bad": -0.00761,
-          "difference": 0.00126,
-          "low": -0.00272,
-          "high": 0.00499
+          "difference": 0.00127,
+          "low": -0.00269,
+          "high": 0.0047
         },
         "reaction": {
           "good": 0.00471,
           "bad": -0.0108,
           "difference": 0.01551,
-          "low": 0.0123,
-          "high": 0.01893
+          "low": 0.01271,
+          "high": 0.01865
         },
         "drift": {
           "good": -0.04403,
-          "bad": -0.07766,
-          "difference": 0.03364,
-          "low": 0.01987,
-          "high": 0.04765
+          "bad": -0.07775,
+          "difference": 0.03373,
+          "low": 0.01921,
+          "high": 0.04874
         }
       }
     },
     "by_period": {
       "2002-09": {
         "terciles": {
-          "good": 569,
+          "good": 570,
           "bad": 500,
           "pre": {
-            "good": -0.00672,
+            "good": -0.00673,
             "bad": -0.01077,
-            "difference": 0.00405,
-            "low": -0.00501,
-            "high": 0.01298
+            "difference": 0.00404,
+            "low": -0.00479,
+            "high": 0.01244
           },
           "reaction": {
-            "good": 0.01409,
+            "good": 0.01415,
             "bad": -0.01915,
-            "difference": 0.03324,
-            "low": 0.02577,
-            "high": 0.04163
+            "difference": 0.0333,
+            "low": 0.02531,
+            "high": 0.04065
           },
           "drift": {
-            "good": -0.06529,
+            "good": -0.0654,
             "bad": -0.10586,
-            "difference": 0.04057,
-            "low": 0.01009,
-            "high": 0.06704
+            "difference": 0.04046,
+            "low": 0.01337,
+            "high": 0.06788
           }
         },
         "sign": {
@@ -856,22 +859,22 @@
             "good": -0.00709,
             "bad": -0.00947,
             "difference": 0.00238,
-            "low": -0.00593,
-            "high": 0.00994
+            "low": -0.00531,
+            "high": 0.00996
           },
           "reaction": {
             "good": 0.00803,
             "bad": -0.0178,
             "difference": 0.02582,
-            "low": 0.0196,
-            "high": 0.03198
+            "low": 0.01957,
+            "high": 0.03182
           },
           "drift": {
             "good": -0.07678,
             "bad": -0.11166,
             "difference": 0.03488,
-            "low": 0.00547,
-            "high": 0.06735
+            "low": 0.0072,
+            "high": 0.06685
           }
         }
       },
@@ -883,22 +886,22 @@
             "good": -0.00461,
             "bad": -0.00655,
             "difference": 0.00194,
-            "low": -0.00555,
-            "high": 0.0092
+            "low": -0.00614,
+            "high": 0.00931
           },
           "reaction": {
             "good": 0.0063,
             "bad": -0.008,
             "difference": 0.0143,
-            "low": 0.00722,
-            "high": 0.02547
+            "low": 0.00716,
+            "high": 0.02447
           },
           "drift": {
             "good": -0.00285,
             "bad": -0.04713,
             "difference": 0.04428,
-            "low": 0.01179,
-            "high": 0.07997
+            "low": 0.0144,
+            "high": 0.07575
           }
         },
         "sign": {
@@ -908,22 +911,22 @@
             "good": -0.00732,
             "bad": -0.00708,
             "difference": -0.00024,
-            "low": -0.01004,
-            "high": 0.00772
+            "low": -0.01045,
+            "high": 0.00819
           },
           "reaction": {
             "good": 0.00263,
             "bad": -0.00631,
             "difference": 0.00894,
-            "low": 0.00367,
-            "high": 0.01756
+            "low": 0.0033,
+            "high": 0.01681
           },
           "drift": {
             "good": -0.00688,
             "bad": -0.04355,
             "difference": 0.03667,
-            "low": 0.01003,
-            "high": 0.06336
+            "low": 0.01016,
+            "high": 0.0629
           }
         }
       },
@@ -935,22 +938,22 @@
             "good": -0.00598,
             "bad": -0.00487,
             "difference": -0.00112,
-            "low": -0.00789,
-            "high": 0.00498
+            "low": -0.00732,
+            "high": 0.00484
           },
           "reaction": {
             "good": 0.00337,
             "bad": -0.01633,
             "difference": 0.0197,
-            "low": 0.01145,
-            "high": 0.02671
+            "low": 0.01186,
+            "high": 0.0272
           },
           "drift": {
             "good": -0.04363,
             "bad": -0.08223,
             "difference": 0.0386,
-            "low": -0.00498,
-            "high": 0.08257
+            "low": -0.00317,
+            "high": 0.08281
           }
         },
         "sign": {
@@ -960,22 +963,22 @@
             "good": -0.0055,
             "bad": -0.00507,
             "difference": -0.00043,
-            "low": -0.0053,
-            "high": 0.00517
+            "low": -0.00567,
+            "high": 0.00436
           },
           "reaction": {
             "good": 0.00033,
             "bad": -0.01452,
             "difference": 0.01484,
-            "low": 0.00955,
-            "high": 0.02024
+            "low": 0.00956,
+            "high": 0.02031
           },
           "drift": {
             "good": -0.04287,
             "bad": -0.07511,
             "difference": 0.03224,
-            "low": 0.00505,
-            "high": 0.06529
+            "low": 0.00454,
+            "high": 0.06277
           }
         }
       },
@@ -987,48 +990,101 @@
             "good": -0.00254,
             "bad": -0.00732,
             "difference": 0.00477,
-            "low": -0.00132,
-            "high": 0.01158
+            "low": -0.00134,
+            "high": 0.01117
           },
           "reaction": {
             "good": 0.0091,
             "bad": -0.00524,
             "difference": 0.01434,
-            "low": 0.00925,
-            "high": 0.01934
+            "low": 0.00912,
+            "high": 0.01953
           },
           "drift": {
             "good": -0.04001,
-            "bad": -0.07234,
-            "difference": 0.03233,
-            "low": 0.00408,
-            "high": 0.05905
+            "bad": -0.07286,
+            "difference": 0.03286,
+            "low": 0.00359,
+            "high": 0.06093
           }
         },
         "sign": {
-          "good": 621,
+          "good": 622,
           "bad": 526,
           "pre": {
-            "good": -0.00487,
+            "good": -0.00485,
             "bad": -0.00817,
-            "difference": 0.0033,
-            "low": -0.00172,
-            "high": 0.0085
+            "difference": 0.00332,
+            "low": -0.00197,
+            "high": 0.00873
           },
           "reaction": {
-            "good": 0.00626,
+            "good": 0.00628,
             "bad": -0.00368,
-            "difference": 0.00994,
+            "difference": 0.00996,
             "low": 0.00567,
-            "high": 0.01427
+            "high": 0.01451
           },
           "drift": {
             "good": -0.03974,
-            "bad": -0.07401,
-            "difference": 0.03427,
-            "low": 0.01374,
-            "high": 0.05483
+            "bad": -0.0744,
+            "difference": 0.03466,
+            "low": 0.01172,
+            "high": 0.05574
           }
+        }
+      }
+    },
+    "by_trade_share": {
+      "median_trade_share": 0.5113,
+      "thin": {
+        "good": 869,
+        "bad": 876,
+        "pre": {
+          "good": -0.00205,
+          "bad": -0.00289,
+          "difference": 0.00084,
+          "low": -0.00501,
+          "high": 0.00633
+        },
+        "reaction": {
+          "good": 0.00919,
+          "bad": -0.01256,
+          "difference": 0.02175,
+          "low": 0.01448,
+          "high": 0.03068
+        },
+        "drift": {
+          "good": -0.01877,
+          "bad": -0.06366,
+          "difference": 0.04489,
+          "low": 0.02499,
+          "high": 0.06515
+        }
+      },
+      "frequent": {
+        "good": 810,
+        "bad": 803,
+        "pre": {
+          "good": -0.00837,
+          "bad": -0.0127,
+          "difference": 0.00433,
+          "low": -0.00084,
+          "high": 0.00946
+        },
+        "reaction": {
+          "good": 0.0089,
+          "bad": -0.01233,
+          "difference": 0.02123,
+          "low": 0.01286,
+          "high": 0.02851
+        },
+        "drift": {
+          "good": -0.06209,
+          "bad": -0.09376,
+          "difference": 0.03167,
+          "low": 0.00617,
+          "high": 0.05699
         }
       }
     }

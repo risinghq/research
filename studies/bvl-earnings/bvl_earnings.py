@@ -16,7 +16,7 @@ expected as news.
 """
 
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import figures
 import numpy as np
@@ -42,7 +42,6 @@ DUE_OFFSETS = range(-20, 11)
 # A group with fewer events gets a count and no estimates.
 MIN_EVENTS = 30
 RULE_FROM = pd.Timestamp("2014-07-01")
-ORDINALS = {1: "first", 2: "second", 3: "third", 4: "fourth"}
 ISSUER = "EMPRESAS EMISORAS"
 
 # Peru's national holidays as (month, day, first year). Holy Thursday and Good
@@ -172,7 +171,7 @@ def run(db: Path, out: Path) -> dict[str, object]:
     grid = eventstudy.build_grid(quotes, panel.market_log_level(quotes))
     sample = event_sample(grid, statements, links)
     reaction = reactions(sample, rng)
-    _figures(grid, by_quarter, shares, sample, out)
+    _figures(grid, shares, sample, reaction, out)
 
     numbers: dict[str, object] = {
         "statements": len(statements),
@@ -214,6 +213,7 @@ def timing_summary(rows: pd.DataFrame) -> dict[str, object]:
     return {
         "statements": len(rows),
         "median_lag": float(rows["lag"].median()),
+        "median_vs_due": float((rows["filed_on"] - rows["due_on"]).dt.days.median()),
         "on_due_day": round(float(rows["on_due_day"].mean()), 4),
         "late": round(float(rows["late"].mean()), 4),
         "late_over_30_days": round(
@@ -258,7 +258,26 @@ def event_sample(
         )
     sample = sample.dropna(subset=["car_reaction"]).reset_index(drop=True)
     sample["tercile"] = pd.qcut(sample["news"], 3, labels=["bad", "middle", "good"])
+    sample["trade_share"] = trade_share(
+        grid, sample["column"].to_numpy(), sample["day0"].to_numpy()
+    )
     return sample
+
+
+def trade_share(
+    grid: eventstudy.Grid, columns: np.ndarray, day0: np.ndarray
+) -> np.ndarray:
+    """Each event ticker's share of baseline market days it traded on."""
+    lo, hi = eventstudy.BASELINE
+    total = len(grid.days)
+    cumulative = np.vstack(
+        [np.zeros((1, len(grid.tickers)), dtype=int), grid.traded.cumsum(axis=0)]
+    )
+    end = np.clip(day0 + hi + 1, 0, total)
+    start = np.clip(day0 + lo, 0, total)
+    trades = cumulative[end, columns] - cumulative[start, columns]
+    span = np.maximum(end - start, 1)
+    return np.asarray(trades / span, dtype=float)
 
 
 def reactions(sample: pd.DataFrame, rng: np.random.Generator) -> dict[str, object]:
@@ -290,73 +309,65 @@ def reactions(sample: pd.DataFrame, rng: np.random.Generator) -> dict[str, objec
         }
 
     year = sample["filed_on"].dt.year
+    median_share = sample["trade_share"].median()
     return {
         "overall": split(sample),
         "by_period": {
             name: split(sample[year.between(a, b)]) for name, (a, b) in PERIODS.items()
         },
+        "by_trade_share": {
+            "median_trade_share": round(float(median_share), 4),
+            "thin": split(sample[sample["trade_share"] < median_share])["terciles"],
+            "frequent": split(sample[sample["trade_share"] >= median_share])[
+                "terciles"
+            ],
+        },
     }
+
+
+def filing_day_title(busiest: int) -> str:
+    day = "the due day" if busiest == 0 else f"day {busiest}"
+    return f"Companies file on {day} more than on any other day"
+
+
+def drift_title(gap: float) -> str:
+    return (
+        f"Stocks with good earnings news end {gap:.0f} points above those with bad news"
+    )
+
+
+def thin_drift_title(thin: float, frequent: float) -> str:
+    if thin > frequent * 1.3:
+        return "Stocks that rarely trade keep absorbing earnings news for months"
+    if frequent > thin * 1.3:
+        return "Stocks that trade often keep absorbing earnings news for months"
+    return "The post-filing drift is similar whether a stock trades often or rarely"
+
+
+def _gap_path(
+    returns: np.ndarray, mask_good: np.ndarray, mask_bad: np.ndarray, offsets: pd.Index
+) -> pd.Series:
+    """Cumulative good-minus-bad daily mean abnormal return, in percent."""
+    diff = np.nanmean(returns[mask_good], axis=0) - np.nanmean(
+        returns[mask_bad], axis=0
+    )
+    return pd.Series(np.nancumsum(diff) * 100, offsets)
 
 
 def _figures(
     grid: eventstudy.Grid,
-    by_quarter: pd.DataFrame,
     shares: pd.Series,
     sample: pd.DataFrame,
+    reaction: dict[str, object],
     out: Path,
 ) -> None:
-    rule = {RULE_FROM.date().isoformat(): "SMV 013-2014 in force"}
-    quarter = figures.Axis("quarter")
-    ends = pd.DatetimeIndex(by_quarter.index)
-    ruled = by_quarter.loc[ends + pd.offsets.MonthEnd(1) >= RULE_FROM]
-    fourth = pd.DatetimeIndex(ruled.index).month == 12
-    lag = ruled["median_lag"]
-    worst = int(np.argmax(by_quarter["late"].to_numpy()))
     busiest = int(shares.index[int(np.argmax(shares.to_numpy()))])
-    busiest_day = "the due day" if busiest == 0 else f"day {busiest}"
-    figures.lines(
-        out,
-        "lag",
-        {"Median days after quarter end": by_quarter["median_lag"]},
-        figures.Style(
-            f"Since the 2014 rule the typical company has filed "
-            f"{lag[~fourth].mode()[0]:.0f} days after a quarter, the last day allowed",
-            "Median days from the end of the quarter to the filing, individual"
-            " statements. The fourth quarter's limit is 45 days.",
-            STATEMENTS_SOURCE,
-            unit="days",
-        ),
-        quarter,
-        marks=rule,
-        references={"Limit": 30, "Limit, fourth quarter": 45},
-    )
-    worst_quarter = ends[worst].to_period("Q")
-    figures.lines(
-        out,
-        "due-day",
-        {
-            "Filed late": by_quarter["late"] * 100,
-            "Filed on the due day": by_quarter["on_due_day"] * 100,
-        },
-        figures.Style(
-            f"{by_quarter['late'].iloc[worst]:.0%} of statements for the "
-            f"{ORDINALS[worst_quarter.quarter]} quarter of {worst_quarter.year} "
-            "came late, the most of any quarter",
-            "Percent of individual statements. The due day is the SMV's limit,"
-            " moved past closed days; late is after it.",
-            STATEMENTS_SOURCE,
-            unit="%",
-            decimals=1,
-        ),
-        quarter,
-        marks=rule,
-    )
     figures.columns(
         out,
         "filing-day",
         shares * 100,
         figures.Style(
-            f"Companies file on {busiest_day} more than on any other day",
+            filing_day_title(busiest),
             "Percent of individual statements since July 2014 by calendar day; 0"
             " is the due day, the last day allowed",
             STATEMENTS_SOURCE,
@@ -369,33 +380,54 @@ def _figures(
         grid, sample["column"].to_numpy(), sample["day0"].to_numpy(), SPAN
     )
     offsets = pd.Index(range(SPAN[0], SPAN[1] + 1), name="day")
-    paths = {
-        name: pd.Series(
-            np.nancumsum(
-                np.nanmean(returns[(sample["tercile"] == name).to_numpy()], axis=0)
-            )
-            * 100,
-            offsets,
-        )
-        for name in ("good", "middle", "bad")
-    }
-    gap = paths["good"].iloc[-1] - paths["bad"].iloc[-1]
+    day_axis = figures.Axis("number", label="Day", decimals=0)
+    good = (sample["tercile"] == "good").to_numpy()
+    bad = (sample["tercile"] == "bad").to_numpy()
+    gap = _gap_path(returns, good, bad, offsets)
+    overall = cast("dict[str, Any]", reaction["overall"])
+    terciles = cast("dict[str, dict[str, float]]", overall["terciles"])
+    total_gap = (
+        terciles["reaction"]["difference"] + terciles["drift"]["difference"]
+    ) * 100
     figures.lines(
         out,
         "drift",
-        {f"{name.capitalize()} news": path for name, path in paths.items()},
+        {"Good news less bad news": gap},
         figures.Style(
-            f"Stocks with good earnings news end {gap:.0f} points above those with"
-            " bad news",
-            f"Average return in percent from the close of day {SPAN[0] - 1} to"
-            f" day {offsets[-1]} in market days (day 0 is the filing), for the"
-            " third of filings with the best, middle and worst change in net"
+            drift_title(total_gap),
+            f"Average gap in percent from the close of day {SPAN[0] - 1} to"
+            f" day {offsets[-1]} in market days (day 0 is the filing), between"
+            " the third of filings with the best and the worst change in net"
             " income from a year before, scaled by assets",
             EVENTS_SOURCE,
             unit="%",
             decimals=2,
         ),
-        figures.Axis("number", label="Day", decimals=0),
+        day_axis,
+        references={"No gap": 0.0},
+    )
+    median_share = sample["trade_share"].median()
+    thin = (sample["trade_share"] < median_share).to_numpy()
+    frequent = ~thin
+    thin_gap = _gap_path(returns, good & thin, bad & thin, offsets)
+    frequent_gap = _gap_path(returns, good & frequent, bad & frequent, offsets)
+    figures.lines(
+        out,
+        "drift-by-trading",
+        {
+            "Trades rarely": thin_gap,
+            "Trades often": frequent_gap,
+        },
+        figures.Style(
+            thin_drift_title(thin_gap.iloc[-1], frequent_gap.iloc[-1]),
+            "Same gap as the chart above, split at the median stock's trade"
+            f" share ({median_share:.0%} of market days)",
+            EVENTS_SOURCE,
+            unit="%",
+            decimals=2,
+        ),
+        day_axis,
+        references={"No gap": 0.0},
     )
 
 
