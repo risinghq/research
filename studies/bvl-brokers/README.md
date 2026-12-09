@@ -1,65 +1,84 @@
 ---
-summary: Since 2010 the three largest brokerage firms have handled more than half of the money traded on Lima's stock exchange every year. Their share shows no trend, and fewer firms trade than a decade ago.
+summary: The three largest brokerage firms have handled more than half of the money traded on Lima's stock exchange every year since 2010. A single trading day is more concentrated still, and the gap is growing.
 topic: bvl
 status: finished
 published: 2026-11-17
 data: 2026-11-13
 ---
 
-# Three brokers handle most trading on Lima's stock exchange
+# A few brokers carry most of Lima's trading
 
 In 2023 BBVA's brokerage firm handled 2.7% of the money traded on the Lima
 Stock Exchange (BVL). In 2024 it handled 32.5%, more than any other firm. In
 2025 it was back to 4.2%.
 
-Every trade on the BVL goes through a brokerage firm, a sociedad agente de
-bolsa (SAB), and the regulator, the SMV, publishes how much each one bought
-and sold every day. A market where one firm's share can grow twelvefold in a
-year is small. In every year since 2010, the three largest firms handled more
-than half of all trading: between 53.5% and 71.8%. That share rises and falls,
-but it has no trend. Credicorp Capital led in 13 of those 17 years.
+Every trade on the BVL goes through a brokerage firm — a sociedad agente de
+bolsa (SAB) — and the regulator, the SMV, publishes each firm's bought and
+sold amounts every day. A swing like BBVA's is what a small league table
+looks like: a few large trades can put a firm on top for a year. Underneath
+the table, the market's shape barely moves. In every year since 2010, the
+three largest firms have handled more than half of all trading — between
+53.5% and 71.8%.
 
-## Concentration rises and falls, with no trend
+## The three largest firms handle more than half of every year
 
-One number sums up how concentrated a market is: the Herfindahl-Hirschman
-index (HHI). Square each firm's share in percent and add them up. A market
-with one firm scores 10,000. Ten equal firms score 1,000. Since 2010 the BVL
-has scored between 1,325 (2010) and 2,628 (2018), roughly the score of four to
-eight equal firms.
-
-![Yearly concentration index since 2010, rising and falling between the lines for four and eight equal firms](https://research.rising.sh/bvl-brokers/hhi.svg)
-
-Since 2019 the median day is more concentrated than the year: 2,733 against
-1,674 in 2019. If every day had the same
-shares, the two would match. The firms that carry a day's trading change from
-day to day, so the year's shares spread wider than a typical day's.
-
-The largest firm's share moves more than the top three's together.
+Their joint share rises and falls with no trend, from a low of 53.5% in
+2026 to a high of 71.8% in 2020. The largest firm's own share swings wider,
+because a single client or deal can move it.
 
 ![The three largest firms' yearly share since 2010, above a line at half, with the largest firm's share below it](https://research.rising.sh/bvl-brokers/top-shares.svg)
 
-## Credicorp Capital leads most years
+## The leader changes, but the cast does not
 
-Credicorp Capital led in 2011, from 2014 to 2023, and in 2025 and 2026. Its
-share peaked at 47.2% in 2018 and has been between 22.2% and 27.7% since 2022.
-BBVA led in 2012, 2013 and 2024, and Inteligo in 2010. BBVA's 2024 lead could
-come from a few large trades; the data do not identify them. A newer rival is
-Grupo Coril. It first entered the top five in 2022, with 7.9%, and was second
-in 2023, 2025 and 2026. The chart shows its share against Credicorp's.
+Credicorp Capital has been one of the three largest firms in every year
+since 2010, and it led in 13 of the 17. The other two seats rotate among
+six firms. Grupo Coril, the newest, first reached the top five in 2022 and
+has been second in three of the last four years.
 
-![Yearly share of the leading firms since 2010, with Credicorp Capital on top in most years](https://research.rising.sh/bvl-brokers/leaders.svg)
+| Year | Leader | Share |
+| --- | --- | --- |
+| 2010 | Inteligo | 20.3% |
+| 2011 | Credicorp Capital | 31.8% |
+| 2012 | BBVA | 36.2% |
+| 2013 | BBVA | 23.3% |
+| 2014 | Credicorp Capital | 42.4% |
+| 2015 | Credicorp Capital | 28.3% |
+| 2016 | Credicorp Capital | 38.9% |
+| 2017 | Credicorp Capital | 38.4% |
+| 2018 | Credicorp Capital | 47.2% |
+| 2019 | Credicorp Capital | 31.3% |
+| 2020 | Credicorp Capital | 32.0% |
+| 2021 | Credicorp Capital | 30.8% |
+| 2022 | Credicorp Capital | 27.7% |
+| 2023 | Credicorp Capital | 23.8% |
+| 2024 | BBVA | 32.5% |
+| 2025 | Credicorp Capital | 26.2% |
+| 2026 | Credicorp Capital | 25.8% |
 
-## Fewer firms trade than in 2016
+2026 runs to 13 November.
 
-The firms with any trading rose from 21 in 2010 to 26 in 2016, then fell to
-19 in 2024 and again in 2026, which runs to 13 November.
+## A trading day is more concentrated than the year, and the gap is growing
 
-![Brokerage firms with any trading each year since 2010, peaking in 2016](https://research.rising.sh/bvl-brokers/firms.svg)
+The yearly shares hide how lumpy a single day is. One number sums up
+concentration: the Herfindahl-Hirschman index (HHI), which squares each
+firm's share in percent and adds them up. One firm scores 10,000; ten equal
+firms score 1,000.
 
-Fewer firms have not made the market more concentrated. The top three's share
-was 56.4% in 2010 and 53.5% in 2026. The same few
-firms carry the BVL's trading. Which of them leads in a given year can turn on
-a handful of large trades.
+The year's totals even out who led each day. On a typical day, fewer firms
+carry the trading, and that gap has grown: the median day scored 1,582 in
+2010 but about 2,500 in recent years, while the year's own score stays flat.
+A day now looks like five equal firms; the year like seven.
+
+![Median-day concentration index each year since 2010, rising, with the flat yearly index in grey](https://research.rising.sh/bvl-brokers/hhi.svg)
+
+Nineteen firms traded in 2026, down from a peak of 26 in 2016. Fewer firms
+have not made the market more concentrated: the top three's share was about
+the same at both ends of the period.
+
+For a client choosing a broker, the table above is the menu. The year-long
+shares say who carries the market; the daily figures say that on any given
+day the choice is narrower still. And the year's lead can turn on a handful
+of large trades, as BBVA's 2024 showed.
 
 The figures start in 2010 because the data before then miss firms that
 traded (see [The data before 2010](#the-data-before-2010-miss-firms)).

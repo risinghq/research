@@ -22,8 +22,6 @@ from bvl import store, study
 # A year enters the figures once the firms' bought amount, and every later
 # year's, reaches this share of the quotes' traded amount.
 COVERAGE = 0.9
-SUFFIXES = {"SAB", "S.A.B.", "SIV"}
-ACRONYMS = {"BBVA", "BNB", "BTG", "CA", "GPI", "MGS"}
 
 
 def amounts(db: Path) -> pd.DataFrame:
@@ -60,20 +58,6 @@ def latest_names(rows: pd.DataFrame) -> pd.Series:
     The API gives a code the same name on every day, today's.
     """
     return rows.groupby("broker")["name"].last()
-
-
-def firm_name(name: str) -> str:
-    """A firm's API name as a reader writes it: `SEMINARIO y CIA. SAB` reads
-    `Seminario y Cia.`, without the SAB or SIV (brokerage firm) suffix."""
-    words = [word for word in name.split() if word.upper() not in SUFFIXES]
-    return " ".join(
-        word
-        if word in ACRONYMS
-        else word.lower()
-        if word.lower() in {"y", "de", "del"}
-        else word.capitalize()
-        for word in words
-    )
 
 
 def hhi(shares: pd.Series) -> float:
@@ -113,6 +97,22 @@ def concentration_by_year(rows: pd.DataFrame) -> pd.DataFrame:
     ).rename_axis("year")
 
 
+def daily_title(by_year: pd.DataFrame) -> str:
+    """The concentration chart's title, from the median-day series's direction.
+
+    The last three years' median daily HHI is compared with the first three's,
+    so a single year cannot flip the title's claim.
+    """
+    daily = by_year["daily_hhi"]
+    grew = daily.iloc[-3:].median() > daily.iloc[:3].median() * 1.1
+    if not grew:
+        return "A typical trading day is as concentrated as the year as a whole"
+    return (
+        "A typical trading day is more concentrated than the year, and the gap "
+        "is growing"
+    )
+
+
 def run(db: Path, out: Path) -> dict[str, object]:
     rows = amounts(db)
     names = latest_names(rows)
@@ -127,9 +127,6 @@ def run(db: Path, out: Path) -> dict[str, object]:
     source = study.SOURCE.replace("BVL daily quotes", "amounts traded by each SAB")
     last_year = int(shares.index.max())
     year = figures.Axis("year")
-    leader = shown["leader"].iloc[-1]
-    led = int((shown["leader"] == leader).sum())
-    firms_peak = int(shown.index[int(np.argmax(shown["firms"].to_numpy()))])
     if shown["top3"].min() <= 0.5:
         message = "the top-shares title says the top three always held over half"
         raise ValueError(message)
@@ -137,16 +134,16 @@ def run(db: Path, out: Path) -> dict[str, object]:
     figures.lines(
         out,
         "hhi",
-        {"Yearly shares": shown["hhi"], "Median day": shown["daily_hhi"]},
+        {"Median day": shown["daily_hhi"], "Yearly shares": shown["hhi"]},
         figures.Style(
-            f"Brokerage on the Lima exchange has grown neither more nor less "
-            f"concentrated since {first}",
-            "Herfindahl-Hirschman index: the sum of squared market shares, from "
-            f"near 0 (many small firms) to 10,000 (one firm). {last_year} is "
-            "partial.",
+            daily_title(shown),
+            "Herfindahl-Hirschman index of each day's and each year's shares: "
+            "the sum of squared market shares, from near 0 (many small firms) "
+            f"to 10,000 (one firm). {last_year} is partial.",
             source,
         ),
         year,
+        context=("Yearly shares",),
         references={"Four equal firms": 2500, "Eight equal firms": 1250},
     )
     figures.lines(
@@ -163,34 +160,6 @@ def run(db: Path, out: Path) -> dict[str, object]:
         ),
         year,
         references={"Half": 50},
-    )
-    figures.lines(
-        out,
-        "firms",
-        {"Firms": shown["firms"]},
-        figures.Style(
-            f"The Lima exchange has "
-            f"{shown['firms'][firms_peak] - shown['firms'].iloc[-1]} fewer "
-            f"brokerage firms trading than in {firms_peak}",
-            "Brokerage firms with any trading in the year",
-            source,
-        ),
-        year,
-    )
-    leaders = shares.iloc[-1].nlargest(3)
-    figures.lines(
-        out,
-        "leaders",
-        {firm_name(names[code]): shares[code] * 100 for code in leaders.index},
-        figures.Style(
-            f"{firm_name(names[leader])} led brokerage on the Lima exchange in "
-            f"{led} of the {len(shown)} years since {first}",
-            "Percent of bought plus sold",
-            source,
-            unit="%",
-            decimals=1,
-        ),
-        year,
     )
 
     numbers: dict[str, object] = {

@@ -32,15 +32,12 @@ def test_concentration_weights_a_year_by_amount_and_a_day_equally() -> None:
     assert year["top3"] == pytest.approx(1.0)
 
 
-@pytest.mark.parametrize(
-    ("api", "reader"),
-    [
-        ("SEMINARIO y CIA. SAB", "Seminario y Cia."),
-        ("CREDICORP CAPITAL SAB", "Credicorp Capital"),
-        ("BBVA ASSET MANAGEMENT DE PERU SAB", "BBVA Asset Management de Peru"),
-        ("ARGENTA S.A.B.", "Argenta"),
-        ("SAB SURA", "Sura"),
-    ],
-)
-def test_a_firm_reads_without_its_suffix_or_capitals(api: str, reader: str) -> None:
-    assert brokers.firm_name(api) == reader
+def test_daily_title_reports_a_growing_gap_only_when_the_days_grew() -> None:
+    grew = brokers.daily_title(
+        pd.DataFrame({"daily_hhi": [1500.0, 1600.0, 1700.0, 2400.0, 2500.0, 2600.0]})
+    )
+    flat = brokers.daily_title(
+        pd.DataFrame({"daily_hhi": [1500.0, 1600.0, 1700.0, 1600.0, 1500.0, 1600.0]})
+    )
+    assert "gap" in grew
+    assert "gap" not in flat
