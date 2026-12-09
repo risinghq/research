@@ -1,7 +1,5 @@
 ---
-summary:
-  Output per hour grew at more than twice its average pace in the third quarter,
-  but one quarter swings widely.
+summary: Output per hour grew at more than twice its average pace in the third quarter, but one quarter swings widely.
 topic: us-economy
 status: live
 published: 2026-11-20

@@ -1,7 +1,5 @@
 ---
-summary:
-  Prices rose faster than a 2% yearly pace in most months of 2026, and October
-  was no break from that.
+summary: Prices rose faster than a 2% yearly pace in most months of 2026, and October was no break from that.
 topic: us-economy
 status: live
 published: 2026-11-20

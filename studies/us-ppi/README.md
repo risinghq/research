@@ -1,7 +1,5 @@
 ---
-summary:
-  The prices US producers receive rose more than twice as fast in the year to
-  October as in the year before.
+summary: The prices US producers receive rose more than twice as fast in the year to October as in the year before.
 topic: us-economy
 status: live
 published: 2026-11-20
