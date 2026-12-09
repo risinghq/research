@@ -1,12 +1,12 @@
 ---
-summary: Copper fell to $5.49 a pound on 4 December 2026, 18.5% below its August peak, as speculators cut their net long futures from 92,000 contracts to 8,000. Peru's terms of trade are 10% below their February peak, and its current account surplus shrank to 3.95% of GDP. BCRP's reserves stand near their high, at $98.3 billion.
+summary: Copper, Peru's largest export, has fallen almost a fifth since its August peak. Peru still earns more abroad than it spends, but the surplus is shrinking.
 topic: peru-economy
 status: live
 published: 2026-12-07
 data: 2026-11-01
 ---
 
-# Copper has fallen 18.5% since August, after lifting Peru's external accounts to a high
+# Copper's slide is eating into Peru's export windfall
 
 On 17 August 2026 a pound of copper cost $6.74. By 4 December it cost $5.49,
 18.5% less, and 14.7% less than a month before. Copper is Peru's largest

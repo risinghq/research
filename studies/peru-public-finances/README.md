@@ -1,12 +1,12 @@
 ---
-summary: Peru's public sector ran a deficit of 0.7% of GDP over the twelve months to October 2026, the smallest since 2015 and well inside the 1.8% the fiscal rule allows this year. Gross public debt fell to 28.1% of GDP in September, from 35.3% in 2021, the least of five large Latin American economies. Non-residents held 44.7% of sovereign bonds, while the ten-year yield rose from 5.80% to 7.16% this year.
+summary: Peru's government spent 0.7% of GDP more than it collected over the year to October, the smallest gap since 2015. Its debt has fallen to 28% of GDP, the lowest of five large Latin American economies.
 topic: peru-economy
 status: live
 published: 2026-12-07
 data: 2026-10-01
 ---
 
-# Peru's deficit is the smallest since 2015, and its debt already meets the 2035 goal
+# Peru is borrowing less than at any time since 2015
 
 In the twelve months to October 2026, Peru's public sector spent 0.7% of GDP
 more than it took in. That is the smallest deficit since April 2015. In 2024

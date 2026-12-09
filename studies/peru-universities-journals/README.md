@@ -1,12 +1,12 @@
 ---
-summary: Peru's universities published three times as many journal articles in 2024 as in 2015. Before 2021 the growth leaned toward journals SCImago's ranking does not list; since then the share outside it fell from 63% to 51%, and 18 of the 20 largest universities moved the same way.
+summary: Peru's universities published three times as many articles in 2024 as in 2015. Before 2021 the growth leaned toward journals no ranking lists; only since then has a growing share gone to ranked ones.
 topic: peru-universities
 status: finished
 published: 2026-12-08
 data: 2026-12-08
 ---
 
-# Peru's universities tripled their articles in a decade, and only since 2021 have they moved them into ranked journals
+# Since 2021, Peru's universities publish more in ranked journals
 
 Revista de Climatología is a Spanish journal about climate. It published one
 article in 2020 and none in the next two years. In 2023 it published 460, and

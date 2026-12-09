@@ -1,5 +1,5 @@
 ---
-summary: The monthly change in U.S. nonfarm payrolls, rebuilt from the BLS series behind an Axios chart and rerun after every jobs report.
+summary: The monthly change in the number of U.S. jobs outside farming, updated after every jobs report.
 topic: us-economy
 status: live
 published: 2026-11-20
@@ -11,7 +11,7 @@ outlet: Axios
 posted: 2026-11-06
 ---
 
-# Change in U.S. nonfarm payrolls
+# Is the U.S. still adding jobs?
 
 On 2026-11-06 Axios charted the monthly change in U.S. nonfarm payrolls from
 January to October 2026, the day the Bureau of Labor Statistics (BLS) released

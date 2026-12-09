@@ -1,12 +1,12 @@
 ---
-summary: Peru's municipalities had spent 59.5% of their 2026 investment budget by the end of November, level with 2025 and the highest share at that point since at least 2012. 625 of 1,892 had spent less than half. In a usual year about a fifth of the year's investment is spent in December alone.
+summary: By the end of November Peru's municipalities had spent 60% of their investment budget, level with 2025 and the most at that point since at least 2012. A third had spent less than half, and December usually brings a fifth of the year's spending.
 topic: peru-economy
 status: live
 published: 2026-12-07
 data: 2026-12-07
 ---
 
-# Peru's municipalities have spent 60% of their 2026 investment budget, with December still to come
+# Peru's municipalities are spending their investment budgets at a record pace
 
 San Marcos is a district of Huari, in Áncash, home to the Antamina mine. For
 2026 it has S/ 1,132.5 million to spend on public works, more than any

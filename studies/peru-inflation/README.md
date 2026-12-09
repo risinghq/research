@@ -1,12 +1,12 @@
 ---
-summary: Lima's consumer prices rose 6.27% in the year to November 2026, up from 1.51% in December 2025 and the most since June 2023. Fuels rose 28% and transport fares 18.5%, after Brent crude peaked at $138 a barrel in April. Firms expect inflation above BCRP's 3% ceiling, and BCRP raised its rate to 4.5% on 13 November, its first rise since 2023.
+summary: Prices in Lima rose 6.3% in the year to November, up from 1.5% at the end of 2025, as fuel and then food grew dearer. The central bank has raised its interest rate for the first time since 2023.
 topic: peru-economy
 status: live
 published: 2026-12-07
 data: 2026-11-01
 ---
 
-# Oil, then food, pushed Peru's inflation to 6.27%, and the central bank has raised its rate
+# Oil, then food, pushed Lima's inflation to its highest since 2023
 
 In November 2026, transport fares in Lima cost 18.5% more than a year
 before, and fuel 28.0% more. Food and drink cost 7.4% more. Altogether, Lima's

@@ -1,5 +1,5 @@
 ---
-summary: The year-over-year change in the U.S. Producer Price Index for final demand, rebuilt from the BLS series behind an Axios chart and rerun after every PPI release.
+summary: The change over a year in the prices U.S. producers get for their goods and services, updated after every release.
 topic: us-economy
 status: live
 published: 2026-11-20
@@ -11,7 +11,7 @@ outlet: Axios
 posted: 2026-11-13
 ---
 
-# Year-over-year change in the Producer Price Index
+# How fast are U.S. producer prices rising?
 
 On 2026-11-13 Axios charted the year-over-year change in the U.S. Producer
 Price Index for final demand from November 2010 to October 2026. The chart

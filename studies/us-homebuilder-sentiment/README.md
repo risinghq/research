@@ -1,5 +1,5 @@
 ---
-summary: How U.S. homebuilders rate the market for new single-family homes, rebuilt from the NAHB/Wells Fargo index behind an Axios chart and rerun after every monthly release.
+summary: A monthly survey of how U.S. homebuilders rate the market for new single-family homes, updated after every release.
 topic: us-economy
 status: live
 published: 2026-11-20
@@ -11,7 +11,7 @@ outlet: Axios
 posted: 2026-11-18
 ---
 
-# U.S. homebuilder sentiment index
+# How do U.S. homebuilders rate the market for new homes?
 
 On 2026-11-18 Axios charted the NAHB/Wells Fargo Housing Market Index from
 January 2000 to November 2026. The chart below rebuilds it from the index's

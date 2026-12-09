@@ -1,12 +1,12 @@
 ---
-summary: BVL prices and traded amounts move on a material-event filing, not in the week before it. Since 2015 at least 91% of filings come on the day of the decision.
+summary: Prices on Lima's stock exchange move on the day a company files news with the regulator, not in the week before. Since 2015 almost every filing comes on the day of the decision.
 topic: bvl
 status: finished
 published: 2026-11-14
 data: 2026-11-13
 ---
 
-# BVL prices move when news is filed, not before
+# Peruvian stock prices move when news is filed, not before
 
 On Friday 10 April 2020, with the Lima Stock Exchange closed, the electricity
 distributor Luz del Sur filed a notice with the market regulator: a

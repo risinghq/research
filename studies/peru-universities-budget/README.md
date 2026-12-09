@@ -1,12 +1,12 @@
 ---
-summary: The Treasury's part of the opening budget of Peru's public universities fell S/ 298 million in 2026, the second fall after it nearly tripled from 2012 to 2024. The universities spent 90.1% of their 2025 budgets, the most since 2012, but 75.1% of their investment budgets. San Marcos' budget rose S/ 6.5 million, as more pay outweighed cuts to goods, services and investment.
+summary: The money Peru's government gives its public universities from general revenue fell by S/ 298 million for 2026, after nearly tripling from 2012 to 2024. The universities now spend most of their budgets, but leave a quarter of their investment money unspent.
 topic: peru-universities
 status: live
 published: 2026-11-21
 data: 2026-11-20
 ---
 
-# The Treasury gave Peru's public universities S/ 298 million less for 2026
+# The government cut its funding of Peru's public universities for 2026
 
 San Marcos, Peru's oldest university, has more money for 2026 than for 2025:
 its opening budget rose S/ 6.5 million, to S/ 678 million. Yet it has

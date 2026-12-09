@@ -1,5 +1,5 @@
 ---
-summary: Fewer BVL stocks trade than in 1996, most trade on few days, and the same amount moved prices about 2.2 times as much during MSCI's 2015-16 review of Peru.
+summary: Fewer stocks trade on Lima's exchange each decade, and most of them trade on only a few days a year. In a market that thin, the same trade moves prices much more.
 topic: bvl
 status: finished
 published: 2026-11-14

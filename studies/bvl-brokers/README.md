@@ -1,12 +1,12 @@
 ---
-summary: Since 2010 the three largest BVL brokerage firms have handled 53.5% to 71.8% of each year's amount, with no trend. Credicorp Capital led in 13 of 17 years, and fewer firms trade than in 2016.
+summary: Since 2010 the three largest brokerage firms have handled more than half of the money traded on Lima's stock exchange every year. Their share shows no trend, and fewer firms trade than a decade ago.
 topic: bvl
 status: finished
 published: 2026-11-17
 data: 2026-11-13
 ---
 
-# Three firms handle most BVL trading, as they have since 2010
+# Three brokers handle most trading on Lima's stock exchange
 
 In 2023 BBVA's brokerage firm handled 2.7% of the money traded on the Lima
 Stock Exchange (BVL). In 2024 it handled 32.5%, more than any other firm. In

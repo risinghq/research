@@ -1,12 +1,12 @@
 ---
-summary: The US 30-year yield rose from 4.84% at the end of 2025 to 5.37% on 4 December 2026, and the dollar gained 4.0% against 26 currencies. US inflation peaked at 4.2% in May and euro area inflation at 4.0% in October.
+summary: The interest rate on 30-year U.S. government bonds rose by half a point this year, and the dollar gained 4%. Inflation came back in both the U.S. and the euro area.
 topic: world-economy
 status: live
 published: 2026-12-07
 data: 2026-11-01
 ---
 
-# Inflation came back in 2026, and US long rates and the dollar rose
+# Borrowing in dollars got dearer in 2026
 
 On 4 December 2026 the US government paid 5.37% a year to borrow for thirty
 years. At the end of 2025 it paid 4.84%. In October it paid 5.67%.

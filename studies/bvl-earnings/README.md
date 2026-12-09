@@ -1,12 +1,12 @@
 ---
-summary: BVL issuers file quarterly statements on the last legal day, and prices take the earnings news over weeks, not on the filing day alone.
+summary: Most companies on Lima's stock exchange file their quarterly results on the last day the law allows. Prices then keep moving for weeks, as stocks with good news pull ahead of those with bad news.
 topic: bvl
 status: finished
 published: 2026-11-18
 data: 2026-11-13
 ---
 
-# Peruvian issuers file results on the last legal day, and prices take weeks to absorb them
+# Peruvian stock prices take weeks to absorb earnings news
 
 A company listed in Lima whose quarter ends on 30 June has until 31 July to
 file its quarterly statements with the market regulator, the SMV. The typical

@@ -1,12 +1,12 @@
 ---
-summary: Peru's public universities began 2026 holding S/ 2,885 million of unspent canon and royalties, ten times what they held in 2012 and nearly four years of their 2025 spending. The money is meant for research, but MEF classes 9% of their canon spending as research, and 80% bought buildings, equipment and other assets.
+summary: Peru's public universities began 2026 holding S/ 2,885 million of unspent mining, oil and gas revenue, ten times what they held in 2012. The money is meant for research, but most of what they spend buys buildings and equipment.
 topic: peru-universities
 status: live
 published: 2026-11-21
 data: 2026-11-21
 ---
 
-# Peru's public universities hold S/ 2,885 million of canon they have not spent
+# Peru's public universities sit on four years of unspent mining and gas money
 
 The Universidad Nacional Intercultural de Quillabamba, a public university in
 Cusco, began 2026 holding S/ 664 million it had received and not spent. In
