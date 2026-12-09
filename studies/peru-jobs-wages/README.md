@@ -67,8 +67,8 @@ fewer jobs.
 
 Payrolls count only formal jobs. INEI, the statistics agency, also surveys
 households in Metropolitan Lima every month, whatever kind of job they hold.
-Its unemployment rate is the share of the labour force — everyone working or
-looking for work — that has no job, averaged over three months.
+Its unemployment rate is the share of the labour force (everyone working or
+looking for work) that has no job, averaged over three months.
 
 ![Unemployment in Metropolitan Lima](https://research.rising.sh/peru-jobs-wages/lima-unemployment.svg)
 
@@ -92,8 +92,8 @@ faster than pay since May.
 - **Farming.** SUNAT's farming row leaves out the processing of fruit and
   vegetables.
 - **Pay by sector.** No public series gives pay by sector monthly, so the
-  average mixes jobs of every pay. Farming added 87,700 jobs — much of the
-  year's growth — and if they pay less than the average, they pull it down
+  average mixes jobs of every pay. Farming added 87,700 jobs, much of the
+  year's growth, and if they pay less than the average, they pull it down
   apart from any wage cut.
 - **Bonuses.** Average pay jumps in the months of the legal bonuses and profit
   shares, such as March and July. Changes on a year before compare the same

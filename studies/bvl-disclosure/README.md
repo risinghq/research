@@ -15,7 +15,7 @@ shares closed at 26.50, up 24% from their last close. In the week before the
 notice they had done nothing unusual: they fell 3% against the market.
 
 Luz del Sur is the rule, not the exception. Peruvian issuers must report each
-material event — results, a dividend, a sale — to the regulator, the SMV, and
+material event, such as results, a dividend or a sale, to the regulator, the SMV, and
 the price moves once the filing is public. If insiders traded on the news
 first, the price would start moving in the days before, in the direction the
 filing then takes. Across 13,906 events since 2010, grouping 17,653 filings,
@@ -24,14 +24,14 @@ it does not.
 ## A filing moves the stock
 
 The test compares each stock with itself. For every event, twenty of the same
-stock's ordinary days — days at least two weeks from any of its filings —
+stock's ordinary days, those at least two weeks from any of its filings,
 stand in for "nothing happened". On an ordinary day a stock moves 1.76% on
 average over two days, up or down, net of the market. Around a filing it
 moves 2.03%. The gap is small on average because most filings move their
 stock little; a case like Luz del Sur is rare.
 
 The move peaks the day after the filing. Many filings come after the session
-closes, and a thin stock — one that trades on few days — may not trade again
+closes, and a thin stock, one that trades on few days, may not trade again
 until a day later, so its price can sit stale.
 
 ![Average size of a stock's move on each day around a filing against ordinary days, peaking the day after](https://research.rising.sh/bvl-disclosure/abs-return-profile.svg)
@@ -41,7 +41,7 @@ until a day later, so its price can sit stale.
 A leak has a direction. If insiders knew good news was coming, they would buy
 and push the price up before the filing. So the test asks: in the five days
 before, did the price move the way the filing then moved it? On average it
-did not, and it did not move the other way either — event stocks drifted by
+did not, and it did not move the other way either: event stocks drifted by
 −0.04%, next to nothing.
 
 Why compare with ordinary days at all? Because an ordinary day is not still:
@@ -52,13 +52,13 @@ against the news" of 0.20 points is momentum the event stock lacks, not
 trading against the news.
 
 Split by topic, no kind of filing shows a run-up. Results, dividends and
-governance filings lean the other way — the kinds with scheduled dates,
+governance filings lean the other way. These are the kinds with scheduled dates,
 whose timing is no secret to begin with.
 
 ![Move in the five days before a filing in the direction the filing took, by topic, all below or next to zero](https://research.rising.sh/bvl-disclosure/pre-run-up-by-topic.svg)
 
 One pattern looks like a leak and is not. Stocks trade on more days around a
-filing than on ordinary days — about 45% of days against 39%. But the gap is
+filing than on ordinary days: about 45% of days against 39%. But the gap is
 already there ten days before the filing and does not grow toward it. Weeks
 with a filing are busier weeks, not weeks in which news builds up.
 

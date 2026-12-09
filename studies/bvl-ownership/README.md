@@ -1,5 +1,5 @@
 ---
-summary: In most share classes on Lima's stock exchange, less than a tenth of the shares sit outside the large holders. A bigger free float does not make a stock trade more on its own — but among companies of a similar size, it does.
+summary: In most share classes on Lima's stock exchange, less than a tenth of the shares sit outside the large holders. A bigger free float does not make a stock trade more on its own. Among companies of a similar size, it does.
 topic: bvl
 status: finished
 published: 2026-11-18
@@ -10,14 +10,15 @@ data: 2026-12-09
 
 Scotiabank Peru's shares are listed on the Lima Stock Exchange (BVL), but one
 company owns 99.31% of them. In the twelve months to 13 November 2026 they
-traded on 55 of 233 market days. Ferreycorp has no dominant holder — its
-largest, a pension fund, holds 9.2% — and its shares traded on every one of
+traded on 55 of 233 market days. Ferreycorp has no dominant holder: its
+largest, a pension fund, holds 9.2%, and its shares traded on every one of
 those days.
 
 The pairing suggests that spreading shares across more holders makes a stock
 trade. It does not, on its own. The regulator, the SMV, lists the large
-holders of each issuer it supervises — every holder with a stake of about 4%
-or more. Across the 193 share classes on the register, the rank correlation
+holders of each issuer it supervises: every holder with a stake of about 4%
+or more. Across the 57 share classes that traded in the last year and whose
+issuer filed its assets, the rank correlation
 between the shares outside those holders and the share of days a class
 traded is 0.08, which cannot be told from zero. What predicts trading is the
 issuer's size: 0.57.
@@ -35,7 +36,7 @@ none.
 
 In 71.5% of classes one holder owns more than half, and that holder is
 usually a company: a company is the largest holder in 164 classes, the state
-in 18, a person in 10 and a pension fund in one — Ferreycorp's. In a third
+in 18, a person in 10 and a pension fund in one, Ferreycorp's. In a third
 of classes the controlling holder is foreign.
 
 ## Float alone does not predict trading
@@ -48,7 +49,7 @@ rank correlation runs from −1 to 1, with 0 for no relation. For float it is
 0.08. For the issuer's assets it is 0.57.
 
 Size hides the effect of float. Larger issuers trade more and have *more*
-concentrated registers — banks, utilities and mines held by a parent. Size
+concentrated registers: banks, utilities and mines held by a parent. Size
 and free float correlate at −0.35. So the float effect never shows on the
 raw numbers: the widely held classes are mostly small companies whose shares
 seldom trade anyway.
@@ -64,8 +65,8 @@ float goes with more trading.
 
 In the 36 classes that trade often enough to measure price impact, more
 float also goes with smaller price moves per amount traded (−0.50 given
-size). The largest names are missing from this study — Credicorp and
-Southern Copper file under no Peruvian RUC — and both are large and trade
+size). The largest names are missing from this study. Credicorp and
+Southern Copper file under no Peruvian RUC, and both are large and trade
 often, which only strengthens the size result.
 
 So spreading the shares does not make a liquid stock. Banco de Crédito del

@@ -12,12 +12,12 @@ In 2023 BBVA's brokerage firm handled 2.7% of the money traded on the Lima
 Stock Exchange (BVL). In 2024 it handled 32.5%, more than any other firm. In
 2025 it was back to 4.2%.
 
-Every trade on the BVL goes through a brokerage firm — a sociedad agente de
-bolsa (SAB) — and the regulator, the SMV, publishes each firm's bought and
+Every trade on the BVL goes through a brokerage firm, a sociedad agente de
+bolsa (SAB), and the regulator, the SMV, publishes each firm's bought and
 sold amounts every day. A swing like BBVA's is what a small league table
 looks like: a few large trades can put a firm on top for a year. Underneath
 the table, the market's shape barely moves. In every year since 2010, the
-three largest firms have handled more than half of all trading — between
+three largest firms have handled more than half of all trading, between
 53.5% and 71.8%.
 
 ## The three largest firms handle more than half of every year
