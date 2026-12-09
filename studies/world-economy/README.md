@@ -1,5 +1,5 @@
 ---
-summary: The interest rate on 30-year U.S. government bonds rose by half a point this year, and the dollar gained 4%. Inflation came back in both the U.S. and the euro area.
+summary: Lending to the US government for thirty years earned 5.37% a year in early December, half a point more than at the end of 2025. The dollar rose 4% but has not regained what it lost in 2025.
 topic: world-economy
 status: live
 published: 2026-12-07
@@ -8,71 +8,70 @@ data: 2026-11-01
 
 # Borrowing in dollars got dearer in 2026
 
-On 4 December 2026 the US government paid 5.37% a year to borrow for thirty
-years. At the end of 2025 it paid 4.84%. In October it paid 5.67%.
+On 4 December 2026, lending money to the US government for thirty years
+earned 5.37% a year in the bond market, against 4.84% at the end of 2025 and
+a 2026 peak of 5.67% in October.
 
-That rate matters far from Washington. Peru's government and companies borrow
-in US and European markets, and much of Peru's trade is priced in dollars. In
-2026 prices rose faster in both the United States and the euro area, the
-rates they pay to borrow for long rose, and the dollar gained against the
-currencies of the countries the United States trades with.
+That rate matters far from Washington. Governments and companies around the
+world borrow in dollars, and much of world trade is priced in them. The cause
+of the rise sits at home: US consumer prices rose faster in 2026, and when
+lenders expect their money back in cheaper dollars, they ask for more.
 
 ## Prices rose faster on both sides of the Atlantic
 
 ![Inflation in the United States and the euro area](https://research.rising.sh/world-economy/inflation.svg)
 
-| | Dec 2025 | Feb 2026 | Apr | May | Jul | Sep | Oct | Nov |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| United States | 2.7 | 2.4 | 3.8 | 4.2 | 3.4 | 3.7 | | |
-| Euro area | 2.0 | 1.9 | 3.0 | 3.2 | 2.9 | 3.8 | 4.0 | 3.7 |
-
-Consumer prices, percent change on the same month a year before.
-
-Both central banks aim for inflation of 2% a year. US inflation stayed above
-it all year and peaked at 4.2% in May. Euro area inflation crossed it in
-March, peaked at 4.0% in October and eased in November.
+Both central banks — the Federal Reserve in the United States and the
+European Central Bank in the euro area — aim for inflation of 2% a year. US
+inflation stayed above it all year and peaked at 4.2% in May. Euro area
+inflation crossed it in March, peaked at 4.0% in October and eased to 3.7% in
+November.
 
 Core inflation, which leaves out food and energy, moved far less: between
-2.4% and 2.9% in the United States and a little lower in the euro area. Most of the rise was in food and energy.
+2.4% and 2.9% in the United States and a little lower in the euro area. Most
+of the rise was in food and energy.
 
 ## The US pays more to borrow for thirty years
 
 A government bond's yield is what a buyer earns a year by holding it, so it
-is what the government pays to borrow. The euro area figure is the yield on
-its AAA-rated governments' bonds.
+is what the government pays to borrow. It is set in the market, not by the
+government.
 
-![Thirty-year government bond yields](https://research.rising.sh/world-economy/yields.svg)
+![Thirty-year US government bond yield](https://research.rising.sh/world-economy/yields.svg)
 
-| | End of 2025 | 2026 peak | 4 December 2026 |
-| --- | ---: | ---: | ---: |
-| United States | 4.84 | 5.67 (7 October) | 5.37 |
-| Euro area, AAA | 3.48 | 3.84 (28 September) | 3.58 |
+The US yield rose 0.53 points in the year to 5.37% on 4 December. It peaked
+at 5.67% on 7 October and eased from there. The comparable euro area rate —
+the yield on the bonds of the euro governments rated safest — rose only 0.10
+points, to 3.58%.
 
-Percent.
+## The dollar gained 4%, still short of its 2025 level
 
-The US yield rose 0.53 points in the year and the euro area yield 0.10. Both
-peaked in the autumn and eased by December.
-
-## The dollar gained 4%
-
-The Fed's broad dollar index weighs 26 currencies by their trade with the
-United States. When it rises, a dollar buys more of them.
+The Federal Reserve's broad dollar index weighs 26 currencies by their trade
+with the United States. When it rises, a dollar buys more of them. It does
+not measure the sol or any one currency.
 
 ![The dollar against 26 currencies](https://research.rising.sh/world-economy/dollar.svg)
 
-The index rose 4.0% in the year, to 124.59 on 4 December, near its 2026 high
-of 124.62 a day before.
+The index rose 4.0% in 2026, to 124.59 on 4 December. It stands below its
+level a year before: it fell about 8% through 2025, so this year's rise is a
+climb back, not a new high.
 
 So a borrower in dollars faced dearer money in 2026 on two counts: higher
-long rates, and a dollar that costs more in other currencies.
+long rates, and a dollar that costs more in other currencies — though less
+than it did at the start of 2025.
 
 ## Limits
 
-- **October 2025.** BLS collected no prices in October 2025, during the lapse
-  in federal appropriations. Its index has no value for that month, so US
-  inflation has no value for October 2025 or October 2026.
-- **Target measure.** The Fed's 2% target is for PCE prices, not the consumer
-  price index charted here. The ECB's target is for the HICP charted here.
+- **October 2025.** The US statistics bureau collected no prices in October
+  2025, during the lapse in federal appropriations. Its index has no value
+  for that month, so US inflation has no value for October 2025 or October
+  2026.
+- **Target measure.** The Federal Reserve's 2% target is for the price index
+  of personal consumption expenditures, not the consumer price index charted
+  here. The ECB's target is for the euro area consumer price index charted
+  here.
+- **Market rates.** Bond yields are the prices investors ask, not the rates
+  the governments pay on debt already issued.
 
 ## Data
 

@@ -201,21 +201,13 @@ def yields_chart(yields: Mapping[str, Values], year: int) -> dict[str, object]:
         "line",
         figures.Style(
             title,
-            "Thirty-year government bond yields, percent, daily: the US Treasury "
-            "and, in grey, the euro area AAA curve",
-            f"{fred.SOURCE}; ECB Data Portal",
+            "Thirty-year US Treasury yield, percent, daily",
+            f"{fred.SOURCE}",
             "%",
             2,
         ),
         figures.Axis("day"),
-        [
-            {"label": "United States", "points": points(us)},
-            {
-                "label": "Euro area, AAA",
-                "points": points(yields["Euro area, AAA"]),
-                "context": True,
-            },
-        ],
+        [{"label": "United States", "points": points(us)}],
         view=f"{year}-01-01",
         references={f"US, end of {year - 1}": start},
     )
@@ -224,10 +216,15 @@ def yields_chart(yields: Mapping[str, Values], year: int) -> dict[str, object]:
 def dollar_chart(dollar: Values, year: int) -> dict[str, object]:
     start = on_or_before(dollar, f"{year - 1}-12-31")
     change = (dollar[-1][1] / start - 1) * 100
+    ago = on_or_before(dollar, f"{year - 1}-{dollar[-1][0][5:]}")
+    side = (
+        "still below its level a year before"
+        if dollar[-1][1] < ago
+        else "above its level a year before"
+    )
+    moved = "gained" if change >= 0 else "lost"
     title = (
-        f"The dollar gained {change:.1f}% against 26 currencies in {year}"
-        if change >= 0
-        else f"The dollar lost {-change:.1f}% against 26 currencies in {year}"
+        f"The dollar {moved} {abs(change):.1f}% against 26 currencies in {year}, {side}"
     )
     return figures.chart(
         "line",
@@ -240,7 +237,7 @@ def dollar_chart(dollar: Values, year: int) -> dict[str, object]:
         ),
         figures.Axis("day"),
         [{"label": "Broad dollar index", "points": points(dollar)}],
-        view=f"{year}-01-01",
+        view=f"{year - 1}-01-01",
         references={f"End of {year - 1}": start},
     )
 

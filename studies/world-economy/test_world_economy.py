@@ -12,9 +12,10 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
-# The last day of 2025, a market holiday that FRED writes as ".", and two
-# later days.
+# A day a year before the last, the last day of 2025, a market holiday that
+# FRED writes as ".", and two later days.
 DAYS = [
+    ("2025-12-04", "120"),
     ("2025-12-31", "50"),
     ("2026-01-01", "."),
     ("2026-02-27", "80"),
@@ -66,7 +67,8 @@ def test_a_run_charts_inflation_yields_and_the_dollar(tmp_path: Path) -> None:
         "inflation": "Inflation in the US and the euro area peaked no higher than "
         "2.1% in 2026",
         "yields": "The US 30-year yield rose 50.00 points in 2026",
-        "dollar": "The dollar gained 100.0% against 26 currencies in 2026",
+        "dollar": "The dollar gained 100.0% against 26 currencies in 2026, "
+        "still below its level a year before",
     }
     for name in ("inflation", "yields"):
         chart = json.loads((tmp_path / f"{name}.json").read_text("utf-8"))
