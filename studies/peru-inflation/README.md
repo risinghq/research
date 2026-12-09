@@ -1,144 +1,105 @@
 ---
-summary: Prices in Lima rose 6.3% in the year to November, up from 1.5% at the end of 2025, as fuel and then food grew dearer. The central bank has raised its interest rate for the first time since 2023.
+summary: Peru's inflation reached 6.3% in November, its highest since 2023. Oil set it off through fuels and fares, then food prices jumped, and the rise has spread past food and energy to the whole index.
 topic: peru-economy
 status: live
 published: 2026-12-07
 data: 2026-11-01
 ---
 
-# Oil, then food, pushed Lima's inflation to its highest since 2023
+# Peru's inflation has spread beyond fuel and food
 
-In November 2026, fuel in Lima cost 28.0% more than a year before, and food
-and drink 7.4% more. Altogether, Lima's consumer prices rose 6.27% in the
-year to November. Inflation was last this high in June 2023.
+A bus or taxi ride in Lima cost about 18% more in November than a year
+before, and it has cost that much more every month since April. The fare is
+one line of the city's consumer price index, which as a whole rose 6.3% over
+the year to November, the fastest since 2023.
 
-Peru's central bank, the BCRP, aims to keep inflation between 1% and 3% a
-year. Prices ran over that range from March 2026, first with fuels and fares
-as world oil soared, then with food. Firms now expect inflation above 3% too. On 13 November
-the bank raised its rate for the first time since January 2023.
+The rise began with oil: world crude more than doubled between December and
+April, and fuels, then transport fares, carried it into Lima's prices. Food
+followed in October and November. And the rise has spread past food and
+energy: prices without those two groups, which the bank reads as the
+underlying trend, rose 4.9% over the year, well over the 1-3% range the
+bank aims for.
 
-## Inflation rose in two steps, in March and in October
+## Oil doubled, and fares followed
 
-The BCRP measures inflation with the consumer price index that INEI, the
-statistics agency, compiles for Metropolitan Lima.
+![World oil prices](https://research.rising.sh/peru-inflation/oil.svg)
 
-![Inflation in Peru](https://research.rising.sh/peru-inflation/inflation.svg)
+Brent crude stood at $61 a barrel at the end of 2025, reached $138 in April
+and was $98 on 1 December. Diesel, which moves Lima's transport costs more
+directly, reached $225 a barrel in September.
 
-Inflation stayed under 2.3% until February 2026. It jumped in March and held
-near that level until September. It then rose to 6.27% in November. Its last
-peak was 8.81%, in June 2022. Prices excluding food and energy followed the
-same path to September, then rose more slowly. They have been above the range
-since March.
+![Lima's consumer prices by group](https://research.rising.sh/peru-inflation/price-groups.svg)
 
-## Fuels and fares jumped in March, food in October
+Fuels rose 28% over the year to November and transport fares 18.5%, a level
+they have held since April. The sol is not behind the rise: it traded within
+a few percent of 3.5 soles per dollar all year.
 
-![Prices in Lima by group](https://research.rising.sh/peru-inflation/price-groups.svg)
+## Food prices jumped in October
 
-| Group | Dec 2025 | Mar 2026 | Jun 2026 | Sep 2026 | Nov 2026 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Food and beverages | 2.0 | 4.4 | 3.5 | 4.0 | 7.4 |
-| Fuels | −7.6 | 11.8 | 12.4 | 20.4 | 28.0 |
-| Transport fares | 3.0 | 14.4 | 18.9 | 18.0 | 18.5 |
-| Excluding food and energy | 1.8 | 3.7 | 4.5 | 4.5 | 4.9 |
+Food and drink cost 7.4% more in November than a year before, up from 4% in
+September, the sharpest two-month rise of the year. The cause sits off the
+coast: [the warmest sea on record there has cut Peru's fish catch and farm
+output](https://research.rising.sh/peru-el-nino/).
 
-Change on the same month a year before, percent.
+## The rise has spread past food and energy
 
-Fuels and transport fares jumped in March 2026. Fuels were cheaper than a year
-before until February and 11.8% dearer in March. Fares jumped in the same
-month and have stayed near 18% since April. Food rose most in the last two
-months, to 7.4% in November.
+The central bank aims for inflation between 1% and 3%. Prices less food and
+energy, the bank's measure of the underlying trend, rose 4.9% over the year
+to November, the fastest since 2023.
 
-## World oil prices more than doubled
+![Lima's consumer prices](https://research.rising.sh/peru-inflation/inflation.svg)
 
-Fuels follow world oil. Brent is the benchmark for crude, and New York
-Harbor diesel for one of the fuels refined from it.
+Dearer diesel raises the cost of fares and freight, which feed into many
+other prices. That fits the rise, but the index cannot show how much of it
+fuel explains.
 
-![Brent crude and diesel](https://research.rising.sh/peru-inflation/oil.svg)
+## The bank's answer is small
 
-| | End of 2025 | 2026 peak | 1 December 2026 |
-| --- | ---: | ---: | ---: |
-| Brent crude | 61 | 138 (7 April) | 98 |
-| New York Harbor diesel | 90 | 225 (16 September) | 161 |
+The Central Reserve Bank (BCRP) sets a reference rate for overnight lending
+between banks, which steers the interest rates households and firms face. On
+13 November it raised the rate a quarter of a point, to 4.5%, the first
+rise since January 2023.
 
-US dollars a barrel.
+![The policy rate and expected inflation](https://research.rising.sh/peru-inflation/policy-rate.svg)
 
-Brent more than doubled between January and April, when Lima's fuel prices
-turned from a fall to a rise. Diesel rose further than crude. It peaked in
-September, as Lima's fuel inflation climbed from 10.1% in July to 20.4% in
-September.
+How tight policy is shows in the rate less the inflation firms expect over
+the next twelve months. That real rate is 1.4%, lower than January's 2.2%,
+because expected inflation climbed to just over 3%, barely above the bank's
+range, while the rate only rose a quarter point.
 
-## Firms expect inflation above 3%
-
-A central bank worries most when people start to expect high inflation,
-since firms then set prices and wages to match. The BCRP asks firms each
-month what inflation they expect over the next twelve months.
-
-![Inflation expected by Peru's firms](https://research.rising.sh/peru-inflation/expectations.svg)
-
-The answer rose from 2.02% in January 2026 to 3.01% in July. It has stayed
-between 3.01% and 3.09% since, just over the top of the range.
-
-## The central bank raised its rate for the first time since 2023
-
-The BCRP steers inflation with its policy rate, the rate at which banks lend
-to each other overnight. A higher rate makes credit dearer and slows
-spending.
-
-![The central bank's policy rate](https://research.rising.sh/peru-inflation/policy-rate.svg)
-
-The BCRP cut its rate from 7.75% in 2023 to 4.25% in September 2025 and held
-it there for fourteen months. On 13 November 2026 it raised it to 4.50%.
-
-What matters to a borrower is the rate less the inflation expected, the
-second line. It fell from 2.23% in January 2026 to 1.16% in September as
-expectations rose: holding the rate still had made money cheaper. With the
-rise and October's expectations, it is 1.45%.
-
-## The sol barely moved
-
-A weaker currency makes imports dearer, so it can push inflation up too. In
-2026 the sol stayed in a narrow range.
-
-![The sol against the US dollar](https://research.rising.sh/peru-inflation/sol.svg)
-
-The sol stayed between its low of 3.342 per dollar on 28 January and its
-high of 3.530 on 29 April. It traded at 3.477 on 4 December.
-
-So Peru's inflation rose first with world oil and then with food. The
-central bank's answer so far is one quarter-point rise, which
-leaves its rate, after expected inflation, lower than in January.
+So Lima's inflation began with oil, spread to food, and now runs through the
+whole index. The bank has moved once and gently; whether December's prices
+keep the food jump going will show how much more it has to do.
 
 ## Limits
 
-- **Transport.** BCRP publishes fuels and transport fares as monthly changes;
-  this article compounds twelve of them.
-- **Oil prices.** Brent and New York diesel are world benchmarks in dollars.
-  Lima's pump prices also carry the exchange rate, taxes and Peru's fuel price
-  stabilisation fund, so they need not move with the benchmarks.
-- **Real rate.** The rate less expected inflation uses the latest survey,
-  October's, for the rate set in November.
-- **Lima.** The index covers Metropolitan Lima only. INEI's national index is
-  not a BCRPData series.
+- **Oil.** The chart quotes world prices in dollars; Lima's fuel prices are
+  in soles, so a move in the exchange rate would add or subtract from what
+  the chart shows.
+- **Groups.** Fuels and transport fares are the two INEI divisions closest
+  to oil. BCRP publishes them as monthly changes; the chart compounds each
+  month's change over the last twelve.
+- **Lima.** The index is Lima's, the measure the bank targets; provincial
+  prices may differ.
+- **Left out.** Wholesale prices, wage settlements and import prices, and
+  the bank's full forecast, which its quarterly report holds.
 
 ## Data
 
 - [BCRPData](https://estadisticas.bcrp.gob.pe/estadisticas/series/): Lima's
-  consumer price index, change on a year before (`PN01273PM` all items,
-  `PN01277PM` excluding food and energy, `PN09822PM` food and beverages);
-  monthly changes of fuels (`PN01309PM`) and transport fares (`PN01310PM`);
-  firms' expected inflation over twelve months (`PD12912AM`); the policy rate
-  (`PD12301MD`, daily); and the interbank exchange rate, soles per dollar
-  (`PD04638PD`, daily).
+  consumer prices (`PN01273PM`), prices less food and energy (`PN01277PM`),
+  food and beverages (`PN09822PM`), fuels (`PN01309PM`) and transport fares
+  (`PN01310PM`), monthly percent changes; expected inflation over the next
+  twelve months (`PD12912AM`), monthly; the reference rate (`PD12301MD`) and
+  the interbank exchange rate (`PN01204PB`), daily.
 - [FRED](https://fred.stlouisfed.org/): Brent crude (`DCOILBRENTEU`) and New
-  York Harbor ultra-low-sulfur diesel (`DDFUELNYH`, dollars a gallon, charted
-  at 42 gallons a barrel), daily, from the US Energy Information
-  Administration.
+  York Harbor ultra-low-sulfur diesel (`DDFUELNYH`), daily.
 
 ## Reproduce
 
 [`peru_inflation.py`](peru_inflation.py) fetches the BCRP and FRED series and
-writes the charts and [`numbers.json`](numbers.json). The rerun workflow runs it
-each weekday.
+writes the charts and [`numbers.json`](numbers.json). The rerun workflow
+runs it each weekday.
 
 ```bash
 mise run install

@@ -10,7 +10,6 @@ and the expectations survey about a month after it closes.
 import argparse
 import itertools
 import json
-import math
 import sys
 
 from datetime import date
@@ -144,14 +143,6 @@ def most_since(values: Values) -> str | None:
     return higher[-1] if higher else None
 
 
-def run_start(values: Values, floor: float) -> str | None:
-    """The first period of the latest run above `floor`."""
-    start = None
-    for x, y in values:
-        start = (start or x) if y > floor else None
-    return start
-
-
 def inflation_title(cpi: Values) -> str:
     month, value = cpi[-1]
     previous = most_since(cpi)
@@ -165,21 +156,17 @@ def groups_title(groups: Mapping[str, Values]) -> str:
     return f"Fuels cost {fuels:.0f}% more than a year before"
 
 
-def expectations_title(expected: Values) -> str:
-    month, value = expected[-1]
-    start = run_start(expected, TARGET[1])
-    if start and start != month:
-        return (
-            "Firms have expected inflation above the central bank's 3% ceiling "
-            f"since {figures.month_label(start)}"
-        )
-    return f"Firms expect {value:.1f}% inflation"
-
-
-def rate_title(rate_daily: Sequence[tuple[date, float]]) -> str:
+def rate_title(rate_daily: Sequence[tuple[date, float]], real: Values) -> str:
     changed, before, after = last_change(rate_daily)
     if after < before:
         return f"The central bank cut its rate to {after:.2f}%"
+    now = real[-1][1]
+    january = dict(real).get(f"{real[-1][0][:4]}-01")
+    if january is not None and now < january:
+        return (
+            f"After the rise, the rate less expected inflation is {now:.1f}%, "
+            "lower than in January"
+        )
     previous = last_rise_before(rate_daily, changed)
     if previous is None:
         return f"The central bank raised its rate to {after:.2f}%"
@@ -187,12 +174,6 @@ def rate_title(rate_daily: Sequence[tuple[date, float]]) -> str:
         "The central bank raised its rate for the first time since "
         f"{figures.month_label(previous)}"
     )
-
-
-def sol_title(this_year: Sequence[tuple[date, float]], year: int) -> str:
-    low, high = min(y for _, y in this_year), max(y for _, y in this_year)
-    spread = math.ceil((high / low - 1) * 100)
-    return f"The sol stayed within {spread}% of its low against the dollar in {year}"
 
 
 def before_year(values: Values, year: int) -> float:
@@ -256,9 +237,12 @@ def run(
     )
     latest = cpi[-1][0]
     rate = [(x, y) for x, y in month_end(rate_daily) if x <= latest]
+    survey = dict(expected)
+    expected_through = [(x, survey.get(x, expected[-1][1])) for x, _ in rate]
     rates = shared(
         {
             "Policy rate": rate,
+            "Expected inflation": expected_through,
             "Policy rate less expected inflation": real_rate(rate, expected),
         }
     )
@@ -291,42 +275,19 @@ def run(
             {k: since(v, "2016-01") for k, v in groups.items()},
             view="2024-01",
         ),
-        "expectations": line_chart(
-            figures.Style(
-                expectations_title(expected),
-                "Inflation firms expect over the next twelve months, percent, "
-                "the central bank's monthly survey",
-                BCRP,
-                "%",
-                2,
-            ),
-            {"Expected inflation": since(expected, "2015-01")},
-            view="2022-01",
-            zones=target,
-        ),
         "policy-rate": line_chart(
             figures.Style(
-                rate_title(rate_daily),
-                "Reference rate at the end of each month and the same rate less "
-                "the inflation firms expect over the next twelve months, percent",
+                rate_title(rate_daily, rates["Policy rate less expected inflation"]),
+                "Reference rate at the end of each month, the inflation firms "
+                "expect over the next twelve months (the survey runs a month "
+                "behind) and the rate less that expectation, percent",
                 BCRP,
                 "%",
                 2,
             ),
             {k: since(v, "2015-01") for k, v in rates.items()},
             view="2021-12",
-        ),
-        "sol": line_chart(
-            figures.Style(
-                sol_title(this_year, year),
-                "Interbank exchange rate, soles per dollar, daily",
-                BCRP,
-                "",
-                3,
-            ),
-            {"Soles per dollar": sol_daily},
-            axis="day",
-            view=f"{year}-01-01",
+            zones=target,
         ),
         "oil": line_chart(
             figures.Style(

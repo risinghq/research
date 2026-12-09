@@ -100,18 +100,22 @@ def test_a_run_charts_prices_expectations_the_rate_the_sol_and_oil(
     assert numbers["sol_low_this_year"] == ("2026-01-05", 3.35)
     assert numbers["sol_high_this_year"] == ("2026-01-06", 3.45)
     assert "data: 2026-01-01" in (tmp_path / "README.md").read_text("utf-8")
-    names = ["inflation", "price-groups", "expectations", "policy-rate", "sol", "oil"]
+    names = ["inflation", "price-groups", "policy-rate", "oil"]
     titles = {name: chart(tmp_path, name)["title"] for name in names}
     assert titles == {
         "inflation": "Lima's inflation is the highest since December 2025",
         "price-groups": "Fuels cost 13% more than a year before",
-        "expectations": "Firms expect 1.0% inflation",
         "policy-rate": "The central bank raised its rate for the first time "
         "since December 2025",
-        "sol": "The sol stayed within 3% of its low against the dollar in 2026",
         "oil": "Oil rose 50% between the end of 2025 and its peak on 5 January",
     }
-    for name in ("inflation", "expectations"):
+    labels = [s["label"] for s in chart(tmp_path, "policy-rate")["series"]]
+    assert labels == [
+        "Policy rate",
+        "Expected inflation",
+        "Policy rate less expected inflation",
+    ]
+    for name in ("inflation", "policy-rate"):
         assert chart(tmp_path, name)["zones"] == [
             {"from": 1.0, "to": 3.0, "label": "Central bank target"}
         ]
