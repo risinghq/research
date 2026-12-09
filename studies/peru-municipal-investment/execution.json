@@ -1,6 +1,6 @@
 {
  "kind": "columns",
- "title": "Local governments have spent more of their budget by November than in any year since at least 2012",
+ "title": "Local governments' November spending matches 2025's, the highest since at least 2012",
  "subtitle": "Spending accrued on projects through Nov and in the whole year, as a share of the year's budget after changes (PIM)",
  "source": "MEF, Datos Abiertos and Consulta Amigable",
  "unit": "%",
@@ -70,7 +70,7 @@
     },
     {
      "x": "2026",
-     "y": 59.5
+     "y": 59.4
     }
    ]
   },

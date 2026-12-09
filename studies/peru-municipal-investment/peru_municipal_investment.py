@@ -45,6 +45,11 @@ PLACE = (
     "DISTRITO_EJECUTORA",
 )
 MUNICIPALITY = "MUNICIPALIDAD "
+# The funding rubros a municipality's projects draw on, in plain words.
+RUBROS = {
+    "RECURSOS ORDINARIOS": "Treasury",
+    "CANON Y SOBRECANON, REGALIAS, RENTA DE ADUANAS Y PARTICIPACIONES": "Canon and royalties",
+}
 # Words a Spanish place name writes in lower case after its first word.
 PARTICLES = {"DE", "DEL", "Y"}
 HALF = 50.0
@@ -69,13 +74,17 @@ MONTHS = (
     "Dec",
 )
 
-# (year, unit, month) to its PIA, PIM and devengado. MEF books the PIA and
-# PIM at month 0 and spending at months 1 to 12.
-Local = dict[tuple[str, str, int], dict[str, float]]
+# (year, unit, rubro, month) to its PIA, PIM and devengado. MEF books the PIA
+# and PIM at month 0 and spending at months 1 to 12.
+Local = dict[tuple[str, str, str, int], dict[str, float]]
 
 
 def keep(line: str) -> bool:
     return PREFIX in line
+
+
+def rubro(row: Mapping[str, str]) -> str:
+    return RUBROS.get(row["RUBRO_NOMBRE"].strip(), "Other funding")
 
 
 def from_daily(rows: Iterable[dict[str, str]], local: Local) -> dict[str, list[str]]:
@@ -89,7 +98,8 @@ def from_daily(rows: Iterable[dict[str, str]], local: Local) -> dict[str, list[s
         units[unit] = [row[f"{field}_NOMBRE"].strip() for field in PLACE]
         stages = mef.monthly(row)
         sums = local.setdefault(
-            (row["ANO_EJE"], unit, int(row["MES_EJE"])), dict.fromkeys(MONEY, 0.0)
+            (row["ANO_EJE"], unit, rubro(row), int(row["MES_EJE"])),
+            dict.fromkeys(MONEY, 0.0),
         )
         for name in MONEY:
             sums[name] += stages[name.upper()]
@@ -107,10 +117,10 @@ def fetch(client: mef.MefClient, out: Path) -> None:
     (out / "source.json").write_text(json.dumps(source, indent=2) + "\n")
     write_csv(
         out / "local.csv",
-        ["year", "unit", "month", *MONEY],
+        ["year", "unit", "rubro", "month", *MONEY],
         [
-            [y, u, str(m), *(f"{v[n]:.2f}" for n in MONEY)]
-            for (y, u, m), v in sorted(local.items())
+            [y, u, r, str(m), *(f"{v[n]:.2f}" for n in MONEY)]
+            for (y, u, r, m), v in sorted(local.items())
             if any(v.values())
         ],
     )
@@ -181,6 +191,15 @@ def by_unit(local: Iterable[Mapping[str, str]], year: str) -> dict[str, Budget]:
     return dict(units)
 
 
+def by_funding(local: Iterable[Mapping[str, str]], year: str) -> dict[str, Budget]:
+    """The year's project money by funding rubro."""
+    groups: dict[str, Budget] = defaultdict(Budget)
+    for row in local:
+        if row["year"] == year:
+            groups[row["rubro"]].add(row)
+    return dict(groups)
+
+
 def municipalities(
     units: Mapping[str, Budget], names: Mapping[str, Mapping[str, str]]
 ) -> dict[str, Budget]:
@@ -226,24 +245,33 @@ def millions(soles: float) -> float | None:
 
 
 def pace_title(years: Mapping[str, Budget], through: int) -> str:
-    """The open year's share spent at mid-year against its share now."""
-    budget = years[str(DAILY[-1])]
-    return (
-        f"Local governments spent only {budget.share(6):.1f}% of their "
-        f"{DAILY[-1]} investment budget in the first half"
-    )
+    """The open year's share spent so far against the year before's."""
+    open_, closed = str(DAILY[-1]), str(DAILY[-2])
+    now, before = years[open_].share(through), years[closed].share(through)
+    if abs(now - before) < 1:
+        pace = "level with"
+    else:
+        pace = "ahead of" if now > before else "behind"
+    return f"Local governments' {open_} spending runs {pace} {closed}'s"
 
 
 def execution_title(years: Mapping[str, Budget], through: int) -> str:
     last = str(DAILY[-1])
     now = years[last].share(through)
     month = calendar.month_name[through]
-    beaten = [y for y, b in years.items() if y != last and b.share(through) >= now]
-    if not beaten:
+    earlier = {y: b.share(through) for y, b in years.items() if y != last}
+    peer = max(earlier, key=earlier.__getitem__)
+    if now > earlier[peer] + 0.1:
         return (
             f"Local governments have spent more of their budget by {month} "
             f"than in any year since at least {min(years)}"
         )
+    if earlier[peer] - now <= 0.1:
+        return (
+            f"Local governments' {month} spending matches {peer}'s, the "
+            f"highest since at least {min(years)}"
+        )
+    beaten = [y for y, share in earlier.items() if share > now]
     return (
         f"Local governments have spent less of their budget by {month} "
         f"than in {beaten[-1]}"
@@ -475,6 +503,13 @@ def run(tables: Path, out: Path) -> dict[str, object]:
             for y, u in ((closed, before), (last, now))
         },
         "bands": counts,
+        "funding": {
+            y: {
+                r: {"pim": round(b.pim), "share_through": b.share(through)}
+                for r, b in sorted(by_funding(local, y).items())
+            }
+            for y in (closed, last)
+        },
         "named": {
             NAMED[u]: {
                 y: {

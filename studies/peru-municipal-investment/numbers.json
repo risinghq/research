@@ -1,5 +1,5 @@
 {
-  "data_date": "2026-12-07",
+  "data_date": "2026-12-09",
   "through_month": "2026-11",
   "local_governments": {
     "2012": {
@@ -110,17 +110,17 @@
       "pim": 30196433579,
       "spent_through": 17940742913,
       "share_through": 59.4,
-      "spent_year": 22055367409,
+      "spent_year": 22055021621,
       "share_year": 73.0,
       "december_share": 18.7
     },
     "2026": {
-      "pim": 35208249524,
-      "spent_through": 20936940968,
-      "share_through": 59.5,
-      "spent_year": 21565501333,
-      "share_year": 61.3,
-      "december_share": 2.9
+      "pim": 35253886741,
+      "spent_through": 20937097668,
+      "share_through": 59.4,
+      "spent_year": 21716304599,
+      "share_year": 61.6,
+      "december_share": 3.6
     }
   },
   "municipalities": {
@@ -130,7 +130,7 @@
     },
     "2026": {
       "count": 1892,
-      "below_half": 625
+      "below_half": 629
     }
   },
   "bands": {
@@ -149,15 +149,45 @@
     "2026": [
       26,
       46,
-      106,
-      190,
+      107,
+      193,
       257,
-      362,
-      348,
-      274,
-      199,
-      84
+      364,
+      352,
+      266,
+      195,
+      86
     ]
+  },
+  "funding": {
+    "2025": {
+      "Canon and royalties": {
+        "pim": 13505666846,
+        "share_through": 61.8
+      },
+      "Other funding": {
+        "pim": 8370927599,
+        "share_through": 60.9
+      },
+      "Treasury": {
+        "pim": 8319839134,
+        "share_through": 54.0
+      }
+    },
+    "2026": {
+      "Canon and royalties": {
+        "pim": 17202348709,
+        "share_through": 57.1
+      },
+      "Other funding": {
+        "pim": 12058717867,
+        "share_through": 60.6
+      },
+      "Treasury": {
+        "pim": 5992820165,
+        "share_through": 63.6
+      }
+    }
   },
   "named": {
     "San Marcos (Áncash)": {
@@ -179,9 +209,9 @@
         "share_year": 74.3
       },
       "2026": {
-        "pim": 1564385152,
-        "share_through": 66.6,
-        "share_year": 66.8
+        "pim": 1560140133,
+        "share_through": 66.8,
+        "share_year": 66.9
       }
     }
   },
@@ -207,7 +237,7 @@
     {
       "unit": "300545",
       "name": "Huambalpa, Ayacucho",
-      "pim": 6225257,
+      "pim": 6234252,
       "share_through": 2.9
     },
     {
@@ -281,8 +311,8 @@
     {
       "unit": "301250",
       "name": "Lima Metropolitana",
-      "pim": 1564385152,
-      "share_through": 66.6
+      "pim": 1560140133,
+      "share_through": 66.8
     },
     {
       "unit": "300163",
@@ -311,8 +341,8 @@
     {
       "unit": "301884",
       "name": "Megantoni, Cusco",
-      "pim": 305030379,
-      "share_through": 73.8
+      "pim": 305347786,
+      "share_through": 73.7
     },
     {
       "unit": "300232",
@@ -323,7 +353,7 @@
     {
       "unit": "300549",
       "name": "Cajamarca province, Cajamarca",
-      "pim": 259794626,
+      "pim": 259801625,
       "share_through": 57.4
     },
     {
@@ -401,6 +431,6 @@
   ],
   "navigator_against_daily": {
     "navigator": 22055367408,
-    "daily": 22055367409
+    "daily": 22055021621
   }
 }

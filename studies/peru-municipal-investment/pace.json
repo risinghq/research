@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Local governments spent only 24.5% of their 2026 investment budget in the first half",
+ "title": "Local governments' 2026 spending runs level with 2025's",
  "subtitle": "Spending accrued on projects since January as a share of the year's budget after changes (PIM), all local governments",
  "source": "MEF, Datos Abiertos and Consulta Amigable",
  "unit": "%",
@@ -22,7 +22,7 @@
     },
     {
      "x": "Mar",
-     "y": 10.3
+     "y": 10.2
     },
     {
      "x": "Apr",
@@ -34,19 +34,19 @@
     },
     {
      "x": "Jun",
-     "y": 24.5
+     "y": 24.4
     },
     {
      "x": "Jul",
-     "y": 30.7
+     "y": 30.6
     },
     {
      "x": "Aug",
-     "y": 37.6
+     "y": 37.5
     },
     {
      "x": "Sep",
-     "y": 44.3
+     "y": 44.2
     },
     {
      "x": "Oct",
@@ -54,7 +54,7 @@
     },
     {
      "x": "Nov",
-     "y": 59.5
+     "y": 59.4
     },
     {
      "x": "Dec",

@@ -25,6 +25,7 @@ COLUMNS = [
     "PROVINCIA_EJECUTORA_NOMBRE",
     "DISTRITO_EJECUTORA_NOMBRE",
     "TIPO_ACT_PROY",
+    "RUBRO_NOMBRE",
     *(f"MONTO_{stage}" for stage in mef.STAGES),
 ]
 CUTERVO = ("300613", "MUNICIPALIDAD DISTRITAL DE SAN JUAN DE CUTERVO", "CAJAMARCA")
@@ -39,6 +40,7 @@ def line(
     kind: str,
     pim: float = 0,
     spent: float = 0,
+    funding: str = "RECURSOS ORDINARIOS",
 ) -> str:
     code, name, department = unit
     stages = {"PIM": pim, "DEVENGADO": spent}
@@ -53,6 +55,7 @@ def line(
         "",
         "",
         kind,
+        funding,
         *(str(stages.get(stage, 0)) for stage in mef.STAGES),
     ]
     return ",".join(f'"{v}"' for v in values)
@@ -80,8 +83,26 @@ DAILY = {
             line(2026, 3, CUTERVO, "2", spent=30),
             # An activity, not a project: salaries and upkeep.
             line(2026, 3, CUTERVO, "3", pim=500, spent=400),
-            line(2026, 0, HUARI, "2", pim=200),
-            line(2026, 11, HUARI, "2", spent=150),
+            line(
+                2026,
+                0,
+                HUARI,
+                "2",
+                pim=200,
+                funding=(
+                    "CANON Y SOBRECANON, REGALIAS, RENTA DE ADUANAS Y PARTICIPACIONES"
+                ),
+            ),
+            line(
+                2026,
+                11,
+                HUARI,
+                "2",
+                spent=150,
+                funding=(
+                    "CANON Y SOBRECANON, REGALIAS, RENTA DE ADUANAS Y PARTICIPACIONES"
+                ),
+            ),
             line(2026, 0, GROUP, "2", pim=50),
         ]
     ),
@@ -146,11 +167,20 @@ def test_a_fetch_and_run_count_municipalities_by_project_spending(
     assert years["2025"]["december_share"] == 40.0
     assert years["2024"]["share_year"] == 50.0
     assert numbers["navigator_against_daily"] == {"navigator": 100, "daily": 100}
+    assert numbers["funding"] == {
+        "2025": {"Treasury": {"pim": 100, "share_through": 60.0}},
+        "2026": {
+            "Canon and royalties": {"pim": 200, "share_through": 75.0},
+            "Treasury": {"pim": 150, "share_through": 20.0},
+        },
+    }
     titles = {
         name: json.loads((tmp_path / f"{name}.json").read_text("utf-8"))["title"]
-        for name in ("execution", "bands", "largest")
+        for name in ("pace", "execution", "bands", "largest")
     }
     assert titles == {
+        # 51.4 against 60.0: the open year runs behind.
+        "pace": "Local governments' 2026 spending runs behind 2025's",
         "execution": "Local governments have spent less of their budget by "
         "November than in 2025",
         "bands": "1 municipalities have spent less than half their budget, more "
@@ -159,3 +189,21 @@ def test_a_fetch_and_run_count_municipalities_by_project_spending(
         "municipal budgets",
     }
     assert "data: 2026-12-07" in (tmp_path / "README.md").read_text("utf-8")
+
+
+def test_execution_title_names_the_year_the_open_year_matches() -> None:
+    def budget(pim: float, november: float) -> study.Budget:
+        b = study.Budget()
+        b.pim = pim
+        b.spent = [0.0] * 10 + [november, 0.0]
+        return b
+
+    years = {
+        "2024": budget(10, 5),
+        "2025": budget(100, 59.4),
+        "2026": budget(100, 59.39),
+    }
+    assert study.execution_title(years, 11) == (
+        "Local governments' November spending matches 2025's, the highest "
+        "since at least 2024"
+    )
