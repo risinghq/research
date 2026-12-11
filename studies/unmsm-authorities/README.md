@@ -197,8 +197,10 @@ since when" without this table.
 - **Delay.** The bound uses the third-earliest listing among higher numbers
   that year, so that up to two mistyped listings cannot shorten it.
 - **Rules.** Article numbers are those of the Estatuto PDF on gob.pe and of
-  the December 2025 amendment. The page lists earlier amendments from 2021 to
-  2023; we did not check whether they touch the articles cited here.
+  the December 2025 amendment. The same page lists ten other amendments, from
+  2021 to early 2026. We read them all, and none changes an article cited
+  here. The only one that reaches them is a 2023 change to article 51; it
+  rewrites only clause h, on creating and closing faculties.
 - **Missing pieces.** The 2021 resolution that set the rector's term is not
   on gob.pe; the 2026 resolution recites it. The electoral committee's own
   resolutions, which called, suspended and annulled the election, are not on
