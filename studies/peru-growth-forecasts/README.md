@@ -60,9 +60,11 @@ slowdown that did not come.
 
 Then it came, and they kept expecting the boom. In January 2014 the forecast
 was 5.6%; the economy grew 2.4%. From 2013 to 2019 the forecast was too high
-in five years of seven, and by 0.9 points on average.
+in five years of seven, and by 0.9 points on average. In the chart, a bar
+below zero is a year that beat its forecast. The bars sit mostly below zero
+until 2012 and mostly above it after.
 
-![January forecast and actual growth, 2000 to 2025](https://research.rising.sh/peru-growth-forecasts/january.svg)
+![January forecast minus actual growth, 2000 to 2025](https://research.rising.sh/peru-growth-forecasts/january.svg)
 
 A forecast that misses in the same direction for years is leaning on the
 past. The data cannot say what forecasters had in mind. But the pattern fits

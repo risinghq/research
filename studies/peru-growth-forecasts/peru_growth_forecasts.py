@@ -203,33 +203,28 @@ def case_chart(path: Sequence[tuple[str, float]], actual: float) -> dict[str, ob
     )
 
 
-def january_chart(
-    paths: Mapping[int, Mapping[int, float]], growth: Mapping[int, float]
-) -> dict[str, object]:
-    errors = misses(paths, growth)
+def january_chart(errors: Mapping[int, float]) -> dict[str, object]:
     return figures.chart(
-        "line",
+        "columns",
         figures.Style(
             "Forecasts ran low through the boom and high after 2013",
-            "Growth of real GDP, and the financial system's median forecast for "
-            "it in January of the same year, percent",
+            "The financial system's median forecast in January minus the year's "
+            "actual growth, percentage points. Above zero, the forecast was too "
+            f"high. Without {', '.join(map(str, SHOCKS))}.",
             SOURCE,
-            unit="%",
+            unit=" points",
             decimals=1,
         ),
         figures.Axis("year"),
         [
             {
-                "label": "January forecast",
+                "label": "January miss",
                 "points": [
-                    {"x": str(y), "y": round(e + growth[y], 2)}
+                    {"x": str(y), "y": round(e, 2)}
                     for y, e in errors.items()
+                    if y not in SHOCKS
                 ],
-            },
-            {
-                "label": "Actual growth",
-                "points": [{"x": str(y), "y": round(growth[y], 2)} for y in errors],
-            },
+            }
         ],
         span={"from": "2013", "to": "2019", "label": "Slowdown"},
     )
@@ -343,7 +338,7 @@ def run(client: bcrp.BcrpClient, out: Path) -> dict[str, object]:
     path = case_path(survey)
     charts = {
         "case": case_chart(path, growth[CASE]),
-        "january": january_chart(financial, growth),
+        "january": january_chart(errors),
         "horizon": horizon_chart(curve, years),
         "eras": era_chart(paths, growth),
     }
