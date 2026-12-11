@@ -58,8 +58,15 @@ chart draws grey behind the latest estimate; they cover the same periods.
 replication on weekdays after the BLS and NAHB release times and commits what
 changed. master requires signed commits, so the job commits through the GraphQL
 API, which signs the commit, rather than pushing from git. A rerun on unchanged
-data writes identical files and commits nothing. research.rising.sh picks up the
-commit with its next submodule update.
+data writes identical files and commits nothing.
+
+research.rising.sh builds this repository's master. Any push to master runs
+[`publish.yml`](../.github/workflows/publish.yml), which starts the site's
+deploy in risinghq/rising.sh. A commit made with the workflow token starts no
+push workflow, so rerun calls publish itself when it committed. The deploy
+token comes from the `rising-publish` GitHub App: the org variable
+`PUBLISH_CLIENT_ID` and the org secret `PUBLISH_APP_KEY` hold its client id
+and private key.
 
 The BLS client runs without a key on a local machine. The workflow needs the
 repository secret `BLS_API_KEY`, a BLS registration key: BLS counts the keyless
