@@ -1,0 +1,97 @@
+{
+ "kind": "columns",
+ "title": "Peru grew fastest from 2002 to 2013, and slower than Chile and Colombia since 2019",
+ "subtitle": "Average yearly growth of output (GDP) per person, percent, at constant 2015 dollars, by period",
+ "source": "World Bank, World Development Indicators",
+ "unit": "%",
+ "decimals": 1,
+ "x": {
+  "kind": "category"
+ },
+ "series": [
+  {
+   "label": "Peru",
+   "points": [
+    {
+     "x": "1990 to 2002",
+     "y": 1.91
+    },
+    {
+     "x": "2002 to 2013",
+     "y": 5.34
+    },
+    {
+     "x": "2013 to 2019",
+     "y": 1.61
+    },
+    {
+     "x": "2019 to 2025",
+     "y": 0.65
+    }
+   ]
+  },
+  {
+   "label": "Chile",
+   "points": [
+    {
+     "x": "1990 to 2002",
+     "y": 4.34
+    },
+    {
+     "x": "2002 to 2013",
+     "y": 3.73
+    },
+    {
+     "x": "2013 to 2019",
+     "y": 0.56
+    },
+    {
+     "x": "2019 to 2025",
+     "y": 1.5
+    }
+   ]
+  },
+  {
+   "label": "Colombia",
+   "points": [
+    {
+     "x": "1990 to 2002",
+     "y": 0.74
+    },
+    {
+     "x": "2002 to 2013",
+     "y": 3.48
+    },
+    {
+     "x": "2013 to 2019",
+     "y": 1.44
+    },
+    {
+     "x": "2019 to 2025",
+     "y": 1.34
+    }
+   ]
+  },
+  {
+   "label": "Mexico",
+   "points": [
+    {
+     "x": "1990 to 2002",
+     "y": 1.17
+    },
+    {
+     "x": "2002 to 2013",
+     "y": 0.48
+    },
+    {
+     "x": "2013 to 2019",
+     "y": 0.71
+    },
+    {
+     "x": "2019 to 2025",
+     "y": 0.16
+    }
+   ]
+  }
+ ]
+}

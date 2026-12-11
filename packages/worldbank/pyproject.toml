@@ -1,0 +1,10 @@
+[project]
+name = "worldbank"
+version = "0.0.0"
+description = "Reads yearly indicators from the World Bank's World Development Indicators."
+requires-python = ">=3.14"
+dependencies = ["httpx2"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
