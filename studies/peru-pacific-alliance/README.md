@@ -33,8 +33,9 @@ automatic: the poorer country has to invest to put those machines to work.
 
 The chart shows each country's output per person as a share of Chile's.
 Peru's line falls through the 1990s, rises from 2002 to 2019, and dips after.
-Peru passed Colombia in 2012, and since 2020 the two have been about level. Mexico went the
-other way, from half again as rich as Chile in 1990 to about two thirds of it.
+Peru passed Colombia in 2012, and since 2020 the two have been about level.
+Mexico went the other way, from half again as rich as Chile in 1990 to about
+two thirds of it.
 
 ![Output per person as a share of Chile's](https://research.rising.sh/peru-pacific-alliance/catch-up.svg)
 
