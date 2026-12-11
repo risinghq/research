@@ -2,13 +2,14 @@
 # Commits the working tree's changed files to the checked-out branch through
 # the GraphQL API. master requires signed commits, and GitHub signs a commit
 # that createCommitOnBranch makes with the workflow token; a git push from the
-# runner would be unsigned. Exits quietly when nothing changed.
+# runner would be unsigned. Prints the new commit's URL on stdout, and nothing
+# there when nothing changed.
 set -euo pipefail
 
 headline=$1
 mapfile -t changed < <(git status --porcelain --untracked-files=all | cut -c4-)
 if ((${#changed[@]} == 0)); then
-  echo "nothing changed"
+  echo "nothing changed" >&2
   exit 0
 fi
 

@@ -1,0 +1,29 @@
+name: publish
+
+# Starts research.rising.sh's deploy, which builds this repository's master
+# (docs/replications.md, Rerun).
+on:
+  push:
+    branches: [master]
+  workflow_call:
+    secrets:
+      PUBLISH_APP_KEY:
+        required: true
+
+permissions: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - id: token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.PUBLISH_CLIENT_ID }}
+          private-key: ${{ secrets.PUBLISH_APP_KEY }}
+          owner: risinghq
+          repositories: rising.sh
+          permission-actions: write
+      - run: gh workflow run deploy-research.rising.sh.yml --repo risinghq/rising.sh --ref master
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
