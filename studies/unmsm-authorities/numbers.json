@@ -1,0 +1,148 @@
+{
+  "as_of": "2026-12-11",
+  "offices": 40,
+  "people": 32,
+  "cited_norms": 32,
+  "acting_now": [
+    {
+      "person": "Jeri Gloria Ramón Ruffner de Vega",
+      "office": "Rector",
+      "unit": "University"
+    },
+    {
+      "person": "Carlos Francisco Cabrera Carranza",
+      "office": "Vice-rector for undergraduate studies",
+      "unit": "University"
+    },
+    {
+      "person": "Carlos Francisco Cabrera Carranza",
+      "office": "Vice-rector for research and graduate studies",
+      "unit": "University"
+    },
+    {
+      "person": "Enrique Osvaldo Bedoya Sánchez",
+      "office": "Dean",
+      "unit": "Faculty of Administrative Sciences"
+    }
+  ],
+  "coverage": {
+    "2015": {
+      "listed": 3,
+      "issued_at_least": 1721
+    },
+    "2016": {
+      "listed": 5,
+      "issued_at_least": 4686
+    },
+    "2017": {
+      "listed": 3,
+      "issued_at_least": 2
+    },
+    "2018": {
+      "listed": 3,
+      "issued_at_least": 542
+    },
+    "2020": {
+      "listed": 14,
+      "issued_at_least": 17244
+    },
+    "2021": {
+      "listed": 353,
+      "issued_at_least": 14459
+    },
+    "2022": {
+      "listed": 455,
+      "issued_at_least": 15839
+    },
+    "2023": {
+      "listed": 62,
+      "issued_at_least": 13366
+    },
+    "2024": {
+      "listed": 114,
+      "issued_at_least": 14929
+    },
+    "2025": {
+      "listed": 610,
+      "issued_at_least": 14975
+    },
+    "2026": {
+      "listed": 1239,
+      "issued_at_least": 14771
+    }
+  },
+  "lag": {
+    "2002": {
+      "median_days_at_least": 0,
+      "late_share_at_least_pct": 0.0
+    },
+    "2004": {
+      "median_days_at_least": 0,
+      "late_share_at_least_pct": 0.0
+    },
+    "2005": {
+      "median_days_at_least": 0,
+      "late_share_at_least_pct": 0.0
+    },
+    "2006": {
+      "median_days_at_least": 0,
+      "late_share_at_least_pct": 0.0
+    },
+    "2011": {
+      "median_days_at_least": 0,
+      "late_share_at_least_pct": 0.0
+    },
+    "2013": {
+      "median_days_at_least": 0,
+      "late_share_at_least_pct": 0.0
+    },
+    "2015": {
+      "median_days_at_least": 0,
+      "late_share_at_least_pct": 0.0
+    },
+    "2016": {
+      "median_days_at_least": 0,
+      "late_share_at_least_pct": 0.0
+    },
+    "2017": {
+      "median_days_at_least": 0,
+      "late_share_at_least_pct": 0.0
+    },
+    "2018": {
+      "median_days_at_least": 0,
+      "late_share_at_least_pct": 0.0
+    },
+    "2019": {
+      "median_days_at_least": 0.0,
+      "late_share_at_least_pct": 0.0
+    },
+    "2020": {
+      "median_days_at_least": 1855.0,
+      "late_share_at_least_pct": 64.3
+    },
+    "2021": {
+      "median_days_at_least": 0,
+      "late_share_at_least_pct": 43.9
+    },
+    "2022": {
+      "median_days_at_least": 0,
+      "late_share_at_least_pct": 2.0
+    },
+    "2023": {
+      "median_days_at_least": 0.0,
+      "late_share_at_least_pct": 6.5
+    },
+    "2024": {
+      "median_days_at_least": 0.0,
+      "late_share_at_least_pct": 9.6
+    },
+    "2025": {
+      "median_days_at_least": 0.0,
+      "late_share_at_least_pct": 4.8
+    },
+    "2026": {
+      "median_days_at_least": 0,
+      "late_share_at_least_pct": 0.3
+    }
+  }
+}
