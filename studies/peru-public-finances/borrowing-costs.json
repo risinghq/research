@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Peru borrows at 7.2% in soles and 6.4% in dollars",
+ "title": "Peru borrows at 7.1% in soles and 6.3% in dollars",
  "subtitle": "Yield on a sol government bond maturing in ten years, and on a dollar bond (the ten-year US Treasury yield plus J.P. Morgan's EMBIG Peru spread), percent, daily",
  "source": "BCRP, BCRPData; FRED, Federal Reserve Bank of St. Louis",
  "unit": "%",
@@ -10483,6 +10483,14 @@
     {
      "x": "2026-12-02",
      "y": 7.16
+    },
+    {
+     "x": "2026-12-03",
+     "y": 7.15
+    },
+    {
+     "x": "2026-12-04",
+     "y": 7.06
     }
    ]
   },
@@ -20960,6 +20968,14 @@
     {
      "x": "2026-12-02",
      "y": 6.35986
+    },
+    {
+     "x": "2026-12-03",
+     "y": 6.37408
+    },
+    {
+     "x": "2026-12-04",
+     "y": 6.32881
     }
    ]
   }
