@@ -3,7 +3,7 @@ members = ["packages/*"]
 
 [dependency-groups]
 dev = [
-    "httpx2>=2.16.0",
+    "httpx2>=2.18.1",
     "mypy>=2.4.1",
     "pandas-stubs>=3.0.5.260914",
     "pytest>=9.2.0",

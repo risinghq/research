@@ -2,8 +2,8 @@
 uv_venv_auto = true
 
 [tools]
-python = "3.15.2"
-uv = "0.13.7"
+python = "3.15.3"
+uv = "0.13.14"
 
 [tasks.install]
 description = "Install every workspace package and its dependencies from the lockfile"
