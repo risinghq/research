@@ -3,7 +3,10 @@ name = "gobpe"
 version = "0.0.0"
 description = "Reads a public body's legal norms from gob.pe: the register and each norm's PDF."
 requires-python = ">=3.14"
-dependencies = ["httpx2"]
+dependencies = [
+    "httpx2",
+    "pypdf>=7.3.1",
+]
 
 [build-system]
 requires = ["hatchling"]

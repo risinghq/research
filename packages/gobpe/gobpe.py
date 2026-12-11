@@ -19,6 +19,8 @@ from dataclasses import asdict, dataclass
 from html.parser import HTMLParser
 from typing import TYPE_CHECKING
 
+from pypdf import PdfReader
+
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -162,3 +164,12 @@ def fetch_pdf(http: httpx2.Client, norm: Norm, folder: Path) -> Path | None:
         folder.mkdir(parents=True, exist_ok=True)
         target.write_bytes(answer.content)
     return target
+
+
+def pdf_text(path: Path) -> str:
+    """The text of a norm's PDF, each run of whitespace one space.
+
+    The PDFs are born digital, so the text layer holds the words; a line
+    break can fall inside a name."""
+    pages = (page.extract_text() or "" for page in PdfReader(path).pages)
+    return " ".join(" ".join(pages).split())

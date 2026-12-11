@@ -89,6 +89,7 @@ mypy_path = [
     "studies/peru-universities-budget",
     "studies/peru-universities-journals",
     "studies/peru-universities-rankings",
+    "studies/unmsm-authorities",
     "studies/us-beef-prices",
     "studies/us-cpi",
     "studies/us-homebuilder-sentiment",
