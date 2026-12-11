@@ -5,12 +5,16 @@ Each period is named `DD.Mon.YY` with a Spanish month abbreviation (`Set` is
 September), and a day without a value reads `n.d.`.
 """
 
+import io
 import math
+import re
 
+from dataclasses import dataclass
 from datetime import date
 from typing import TYPE_CHECKING, Any
 
 import httpx2
+import openpyxl
 
 
 if TYPE_CHECKING:
@@ -42,6 +46,39 @@ _MONTHS = {
     "Nov": 11,
     "Dic": 12,
 }
+
+
+# The survey workbook names months in full and spells September `setiembre`.
+_SURVEY_MONTHS = {
+    "enero": 1,
+    "febrero": 2,
+    "marzo": 3,
+    "abril": 4,
+    "mayo": 5,
+    "junio": 6,
+    "julio": 7,
+    "agosto": 8,
+    "setiembre": 9,
+    "octubre": 10,
+    "noviembre": 11,
+    "diciembre": 12,
+    # A typo the workbook carries for December 2015 (2026-12-11).
+    "dicembre": 12,
+}
+_SURVEY_DAY = re.compile(r"\d+ de (\w+)(?: del?)?\s*(\d{4})?")
+_TARGET = re.compile(r"Expectativas anuales del? (\d{4})")
+
+
+@dataclass(frozen=True)
+class GrowthExpectation:
+    """The median growth forecast for `target` that each group gave in the
+    survey of `month` (`YYYY-MM`), in percent, or None where BCRP has none."""
+
+    month: str
+    target: int
+    analysts: float | None
+    financial: float | None
+    firms: float | None
 
 
 def period_day(name: str) -> date:
@@ -93,6 +130,65 @@ def parse_series(body: Mapping[str, Any]) -> list[tuple[date, float]]:
         for p in body["periods"]
         if (y := number(p["values"][0])) is not None
     ]
+
+
+def _percent(cell: object) -> float | None:
+    if isinstance(cell, int | float) and math.isfinite(cell):
+        return round(100 * cell, 4)
+    return None
+
+
+def _survey_month(label: str, previous: tuple[int, int] | None) -> tuple[int, int]:
+    """The (year, month) of a survey row, given the row above. Two slips in
+    the workbook (2026-12-11): `30 de setiembre` in the 2021 block has no
+    year, so it takes the year above; and the 2012 block ends on `31 de enero
+    del 2012` right after December 2012, for January 2013. Rows are not
+    strictly in order (March 2011 comes before February 2011), so only a
+    date more than six months behind the row above is read as a year slip."""
+    day = _SURVEY_DAY.match(label.lower())
+    if day is None or day[1] not in _SURVEY_MONTHS:
+        message = f"not a survey day: {label!r}"
+        raise ValueError(message)
+    month = _SURVEY_MONTHS[day[1]]
+    if day[2]:
+        year = int(day[2])
+    elif previous is not None:
+        year = previous[0]
+    else:
+        message = f"a survey day without a year opens its block: {label!r}"
+        raise ValueError(message)
+    if previous is not None and (previous[0] - year) * 12 + previous[1] - month > 6:
+        year += 1
+    return year, month
+
+
+def gdp_expectations(content: bytes) -> list[GrowthExpectation]:
+    """The growth forecasts of BCRP's macroeconomic expectations survey, from
+    its workbook `expectativas-pbi.xlsx`. The `PBI` sheet has a block per
+    target year, headed `Expectativas anuales de YYYY` or `del YYYY`, then a
+    row per survey with its closing day as Spanish text and the medians of
+    analysts, the financial system and non-financial firms as fractions.
+    Early on BCRP ran some surveys twice a month; the later one of a month
+    stands for it."""
+    book = openpyxl.load_workbook(io.BytesIO(content), read_only=True, data_only=True)
+    found: dict[tuple[int, int, int], GrowthExpectation] = {}
+    target: int | None = None
+    previous: tuple[int, int] | None = None
+    for row in book["PBI"].iter_rows(values_only=True):
+        label = str(row[0] or "").strip()
+        if heading := _TARGET.match(label):
+            target, previous = int(heading[1]), None
+            continue
+        values = [_percent(cell) for cell in row[1:4]]
+        if target is None or not _SURVEY_DAY.match(label.lower()):
+            continue
+        previous = _survey_month(label, previous)
+        if any(v is not None for v in values):
+            year, month = previous
+            found[target, year, month] = GrowthExpectation(
+                f"{year}-{month:02}", target, *values
+            )
+    return sorted(found.values(), key=lambda e: (e.target, e.month))
 
 
 class BcrpClient:

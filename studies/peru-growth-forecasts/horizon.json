@@ -1,0 +1,114 @@
+{
+ "kind": "columns",
+ "title": "A forecast barely improves until the year's own data arrive",
+ "subtitle": "Average miss of the financial system's median forecast, in percentage points, by months left until the year ends. Target years 2005 to 2025 without 2009, 2020, 2021.",
+ "source": "BCRP, Encuesta de Expectativas Macroeconómicas and BCRPData",
+ "unit": " points",
+ "decimals": 1,
+ "x": {
+  "kind": "category"
+ },
+ "series": [
+  {
+   "label": "Average miss",
+   "points": [
+    {
+     "x": "23",
+     "y": 1.81
+    },
+    {
+     "x": "22",
+     "y": 1.81
+    },
+    {
+     "x": "21",
+     "y": 1.78
+    },
+    {
+     "x": "20",
+     "y": 1.78
+    },
+    {
+     "x": "19",
+     "y": 1.75
+    },
+    {
+     "x": "18",
+     "y": 1.68
+    },
+    {
+     "x": "17",
+     "y": 1.69
+    },
+    {
+     "x": "16",
+     "y": 1.63
+    },
+    {
+     "x": "15",
+     "y": 1.66
+    },
+    {
+     "x": "14",
+     "y": 1.62
+    },
+    {
+     "x": "13",
+     "y": 1.6
+    },
+    {
+     "x": "12",
+     "y": 1.59
+    },
+    {
+     "x": "11",
+     "y": 1.51
+    },
+    {
+     "x": "10",
+     "y": 1.39
+    },
+    {
+     "x": "9",
+     "y": 1.29
+    },
+    {
+     "x": "8",
+     "y": 1.15
+    },
+    {
+     "x": "7",
+     "y": 1.02
+    },
+    {
+     "x": "6",
+     "y": 0.89
+    },
+    {
+     "x": "5",
+     "y": 0.73
+    },
+    {
+     "x": "4",
+     "y": 0.64
+    },
+    {
+     "x": "3",
+     "y": 0.48
+    },
+    {
+     "x": "2",
+     "y": 0.4
+    },
+    {
+     "x": "1",
+     "y": 0.35
+    },
+    {
+     "x": "0",
+     "y": 0.28
+    }
+   ]
+  }
+ ]
+}
