@@ -66,5 +66,6 @@ def test_a_run_splits_growth_into_what_each_part_added(tmp_path: Path) -> None:
     assert result["quarters_spending_above_output"] == 3
     bars = json.loads((tmp_path / "contributions.json").read_text("utf-8"))
     assert bars["title"] == "Imports met 50% of the rise in spending"
+    assert "January to September 2026 against" in bars["subtitle"]
     assert bars["series"][0]["points"][0] == {"x": "Private investment", "y": 4.0}
     assert "data: 2026-09-30" in (tmp_path / "README.md").read_text("utf-8")

@@ -8,6 +8,7 @@ for the year and the next are quoted from their sources.
 """
 
 import argparse
+import calendar
 import json
 import sys
 
@@ -185,10 +186,10 @@ def forecasts_chart() -> dict[str, object]:
 
 
 def quarters_label(quarters: Sequence[str]) -> str:
+    """The months the quarters span, as "January to September 2026"."""
     first, last = quarters[0], quarters[-1]
-    if first == last:
-        return figures.quarter_label(first)
-    return f"{figures.quarter_label(first)} to {figures.quarter_label(last)}"
+    start = calendar.month_name[int(first[-1]) * 3 - 2]
+    return f"{start} to {figures.quarter_label(last)}"
 
 
 def date_readme(out: Path, quarter: str) -> None:
