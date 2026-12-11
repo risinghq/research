@@ -84,6 +84,15 @@ and lighter net debts than in 2019. Whether the fall has eaten into those
 earnings will show in the accounts for the last quarter of 2026, which the
 central bank publishes in February.
 
+How far a windfall reaches the rest of the economy depends on more than its
+size. A study for Peru's Fiscal Council found that good news from abroad lifts
+output more, and for longer, when firms are confident, and much less when
+they are not
+([Sánchez and Vassallo, 2026](https://cf.gob.pe/wp-content/uploads/2026/06/WP_Efectos_Asimetricos_Choques_Externos-VF.pdf)).
+Firms' confidence peaked in July and has
+[slipped since](../peru-private-investment/README.md), so the windfall that
+remains may do less than the one before it.
+
 ## Limits
 
 - **Lags.** Copper is daily. The price indexes and reserves are monthly and

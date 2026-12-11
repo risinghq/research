@@ -55,6 +55,14 @@ than to worsen. Both its indices peaked in July 2026, at their highest since
 November 2017, and have slipped since: the three-month index read 49.5 in
 October.
 
+Why watch a mood index? Because in Peru the mood moves investment more than
+anything else measured. Peru's Fiscal Council found that changes in firms'
+expectations explain about 65% of the swings in private investment, against
+20% for factors from abroad. It also found that the same
+change in expectations moves investment 30% to 40% more today than it did two
+decades ago
+([Consejo Fiscal, 2023](https://cf.gob.pe/wp-content/uploads/2023/03/Expectativas_e_inversion_privada_Marzo-2023-VF.pdf)).
+
 ![What Peru's firms expect of the economy](https://research.rising.sh/peru-private-investment/confidence.svg)
 
 The same survey asks firms whether they plan to invest more, the same or
