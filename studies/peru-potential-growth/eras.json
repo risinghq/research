@@ -1,0 +1,71 @@
+{
+ "kind": "columns",
+ "title": "Since 2013 output per person has grown a fraction of its boom pace",
+ "subtitle": "Yearly growth from the first year of each period to the last, percent",
+ "source": "BCRPData",
+ "unit": "%",
+ "decimals": 1,
+ "x": {
+  "kind": "category"
+ },
+ "series": [
+  {
+   "label": "Output",
+   "points": [
+    {
+     "x": "1950-1975",
+     "y": 5.43
+    },
+    {
+     "x": "1975-1992",
+     "y": 0.03
+    },
+    {
+     "x": "1992-2002",
+     "y": 4.35
+    },
+    {
+     "x": "2002-2013",
+     "y": 6.19
+    },
+    {
+     "x": "2013-2019",
+     "y": 3.05
+    },
+    {
+     "x": "2019-2025",
+     "y": 1.73
+    }
+   ]
+  },
+  {
+   "label": "Output per person",
+   "points": [
+    {
+     "x": "1950-1975",
+     "y": 2.58
+    },
+    {
+     "x": "1975-1992",
+     "y": -2.28
+    },
+    {
+     "x": "1992-2002",
+     "y": 2.66
+    },
+    {
+     "x": "2002-2013",
+     "y": 5.39
+    },
+    {
+     "x": "2013-2019",
+     "y": 1.5
+    },
+    {
+     "x": "2019-2025",
+     "y": 0.6
+    }
+   ]
+  }
+ ]
+}
