@@ -66,6 +66,22 @@ update.
 
 ![Estimates of Peru's potential growth against the government's plan](https://research.rising.sh/peru-potential-growth/estimates.svg)
 
+## The economy already runs near its limit
+
+How far output sits above or below its potential level is called the output
+gap. A negative gap means idle workers and machines, so the economy can grow
+faster than its potential for a while without pushing up prices. A gap near
+zero means that room is used up. After 2025's 3.4% the IMF judged the gap
+[nearly closed](https://www.imf.org/en/news/articles/2026/03/25/mcs-03262026-peru-staff-concluding-statement-of-the-2026-article-iv-mission).
+NowForecasting puts it at +0.3% of potential at the end of 2026, and gives
+it a 60% chance of lying between -0.7% and +1.2%. That range is too wide to
+tell whether output sits above or below its limit.
+
+Either way, the slack that let Peru grow 3% to 3.5% in 2024 and 2025 is gone.
+From here, growth much above 2.5% to 3% a year would open a positive gap,
+which tends to show up as [inflation](../peru-inflation/README.md) and makes
+the central bank keep interest rates higher.
+
 ## The slowdown began before the pandemic
 
 Why did the pace fall? The Fiscal Council's study found that potential growth
