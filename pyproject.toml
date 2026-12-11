@@ -9,7 +9,7 @@ dev = [
     "pytest>=9.2.0",
     "pytest-xdist>=3.8.0",
     "ruff>=0.17.3",
-    "types-openpyxl>=3.1.5.20261017",
+    "types-openpyxl>=3.1.5.20261204",
     "types-xlrd>=2.0.0.20260518",
 ]
 
