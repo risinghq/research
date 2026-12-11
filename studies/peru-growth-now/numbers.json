@@ -1,0 +1,92 @@
+{
+  "latest_quarter": "2026-Q3",
+  "year_to_date": [
+    "2026-Q1",
+    "2026-Q2",
+    "2026-Q3"
+  ],
+  "gdp_growth_ytd_pct": 3.18,
+  "spending_growth_ytd_pct": 6.24,
+  "part_growth_ytd_pct": {
+    "Private consumption": 3.61,
+    "Public consumption": 4.57,
+    "Private investment": 14.84,
+    "Public investment": 0.68,
+    "Exports": 0.89,
+    "Imports": 11.75
+  },
+  "contributions_ytd_pts": {
+    "Private consumption": 2.42,
+    "Public consumption": 0.64,
+    "Private investment": 3.01,
+    "Public investment": 0.03,
+    "Inventories": 0.37,
+    "Exports": 0.24,
+    "Imports": -3.53
+  },
+  "contributions_sum_pts": 3.18,
+  "imports_share_of_spending_rise_pct": 54.5,
+  "gdp_growth_pct": {
+    "2024-Q4": 4.44,
+    "2025-Q1": 4.04,
+    "2025-Q2": 2.78,
+    "2025-Q3": 3.6,
+    "2025-Q4": 3.35,
+    "2026-Q1": 3.63,
+    "2026-Q2": 2.81,
+    "2026-Q3": 3.13
+  },
+  "spending_growth_pct": {
+    "2024-Q4": 6.02,
+    "2025-Q1": 6.19,
+    "2025-Q2": 5.55,
+    "2025-Q3": 5.82,
+    "2025-Q4": 5.02,
+    "2026-Q1": 6.85,
+    "2026-Q2": 5.82,
+    "2026-Q3": 6.11
+  },
+  "quarters_spending_above_output": 8,
+  "gap_ytd_mean_pts": 3.07,
+  "quarters_since_2000_with_wider_gap": [
+    "2006-Q1",
+    "2006-Q3",
+    "2006-Q4",
+    "2007-Q1",
+    "2007-Q2",
+    "2007-Q3",
+    "2007-Q4",
+    "2008-Q2",
+    "2008-Q3",
+    "2008-Q4",
+    "2010-Q1",
+    "2010-Q2",
+    "2010-Q3",
+    "2010-Q4",
+    "2012-Q3",
+    "2013-Q1",
+    "2020-Q2"
+  ],
+  "forecasts_pct": {
+    "Central bank, September": {
+      "2026": 3.2,
+      "2027": 3.0
+    },
+    "IMF, October": {
+      "2026": 3.0,
+      "2027": 2.9
+    },
+    "Finance ministry, November": {
+      "2026": 3.1,
+      "2027": 3.4
+    },
+    "Analysts' survey, November": {
+      "2026": 3.0,
+      "2027": 3.0
+    },
+    "NowForecasting, December": {
+      "2026": 3.2,
+      "2027": 2.3
+    }
+  }
+}

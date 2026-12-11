@@ -1,0 +1,63 @@
+{
+ "kind": "bars",
+ "title": "Forecasters agree on 2026 and split on 2027",
+ "subtitle": "Forecasts of Peru's growth in 2026 and 2027, percent, by source and month of publication in 2026",
+ "source": "BCRP, IMF, MEF, NowForecasting",
+ "unit": "%",
+ "decimals": 1,
+ "x": {
+  "kind": "category"
+ },
+ "series": [
+  {
+   "label": "2027",
+   "points": [
+    {
+     "x": "Central bank, September",
+     "y": 3.0
+    },
+    {
+     "x": "IMF, October",
+     "y": 2.9
+    },
+    {
+     "x": "Finance ministry, November",
+     "y": 3.4
+    },
+    {
+     "x": "Analysts' survey, November",
+     "y": 3.0
+    },
+    {
+     "x": "NowForecasting, December",
+     "y": 2.3
+    }
+   ]
+  }
+ ],
+ "compare": {
+  "label": "2026",
+  "points": [
+   {
+    "x": "Central bank, September",
+    "y": 3.2
+   },
+   {
+    "x": "IMF, October",
+    "y": 3.0
+   },
+   {
+    "x": "Finance ministry, November",
+    "y": 3.1
+   },
+   {
+    "x": "Analysts' survey, November",
+    "y": 3.0
+   },
+   {
+    "x": "NowForecasting, December",
+    "y": 3.2
+   }
+  ]
+ }
+}
