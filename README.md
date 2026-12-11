@@ -36,6 +36,7 @@ OpenAlex and NOAA:
 - [Peru's inflation has spread beyond fuel and food](studies/peru-inflation/README.md)
 - [Peru's export windfall peaked before copper fell](studies/peru-external/README.md)
 - [Forecasts of Peru's growth miss by 1.5 points in a normal year](studies/peru-growth-forecasts/README.md)
+- [Peru's economy now grows less than half as fast as in the boom](studies/peru-potential-growth/README.md)
 - [Peru's deficit is the smallest since 2015](studies/peru-public-finances/README.md)
 
 [docs/mef.md](docs/mef.md) and [docs/sbs.md](docs/sbs.md) describe the MEF and

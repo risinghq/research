@@ -1,0 +1,40 @@
+{
+ "kind": "bars",
+ "title": "Every estimate of Peru's speed limit sits below the government's plan",
+ "subtitle": "Estimates of potential growth, percent a year, with the yearly pace of the last decade",
+ "source": "BCRPData, IMF, Consejo Fiscal, NowForecasting and MEF",
+ "unit": "%",
+ "decimals": 1,
+ "x": {
+  "kind": "category"
+ },
+ "series": [
+  {
+   "label": "Growth a year",
+   "points": [
+    {
+     "x": "Last ten years, to 2025",
+     "y": 2.3
+    },
+    {
+     "x": "IMF, 2025",
+     "y": 2.5
+    },
+    {
+     "x": "Fiscal Council, 2023",
+     "y": 2.6
+    },
+    {
+     "x": "NowForecasting, 2026",
+     "y": 2.8
+    }
+   ]
+  }
+ ],
+ "references": [
+  {
+   "y": 4.0,
+   "label": "Government plan for 2028 to 2030"
+  }
+ ]
+}
