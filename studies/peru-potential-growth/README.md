@@ -82,7 +82,10 @@ In August 2026 the finance ministry's medium-term plan projected growth of
 4.0% a year from 2028 to 2030. The Fiscal Council called that
 [notably demanding](https://gestion.pe/economia/consejo-fiscal-considera-notablemente-exigentes-las-nuevas-proyecciones-del-mef-sobre-la-economia-de-peru-para-este-y-los-siguientes-anos-noticia/),
 above the 3.2% the ministry itself had projected months earlier and above
-current estimates of potential growth.
+current estimates of potential growth. In November the ministry cut its
+forecast for 2026 from 3.4% to 3.1% because of El Niño, yet
+[kept 4% a year](https://larepublica.pe/economia/2026/11/24/mef-recorta-proyeccion-del-pbi-a-31-para-2026-pesca-caera-405-por-impacto-de-el-nino-hnews-1967112)
+for 2028 to 2031.
 
 The gap matters for the budget. Tax revenue grows with the economy, so a plan
 built on 4% growth expects more revenue than 2.5% growth would bring, and the

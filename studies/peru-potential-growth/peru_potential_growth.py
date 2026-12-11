@@ -146,7 +146,7 @@ def estimates_chart(decade: float, last: int) -> dict[str, object]:
                 "points": [{"x": name, "y": round(v, 2)} for name, v in bars.items()],
             }
         ],
-        references={"Government plan for 2028 to 2030": PLAN},
+        references={"Government plan for 2028 to 2031": PLAN},
     )
 
 
