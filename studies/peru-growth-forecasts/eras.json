@@ -1,0 +1,64 @@
+{
+ "kind": "columns",
+ "title": "Every group of forecasters erred the same way in each era",
+ "subtitle": "Average of the January forecast minus actual growth, percentage points. Above zero, forecasts were too high.",
+ "source": "BCRP, Encuesta de Expectativas Macroeconómicas and BCRPData",
+ "unit": " points",
+ "decimals": 1,
+ "x": {
+  "kind": "category"
+ },
+ "series": [
+  {
+   "label": "Financial system",
+   "points": [
+    {
+     "x": "2004-2012",
+     "y": -1.09
+    },
+    {
+     "x": "2013-2019",
+     "y": 0.88
+    },
+    {
+     "x": "2022-2025",
+     "y": 0.11
+    }
+   ]
+  },
+  {
+   "label": "Economic analysts",
+   "points": [
+    {
+     "x": "2004-2012",
+     "y": -1.01
+    },
+    {
+     "x": "2013-2019",
+     "y": 0.88
+    },
+    {
+     "x": "2022-2025",
+     "y": 0.28
+    }
+   ]
+  },
+  {
+   "label": "Non-financial firms",
+   "points": [
+    {
+     "x": "2004-2012",
+     "y": -0.79
+    },
+    {
+     "x": "2013-2019",
+     "y": 0.94
+    },
+    {
+     "x": "2022-2025",
+     "y": 0.42
+    }
+   ]
+  }
+ ]
+}
