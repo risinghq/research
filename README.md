@@ -38,6 +38,7 @@ OpenAlex and NOAA:
 - [Forecasts of Peru's growth miss by 1.5 points in a normal year](studies/peru-growth-forecasts/README.md)
 - [Peru's economy now grows less than half as fast as in the boom](studies/peru-potential-growth/README.md)
 - [Spending in Peru is growing twice as fast as its output](studies/peru-growth-now/README.md)
+- [Peru has stopped catching up with Chile](studies/peru-pacific-alliance/README.md)
 - [Peru's deficit is the smallest since 2015](studies/peru-public-finances/README.md)
 
 [docs/mef.md](docs/mef.md) and [docs/sbs.md](docs/sbs.md) describe the MEF and
