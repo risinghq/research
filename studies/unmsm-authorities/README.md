@@ -28,23 +28,38 @@ record.
 ## Who governs San Marcos
 
 Peru's [university law, Ley 30220](https://www.leyes.congreso.gob.pe/Documentos/Leyes/30220.pdf),
-gives a public university four layers of government. Think of it as a
-simplified chart:
+sets the frame, and each university's statute fills it in. San Marcos's
+[Estatuto](https://www.gob.pe/institucion/unmsm/informes-publicaciones/7084905-estatuto)
+gives it four layers of government. As a simplified chart:
 
-- The **University Assembly** is the top body. It changes the statute,
-  elects the electoral committee and can declare the rector's office vacant.
-  The current assembly took office on 17 June 2025 for four years
+- The **University Assembly** is the top body (art. 50). It holds the rector,
+  the vice-rectors, the 20 deans, twice as many teachers' representatives as
+  those authorities, and students and graduates. It changes the statute,
+  elects the electoral committee and can declare the rector's office vacant by
+  a two-thirds vote (arts. 51 and 92). The current assembly took office on 17
+  June 2025 for four years
   ([RR 007470-2025](https://www.gob.pe/institucion/unmsm/normas-legales/6872263)).
 - The **University Council** runs the university day to day: budgets,
-  appointments, degrees. The rector chairs it. Four deans sit on it for one
-  year, one for each group of faculties.
+  appointments, degrees (art. 54). The rector chairs it, with the two
+  vice-rectors, students as a third of its members and one graduate. Five
+  deans sit on it for one year, one for each academic area, chosen by the
+  deans of that area. In October 2026 no dean stood for basic sciences, so
+  that seat is empty until October 2027
+  ([RR 012659-2026](https://www.gob.pe/institucion/unmsm/normas-legales/8720597)).
 - The **rector** and two **vice-rectors**, one for undergraduate studies and
-  one for research and graduate studies, are elected for five years.
-- Each of the 20 faculties has a **faculty council** chaired by a **dean**,
-  elected for four years.
+  one for research and graduate studies, are elected on one list for five
+  years and cannot be re-elected straight away (art. 80).
+- Each of the 20 faculties has a **faculty council**: the **dean**, elected
+  for four years, six teachers, four students and one graduate (arts. 57 and
+  81).
 
-Teachers and students elect the rector and the deans. A separate body, the
-**University Electoral Committee**, runs those elections.
+Teachers and students elect the rector and the deans. Teachers' votes weigh
+two thirds and students' one third. An election counts only if more than 60%
+of teachers and more than 40% of students vote (art. 80). A separate body, the
+**University Electoral Committee**, runs those elections. The assembly elects
+its six teachers and three students for one year from names the national
+electoral office (ONPE) draws by lot, and its rulings cannot be appealed
+(arts. 75 and 76).
 
 Each appointment comes with a rectoral resolution. A resolution that ends one
 term usually recites the one before it, so one document often dates two
@@ -66,6 +81,26 @@ traces what followed, from the resolutions on gob.pe.
 | 10 Nov | The committee's president steps down from 30 October; a new president is elected | [RR 014182-2026](https://www.gob.pe/institucion/unmsm/normas-legales/8844875) |
 
 No resolution on gob.pe calls a new rector election up to 11 December 2026.
+
+## The statute plans for a vacancy, not for a term that runs out
+
+The Estatuto has a succession order for when a rector leaves early. The
+university amended it in December 2025 to match a new law, Ley 32418
+([RR 014213-2025](https://www.gob.pe/institucion/unmsm/normas-legales/7489185)).
+If the rector is absent or the office is declared vacant, the vice-rector for
+undergraduate studies steps in, then the vice-rector for research, then the
+dean longest in the rank of principal professor (art. 67). If all of them are
+barred, the assembly names an interim rector who serves at most 90 days, and an
+election must be called within that time (arts. 67, 93 and 94).
+
+None of this fits 2026. The office was not declared vacant: the term ended.
+Neither text says what happens when a term ends with no one elected. So the
+assembly used a catch-all in Ley 32418: where the law and the statute are
+silent, the assembly takes the measures needed to keep the university running.
+RR 009470-2026 cites that rule and keeps the rector on until a new one is
+proclaimed, with no end date. The 90-day limit binds only an interim rector
+named after a vacancy, so it does not apply here. Nor does any other rule we
+found set a deadline for the new election.
 
 ## Who holds office now
 
@@ -161,6 +196,9 @@ since when" without this table.
   chart starts in 2022.
 - **Delay.** The bound uses the third-earliest listing among higher numbers
   that year, so that up to two mistyped listings cannot shorten it.
+- **Rules.** Article numbers are those of the Estatuto PDF on gob.pe and of
+  the December 2025 amendment. The page lists earlier amendments from 2021 to
+  2023; we did not check whether they touch the articles cited here.
 - **Missing pieces.** The 2021 resolution that set the rector's term is not
   on gob.pe; the 2026 resolution recites it. The electoral committee's own
   resolutions, which called, suspended and annulled the election, are not on
