@@ -5,12 +5,12 @@ members = ["packages/*"]
 dev = [
     "httpx2>=2.18.1",
     "mypy>=2.4.1",
-    "pandas-stubs>=3.0.5.260914",
+    "pandas-stubs>=3.1.2.261202",
     "pytest>=9.2.0",
-    "pytest-xdist>=3.8.0",
-    "ruff>=0.17.3",
-    "types-openpyxl>=3.1.5.20261017",
-    "types-xlrd>=2.0.0.20260518",
+    "pytest-xdist>=3.9.0",
+    "ruff>=0.17.7",
+    "types-openpyxl>=3.1.5.20261204",
+    "types-xlrd>=2.0.0.20261206",
 ]
 
 [tool.ruff]
