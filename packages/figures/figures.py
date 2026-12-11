@@ -101,7 +101,7 @@ def x_value(value: object, kind: XKind) -> str | float:
         return str(value)
     if kind == "quarter" and isinstance(value, str) and _QUARTER.fullmatch(value):
         return value
-    stamp = value.start_time if isinstance(value, pd.Period) else pd.Timestamp(value)  # type: ignore[arg-type]
+    stamp = value.start_time if isinstance(value, pd.Period) else pd.Timestamp(value)  # type: ignore[call-overload]
     if kind == "year":
         return str(stamp.year)
     if kind == "quarter":
