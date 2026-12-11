@@ -1,0 +1,46 @@
+{
+ "kind": "bars",
+ "title": "Imports met 55% of the rise in spending",
+ "subtitle": "What each part of spending added to output growth, March 2026 to September 2026 against the same quarters a year before, percentage points",
+ "source": "BCRP, BCRPData",
+ "unit": " pts",
+ "decimals": 1,
+ "x": {
+  "kind": "category"
+ },
+ "series": [
+  {
+   "label": "Points of growth",
+   "points": [
+    {
+     "x": "Private investment",
+     "y": 3.01408
+    },
+    {
+     "x": "Private consumption",
+     "y": 2.41929
+    },
+    {
+     "x": "Public consumption",
+     "y": 0.640884
+    },
+    {
+     "x": "Inventories",
+     "y": 0.366352
+    },
+    {
+     "x": "Exports",
+     "y": 0.235804
+    },
+    {
+     "x": "Public investment",
+     "y": 0.033111
+    },
+    {
+     "x": "Imports",
+     "y": -3.52951
+    }
+   ]
+  }
+ ]
+}
