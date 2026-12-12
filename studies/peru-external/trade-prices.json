@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Import prices have risen 15% since February 2026, against 4% for export prices",
+ "title": "Import prices have risen 17% since February 2026, against 2% for export prices",
  "subtitle": "Indexes of the prices Peru gets for its exports and pays for its imports, 2007 = 100, monthly",
  "source": "BCRP, BCRPData",
  "unit": "",
@@ -1007,6 +1007,10 @@
     {
      "x": "2026-09",
      "y": 265.601
+    },
+    {
+     "x": "2026-10",
+     "y": 259.386
     }
    ]
   },
@@ -2008,6 +2012,10 @@
     {
      "x": "2026-09",
      "y": 143.241
+    },
+    {
+     "x": "2026-10",
+     "y": 145.075
     }
    ]
   }

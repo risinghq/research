@@ -4,7 +4,7 @@ topic: peru-economy
 by: David
 status: live
 published: 2026-12-07
-data: 2026-09-01
+data: 2026-10-01
 ---
 
 # Peru is adding formal jobs, but their pay buys less
