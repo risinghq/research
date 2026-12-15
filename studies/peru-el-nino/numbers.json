@@ -1,8 +1,8 @@
 {
-  "latest_week": "2026-12-02",
+  "latest_week": "2026-12-09",
   "latest_anomaly_c": {
     "Niño 1+2, off Peru's coast": 6.4,
-    "Niño 3.4, central Pacific": 3.5
+    "Niño 3.4, central Pacific": 3.6
   },
   "record_before_2026": {
     "Niño 1+2, off Peru's coast": [
@@ -14,7 +14,7 @@
       3.0
     ]
   },
-  "coast_weeks_of_2026_above_1983_peak": 13,
+  "coast_weeks_of_2026_above_1983_peak": 14,
   "episode_peaks_c": {
     "Niño 1+2, off Peru's coast": {
       "1982-83": [
@@ -64,8 +64,8 @@
         2.1
       ],
       "2026": [
-        "2026-12-02",
-        3.5
+        "2026-12-09",
+        3.6
       ]
     }
   },

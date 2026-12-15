@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "The dollar gained 4.0% against 26 currencies in 2026, above its level a year before",
+ "title": "The dollar gained 4.5% against 26 currencies in 2026, above its level a year before",
  "subtitle": "Federal Reserve nominal broad dollar index, January 2006 = 100, daily",
  "source": "FRED, Federal Reserve Bank of St. Louis; Federal Reserve Board",
  "unit": "",
@@ -2943,6 +2943,26 @@
     {
      "x": "2026-12-04",
      "y": 124.589
+    },
+    {
+     "x": "2026-12-07",
+     "y": 124.583
+    },
+    {
+     "x": "2026-12-08",
+     "y": 124.737
+    },
+    {
+     "x": "2026-12-09",
+     "y": 124.558
+    },
+    {
+     "x": "2026-12-10",
+     "y": 125.203
+    },
+    {
+     "x": "2026-12-11",
+     "y": 125.16
     }
    ]
   }

@@ -4,7 +4,7 @@ topic: peru-economy
 by: David
 status: live
 published: 2026-12-07
-data: 2026-12-02
+data: 2026-12-09
 ---
 
 # The sea off Peru is at a record, and the fishing season failed before it peaked
