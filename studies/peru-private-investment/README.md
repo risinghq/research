@@ -4,7 +4,7 @@ topic: peru-economy
 by: David
 status: live
 published: 2026-11-21
-data: 2026-10-31
+data: 2026-11-30
 ---
 
 # Peru's private investment is growing faster than the economy

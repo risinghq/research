@@ -4,7 +4,7 @@ topic: us-economy
 by: David
 status: live
 published: 2026-11-20
-data: 2026-10-31
+data: 2026-11-30
 replicates: https://www.axios.com/2026/11/13/freight-inflation-supply-chain-iran
 original: High transportation costs drive wholesale prices
 author: Courtenay Brown

@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Producer prices rose 6.5% in the year to October 2026, the most since November 2022",
+ "title": "Producer prices rose 5.7% in the year to November 2026",
  "subtitle": "Percent change from a year before in the prices US producers get for goods, services and construction sold to final buyers. Monthly, seasonally adjusted. The last four months are early estimates.",
  "source": "BLS, Producer Price Index, series WPSFD4.",
  "unit": "%",
@@ -954,22 +954,27 @@
     },
     {
      "x": "2026-07",
-     "y": 4.83766,
-     "preliminary": true
+     "y": 4.89181,
+     "preliminary": false
     },
     {
      "x": "2026-08",
-     "y": 5.46117,
+     "y": 5.50671,
      "preliminary": true
     },
     {
      "x": "2026-09",
-     "y": 6.29239,
+     "y": 6.35429,
      "preliminary": true
     },
     {
      "x": "2026-10",
-     "y": 6.52424,
+     "y": 6.30953,
+     "preliminary": true
+    },
+    {
+     "x": "2026-11",
+     "y": 5.7443,
      "preliminary": true
     }
    ]

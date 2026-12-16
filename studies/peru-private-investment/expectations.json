@@ -1,7 +1,7 @@
 {
  "kind": "bars",
  "title": "Firms in every sector plan to invest more next year than next quarter",
- "subtitle": "Firms' investment plans, index of the central bank's monthly business survey, October 2026; above 50, more firms expect to invest more than less",
+ "subtitle": "Firms' investment plans, index of the central bank's monthly business survey, November 2026; above 50, more firms expect to invest more than less",
  "source": "BCRP, BCRPData",
  "unit": "",
  "decimals": 0,
@@ -14,23 +14,23 @@
    "points": [
     {
      "x": "Construction",
-     "y": 47.3684
+     "y": 43.3333
     },
     {
      "x": "Manufacturing",
-     "y": 54.0909
-    },
-    {
-     "x": "Services",
-     "y": 55.6962
-    },
-    {
-     "x": "Commerce",
-     "y": 56.3492
+     "y": 51.6667
     },
     {
      "x": "Mining and hydrocarbons",
-     "y": 58.6957
+     "y": 52.6316
+    },
+    {
+     "x": "Services",
+     "y": 52.7397
+    },
+    {
+     "x": "Commerce",
+     "y": 58.0357
     }
    ]
   }
@@ -40,23 +40,23 @@
   "points": [
    {
     "x": "Construction",
-    "y": 69.4444
+    "y": 60.0
    },
    {
     "x": "Manufacturing",
-    "y": 59.1346
-   },
-   {
-    "x": "Services",
-    "y": 67.3333
-   },
-   {
-    "x": "Commerce",
-    "y": 66.9492
+    "y": 60.0
    },
    {
     "x": "Mining and hydrocarbons",
-    "y": 67.3913
+    "y": 58.3333
+   },
+   {
+    "x": "Services",
+    "y": 69.0141
+   },
+   {
+    "x": "Commerce",
+    "y": 69.0909
    }
   ]
  },
