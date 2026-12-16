@@ -4,7 +4,7 @@ topic: us-economy
 by: David
 status: live
 published: 2026-11-20
-data: 2026-11-30
+data: 2026-12-31
 replicates: https://www.axios.com/2026/11/18/homebuilders-construction-housing-market-october
 original: Homebuilder warning: Construction rebounds, but building plans plunge
 author: Courtenay Brown
