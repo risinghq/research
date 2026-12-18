@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Copper has fallen 21.2% since its August peak",
+ "title": "Copper has fallen 21.6% since its August peak",
  "subtitle": "US dollars per pound, London Metal Exchange, daily",
  "source": "BCRP, BCRPData",
  "unit": "$",
@@ -3099,6 +3099,10 @@
     {
      "x": "2026-12-15",
      "y": 5.30522
+    },
+    {
+     "x": "2026-12-16",
+     "y": 5.27845
     }
    ]
   }

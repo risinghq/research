@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "Revenue has grown 16% in a year, spending 7%",
+ "title": "Revenue has grown 17% in a year, spending 8%",
  "subtitle": "General government revenue and non-financial spending over the last twelve months, billions of soles",
  "source": "BCRP, BCRPData",
  "unit": "",
@@ -774,7 +774,11 @@
     },
     {
      "x": "2026-10",
-     "y": 263.609
+     "y": 263.561
+    },
+    {
+     "x": "2026-11",
+     "y": 267.494
     }
    ]
   },
@@ -1543,7 +1547,11 @@
     },
     {
      "x": "2026-10",
-     "y": 254.906
+     "y": 254.758
+    },
+    {
+     "x": "2026-11",
+     "y": 259.172
     }
    ]
   }

@@ -4,7 +4,7 @@ topic: peru-economy
 by: David
 status: live
 published: 2026-12-07
-data: 2026-10-01
+data: 2026-11-01
 ---
 
 # Peru's deficit is the smallest since 2015

@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "In the year to September 2026, Peru's primary sectors shrank 4.3% and the rest of the economy grew 4.2%",
+ "title": "In the year to October 2026, Peru's primary sectors shrank 9.2% and the rest of the economy grew 4.5%",
  "subtitle": "Peru's real GDP by kind of sector, percent change on the same month a year before",
  "source": "BCRP, BCRPData",
  "unit": "%",
@@ -575,6 +575,10 @@
     {
      "x": "2026-09",
      "y": -4.30349
+    },
+    {
+     "x": "2026-10",
+     "y": -9.16448
     }
    ]
   },
@@ -1144,6 +1148,10 @@
     {
      "x": "2026-09",
      "y": 2.42899
+    },
+    {
+     "x": "2026-10",
+     "y": 1.58286
     }
    ]
   },
@@ -1713,6 +1721,10 @@
     {
      "x": "2026-09",
      "y": 4.17571
+    },
+    {
+     "x": "2026-10",
+     "y": 4.51339
     }
    ]
   }
