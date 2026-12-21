@@ -1,5 +1,5 @@
 {
-  "data_date": "2026-12-09",
+  "data_date": "2026-12-21",
   "through_month": "2026-11",
   "local_governments": {
     "2012": {
@@ -110,17 +110,17 @@
       "pim": 30196433579,
       "spent_through": 17940742913,
       "share_through": 59.4,
-      "spent_year": 22055021621,
+      "spent_year": 22055587951,
       "share_year": 73.0,
       "december_share": 18.7
     },
     "2026": {
-      "pim": 35253886741,
-      "spent_through": 20937097668,
-      "share_through": 59.4,
-      "spent_year": 21716304599,
-      "share_year": 61.6,
-      "december_share": 3.6
+      "pim": 35622826156,
+      "spent_through": 20937707484,
+      "share_through": 58.8,
+      "spent_year": 23543377432,
+      "share_year": 66.1,
+      "december_share": 11.1
     }
   },
   "municipalities": {
@@ -130,7 +130,7 @@
     },
     "2026": {
       "count": 1892,
-      "below_half": 629
+      "below_half": 650
     }
   },
   "bands": {
@@ -147,16 +147,16 @@
       61
     ],
     "2026": [
-      26,
-      46,
-      107,
-      193,
-      257,
-      364,
-      352,
-      266,
-      195,
-      86
+      27,
+      51,
+      110,
+      203,
+      259,
+      366,
+      362,
+      263,
+      171,
+      80
     ]
   },
   "funding": {
@@ -176,16 +176,16 @@
     },
     "2026": {
       "Canon and royalties": {
-        "pim": 17202348709,
-        "share_through": 57.1
+        "pim": 17274084499,
+        "share_through": 56.8
       },
       "Other funding": {
-        "pim": 12058717867,
-        "share_through": 60.6
+        "pim": 12357921478,
+        "share_through": 59.1
       },
       "Treasury": {
-        "pim": 5992820165,
-        "share_through": 63.6
+        "pim": 5990820179,
+        "share_through": 63.7
       }
     }
   },
@@ -199,7 +199,7 @@
       "2026": {
         "pim": 1132471527,
         "share_through": 43.9,
-        "share_year": 44.8
+        "share_year": 47.8
       }
     },
     "Lima Metropolitana": {
@@ -209,9 +209,9 @@
         "share_year": 74.3
       },
       "2026": {
-        "pim": 1560140133,
-        "share_through": 66.8,
-        "share_year": 66.9
+        "pim": 1564385152,
+        "share_through": 66.6,
+        "share_year": 74.0
       }
     }
   },
@@ -225,7 +225,7 @@
     {
       "unit": "300147",
       "name": "La Pampa, Ancash",
-      "pim": 14071549,
+      "pim": 14392627,
       "share_through": 0.2
     },
     {
@@ -237,7 +237,7 @@
     {
       "unit": "300545",
       "name": "Huambalpa, Ayacucho",
-      "pim": 6234252,
+      "pim": 6249102,
       "share_through": 2.9
     },
     {
@@ -267,7 +267,7 @@
     {
       "unit": "300170",
       "name": "Malvas, Ancash",
-      "pim": 10137033,
+      "pim": 10038508,
       "share_through": 5.2
     },
     {
@@ -303,16 +303,16 @@
     {
       "unit": "301105",
       "name": "San Pedro de Cajas, Junin",
-      "pim": 1437399,
-      "share_through": 6.4
+      "pim": 1408599,
+      "share_through": 6.5
     }
   ],
   "largest": [
     {
       "unit": "301250",
       "name": "Lima Metropolitana",
-      "pim": 1560140133,
-      "share_through": 66.8
+      "pim": 1564385152,
+      "share_through": 66.6
     },
     {
       "unit": "300163",
@@ -323,14 +323,14 @@
     {
       "unit": "300988",
       "name": "Marcona, Ica",
-      "pim": 720261132,
-      "share_through": 59.9
+      "pim": 726761132,
+      "share_through": 59.4
     },
     {
       "unit": "300308",
       "name": "Challhuahuacho, Apurimac",
-      "pim": 340126477,
-      "share_through": 56.0
+      "pim": 340361500,
+      "share_through": 55.9
     },
     {
       "unit": "300334",
@@ -341,8 +341,8 @@
     {
       "unit": "301884",
       "name": "Megantoni, Cusco",
-      "pim": 305347786,
-      "share_through": 73.7
+      "pim": 305866279,
+      "share_through": 73.6
     },
     {
       "unit": "300232",
@@ -353,20 +353,20 @@
     {
       "unit": "300549",
       "name": "Cajamarca province, Cajamarca",
-      "pim": 259801625,
-      "share_through": 57.4
+      "pim": 266559034,
+      "share_through": 55.9
     },
     {
       "unit": "301794",
       "name": "Ilabaya, Tacna",
-      "pim": 252680865,
-      "share_through": 97.1
+      "pim": 261452254,
+      "share_through": 93.9
     },
     {
       "unit": "301486",
       "name": "Torata, Moquegua",
-      "pim": 251740160,
-      "share_through": 53.2
+      "pim": 252318553,
+      "share_through": 53.0
     },
     {
       "unit": "301838",
@@ -377,14 +377,14 @@
     {
       "unit": "301901",
       "name": "San Antonio, Moquegua",
-      "pim": 243827916,
-      "share_through": 57.5
+      "pim": 246062753,
+      "share_through": 57.0
     },
     {
       "unit": "301454",
       "name": "Requena province, Loreto",
-      "pim": 237564444,
-      "share_through": 65.3
+      "pim": 237867888,
+      "share_through": 65.2
     },
     {
       "unit": "300224",
@@ -393,44 +393,44 @@
       "share_through": 56.7
     },
     {
+      "unit": "300757",
+      "name": "Pichari, Cusco",
+      "pim": 209517319,
+      "share_through": 68.8
+    },
+    {
       "unit": "301481",
       "name": "Mariscal Nieto - Moquegua province, Moquegua",
       "pim": 209039272,
       "share_through": 56.8
     },
     {
-      "unit": "300757",
-      "name": "Pichari, Cusco",
-      "pim": 188457505,
-      "share_through": 76.5
-    },
-    {
       "unit": "301681",
       "name": "San Roman - Juliaca province, Puno",
-      "pim": 183288874,
-      "share_through": 70.6
+      "pim": 185070107,
+      "share_through": 69.9
     },
     {
       "unit": "300740",
       "name": "Espinar province, Cusco",
-      "pim": 174588774,
-      "share_through": 73.8
+      "pim": 175530748,
+      "share_through": 73.4
     },
     {
       "unit": "301498",
       "name": "Ilo province, Moquegua",
-      "pim": 165232467,
-      "share_through": 54.8
+      "pim": 166302587,
+      "share_through": 54.5
     },
     {
       "unit": "300153",
       "name": "Chavin de Huantar, Ancash",
-      "pim": 157593273,
-      "share_through": 67.8
+      "pim": 158031905,
+      "share_through": 67.6
     }
   ],
   "navigator_against_daily": {
     "navigator": 22055367408,
-    "daily": 22055021621
+    "daily": 22055587951
   }
 }

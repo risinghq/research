@@ -1,6 +1,6 @@
 {
  "kind": "columns",
- "title": "629 municipalities have spent less than half their budget, fewer than in 2025",
+ "title": "650 municipalities have spent less than half their budget, fewer than in 2025",
  "subtitle": "Municipalities by spending accrued on projects through Nov as a share of the year's budget after changes (PIM)",
  "source": "MEF, Datos Abiertos and Consulta Amigable",
  "unit": "municipalities",
@@ -14,43 +14,43 @@
    "points": [
     {
      "x": "0-10%",
-     "y": 26
+     "y": 27
     },
     {
      "x": "10-20%",
-     "y": 46
+     "y": 51
     },
     {
      "x": "20-30%",
-     "y": 107
+     "y": 110
     },
     {
      "x": "30-40%",
-     "y": 193
+     "y": 203
     },
     {
      "x": "40-50%",
-     "y": 257
+     "y": 259
     },
     {
      "x": "50-60%",
-     "y": 364
+     "y": 366
     },
     {
      "x": "60-70%",
-     "y": 352
+     "y": 362
     },
     {
      "x": "70-80%",
-     "y": 266
+     "y": 263
     },
     {
      "x": "80-90%",
-     "y": 195
+     "y": 171
     },
     {
      "x": "90-100%",
-     "y": 86
+     "y": 80
     }
    ]
   },

@@ -4,7 +4,7 @@ topic: peru-economy
 by: David
 status: live
 published: 2026-12-07
-data: 2026-12-09
+data: 2026-12-21
 ---
 
 # Peru's municipalities are spending their investment budgets as fast as 2025, their fastest year

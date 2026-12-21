@@ -4,7 +4,7 @@ topic: peru-universities
 by: David
 status: live
 published: 2026-11-21
-data: 2026-11-20
+data: 2026-12-21
 ---
 
 # The government cut its funding of Peru's public universities for 2026

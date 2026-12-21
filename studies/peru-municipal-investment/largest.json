@@ -14,27 +14,27 @@
    "points": [
     {
      "x": "Ilabaya, Tacna",
-     "y": 97.1
+     "y": 93.9
     },
     {
      "x": "Coronel Gregorio Albarracin Lanchipa, Tacna",
      "y": 86.1
     },
     {
-     "x": "Pichari, Cusco",
-     "y": 76.5
+     "x": "Megantoni, Cusco",
+     "y": 73.6
     },
     {
      "x": "Espinar province, Cusco",
-     "y": 73.8
-    },
-    {
-     "x": "Megantoni, Cusco",
-     "y": 73.7
+     "y": 73.4
     },
     {
      "x": "San Roman - Juliaca province, Puno",
-     "y": 70.6
+     "y": 69.9
+    },
+    {
+     "x": "Pichari, Cusco",
+     "y": 68.8
     },
     {
      "x": "Nuevo Chimbote, Ancash",
@@ -42,27 +42,23 @@
     },
     {
      "x": "Chavin de Huantar, Ancash",
-     "y": 67.8
+     "y": 67.6
     },
     {
      "x": "Lima Metropolitana",
-     "y": 66.8
+     "y": 66.6
     },
     {
      "x": "Requena province, Loreto",
-     "y": 65.3
+     "y": 65.2
     },
     {
      "x": "Marcona, Ica",
-     "y": 59.9
+     "y": 59.4
     },
     {
      "x": "San Antonio, Moquegua",
-     "y": 57.5
-    },
-    {
-     "x": "Cajamarca province, Cajamarca",
-     "y": 57.4
+     "y": 57.0
     },
     {
      "x": "Mariscal Nieto - Moquegua province, Moquegua",
@@ -74,15 +70,19 @@
     },
     {
      "x": "Challhuahuacho, Apurimac",
-     "y": 56.0
+     "y": 55.9
+    },
+    {
+     "x": "Cajamarca province, Cajamarca",
+     "y": 55.9
     },
     {
      "x": "Ilo province, Moquegua",
-     "y": 54.8
+     "y": 54.5
     },
     {
      "x": "Torata, Moquegua",
-     "y": 53.2
+     "y": 53.0
     },
     {
      "x": "San Marcos, Ancash",
@@ -97,7 +97,7 @@
  ],
  "references": [
   {
-   "y": 59.4,
+   "y": 58.8,
    "label": "All local governments"
   }
  ]

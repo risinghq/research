@@ -4,7 +4,7 @@ topic: peru-universities
 by: David
 status: live
 published: 2026-11-21
-data: 2026-11-21
+data: 2026-12-21
 ---
 
 # Peru's public universities sit on four years of unspent mining and gas money

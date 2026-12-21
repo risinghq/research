@@ -1,10 +1,10 @@
 {
   "copper": {
-    "date": "2026-12-16",
-    "value": 5.28,
-    "month_pct": -13.0,
-    "year_to_date_pct": -6.9,
-    "year_pct": 0.0
+    "date": "2026-12-18",
+    "value": 5.38,
+    "month_pct": -6.9,
+    "year_to_date_pct": -5.1,
+    "year_pct": 1.2
   },
   "copper_peak": [
     "2026-08-17",

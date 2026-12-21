@@ -72,8 +72,8 @@
     },
     "2026": {
       "pia": 889811573,
-      "pim": 1048501327,
-      "devengado": 416615706
+      "pim": 1032580403,
+      "devengado": 498981258
     }
   },
   "execution_pct": {
@@ -195,10 +195,10 @@
       "balance_pim": 571112465
     },
     "2026": {
-      "transfers": 583767022,
-      "other_income": 100095217,
-      "balance": 2884742594,
-      "balance_pim": 543887322
+      "transfers": 635290908,
+      "other_income": 109353405,
+      "balance": 2884642481,
+      "balance_pim": 546356538
     }
   },
   "transfers_by_resource": {
@@ -214,7 +214,7 @@
     "income_2025": 784281906,
     "devengado_2025": 739344455,
     "predicted_2026": 2890519456,
-    "balance_2026": 2884742594
+    "balance_2026": 2884642481
   },
   "balances_2026": {
     "Intercultural de Quillabamba": {
@@ -266,10 +266,10 @@
       "years_of_spending": 3.6387
     },
     "San Luis Gonzaga de Ica": {
-      "balance": 75656400,
-      "balance_pim": 39084532,
+      "balance": 75556287,
+      "balance_pim": 41182460,
       "spent": 73214954,
-      "years_of_spending": 1.03335
+      "years_of_spending": 1.03198
     },
     "San Agustin": {
       "balance": 69057637,
@@ -279,7 +279,7 @@
     },
     "Autonoma de Tayacaja Daniel Hernandez Morillo": {
       "balance": 51178354,
-      "balance_pim": 2536376,
+      "balance_pim": 3234286,
       "spent": 189197,
       "years_of_spending": 270.504
     },
@@ -303,7 +303,7 @@
     },
     "Micaela Bastidas de Apurimac": {
       "balance": 27491895,
-      "balance_pim": 15256562,
+      "balance_pim": 15269570,
       "spent": 26350795,
       "years_of_spending": 1.0433
     },
@@ -315,7 +315,7 @@
     },
     "Barranca": {
       "balance": 23852032,
-      "balance_pim": 3866875,
+      "balance_pim": 4003792,
       "spent": 20557756,
       "years_of_spending": 1.16024
     },
@@ -345,7 +345,7 @@
     },
     "Frontera": {
       "balance": 17290692,
-      "balance_pim": 10586955,
+      "balance_pim": 10789411,
       "spent": 21342885,
       "years_of_spending": 0.810138
     },
@@ -357,7 +357,7 @@
     },
     "Piura": {
       "balance": 13349536,
-      "balance_pim": 13335252,
+      "balance_pim": 11840357,
       "spent": 21281340,
       "years_of_spending": 0.627288
     },
@@ -393,7 +393,7 @@
     },
     "Daniel Alcides Carrion": {
       "balance": 9009166,
-      "balance_pim": 9038537,
+      "balance_pim": 9388537,
       "spent": 22566112,
       "years_of_spending": 0.399234
     },
@@ -411,7 +411,7 @@
     },
     "Jose Faustino Sanchez Carrion": {
       "balance": 7518949,
-      "balance_pim": 4453011,
+      "balance_pim": 3773242,
       "spent": 13645027,
       "years_of_spending": 0.55104
     },
@@ -447,7 +447,7 @@
     },
     "Fronteriza Autonoma de Yunguyo": {
       "balance": 4376606,
-      "balance_pim": 20000,
+      "balance_pim": 175000,
       "spent": 0,
       "years_of_spending": null
     },
@@ -477,7 +477,7 @@
     },
     "Sechura": {
       "balance": 1933823,
-      "balance_pim": 0,
+      "balance_pim": 1933822,
       "spent": 0,
       "years_of_spending": null
     },
@@ -489,13 +489,13 @@
     },
     "Tecnologica de San Juan de Lurigancho": {
       "balance": 1851608,
-      "balance_pim": 339231,
+      "balance_pim": 388601,
       "spent": 0,
       "years_of_spending": null
     },
     "Intercultural de la Amazonia": {
       "balance": 1842224,
-      "balance_pim": 2834756,
+      "balance_pim": 1842225,
       "spent": 4650248,
       "years_of_spending": 0.396156
     },

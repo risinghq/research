@@ -87,9 +87,9 @@
     },
     "2026": {
       "pia": 677749157,
-      "pim": 745682068,
-      "certificado": 700405262,
-      "devengado": 582216702
+      "pim": 751982068,
+      "certificado": 729756564,
+      "devengado": 665977852
     }
   },
   "ordinary_pia_all": {
@@ -118,9 +118,9 @@
     "Investment": -272928660
   },
   "pim_change": {
-    "Treasury": -271819902,
-    "Investment": -526795744,
-    "added_in_year": 700310544
+    "Treasury": -258289564,
+    "Investment": -514291673,
+    "added_in_year": 739460792
   },
   "all_execution_pct": {
     "2012": 70.1,
@@ -480,7 +480,7 @@
     }
   },
   "daily_against_zip_devengado": {
-    "daily": 6967055836,
+    "daily": 6967080688,
     "zip": 6967056652
   }
 }
