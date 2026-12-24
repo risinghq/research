@@ -174,22 +174,22 @@
     "2026-Q3": 87.7
   },
   "embi_bp": {
-    "date": "2026-12-18",
-    "value": 136.21,
-    "year_to_date_change": 7.21,
-    "year_change": 12.21
+    "date": "2026-12-22",
+    "value": 134.76,
+    "year_to_date_change": 5.76,
+    "year_change": 10.76
   },
   "ten_year_yield_pct": {
-    "date": "2026-12-18",
-    "value": 6.9,
-    "year_to_date_change": 1.03,
-    "year_change": 1.07
+    "date": "2026-12-22",
+    "value": 6.87,
+    "year_to_date_change": 1.0,
+    "year_change": 0.88
   },
   "ten_year_dollar_yield_pct": {
-    "date": "2026-12-18",
-    "value": 6.34,
-    "year_to_date_change": 0.87,
-    "year_change": 0.98
+    "date": "2026-12-22",
+    "value": 6.37,
+    "year_to_date_change": 0.9,
+    "year_change": 0.96
   },
   "imf_deficit_pct_gdp": {
     "Peru": {
