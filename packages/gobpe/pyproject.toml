@@ -5,7 +5,7 @@ description = "Reads a public body's legal norms from gob.pe: the register and e
 requires-python = ">=3.14"
 dependencies = [
     "httpx2",
-    "pypdf>=7.3.1",
+    "pypdf>=7.4.1",
 ]
 
 [build-system]
