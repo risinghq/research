@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "The US 30-year yield rose 0.59 points in 2026",
+ "title": "The US 30-year yield rose 0.60 points in 2026",
  "subtitle": "Thirty-year US Treasury yield, percent, daily",
  "source": "FRED, Federal Reserve Bank of St. Louis",
  "unit": "%",
@@ -2951,6 +2951,10 @@
     {
      "x": "2026-12-24",
      "y": 5.43
+    },
+    {
+     "x": "2026-12-28",
+     "y": 5.44
     }
    ]
   }
