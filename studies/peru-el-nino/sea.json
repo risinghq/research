@@ -1,6 +1,6 @@
 {
  "kind": "line",
- "title": "The sea off Peru is 6.0°C warmer than usual, above the peak of 1983",
+ "title": "The sea off Peru is 5.2°C warmer than usual, above the peak of 1983",
  "subtitle": "Sea surface temperature anomaly, weekly, degrees Celsius above or below the 1991-2020 mean for the week; marks at each earlier coastal El Niño's highest week",
  "source": "NOAA Climate Prediction Center, weekly OISST v2.1",
  "unit": "°C",
@@ -9467,6 +9467,10 @@
     {
      "x": "2026-12-16",
      "y": 6.0
+    },
+    {
+     "x": "2026-12-23",
+     "y": 5.2
     }
    ]
   },
@@ -18927,6 +18931,10 @@
     },
     {
      "x": "2026-12-16",
+     "y": 3.6
+    },
+    {
+     "x": "2026-12-23",
      "y": 3.6
     }
    ]
