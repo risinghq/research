@@ -72,8 +72,8 @@
   "yields_30y_pct": {
     "United States": {
       "latest": {
-        "period": "2026-12-28",
-        "value": 5.44
+        "period": "2026-12-29",
+        "value": 5.46
       },
       "end_of_last_year": 4.84,
       "peak_this_year": {
@@ -83,8 +83,8 @@
     },
     "Euro area, AAA": {
       "latest": {
-        "period": "2026-12-28",
-        "value": 3.7
+        "period": "2026-12-29",
+        "value": 3.73
       },
       "end_of_last_year": 3.48,
       "peak_this_year": {
